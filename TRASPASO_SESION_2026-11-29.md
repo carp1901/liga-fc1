@@ -9,8 +9,9 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 |---|---|---|
 | `main` | `475fbf6` | Sin cambios en esta etapa |
 | `cloudflare-workers-backend` | `bfba562` | Producción. Sin cambios de código en esta etapa |
-| `e3-rankings` (cabecera del **PR #92**, borrador) | `0f325a01` | 17 commits lineales sobre `main`, 12 de 12 checks en verde |
-| `e7-escudos-posiciones` | `0f325a01` | Igual que la cabecera del PR |
+| `e3-rankings` (cabecera del **PR #92**, borrador) | `792e1a0b` | 18 commits lineales sobre `main`. Hasta `0f325a01`, 12 de 12 checks en verde; el CI sobre `792e1a0b` se revisa en la próxima sesión |
+| `e7-escudos-posiciones` | `0f325a01` | Igual que la cabecera anterior del PR (no incluye el arreglo) |
+| `fix-otras-divisiones` | `792e1a0b` | Arreglo de «Otras divisiones»; ya incorporado a `e3-rankings` en línea recta |
 | `traspaso-2026-11-29` | este documento | Solo documentación |
 
 - **PR #92:** sigue en **borrador**, sin merge. La descripción tiene el detalle completo: commits, pruebas, E2E, seguridad y la lista «Antes de hacer merge».
@@ -57,12 +58,18 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 - sala pública con 8 cuentas que suma, y con 7 + IA que no suma;
 - abandono, que pasa el club a la IA.
 
-**Android real:** carga, uso, guardado y vuelta a la app en ✅. **El cierre de temporada en Android quedó pendiente.**
+**Android real:** carga, uso, guardado y vuelta a la app en ✅. **Cierre de temporada en Android:** prueba manual informada como realizada por el dueño; pendiente de validación técnica independiente si corresponde. En navegador simulado lo cubre `test-cierre-worker`.
+
+## 4 bis. Arreglo de «Otras divisiones» (`792e1a0b`)
+- **Problema [comprobado]:** en la carrera personalizada, con el club fuera de Primera, la pantalla «Otras divisiones» fallaba al mostrar Primera («Cannot read properties of undefined (reading 'length')»). `ovHtml` suponía Apertura y Clausura en toda Primera, pero la personalizada guarda una sola tabla (`pre = {z}`). El error también existe en `main` y en `cloudflare-workers-backend` (producción).
+- **Arreglo:** una línea en `public/index.html` (`pr=c.div=='ar1'&&!!(P&&P.a)`). La carrera realista no cambia.
+- **Pruebas [comprobado, en local]:** `test-otras-divisiones.js` falla antes y pasa 3 de 3 después; `npm test` 36/36, `npm run test:completo` 47/47, `npm run test:cloudflare` 62/62 y lint sin errores.
+- **No comprobado:** todavía no se probó en un teléfono real.
 
 ## 5. Pendientes antes del merge (decisiones del dueño)
 1. **`CHAT_OWNER_ID` de producción:** confirmar con una lectura el `usuarios.id` de la cuenta dueña y cargarlo en el Worker. En la copia era 3 [inferido para producción].
 2. **Rama de producción de Pages** (`main` o seguir con `cloudflare-workers-backend`), el dominio y el **orden de publicación** (Worker y Pages), con plan de vuelta atrás.
-3. **Cierre de temporada en un Android real.**
+3. **Cierre de temporada en un Android real:** informado como realizado por el dueño; validación técnica independiente solo si corresponde.
 4. **Nivel 2 de protección del workflow de integración** (Environment de GitHub).
 5. Borrar **`clash-worker-http-integration`**.
 6. **Federal A:** región de los 8 clubes dudosos (`FA_REG`).
@@ -92,6 +99,6 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 - **Observación del E2E:** en un torneo online, cada decisión humana de penal o pelota parada que no se responde frena el partido hasta 12 o 60 s. Con jugadores reales conviene revisar esos plazos y la experiencia de espera.
 
 ## 7. Cómo verificar antes de empezar
-1. `git fetch` y confirmar que `e3-rankings` = `0f325a01` y que el PR #92 sigue en borrador.
+1. `git fetch` y confirmar que `e3-rankings` = `792e1a0b` y que el PR #92 sigue en borrador.
 2. `npm install` y `npm test`: 35 de 35. `npm run test:completo`: 46 de 46.
 3. Trabajar en una **rama nueva**, desde `e3-rankings` si la mejora 2D debe ir arriba del PR #92, o desde `main` si va aparte. Esa decisión es del dueño.
