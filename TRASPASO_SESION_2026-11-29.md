@@ -4,6 +4,28 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 
 **Notación:** [comprobado] es lo que se leyó o ejecutó; [inferido] es deducción. No contiene secretos ni cadenas de conexión.
 
+## 0000. Limpieza de infraestructura (30/11/2026) [comprobado]
+- **PR cerrados**, cada uno con un comentario del motivo; las ramas se conservan:
+  - #79 y #86: la verificación en Solo Ascenso concluyó que no se aplican;
+  - #77: Matías Arias ya está en `main`;
+  - #5: los bloques de Primera Nacional ya están en `main`;
+  - #90 y #91: la migración quedó integrada con los #92 a #94.
+  - Sigue abierto el **#89** (SSE con gzip y deltas), como referencia para REN-01/REN-04 y el motor 2D.
+- **Neon:**
+  - se borró la rama `clash-worker-http-integration` (`br-shy-rice-bbmm6tte`, copia de producción del 20/11). Queda solo `production`, verificada intacta (2 usuarios);
+  - **no se pudo proteger `production`:** el plan de Neon no incluye ramas protegidas (HTTP 422).
+- **Ramas de GitHub: no se pudieron borrar desde la sesión.** El proxy rechaza la escritura de refs con HTTP 403, por la API y por git. Se pueden borrar a mano. Integradas en `main`, sin riesgo:
+  - `e1-bloqueantes`, `e2-movil`, `e3-rankings`, `e4-pipeline`;
+  - `e5-decisiones`, `e6-mantenimiento`, `e6-tramo2`, `e7-escudos-posiciones`;
+  - `fix-otras-divisiones`, `motor-cache-fuerza`, `p1-worker` y `p3-datos`.
+  - **Cómo borrarlas desde el teléfono:** github.com/carp1901/liga-fc1 → Branches (o Code → ramas) → ícono de tacho en cada una. Las ~100 ramas viejas sin integrar tienen historia propia: no borrarlas sin revisar.
+- **Workflow «Neon Worker integration» (nivel 2), paso a paso para el dueño, desde la web:**
+  1. github.com/carp1901/liga-fc1 → Settings → Environments → **New environment**, con el nombre `neon-integration`.
+  2. En «Deployment branches and tags», elegir **Selected branches** y agregar `main`.
+  3. En ese environment, **Add environment secret** `NEON_TEST_DATABASE_URL`, con el valor de una rama de prueba nueva cuando haya que correrlo. La actual apunta a una rama ya borrada.
+  4. Settings → Secrets and variables → Actions → borrar el secreto de repositorio `NEON_TEST_DATABASE_URL`.
+  5. Avisar a Claude. Recién entonces se agrega `environment: neon-integration` al workflow, en un PR aparte. El workflow sigue desactivado hasta una corrida controlada.
+
 ## 000. E6, tramo 2 — integrado, SIN publicar (30/11/2026) [comprobado]
 - **PR #94** (`e6-tramo2`) integrado a `main` con un merge commit, que es el `40815753`. El árbol es idéntico al de la rama y el CI dio 7 de 7. Pruebas locales: rápidos 39 de 39, suite completa 50 de 50, Worker 63 de 63 y lint.
 - **Contenido:**
