@@ -1,7 +1,10 @@
 // Prueba de la partida aleatoria (Bloque 2), sin navegador: node test-random.js
 const E=require('./public/engine'),D=require('./public/data');
-Object.assign(E.CFG,{tick:20,rVoteT:8,rGraceV:200,rGraceP:400});
-let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'FALLA ')+m);if(!c)fails++},sleep=ms=>new Promise(r=>setTimeout(r,ms)),until=async(f,ms=4000)=>{const t=Date.now();while(!f()&&Date.now()-t<ms)await sleep(10)};
+// TST-05: el reloj del motor lo maneja el test (externalClock), no setInterval. Antes las salas avanzaban solas cada 20 ms
+// y, con la máquina cargada, la votación podía vencer entre dos líneas del test. Ahora solo avanzan dentro de until().
+// Las gracias por desconexión (rGraceV/rGraceP) siguen midiéndose en milisegundos reales, como en producción.
+Object.assign(E.CFG,{tick:20,rVoteT:8,rGraceV:200,rGraceP:400,externalClock:true});
+let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'FALLA ')+m);if(!c)fails++},sleep=ms=>new Promise(r=>setTimeout(r,ms)),until=async(f,ms=4000)=>{const t=Date.now();let n=0;while(!f()&&(n<600||Date.now()-t<ms)){n++;for(const k of Object.keys(E.rooms))E.tickRoom(k);await sleep(10)}};   // se rinde recién tras 600 ticks Y 4 s reales
 const N=E.CFG.randN,H=N/2;   // tamaño de la cola = D.MIN_HUMANOS (8)
 const views={},conn=(room,pid)=>E.listen(room,pid,v=>views[pid]=v);
 const join=(pid,b={})=>E.rJoin({pid,name:'J'+pid,...b});
