@@ -40,6 +40,36 @@ function next(rosters,season){
  });
  return{rosters:out,events};
 }
-const API={init,next};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
+// E5 (decisión del dueño): tamaño de plantel en las carreras. Mínimo 20, objetivo 30, máximo 32.
+// Los datos 2026 no se tocan; se aplica en cada cierre de temporada, después de retiros y juveniles.
+// - Más de 32: se libera a los de menor media, sin bajar de 3 arqueros y sin liberar juveniles (18 años o menos).
+// - Menos de 20: se completa con juveniles hasta 30, en los puestos con más faltante (3 POR, 10 DEF, 10 MED, 7 DEL).
+const TAM={min:20,obj:30,max:32,arq:3},REPARTO={POR:3,DEF:10,MED:10,DEL:7};
+const APELLIDOS=['González','Rodríguez','Gómez','Fernández','López','Díaz','Martínez','Pérez','Romero','Sosa','Álvarez','Torres','Ruiz','Ramírez','Flores','Benítez','Acosta','Medina','Herrera','Suárez','Aguirre','Giménez','Gutiérrez','Pereyra','Molina','Castro','Ortiz','Silva','Núñez','Luna'];
+function ajustarTamano(rosters,season){
+ const out={},events=[];
+ Object.keys(rosters||{}).forEach(id=>{
+  let sq=(rosters[id]||[]).slice();
+  if(sq.length>TAM.max){
+   const arq=sq.filter(p=>isKeeper(p.p)).length;let quedanArq=arq;
+   const cand=sq.map((p,i)=>({p,i})).filter(o=>(Number(o.p.age)||24)>18).sort((a,b)=>(Number(a.p.r)||0)-(Number(b.p.r)||0)||String(a.p.uid||a.i).localeCompare(String(b.p.uid||b.i)));
+   const fuera=new Set();
+   for(const o of cand){if(sq.length-fuera.size<=TAM.max)break;if(isKeeper(o.p.p)){if(quedanArq<=TAM.arq)continue;quedanArq--}fuera.add(o.i);events.push({club:id,released:o.p.n,age:o.p.age,position:o.p.p,season})}
+   sq=sq.filter((_,i)=>!fuera.has(i));
+  }
+  if(sq.length<TAM.min){
+   let k=0;
+   while(sq.length<TAM.obj){
+    const cuenta=g=>sq.filter(p=>p.p===g).length,pos=Object.keys(REPARTO).sort((a,b)=>(REPARTO[b]-cuenta(b))-(REPARTO[a]-cuenta(a)))[0];
+    const seed=id+'|'+season+'|juvenil|'+k++,n=pick(FIRST,seed).trim()+' '+pick(APELLIDOS,seed+'|ap');
+    const p={p:pos,n,r:42+(hash(seed+'|ovr')%13),age:17+(hash(seed+'|age')%2),uid:id+'-juvenil-'+hash(seed),regen:true,youth:true};
+    sq.push(p);events.push({club:id,youth:n,position:pos,season});
+   }
+  }
+  out[id]=sq;
+ });
+ return{rosters:out,events};
+}
+const API={init,next,ajustarTamano,TAM};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
 
 })();

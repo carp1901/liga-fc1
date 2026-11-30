@@ -12,7 +12,7 @@ assert(core.every(id=>all.includes(id)),'faltan clubes de Primera o Primera Naci
 let totalPrimera=0,totalNacional=0,keepers=0,outfield=0;
 function validateClub(id,division){
   const squad=DATA.squad(id);
-  assert(squad.length>=11,id+': plantel demasiado corto');
+  assert(squad.length>=20,id+': plantel por debajo del mínimo de 20 (E5); hay '+squad.length);
   const names=new Set(),numbers=new Set();
   for(const p of squad){
     if(division==='primera')totalPrimera++;else totalNacional++;

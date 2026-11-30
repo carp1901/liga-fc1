@@ -24,8 +24,8 @@ for(const [i,r] of rows.entries()){
  if(!['ARG','PAR','PER','URU','BRA','CHI','COL','BOL','ECU','VEN'].includes(get('nat')))errors.push('Nacionalidad inválida '+name);
  const key=club+'|'+name.toLowerCase();if(seen.has(key))errors.push('Duplicado '+key);seen.add(key);
 }
-for(const club of expected){const n=counts[club]||0;if(n<18||n>32)errors.push(club+': fuera del rango permitido 18–32 ('+n+')');}
+for(const club of expected){const n=counts[club]||0;if(n<20||n>32)errors.push(club+': fuera del rango permitido 20–32 ('+n+')');}
 if(Object.keys(counts).length!==expected.length)errors.push('La tanda debe contener exactamente los 7 clubes previstos');
-if(rows.length<126)errors.push('La tanda no alcanza 126 registros (7 clubes x mínimo 18)');
+if(rows.length<140)errors.push('La tanda no alcanza 140 registros (7 clubes x mínimo 20)');
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}
-console.log('Federal A tanda 4: 7 clubes, '+rows.length+' jugadores, mínimo 18 por equipo, fuentes, roles y duplicados OK.');
+console.log('Federal A tanda 4: 7 clubes, '+rows.length+' jugadores, mínimo 20 por equipo, fuentes, roles y duplicados OK.');
