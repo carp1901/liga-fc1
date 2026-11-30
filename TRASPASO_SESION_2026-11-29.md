@@ -4,6 +4,15 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 
 **Notación:** [comprobado] es lo que se leyó o ejecutó; [inferido] es deducción. No contiene secretos ni cadenas de conexión.
 
+## 000. E6, tramo 2 — integrado, SIN publicar (30/11/2026) [comprobado]
+- **PR #94** (`e6-tramo2`) integrado a `main` con un merge commit, que es el `40815753`. El árbol es idéntico al de la rama y el CI dio 7 de 7. Pruebas locales: rápidos 39 de 39, suite completa 50 de 50, Worker 63 de 63 y lint.
+- **Contenido:**
+  - TST-05: `test-random` maneja el reloj del motor;
+  - REA-03: la Copa Argentina offline solo acepta clubes de divisiones argentinas, en el Worker y en Node;
+  - SRV-08: `keepMix` restaura la mezcla de planteles al salir de cada punto de entrada del motor.
+- **`main` está por delante de producción.** Producción sigue con E5: Worker `acf38357` y Pages `52013913`.
+- **Publicación pendiente:** Worker (`wrangler deploy` desde `main`) y Pages (despliegue de producción a mano desde `main`). Hace falta un token nuevo de Cloudflare, porque el dueño revocó el anterior. Conviene hacerla junto con la próxima tanda, por ejemplo el motor 2D.
+
 ## 00. Publicación de E5 (30/11/2026) [comprobado]
 - **PR #93** (`e5-decisiones`) integrado a `main` con un merge commit, que es el `27383a04`. El árbol es idéntico al de la rama probada y el CI dio 10 de 10. Pruebas locales: rápidos 38 de 38, suite completa 49 de 49, Worker 62 de 62 y lint.
 - **Contenido:**
@@ -63,7 +72,7 @@ Esta sección manda sobre lo que digan las secciones 1, 2 y 5 escritas antes de 
 ## 1. Estado de las ramas y del PR
 | Rama | Punta | Estado |
 |---|---|---|
-| `main` | `27383a04` | Merge de los PR #92 y #93 (30/11). Publicado en producción (ver las secciones 00 y 0) |
+| `main` | `40815753` | Merge de los PR #92, #93 y #94 (30/11). Publicado hasta el #93; el #94 está pendiente de publicar (sección 000) |
 | `cloudflare-workers-backend` | `bfba562` | Producción. Sin cambios de código en esta etapa |
 | `e3-rankings` (cabecera del **PR #92**, ya integrado) | `792e1a0b` | 18 commits lineales sobre `main`. CI del PR sobre `792e1a0b`: 12 de 12 checks en verde [comprobado] |
 | `e7-escudos-posiciones` | `0f325a01` | Igual que la cabecera anterior del PR (no incluye el arreglo) |
