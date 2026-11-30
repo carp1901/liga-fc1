@@ -4,17 +4,56 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 
 **Notación:** [comprobado] es lo que se leyó o ejecutó; [inferido] es deducción. No contiene secretos ni cadenas de conexión.
 
+## 0. Publicación en producción (30/11/2026) [comprobado]
+Esta sección manda sobre lo que digan las secciones 1, 2 y 5 escritas antes de publicar.
+
+- **Merge:** el PR #92 se integró a `main` con un merge commit, que es el `ab600296`. Antes, ese mismo árbol (`main` `c5ffe555` + `e3-rankings` `792e1a0b`) se probó en local:
+  - lint sin errores;
+  - `test:cloudflare` 62 de 62;
+  - `wrangler deploy --dry-run` OK;
+  - `npm test` 36 de 36 en 10 corridas seguidas.
+- **Worker `clash-futbol-edge`:**
+  - versión `ba0b5f67`, al 100 %, desde `main`;
+  - variables `FRONTEND_ORIGINS=""` y `SERVER_2D="0"`;
+  - `CHAT_OWNER_USERNAME` eliminado;
+  - secretos `DATABASE_URL` y `CHAT_OWNER_ID` (= `usuarios.id` 3, «Burzaco», leído desde la rama `production` de Neon);
+  - migración de Durable Objects en `v4`, sin cambios.
+- **Pages `clash-futbol`:**
+  - la rama de producción pasó a `main`;
+  - despliegue de producción `f543d573` (`ab600296`), lanzado a mano;
+  - los despliegues automáticos de producción siguen apagados: cada publicación futura se lanza a mano;
+  - `CLASH_API` → `clash-futbol-edge`, sin cambios.
+- **Comprobaciones de humo, por HTTP sobre `clash-futbol.pages.dev`:**
+  - `/` responde 200, con `index.html` sin caché y los scripts versionados iguales a `main`;
+  - el arreglo de «Otras divisiones» está presente;
+  - `/teams.json` responde;
+  - `/api/db/health` responde `connected`;
+  - salas, rankings online y offline, hinchas y títulos responden;
+  - el chat marca `es_owner = true` solo en los mensajes de Burzaco, ahora por id;
+  - el registro de `BURZACO` y `burzaco ` se rechaza.
+- **Antes de publicar:** no había salas online en curso.
+- **Vuelta atrás, si hiciera falta:**
+  - Worker: `wrangler rollback` a `77d0bbeb` (el código viejo con `CHAT_OWNER_ID`) o a `d01f32a8`;
+  - Pages: volver al despliegue `d3c6d767` (`bfba5629`) y poner la rama de producción en `cloudflare-workers-backend`, que queda congelada como respaldo;
+  - Neon no cambió de esquema.
+- **Pendiente del dueño, en el teléfono:**
+  - entrar como Burzaco y ver los permisos de dueño del chat;
+  - «Otras divisiones» en un torneo personalizado;
+  - una carrera guardada sigue cargando.
+- **Riesgo anotado:** antes de publicar, una corrida local de `npm test` dio 1 falla de 36 que no quedó identificada, porque solo se vio el resumen. Las 10 corridas siguientes pasaron. Si vuelve a aparecer, hay que mirar el detalle (probables candidatos: los tests con tiempos o aleatoriedad).
+- **Entorno de esta sesión:** se volvió a permitir el host `clash-futbol.pages.dev` para las comprobaciones de humo y después se quitó.
+
 ## 1. Estado de las ramas y del PR
 | Rama | Punta | Estado |
 |---|---|---|
-| `main` | `475fbf6` | Sin cambios en esta etapa |
+| `main` | `ab600296` | Merge del PR #92 (30/11). Publicado en producción (ver la sección 0) |
 | `cloudflare-workers-backend` | `bfba562` | Producción. Sin cambios de código en esta etapa |
-| `e3-rankings` (cabecera del **PR #92**, borrador) | `792e1a0b` | 18 commits lineales sobre `main`. CI del PR sobre `792e1a0b`: 12 de 12 checks en verde [comprobado] |
+| `e3-rankings` (cabecera del **PR #92**, ya integrado) | `792e1a0b` | 18 commits lineales sobre `main`. CI del PR sobre `792e1a0b`: 12 de 12 checks en verde [comprobado] |
 | `e7-escudos-posiciones` | `0f325a01` | Igual que la cabecera anterior del PR (no incluye el arreglo) |
 | `fix-otras-divisiones` | `792e1a0b` | Arreglo de «Otras divisiones»; ya incorporado a `e3-rankings` en línea recta |
 | `traspaso-2026-11-29` | este documento | Solo documentación |
 
-- **PR #92:** sigue en **borrador**, sin merge. La descripción tiene el detalle completo: commits, pruebas, E2E, seguridad y la lista «Antes de hacer merge».
+- **PR #92:** **integrado a `main` el 30/11** (ver la sección 0). La descripción tiene el detalle completo: commits, pruebas, E2E, seguridad y la lista «Antes de hacer merge».
 - **Reglas de trabajo vigentes:**
   - no hacer merge, despliegues, commits ni push sin autorización explícita;
   - no modificar datos fuera del pipeline;
