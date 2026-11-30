@@ -34,7 +34,7 @@ export function offlineTitleRecord(b,D) {
   if(!/^[a-z0-9]{8,60}$/.test(tid))return "ID de torneo inválido";
   if(!["liga1","liga2","copa","mixto"].includes(fmt))return "Formato inválido";
   const cup=(D.CUPS||[]).find(x=>x.id===comp),dv=cup?null:(D.DIVS||[]).find(x=>x.id===comp&&x.ok),all=comp==="all",custom=comp==="custom",pers=["pers","real","custom"].includes(comp),real=comp==="real",arg=comp==="copaarg";
-  const clubs=cup?cup.clubs:dv?dv.teams.map(x=>x.id):all?(D.DIVS||[]).flatMap(x=>x.teams.map(t=>t.id)):pers||arg?Object.keys(D.TM||{}):null;
+  const clubs=cup?cup.clubs:dv?dv.teams.map(x=>x.id):all?(D.DIVS||[]).flatMap(x=>x.teams.map(t=>t.id)):arg?(D.DIVS||[]).filter(x=>/^ar\d+$/.test(x.id)).flatMap(x=>x.teams.map(t=>t.id)):pers?Object.keys(D.TM||{}):null;   // REA-03: la Copa Argentina solo tiene clubes de divisiones argentinas
   if(!clubs)return "Competición inválida"; if(!clubs.includes(club)||!D.TM?.[club])return "El club no pertenece a esa competición";
   if(!(n>=4&&n<=clubs.length))return "Cantidad de equipos inválida";
   if(pers&&!((real||custom?n<=40:n<=20&&n%2===0)&&fmt!=="copa"))return "Cantidad de equipos inválida";
