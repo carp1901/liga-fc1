@@ -258,7 +258,7 @@ function autoXI(sq,f,ban,st,adj){
  const sl=slots(f),want=exactSlots(f,st),pool=sq.map((_,i)=>i).filter(i=>!(ban&&ban.has(i)));
  if(pool.length<sl.length)return sl.map(()=>-1);
  const weights=sl.map((pos,k)=>pool.map(i=>{
-  const x=sq[i],specific=roleOvr(x,pos)*(x.p==pos?1:(pos=='POR'||x.p=='POR')?.3:.8),overall=Number.isFinite(Number(x.r))?Number(x.r):specific;
+  const x=sq[i],specific=roleOvr(x,pos,want[k])*(x.p==pos?1:(pos=='POR'||x.p=='POR')?.3:.8),overall=Number.isFinite(Number(x.r))?Number(x.r):specific;
   return overall*.7+specific*.3+roleFit(x,want[k])+(adj?adj[i]||0:0);
  }));
  const assigned=maxAssignment(weights);return assigned?assigned.map(j=>pool[j]):sl.map(()=>-1);
@@ -303,7 +303,10 @@ const ROLE_OFFSETS={
 };
 const clampA=v=>Math.max(15,Math.min(99,Math.round(v)));
 // media de un jugador en un puesto: promedio ponderado de sus atributos relevantes para ese puesto
-const roleOvr=(x,pos)=>{const w=(PROFILES[pos]||PROFILES.MED).w;let s=0;for(const a in w)s+=w[a]*(x.at?x.at[a]:x.r);return s};
+// D-5 (E5): el segundo delantero tiene valoración propia: 60 % perfil de delantero y 40 % de mediapunta (perfil MED).
+const SD_W=(()=>{const w={};for(const[k,v]of Object.entries(PROFILES.DEL.w))w[k]=(w[k]||0)+.6*v;for(const[k,v]of Object.entries(PROFILES.MED.w))w[k]=(w[k]||0)+.4*v;return w})();
+// pos: grupo del casillero (POR/DEF/MED/DEL). role (opcional): puesto específico del casillero; si es SD, usa SD_W.
+const roleOvr=(x,pos,role)=>{const w=pos=='DEL'&&normalizeRole(role)=='SD'?SD_W:(PROFILES[pos]||PROFILES.MED).w;let s=0;for(const a in w)s+=w[a]*(x.at?x.at[a]:x.r);return s};
 function mkAt(p,r,rr,role){const P=PROFILES[p]||PROFILES.MED,R=ROLE_OFFSETS[role]||{},at={};ATTRS.forEach(a=>at[a]=r+(P.off[a]||0)+(R[a]||0)+(rr()-.5)*12);
  for(let k=0;k<3;k++){let s=0;for(const a in P.w)s+=P.w[a]*at[a];const dl=r-s;ATTRS.forEach(a=>at[a]=Math.max(15,Math.min(99,at[a]+dl)))}   // se recentra para que la media del puesto coincida con r
  ATTRS.forEach(a=>at[a]=clampA(at[a]));return at}
@@ -317,7 +320,7 @@ let MIX=false;const setMix=b=>{MIX=!!b};
 // Modo "Todas las categorías (equilibrado)": copia derivada (los datos originales no se tocan). Se desplazan por igual la media y los atributos de todo el plantel
 // hasta que la calidad de su once titular (4-4-2, con la media de cada puesto) llegue a BAL_T; se conservan las diferencias entre jugadores, líneas y perfiles.
 const BAL_T=PLAYER_SCALE.online.target,SN={};
-const xiQuality=sq=>{const xi=autoXI(sq,0),sl=slots(0);return xi.reduce((a,i,k)=>a+roleOvr(sq[i],sl[k]),0)/11};
+const xiQuality=sq=>{const xi=autoXI(sq,0),sl=slots(0),want=exactSlots(0);return xi.reduce((a,i,k)=>a+roleOvr(sq[i],sl[k],want[k]),0)/11};
 const squadN=id=>SN[id]||(SN[id]=(()=>{const s=rawSquad(id),dl=BAL_T-xiQuality(s),lo=PLAYER_SCALE.online.min,hi=PLAYER_SCALE.online.max;return s.map(x=>({...x,r:Math.max(lo,Math.min(hi,Math.round(x.r+dl))),at:Object.fromEntries(ATTRS.map(a=>[a,x.p!=='POR'&&goalkeeperOnly.includes(a)?15:Math.max(lo,Math.min(hi,clampA(x.at[a]+dl)))]))}))})());
 const squadMode=(id,mix)=>mix?squadN(id):rawSquad(id);
 const squad=id=>MIX?squadN(id):rawSquad(id);

@@ -4,7 +4,7 @@ const file=path.join(__dirname,'planteles/borradores/federal-a-2026-tanda-4/comp
 const rows=parseCSV(fs.readFileSync(file,'utf8')),headers=rows.shift().map(x=>x.trim().toLowerCase()),idx=Object.fromEntries(headers.map((h,i)=>[h,i]));
 const expected=['gimcdu','lasparejas','vilelas','argmontemaiz','sarmientores','kimberley','villamitre'];
 const required=['club_id','nombre','posicion','rating','fuente','fuente_rol','nat_source','rating_source','rating_base','ajuste_rating','rol_especifico'];
-const roles=new Set(['POR','DFC','LD','LI','MCD','MC','MI','MD','MP','ED','EI','DC']),errors=[],seen=new Set(),counts={};
+const roles=new Set(['POR','DFC','LD','LI','MCD','MC','MI','MD','MO','ED','EI','DC'])/* D-4 (E5): MP pasa a MO */,errors=[],seen=new Set(),counts={};
 if(headers.length!==34)errors.push('Se esperaban 34 columnas, hay '+headers.length);
 for(const h of required)if(idx[h]==null)errors.push('Falta columna '+h);
 for(const [i,r] of rows.entries()){
