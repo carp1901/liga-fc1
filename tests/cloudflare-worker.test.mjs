@@ -879,6 +879,16 @@ test("offline title validation keeps the existing club, format and participant c
   assert.equal(offlineTitleRecord({ tid: "torneo123456", comp: "ar1", club: validClub, fmt: "liga1", n: 3 }, Data), "Cantidad de equipos inválida");
 });
 
+test("REA-03: la Copa Argentina solo acepta clubes de divisiones argentinas", () => {
+  const ar = Data.DIVS.find(div => div.id === "ar6").teams[0].id, uy = Data.DIVS.find(div => div.id === "uy1").teams[0].id;
+  const ok = offlineTitleRecord({ tid: "copaarg12345", comp: "copaarg", club: ar, fmt: "copa", n: 64 }, Data);
+  assert.equal(typeof ok, "object");
+  assert.equal(ok.compNombre, "Copa Argentina");
+  assert.equal(offlineTitleRecord({ tid: "copaarg12345", comp: "copaarg", club: uy, fmt: "copa", n: 64 }, Data), "El club no pertenece a esa competición");
+  // las carreras personalizadas y realistas siguen aceptando cualquier club del juego
+  assert.equal(typeof offlineTitleRecord({ tid: "persuy123456", comp: "pers", club: uy, fmt: "liga2", n: 8 }, Data), "object");
+});
+
 test("career writes are idempotent and bind the authenticated account ID", async () => {
   const calls = [];
   const env = { __DB_QUERY__: async (sql, params) => { calls.push({ sql, params }); return { rows: [], rowCount: 1 }; } };
