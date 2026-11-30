@@ -4,6 +4,23 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 
 **Notación:** [comprobado] es lo que se leyó o ejecutó; [inferido] es deducción. No contiene secretos ni cadenas de conexión.
 
+## 00. Publicación de E5 (30/11/2026) [comprobado]
+- **PR #93** (`e5-decisiones`) integrado a `main` con un merge commit, que es el `27383a04`. El árbol es idéntico al de la rama probada y el CI dio 10 de 10. Pruebas locales: rápidos 38 de 38, suite completa 49 de 49, Worker 62 de 62 y lint.
+- **Contenido:**
+  - D-4: MP → MO y LIB → DFC;
+  - D-5: el SD tiene valoración propia, 60 % delantero y 40 % mediocampo;
+  - planteles de 20 a 32 jugadores en carrera, aplicado en cada cierre de temporada;
+  - 21 nombres corregidos, 6 posiciones con fuente, Villalba sin duplicar y Ciudad de Bolívar en la región Oeste del Federal A.
+  - El detalle está en `planteles/resolucion-e5-2026.md`.
+- **Worker** `acf38357` al 100 %, con la misma configuración (secretos `DATABASE_URL` y `CHAT_OWNER_ID`, `SERVER_2D=0`, migración `v4`). Se puede volver a `ba0b5f67`.
+- **Pages:** despliegue de producción `52013913`, desde `27383a04`, lanzado a mano. Se puede volver a `f543d573`.
+- **Comprobaciones de humo:**
+  - el sitio y la API responden 200;
+  - los scripts publicados son iguales a los de `main`;
+  - el chat marca al dueño por id;
+  - los datos de E5 están publicados (Lorenzo Monti Azpiazu, Bahiano García, ningún MP).
+- **Cierre:** se quitó otra vez el host temporal. El token de Cloudflare nuevo sigue cargado: hay que revocarlo y borrar el network secret de `api.cloudflare.com`.
+
 ## 0. Publicación en producción (30/11/2026) [comprobado]
 Esta sección manda sobre lo que digan las secciones 1, 2 y 5 escritas antes de publicar.
 
@@ -46,7 +63,7 @@ Esta sección manda sobre lo que digan las secciones 1, 2 y 5 escritas antes de 
 ## 1. Estado de las ramas y del PR
 | Rama | Punta | Estado |
 |---|---|---|
-| `main` | `ab600296` | Merge del PR #92 (30/11). Publicado en producción (ver la sección 0) |
+| `main` | `27383a04` | Merge de los PR #92 y #93 (30/11). Publicado en producción (ver las secciones 00 y 0) |
 | `cloudflare-workers-backend` | `bfba562` | Producción. Sin cambios de código en esta etapa |
 | `e3-rankings` (cabecera del **PR #92**, ya integrado) | `792e1a0b` | 18 commits lineales sobre `main`. CI del PR sobre `792e1a0b`: 12 de 12 checks en verde [comprobado] |
 | `e7-escudos-posiciones` | `0f325a01` | Igual que la cabecera anterior del PR (no incluye el arreglo) |
