@@ -226,7 +226,8 @@ function exactSlots(f,st){
   });
  }catch(e){return slots(f).map(p=>p=='POR'?'POR':p=='DEF'?'DFC':p=='MED'?'MC':'DC')}
 }
-const normalizeRole=r=>{r=String(r||'').trim().toUpperCase();return r=='EXD'?'ED':r=='EXI'?'EI':r};
+// D-4 (E5): MP = MO y LIB = DFC, también para carreras guardadas con los puestos viejos.
+const normalizeRole=r=>{r=String(r||'').trim().toUpperCase();return r=='EXD'?'ED':r=='EXI'?'EI':r=='MP'?'MO':r=='LIB'?'DFC':r};
 const roleGroup=r=>{r=normalizeRole(r);return r=='POR'?'POR':['DFC','LI','LD','LIB'].includes(r)?'DEF':['MCD','MC','MO','MP','MI','MD'].includes(r)?'MED':['DC','SD','EI','ED'].includes(r)?'DEL':null};
 const roleFit=(x,want)=>{
  const main=normalizeRole(x.specificRole||x.pos||'');

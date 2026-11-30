@@ -37,9 +37,14 @@ const c = importar([{ n: 'Raro2', rol: 'ZZ' }]);
 ok(c.status === 1 && /rol_especifico desconocido «ZZ»/.test(c.out), 'un rol_especifico desconocido hace fallar la importación');
 const d = importar([{ n: 'Alias', p: 'DEL', rol: 'EXD' }]);
 ok(d.status === 0, 'los alias de rol_especifico (EXD) se aceptan');
+// D-4 (E5): MP = MO y LIB = DFC; el puesto se guarda normalizado.
+const e = importar([{ n: 'Medi', rol: 'MP' }, { n: 'Libe', p: 'DEF', rol: 'lib' }, { n: 'Ext', p: 'DEL', rol: 'EXD' }]);
+const rol = n => e.squads && (e.squads.boca.find(p => p.n === n) || {}).specificRole;
+ok(e.status === 0 && rol('Medi') === 'MO' && rol('Libe') === 'DFC' && rol('Ext') === 'ED', 'D-4: MP → MO, LIB → DFC y EXD → ED quedan normalizados en specificRole');
 
 console.log('\n== los casos reales en el juego (public/squads.json)');
 const sq = JSON.parse(fs.readFileSync(path.join(__dirname, 'public', 'squads.json'), 'utf8')), alt = (c, n) => ((sq[c] || []).find(p => p.n === n) || {}).alt;
+{ const viejos = Object.values(sq).flat().filter(p => p.specificRole === 'MP' || p.specificRole === 'LIB').length; ok(viejos === 0, 'D-4: no queda ningún MP ni LIB en el juego (había 73 y 1)'); }
 const esperado = [['atlanta', 'Franco David Cáceres', ['MO']], ['almagro', 'Matías Alejandro Laba', ['MC']], ['losandes', 'Alexis González', ['EI']], ['temperley', 'Alejandro Melo', ['MD', 'EI']], ['godoycruz', 'Felipe Cairus Arabeity', ['MO', 'MCD']], ['canuelas', 'Santino Sapio', undefined],
   // PLA-09: las 4 secundarias aprobadas con fuente
   ['nuevachicago', 'Alan Ruiz', ['ED']], ['sanmartintuc', 'Jorge Juárez', ['MD', 'LD']], ['lanus', 'Marcelino Moreno', ['MI']], ['lasparejas', 'Nicolás Herranz', ['MCD']]];
