@@ -518,12 +518,14 @@ const CLP=Object.values(CLAS).flatMap(x=>x.split(',').map(p=>p.split('-')));
 /* Federal A: 4 zonas regionales (Centro, Norte, Oeste, Sur), una de 10 y tres de 9 con 37 clubes, como en la temporada real 2026.
    «club:región/alternativa» (c, n, o, s). La pertenencia no es al azar: cada club va a su región; si una región supera su tope
    (p. ej. por descensos del Nacional), los que sobran pasan a su región alternativa (limítrofe), primero los recién llegados.
-   Los 37 de 2026 siguen las zonas reales; los demás son clubes del interior que pueden bajar, ubicados por su ciudad. */
+   Los 37 de 2026 siguen las zonas reales; los demás son clubes del interior que pueden bajar, ubicados por su ciudad.
+   E5: Ciudad de Bolívar pasa a Oeste, la zona oficial que jugó en el Federal A 2023 y 2024 (con Atenas, Monte Maíz,
+   Huracán Las Heras y San Martín de Mendoza). Los otros 7 dudosos no tienen una temporada oficial comparable: sin cambios. */
 const FA_REG=Object.fromEntries(('douglashaig:c/s sportivobelgrano:c/o gimchivilcoy:c/s defbelgranovr:c/s nuevejulio:c/n lasparejas:c/o escobar:c/s indchivilcoy:c/s linqueno:c/o gimcdu:c/n '+
  'sanmartinformosa:n/c bmitre:n/c soldeamerica:n/c sarmientolb:n/o antoniana:n/o vilelas:n/c bocaunidos:n/c tucumancentral:n/o sarmientores:n/c '+
  'cipolletti:o/s argmontemaiz:o/c atenas:o/c huracanlh:o/n fadep:o/n rincon:o/s atsanmartinmza:o/n costabrava:o/s juventudsl:o/c '+
  'olimpo:s/o alvarado:s/c kimberley:s/c villamitre:s/o germinal:s/o soldemayo:s/o gbrown:s/o santamarina:s/c circulo:s/c '+
- 'agropecuario:c/s rafaela:c/n ciudadbolivar:c/s colon:c/n patronato:c/n union:c/n newells:c/o rosario:c/o estudiantes:c/s gimnasia:c/s sarmiento:c/o '+
+ 'agropecuario:c/s rafaela:c/n ciudadbolivar:o/c colon:c/n patronato:c/n union:c/n newells:c/o rosario:c/o estudiantes:c/s gimnasia:c/s sarmiento:c/o '+
  'atletico:n/o centralcba:n/o centralnorte:n/o chaco:n/c gimnasiajujuy:n/o gimnasiatiro:n/o guemes:n/o mitre:n/o sanmartintuc:n/o '+
  'gimnasiamza:o/n rivadavia:o/n maipu:o/n godoycruz:o/n sanmartinsj:o/n estudiantesrc:o/c belgrano:o/c talleres:o/c instituto:o/c racingcba:o/c '+
  'aldosivi:s/c madryn:s/o').split(' ').map(x=>{const[id,r]=x.split(':');return[id,r.split('/')]})),FA_BASE=new Set(Object.keys(FA_REG).slice(0,37));
