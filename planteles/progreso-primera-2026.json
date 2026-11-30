@@ -864,7 +864,7 @@
     ]
   },
   "ultima_revision_planteles": {
-    "fecha": "2026-11-23",
+    "fecha": "2026-11-30",
     "cambios": [],
     "verificaciones": [
       "Independiente: se cotejó el plantel profesional oficial. El club lista 36 futbolistas; el CSV contiene 35 y no incluye a Imanol Machuca.",
@@ -1072,122 +1072,9 @@
     "control_runtime": "170 clubes y 4.797 jugadores; suma por club 4.797; Primera 30 clubes y 1.012 jugadores. 0 nombres duplicados, 0 dorsales duplicados, 0 edades faltantes, 0 dorsales faltantes y 0 roles específicos faltantes. La publicación incorporó las fuentes vigentes de Primera; no se modificó el CSV de Primera Nacional."
   },
   "ultima_revision_edades": {
-    "fecha": "2026-11-23",
-    "criterio": "Edad calculada desde fecha_nacimiento a fecha local 23/11/2026; se actualizaron únicamente cumpleaños verificables dentro del repositorio.",
-    "resultado": "Se actualizaron 16 edades por cumpleaños ocurridos desde la revisión anterior del 16/11/2026. Cobertura final: 1.012/1.012, 0 faltantes.",
-    "jugadores": [
-      {
-        "club": "independiente",
-        "nombre": "Juan Arrayago",
-        "antes": 17,
-        "despues": 18,
-        "fecha_nacimiento": "2008-11-17"
-      },
-      {
-        "club": "independiente",
-        "nombre": "Santiago Montiel",
-        "antes": 25,
-        "despues": 26,
-        "fecha_nacimiento": "2000-11-22"
-      },
-      {
-        "club": "talleres",
-        "nombre": "Matías Gómez",
-        "antes": 20,
-        "despues": 21,
-        "fecha_nacimiento": "2005-11-23"
-      },
-      {
-        "club": "huracan",
-        "nombre": "Jordy Caicedo",
-        "antes": 28,
-        "despues": 29,
-        "fecha_nacimiento": "1997-11-18"
-      },
-      {
-        "club": "gimnasia",
-        "nombre": "Jeremías Langa",
-        "antes": 20,
-        "despues": 21,
-        "fecha_nacimiento": "2005-11-21"
-      },
-      {
-        "club": "gimnasia",
-        "nombre": "Santiago Villarreal",
-        "antes": 20,
-        "despues": 21,
-        "fecha_nacimiento": "2005-11-20"
-      },
-      {
-        "club": "argentinos",
-        "nombre": "Mateo Mendoza",
-        "antes": 21,
-        "despues": 22,
-        "fecha_nacimiento": "2004-11-21"
-      },
-      {
-        "club": "belgrano",
-        "nombre": "Juan Martín Velázquez",
-        "antes": 21,
-        "despues": 22,
-        "fecha_nacimiento": "2004-11-19"
-      },
-      {
-        "club": "centralcba",
-        "nombre": "Matías Vera",
-        "antes": 30,
-        "despues": 31,
-        "fecha_nacimiento": "1995-11-20"
-      },
-      {
-        "club": "barracas",
-        "nombre": "Iván Tapia",
-        "antes": 27,
-        "despues": 28,
-        "fecha_nacimiento": "1998-11-23"
-      },
-      {
-        "club": "instituto",
-        "nombre": "Matías Gallardo",
-        "antes": 22,
-        "despues": 23,
-        "fecha_nacimiento": "2003-11-23"
-      },
-      {
-        "club": "aldosivi",
-        "nombre": "Andrés Vombergar",
-        "antes": 31,
-        "despues": 32,
-        "fecha_nacimiento": "1994-11-20"
-      },
-      {
-        "club": "platense",
-        "nombre": "Nicolás Sumavil",
-        "antes": 26,
-        "despues": 27,
-        "fecha_nacimiento": "1999-11-20"
-      },
-      {
-        "club": "platense",
-        "nombre": "Víctor Cuesta",
-        "antes": 37,
-        "despues": 38,
-        "fecha_nacimiento": "1988-11-19"
-      },
-      {
-        "club": "defensa",
-        "nombre": "Fernando Román Villalba",
-        "antes": 27,
-        "despues": 28,
-        "fecha_nacimiento": "1998-11-20"
-      },
-      {
-        "club": "banfield",
-        "nombre": "Santiago Daniele",
-        "antes": 20,
-        "despues": 21,
-        "fecha_nacimiento": "2005-11-22"
-      }
-    ]
+    "fecha": "2026-11-30",
+    "criterio": "Edad calculada desde fecha_nacimiento a fecha local 30/11/2026; se actualizaron únicamente cumpleaños verificables dentro del repositorio.",
+    "resultado": "Se actualizaron 0 edades por cumpleaños ocurridos desde la revisión anterior del 23/11/2026. Cobertura final: 1.012/1.012, 0 faltantes.",
+    "jugadores": []
   }
 }
