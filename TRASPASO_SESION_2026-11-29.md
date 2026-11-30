@@ -9,7 +9,7 @@ Punto de partida para la próxima sesión, que va a trabajar en **mejoras del mo
 |---|---|---|
 | `main` | `475fbf6` | Sin cambios en esta etapa |
 | `cloudflare-workers-backend` | `bfba562` | Producción. Sin cambios de código en esta etapa |
-| `e3-rankings` (cabecera del **PR #92**, borrador) | `792e1a0b` | 18 commits lineales sobre `main`. Hasta `0f325a01`, 12 de 12 checks en verde; el CI sobre `792e1a0b` se revisa en la próxima sesión |
+| `e3-rankings` (cabecera del **PR #92**, borrador) | `792e1a0b` | 18 commits lineales sobre `main`. CI del PR sobre `792e1a0b`: 12 de 12 checks en verde [comprobado] |
 | `e7-escudos-posiciones` | `0f325a01` | Igual que la cabecera anterior del PR (no incluye el arreglo) |
 | `fix-otras-divisiones` | `792e1a0b` | Arreglo de «Otras divisiones»; ya incorporado a `e3-rankings` en línea recta |
 | `traspaso-2026-11-29` | este documento | Solo documentación |
