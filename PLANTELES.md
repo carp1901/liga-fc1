@@ -19,11 +19,11 @@ Opcionales: `edad,pie,posiciones_secundarias,id,pas,ctl,reg,rem,des,mar,ant,ref`
 | POR | Arquero | POR |
 | DFC | Defensor central | DEF |
 | LI / LD | Lateral izquierdo / derecho | DEF |
-| LIB | Líbero (sin casillero en las formaciones actuales) | DEF |
+| LIB | Líbero: alias de **DFC** (E5, D-4); el importador lo guarda como DFC | DEF |
 | MCD | Mediocampista defensivo | MED |
 | MC | Mediocampista central | MED |
 | MO | Mediocampista ofensivo | MED |
-| MP | Mediapunta (sin casillero en las formaciones actuales) | MED |
+| MP | Mediapunta: alias de **MO** (E5, D-4); el importador lo guarda como MO | MED |
 | MI / MD | Volante izquierdo / derecho | MED |
 | EI / ED | Extremo izquierdo / derecho | DEL |
 | SD | Segundo delantero | DEL |

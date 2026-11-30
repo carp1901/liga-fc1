@@ -4,7 +4,7 @@ const file=path.join(__dirname,'planteles/borradores/federal-a-2026-tanda-4/comp
 const rows=parseCSV(fs.readFileSync(file,'utf8')),headers=rows.shift().map(x=>x.trim().toLowerCase()),idx=Object.fromEntries(headers.map((h,i)=>[h,i]));
 const expected=['gimcdu','lasparejas','vilelas','argmontemaiz','sarmientores','kimberley','villamitre'];
 const required=['club_id','nombre','posicion','rating','fuente','fuente_rol','nat_source','rating_source','rating_base','ajuste_rating','rol_especifico'];
-const roles=new Set(['POR','DFC','LD','LI','MCD','MC','MI','MD','MP','ED','EI','DC']),errors=[],seen=new Set(),counts={};
+const roles=new Set(['POR','DFC','LD','LI','MCD','MC','MI','MD','MO','ED','EI','DC'])/* D-4 (E5): MP pasa a MO */,errors=[],seen=new Set(),counts={};
 if(headers.length!==34)errors.push('Se esperaban 34 columnas, hay '+headers.length);
 for(const h of required)if(idx[h]==null)errors.push('Falta columna '+h);
 for(const [i,r] of rows.entries()){
@@ -24,8 +24,8 @@ for(const [i,r] of rows.entries()){
  if(!['ARG','PAR','PER','URU','BRA','CHI','COL','BOL','ECU','VEN'].includes(get('nat')))errors.push('Nacionalidad inválida '+name);
  const key=club+'|'+name.toLowerCase();if(seen.has(key))errors.push('Duplicado '+key);seen.add(key);
 }
-for(const club of expected){const n=counts[club]||0;if(n<18||n>32)errors.push(club+': fuera del rango permitido 18–32 ('+n+')');}
+for(const club of expected){const n=counts[club]||0;if(n<20||n>32)errors.push(club+': fuera del rango permitido 20–32 ('+n+')');}
 if(Object.keys(counts).length!==expected.length)errors.push('La tanda debe contener exactamente los 7 clubes previstos');
-if(rows.length<126)errors.push('La tanda no alcanza 126 registros (7 clubes x mínimo 18)');
+if(rows.length<140)errors.push('La tanda no alcanza 140 registros (7 clubes x mínimo 20)');
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}
-console.log('Federal A tanda 4: 7 clubes, '+rows.length+' jugadores, mínimo 18 por equipo, fuentes, roles y duplicados OK.');
+console.log('Federal A tanda 4: 7 clubes, '+rows.length+' jugadores, mínimo 20 por equipo, fuentes, roles y duplicados OK.');

@@ -6,12 +6,12 @@ const sqOf=(r,team)=>{const c=r.sqc||(r.sqc={});if(c[team])return c[team];const 
 const poolOf=r=>r.cfg.teams?r.cfg.teams.map(i=>TM[i]):r.cfg.div=='all'?DIVS.flatMap(d=>d.teams):r.cfg.cup?(CUPS.find(x=>'cup:'+x.id==r.cfg.div)||{clubs:[]}).clubs.map(i=>TM[i]):(DIVS.find(d=>d.id==r.cfg.div)||{teams:[]}).teams;
 const cl=o=>JSON.parse(JSON.stringify(o)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),txt=(s,n)=>String(s||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function bestInitialXI(sq){let best={f:0,xi:autoXI(sq,0,null,1),score:-Infinity};for(let f=0;f<FM.length;f++){const sl=slots(f),roles=exactSlots(f,1),xi=autoXI(sq,f,null,1),score=xi.reduce((s,i,k)=>s+(i>=0?roleOvr(sq[i],sl[k])*(sq[i].p==sl[k]?1:.8)+roleFit(sq[i],roles[k]):0),0);if(score>best.score+1e-7)best={f,xi,score}}return best}
+function bestInitialXI(sq){let best={f:0,xi:autoXI(sq,0,null,1),score:-Infinity};for(let f=0;f<FM.length;f++){const sl=slots(f),roles=exactSlots(f,1),xi=autoXI(sq,f,null,1),score=xi.reduce((s,i,k)=>s+(i>=0?roleOvr(sq[i],sl[k],roles[k])*(sq[i].p==sl[k]?1:.8)+roleFit(sq[i],roles[k]):0),0);if(score>best.score+1e-7)best={f,xi,score}}return best}
 function newTac(team){const sq=squad(team),pick=bestInitialXI(sq),xi=pick.xi,best=p=>xi.reduce((b,i)=>sq[i].p==p&&(b<0||AV(sq[i],'rem')>AV(sq[b],'rem'))?i:b,-1);
  return{f:pick.f,st:1,pr:1,wing:0,sal:0,mk:0,auto:0,xi,cap:xi.reduce((b,i)=>(sq[i].at?.lea||50)*.65+sq[i].r*.35>(sq[b].at?.lea||50)*.65+sq[b].r*.35?i:b,xi[0]),pk:best('DEL'),k1:TM[team].c1,k2:TM[team].c2}}
 const COPA_C=64,COPA_K=.5;
-function strength(r,team,tc,off,ph){const sq=sqOf(r,team),sl=slots(tc.f),n=k=>sl.filter(s=>s==k).length,o={a:0,m:0,d:0};
- tc.xi.forEach((i,k)=>{const x=sq[i],s=sl[k],v=off&&off.has(i)?0:(roleOvr(x,s)+phDelta(ph,s))*(x.p==s?1:.8)*(i==tc.cap?1.01+Math.max(0,Math.min(92,Number(x.at?.lea)||50))*.00025:1);if(s=='POR'||s=='DEF')o.d+=v/(1+n('DEF'));else if(s=='MED')o.m+=v/n('MED');else o.a+=v/n('DEL')});
+function strength(r,team,tc,off,ph){const sq=sqOf(r,team),sl=slots(tc.f),roles=exactSlots(tc.f,tc.st),n=k=>sl.filter(s=>s==k).length,o={a:0,m:0,d:0};
+ tc.xi.forEach((i,k)=>{const x=sq[i],s=sl[k],v=off&&off.has(i)?0:(roleOvr(x,s,roles[k])+phDelta(ph,s))*(x.p==s?1:.8)*(i==tc.cap?1.01+Math.max(0,Math.min(92,Number(x.at?.lea)||50))*.00025:1);if(s=='POR'||s=='DEF')o.d+=v/(1+n('DEF'));else if(s=='MED')o.m+=v/n('MED');else o.a+=v/n('DEL')});
  o.a*=[.97,1,1.04][tc.st];o.d*=[1.04,1,.97][tc.st];o.m*=[.99,1,1.02][tc.pr];o.d*=[1.02,1,.99][tc.pr];if(r.cfg&&r.cfg.fmt=='copa'&&!r.cfg.mix){for(const k of['a','m','d'])o[k]=COPA_C+(o[k]-COPA_C)*COPA_K}const adj=Number(r.cfg&&r.cfg.teamAdj&&r.cfg.teamAdj[team]);if(adj>0&&adj!==1)for(const k of['a','m','d'])o[k]*=adj;return o}   // Copa: las diferencias entre divisiones se acortan (el ascenso puede dar pelea)
 function chain(tc,wing,off){const[d,m,a]=FM[tc.f],ln0=[[0],[...Array(d).keys()].map(i=>1+i),[...Array(m).keys()].map(i=>1+d+i),[...Array(a).keys()].map(i=>1+d+m+i)],ln=ln0.map(x=>{const y=off?x.filter(s=>!off.has(tc.xi[s])):x;return y.length?y:x}),
  yOf=(l,s)=>(ln[l].indexOf(s)+1)/(ln[l].length+1),pick=(l,ty)=>ln[l].reduce((b,s)=>Math.abs(yOf(l,s)-ty)<Math.abs(yOf(l,b)-ty)?s:b,ln[l][0]);
@@ -518,12 +518,14 @@ const CLP=Object.values(CLAS).flatMap(x=>x.split(',').map(p=>p.split('-')));
 /* Federal A: 4 zonas regionales (Centro, Norte, Oeste, Sur), una de 10 y tres de 9 con 37 clubes, como en la temporada real 2026.
    «club:región/alternativa» (c, n, o, s). La pertenencia no es al azar: cada club va a su región; si una región supera su tope
    (p. ej. por descensos del Nacional), los que sobran pasan a su región alternativa (limítrofe), primero los recién llegados.
-   Los 37 de 2026 siguen las zonas reales; los demás son clubes del interior que pueden bajar, ubicados por su ciudad. */
+   Los 37 de 2026 siguen las zonas reales; los demás son clubes del interior que pueden bajar, ubicados por su ciudad.
+   E5: Ciudad de Bolívar pasa a Oeste, la zona oficial que jugó en el Federal A 2023 y 2024 (con Atenas, Monte Maíz,
+   Huracán Las Heras y San Martín de Mendoza). Los otros 7 dudosos no tienen una temporada oficial comparable: sin cambios. */
 const FA_REG=Object.fromEntries(('douglashaig:c/s sportivobelgrano:c/o gimchivilcoy:c/s defbelgranovr:c/s nuevejulio:c/n lasparejas:c/o escobar:c/s indchivilcoy:c/s linqueno:c/o gimcdu:c/n '+
  'sanmartinformosa:n/c bmitre:n/c soldeamerica:n/c sarmientolb:n/o antoniana:n/o vilelas:n/c bocaunidos:n/c tucumancentral:n/o sarmientores:n/c '+
  'cipolletti:o/s argmontemaiz:o/c atenas:o/c huracanlh:o/n fadep:o/n rincon:o/s atsanmartinmza:o/n costabrava:o/s juventudsl:o/c '+
  'olimpo:s/o alvarado:s/c kimberley:s/c villamitre:s/o germinal:s/o soldemayo:s/o gbrown:s/o santamarina:s/c circulo:s/c '+
- 'agropecuario:c/s rafaela:c/n ciudadbolivar:c/s colon:c/n patronato:c/n union:c/n newells:c/o rosario:c/o estudiantes:c/s gimnasia:c/s sarmiento:c/o '+
+ 'agropecuario:c/s rafaela:c/n ciudadbolivar:o/c colon:c/n patronato:c/n union:c/n newells:c/o rosario:c/o estudiantes:c/s gimnasia:c/s sarmiento:c/o '+
  'atletico:n/o centralcba:n/o centralnorte:n/o chaco:n/c gimnasiajujuy:n/o gimnasiatiro:n/o guemes:n/o mitre:n/o sanmartintuc:n/o '+
  'gimnasiamza:o/n rivadavia:o/n maipu:o/n godoycruz:o/n sanmartinsj:o/n estudiantesrc:o/c belgrano:o/c talleres:o/c instituto:o/c racingcba:o/c '+
  'aldosivi:s/c madryn:s/o').split(' ').map(x=>{const[id,r]=x.split(':');return[id,r.split('/')]})),FA_BASE=new Set(Object.keys(FA_REG).slice(0,37));
@@ -670,7 +672,7 @@ function careerClose(car,table,segT,winner){
  const teams=stay.map((t,i)=>[...t,...inc[i]]),to=teams.findIndex(t=>t.includes(club)),careerChamps=st.map((order,i)=>car.fmt=='mixto'?(i==mc?(winner||order[0]):zKO(order.slice(0,car.playoff||4),false,adj).w):order[0]),pos=(zi>=0&&car.cats[mc].div!='ar1'?mine.filter(id=>zc[zi].includes(id)):mine).indexOf(club)+1,champ=careerChamps[mc]==club,res=CXLVL[to]<CXLVL[mc]?'sube':CXLVL[to]>CXLVL[mc]?'baja':'sigue';
  const nextAdapt=careerNextAdapt(car,teams);
  if(teams.some((t,i)=>t.length!=sz[i]))return{error:'Error interno: cantidad de equipos desbalanceada'};
- const nc={...car,adapt:nextAdapt,season:car.season+1,cup:car.cup?(RCUP[car.season+1]||car.cup):undefined,cats:car.cats.map((c,i)=>({...c,teams:teams[i]})),me:{club,cat:to},last:null,hist:[...(car.hist||[]),{y:car.season,cat:car.cats[mc].name,pos,champ,res}]};if(REG&&car.rosters){const gen=REG.next(car.rosters,nc.season);nc.rosters=gen.rosters;nc.regenLog=[...(car.regenLog||[]),...gen.events];loadSquads(nc.rosters)}
+ const nc={...car,adapt:nextAdapt,season:car.season+1,cup:car.cup?(RCUP[car.season+1]||car.cup):undefined,cats:car.cats.map((c,i)=>({...c,teams:teams[i]})),me:{club,cat:to},last:null,hist:[...(car.hist||[]),{y:car.season,cat:car.cats[mc].name,pos,champ,res}]};if(REG&&car.rosters){const gen=REG.next(car.rosters,nc.season),tam=REG.ajustarTamano?REG.ajustarTamano(gen.rosters,nc.season):{rosters:gen.rosters,events:[]};nc.rosters=tam.rosters;nc.regenLog=[...(car.regenLog||[]),...gen.events,...tam.events];loadSquads(nc.rosters)}
  if(car.zones)nc.zones=Object.fromEntries(car.cats.map((c,i)=>RZ[c.div]?[c.div,zsplit(teams[i],RZ[c.div].zs,c.div)]:null).filter(Boolean));
  nc.pre=preGen(nc);if(uyr)nc.uyh=uyr.nextH;if(uyr)nc.cp=copaInit(nc);
  if(car.mode=='real'&&car.lg!='uy'){const L={};car.cats.forEach((c,i)=>L[c.div]=st[i]);const iA=car.cats.findIndex(c=>c.div=='ar2');

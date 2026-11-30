@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-24T12:24:26.000Z",
+  "updatedAt": "2026-11-30T21:45:33.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "1642 medias con fuente individual + 3182 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "1641 medias con fuente individual + 3182 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 40,
     "boca": 31,
@@ -57,7 +57,7 @@
     "tristansuarez": 33,
     "agropecuario": 33,
     "patronato": 34,
-    "almirantebrown": 29,
+    "almirantebrown": 28,
     "gimnasiatiro": 32,
     "quilmes": 33,
     "maipu": 26,
@@ -769,7 +769,10 @@
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/renzo-tesuri/257338",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/martin-benitez/214989"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-atletico-tucuman/kader/verein/1090",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-atletico-tucuman/kader/verein/1090",
+        "https://www.fotmob.com/pt-BR/players/754685"
+      ],
       "natSource": "https://www.tycsports.com/atletico-tucuman.html"
     },
     "barracas": {
@@ -1467,6 +1470,7 @@
       "roleSource": [
         "https://www.mundoascenso.com.ar/plantel/1946-chaco-for-ever",
         "https://pelotita.com.ar/equipos/11963",
+        "https://espndeportes.espn.com/futbol/jugador/_/id/357924/bahiano-garcia",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "Defensor central: https://www.transfermarkt.co/federico-moreno/profil/spieler/1139701",
         "https://www.fotmob.com/es/players/1483070/gonzalo-melgarejo",
@@ -1476,7 +1480,7 @@
         "https://www.airedesantafe.com.ar/deportes/debuto-colon-no-se-asento-y-es-nuevo-refuerzo-un-rival-directo-la-primera-nacional-n640981",
         "https://www.transfermarkt.es/brian-guerra/profil/spieler/538619",
         "https://www.365scores.com/es/football/team/chaco-for-ever-13870/squad",
-        "https://www.transfermarkt.com/santiago-villalba/profil/spieler/1186937",
+        "https://us.soccerway.com/player/villalba-santiago/Kx3Dkw4r",
         "https://www.transfermarkt.com.ar/tiago-chamorro/profil/spieler/1272688",
         "https://www.transfermarkt.com.ar/agustin-zabaleta/profil/spieler/1307570",
         "Extremo izquierdo: https://www.transfermarkt.com.ar/leandro-fernandez/profil/spieler/355904",
@@ -1828,6 +1832,7 @@
         "https://www.fichajes.com/jugador/lucas-guinazu/",
         "https://abcfutbol.com.ar/2026/01/08/uno-x-uno-los-15-refuerzos-de-guemes/",
         "https://www.fotmob.com/es/players/1212165/oscar-vanegas",
+        "https://footystats.org/players/argentina/rodrigo-arnay",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual."
       ],
       "natSource": [
@@ -2006,7 +2011,6 @@
     "almirantebrown": {
       "source": [
         "https://pelotita.com.ar/equipos/9740",
-        "https://www.soloascenso.com.ar/perfil/santiago-villalba/30519",
         "https://www.soloascenso.com.ar/perfil/gonzalo-flores/22978",
         "https://www.ceroacero.es/jugador/julian-lopez/2507769",
         "https://www.soloascenso.com.ar/notas/temperley/almirante-brown-oficializo-la-llegada-de-su-primer-refuerzo/229698",
@@ -2019,7 +2023,6 @@
       ],
       "ageSource": [
         "https://canchallena.lanacion.com.ar/equipo/almirante-brown-d5t5fote4vony6b4pnobpnber/",
-        "https://www.soloascenso.com.ar/perfil/santiago-villalba/30519",
         "https://www.soloascenso.com.ar/perfil/gonzalo-flores/22978",
         "https://www.ceroacero.es/jugador/julian-lopez/2507769",
         "https://www.transfermarkt.com.ar/club-almirante-brown/startseite/verein/12672",
@@ -2035,7 +2038,6 @@
       "ratingSource": [
         "Estimación propia 2026: nivel; rendimiento; trayectoria y rol competitivo; sin OVR EA individual verificado",
         "Recalibración 2026: 30 partidos, 27 titularidades, 1 gol y 2 asistencias; defensor de 21 años con continuidad. Rating estimado sube +1; se mantiene estimación sin OVR EA FC. Fuente: https://www.soloascenso.com.ar/perfil/enzo-cardozo/27437 ; https://126goals.com/jugador/358544",
-        "Ficha 2026: 5 presencias totales en el año; 1 con Almirante tras su llegada de mitad de temporada. Rating interno estimado.",
         "Ficha 2026: 9 presencias con Almirante en su regreso del préstamo; rating interno estimado.",
         "Ficha 2026: 8 presencias con Almirante tras llegar de Central Norte; rating interno estimado.",
         "Estimación propia 2026: juvenil de 22 años; una aparición con el primer equipo y 16 partidos en Reserva; sin OVR EA individual verificado",
@@ -2043,8 +2045,8 @@
       ],
       "roleSource": [
         "https://pelotita.com.ar/equipos/9740",
+        "https://www.fotmob.com/players/1045074/ramiro-fernandez",
         "https://www.transfermarkt.com.ar/facundo-quignon/profil/spieler/131218",
-        "https://www.transfermarkt.es/santiago-villalba/profil/spieler/1186937",
         "https://www.soloascenso.com.ar/perfil/gonzalo-flores/22978",
         "https://www.ceroacero.es/jugador/julian-lopez/2507769",
         "https://www.soloascenso.com.ar/notas/temperley/almirante-brown-oficializo-la-llegada-de-su-primer-refuerzo/229698",
@@ -2052,7 +2054,6 @@
       ],
       "natSource": [
         "https://canchallena.lanacion.com.ar/equipo/almirante-brown-d5t5fote4vony6b4pnobpnber/",
-        "https://www.soloascenso.com.ar/perfil/santiago-villalba/30519",
         "https://www.soloascenso.com.ar/perfil/gonzalo-flores/22978",
         "https://www.ceroacero.es/jugador/julian-lopez/2507769",
         "https://www.transfermarkt.com.ar/club-almirante-brown/startseite/verein/12672",
@@ -2121,6 +2122,7 @@
         "https://canchallena.lanacion.com.ar/equipo/quilmes-3ku2hy21f82s071x3m29hvfb8/",
         "https://pelotita.com.ar/equipos/2741",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
+        "https://ground.news/article/he-played-in-boca-had-an-important-career-and-will-now-continue-his-career-in-the-first-national",
         "https://www.365scores.com/es/football/player/tiago-marghetich-198540",
         "https://en.wikipedia.org/wiki/Thomas_Ortega",
         "https://www.transfermarkt.com.ar/facundo-yozwiak/profil/spieler/1413766",
@@ -4895,9 +4897,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 4306,
+    "assigned": 4305,
     "missing": 518,
-    "total": 4824,
+    "total": 4823,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -5165,8 +5167,8 @@
         "missing": 0
       },
       "almirantebrown": {
-        "total": 29,
-        "assigned": 29,
+        "total": 28,
+        "assigned": 28,
         "missing": 0
       },
       "gimnasiatiro": {
@@ -5753,10 +5755,10 @@
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 3310,
+    "assigned": 3309,
     "missing": 1514,
-    "birthDates": 2088,
-    "total": 4824,
+    "birthDates": 2087,
+    "total": 4823,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -6024,8 +6026,8 @@
         "missing": 0
       },
       "almirantebrown": {
-        "total": 29,
-        "assigned": 29,
+        "total": 28,
+        "assigned": 28,
         "missing": 0
       },
       "gimnasiatiro": {
@@ -6611,9 +6613,9 @@
     }
   },
   "nationalityCoverage": {
-    "assigned": 4357,
+    "assigned": 4356,
     "missing": 467,
-    "total": 4824,
+    "total": 4823,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -6828,8 +6830,8 @@
         "assigned": 34
       },
       "almirantebrown": {
-        "total": 29,
-        "assigned": 29
+        "total": 28,
+        "assigned": 28
       },
       "gimnasiatiro": {
         "total": 32,
@@ -7298,9 +7300,9 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 3467,
+    "assigned": 3466,
     "missing": 1357,
-    "total": 4824,
+    "total": 4823,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -7515,8 +7517,8 @@
         "specific": 34
       },
       "almirantebrown": {
-        "total": 29,
-        "specific": 29
+        "total": 28,
+        "specific": 28
       },
       "gimnasiatiro": {
         "total": 32,
@@ -7985,9 +7987,9 @@
     }
   },
   "ratingCoverage": {
-    "rated": 1642,
+    "rated": 1641,
     "estimated": 3182,
-    "total": 4824,
+    "total": 4823,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -8309,8 +8311,8 @@
         "provisional": 0
       },
       "almirantebrown": {
-        "total": 29,
-        "verified": 5,
+        "total": 28,
+        "verified": 4,
         "estimated": 24,
         "provisional": 0
       },
@@ -9015,18 +9017,18 @@
     "formula": "Se prioriza OVR individual EA FC 27 y EA FC 26 como respaldo; después promedios de partido con al menos 10 apariciones. Sin evidencia individual, no se acepta una media por defecto."
   },
   "attributeCoverage": {
-    "manualPlayers": 1185,
+    "manualPlayers": 1184,
     "derivedPlayers": 3639,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
     "clubs": 170,
-    "players": 4824,
+    "players": 4823,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1514,
     "playersMissingDorsal": 518,
-    "verifiedRatings": 1642,
+    "verifiedRatings": 1641,
     "estimatedRatings": 3182,
     "provisionalRatings": 0,
     "playersMissingNationality": 467,

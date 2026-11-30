@@ -12,7 +12,7 @@ assert(core.every(id=>all.includes(id)),'faltan clubes de Primera o Primera Naci
 let totalPrimera=0,totalNacional=0,keepers=0,outfield=0;
 function validateClub(id,division){
   const squad=DATA.squad(id);
-  assert(squad.length>=11,id+': plantel demasiado corto');
+  assert(squad.length>=20,id+': plantel por debajo del mínimo de 20 (E5); hay '+squad.length);
   const names=new Set(),numbers=new Set();
   for(const p of squad){
     if(division==='primera')totalPrimera++;else totalNacional++;
@@ -31,6 +31,6 @@ function validateClub(id,division){
 for(const id of EXPECTED)validateClub(id,'primera');
 for(const id of NATIONAL)validateClub(id,'nacional');
 assert.strictEqual(totalPrimera,1012,'cambió inesperadamente el total de Primera');
-assert.strictEqual(totalNacional,1039,'cambió inesperadamente el total de Primera Nacional');   // 1039 = lo que dicen los CSV (regeneración completa, 27/11/2026); antes el juego tenía 1026 por importaciones acumuladas
+assert.strictEqual(totalNacional,1038,'cambió inesperadamente el total de Primera Nacional');   // 1038 = lo que dicen los CSV (E5: −1 por Villalba duplicado; antes 1039) (regeneración completa, 27/11/2026); antes el juego tenía 1026 por importaciones acumuladas
 assert(keepers>0&&outfield>0);
 console.log('OK: 66 clubes, '+(totalPrimera+totalNacional)+' jugadores ('+totalPrimera+' Primera + '+totalNacional+' Nacional), medias/edades/dorsales/roles y '+ATTRS.length+' atributos completos; sin nombres ni dorsales duplicados.');
