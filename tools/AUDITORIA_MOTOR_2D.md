@@ -173,3 +173,28 @@ En el modelo B el local gana unos 43% y el visitante unos 27%, contra 36,7% y 34
   - **Online:** usa la misma regla que el servidor: planteles normalizados (`squadN`) sin comprimir. Antes comprimía los planteles crudos.
   - Lo cubre `test-atributos-2d.js`.
   - **Efecto:** en una carrera realista offline, tu partido (modelo B) ahora juega con los atributos evolucionados de los jugadores. Online cambia solo la animación del cliente.
+
+## 7. Fase 2a: causa real de la ventaja local del modelo B (01/12/2026)
+
+**Diagnóstico con el banco** (480 partidos por prueba):
+1. El local (lado 0 del 2D) pedía 21% más ataques: 15,2 contra 12,5 por partido.
+2. **No era `atkMul`:** con ataques neutros el sesgo seguía igual (43,3 / 28,8 / 27,9).
+3. **Inversión de lados** (local en el lado 1, sobre una copia del código): ganaba el visitante, 45,2% contra 27,7%. **El sesgo seguía al lado 0 del 2D, no al local.**
+4. Con el 2D aislado y equipos idénticos casi no había sesgo. Sin escenas de ataque ni faltas, pero con el motor, sí: posesión 52,7% y 1,31 veces más tiempo en zona de ataque.
+
+**Dos causas, las dos corregidas:**
+1. **`hostHeadless` decidía el tiempo con `clock>45`.** Al empezar el segundo tiempo el reloj está en 45, así que el 2D se creaba como primer tiempo y volvía a sacar el lado 0: **el lado 0 sacaba los dos tiempos** (comprobado: 120 de 120 instancias). Ahora usa la fase del partido (`r.phase=='m2'`), como `hostAttach`. `setHalf` también.
+2. **Pelota dividida** (sim2d.js, contacto con la pelota libre): ganaba el primer jugador del arreglo `P` que la alcanzaba, que siempre es del lado 0. Ahora gana el más cercano, descontando su alcance por anticipación.
+
+**Resultado del modelo B (480 partidos):**
+
+| | Antes | Después | Modelo A (referencia) |
+|---|---:|---:|---:|
+| % local / empate / visitante | 43,8 / 28,5 / 27,7 | **35,6 / 27,5 / 36,9** | 36,7 / 29,2 / 34,2 |
+| Remates local / visitante | 7,39 / 5,61 | 6,56 / 6,34 | |
+| Posesión del local | 52,3% | 50,0% | 52,2% |
+| Goles por partido | 2,27 | 2,27 | 3,04 |
+
+Con el local en el lado 1 da 33,3 / 25,8 / 40,8. El efecto de lado que queda (unos 3 puntos) está dentro del ruido.
+
+**Test:** `test-lado-2d.js` falla en `main` (pelota dividida y saques) y pasa con los arreglos.

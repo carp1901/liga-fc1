@@ -15,7 +15,7 @@ const RAPIDOS = [
   'test-plantel-calibration', 'test-squads', 'test-planteles-sync', 'test-bmetro-draft', 'test-bmetro-runtime',
   'test-federal-a-draft', 'test-federal-a-tanda2', 'test-federal-a-tanda3', 'test-federal-a-tanda4', 'test-federal-a-runtime',
   'test-primera-c-draft', 'test-promocional-amateur-draft',
-  'test-custom-tournaments', 'test-copa', 'test-offline', 'test-pre', 'test-pelotas-paradas-2d', 'test-otras-divisiones', 'test-perfiles', 'test-tamano-plantel', 'test-mezcla', 'test-banco-partidos', 'test-determinismo-2d', 'test-atributos-2d',
+  'test-custom-tournaments', 'test-copa', 'test-offline', 'test-pre', 'test-pelotas-paradas-2d', 'test-otras-divisiones', 'test-perfiles', 'test-tamano-plantel', 'test-mezcla', 'test-banco-partidos', 'test-determinismo-2d', 'test-atributos-2d', 'test-lado-2d',
 ];
 const LARGOS = ['test-clasico', 'test-copa-real', 'test-2d-servidor', 'test-penales', 'test-pelotas-paradas', 'test-cliente-sse', 'test-guardados', 'test-ui-movil', 'test-cierre-worker', 'test-ui', 'test-realista'];
 // Fallos conocidos y su motivo (auditoría maestra). No se ocultan: se corren con «pendientes».

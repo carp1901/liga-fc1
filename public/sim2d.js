@@ -627,7 +627,9 @@ const lt=S.sc&&S.sc.k=='lat'&&o===S.sc.taker,bx0=lt?o.x:tx0,by0=lt?o.y:ty0;{let 
    if(!live&&!oobs&&!(S.sc&&S.sc.k=='lat')){if(!B.free){if(B.y<Y0+BR){B.y=Y0+BR+.5;B.vy=Math.max(B.vy,0)*.2;B.vx*=.96}if(B.y>Y0+FH-BR){B.y=Y0+FH-BR-.5;B.vy=Math.min(B.vy,0)*.2;B.vx*=.96}}}
    if(!oobs){if(B.x<X0+BR&&!B.free&&(!live||mouth)){B.x=X0+BR;B.vx=Math.abs(B.vx)*.5}if(B.x>X0+FW-BR&&!B.free&&(!live||mouth)){B.x=X0+FW-BR;B.vx=-Math.abs(B.vx)*.5}}
    if(B.free){if(B.x<X0-24){B.x=X0-24;B.vx=0}if(B.x>X0+FW+24){B.x=X0+FW+24;B.vx=0}}
-   for(const p of P){if(p.off||p.cool>0)continue;const rr=R+BR+1+((B.recv&&B.recv!==p&&S.prev&&p.s!==S.prev.s&&!S.sc&&S.sk)?clamp((S.sv(p,'ant')-62)/9,-3,4):0);if(dist(p,B)>=rr)continue;   // anticipación: el que lee mejor el pase llega a cortarlo desde más lejos
+   const cand=[];for(const p of P){if(p.off||p.cool>0)continue;const rr=R+BR+1+((B.recv&&B.recv!==p&&S.prev&&p.s!==S.prev.s&&!S.sc&&S.sk)?clamp((S.sv(p,'ant')-62)/9,-3,4):0),d=dist(p,B);if(d>=rr)continue;cand.push([p,d-rr])}   // anticipación: el que lee mejor el pase llega a cortarlo desde más lejos
+   cand.sort((x,y)=>x[1]-y[1]);   // fase 2: entre los que alcanzan la pelota, primero el más cercano (descontando su alcance). Antes ganaba el primero del arreglo P, que siempre es el lado 0: en cada pelota dividida ganaba el local
+   for(const[p]of cand){
    
     if(S.sc&&S.sc.wait!==p)continue;if(S.sc&&S.sc.ph=='g')continue;
     if(B.recv===p&&!S.sc&&S.sk&&dhyp(B.vx,B.vy)>1.8&&S.n-(S.lastBad||-999)>140&&rnd()<clamp(.06+(62-S.sv(p,'ctl'))*.003,.01,.18)){S.lastBad=S.n;p.cool=16;B.vx*=.4;B.vy=B.vy*.4+(rnd()-.5)*1.4;B.recv=null;(S.ctlF||(S.ctlF=[0,0]))[p.s]++;continue}   // mal control: la pelota se le escapa
