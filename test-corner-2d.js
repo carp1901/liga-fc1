@@ -14,7 +14,7 @@ for (let f = 0; f < D.FM.length; f += 2) for (const st of [0, 1, 2]) {
   const { gx, dir } = S.geo(0), area = S.P.filter(p => !p.off && p.k > 0 && Math.abs(p.x - gx) < 120 && Math.abs(p.y - 220) < 130);
   enArea += area.length;
   for (let i = 0; i < area.length; i++) for (let j = i + 1; j < area.length; j++) if (Math.hypot(area[i].x - area[j].x, area[i].y - area[j].y) < 16) pegados++;
-  if (S.P.some(p => p.s === 1 && p.l === 3 && !p.off && Math.abs(p.x - 360) < 60)) contra++;
+  if (S.P.some(p => p.s === 1 && p.l === 3 && !p.off && Math.abs((p.tg ? p.tg.x : p.x) - 360) < 60)) contra++;   // su lugar asignado (con más inercia puede no haber llegado todavía)
 }
 ok(n >= 12, 'córners armados: ' + n);
 ok(conZona === n, 'el cartel anuncia a dónde va el centro (primer palo, segundo palo, punto penal o corto)');
