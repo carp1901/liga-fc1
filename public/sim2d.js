@@ -320,15 +320,15 @@ class Sim{
   l1.tx=clamp(lm[0],X0+20,W/2+90);l1.ty=Y0-3;l2.tx=clamp(lm[1],W/2-90,X0+FW-20);l2.ty=Y0+FH+3;if(S.pso){l1.tx=W/2-90;l2.tx=W/2+90}   // en la tanda los jueces de línea quedan quietos
   
   {const sk=S.sc?S.sc.k:null;if(r.gx==null||r.sk!==sk||dhyp(r.tx-r.gx,r.ty-r.gy)>160){r.gx=r.tx;r.gy=r.ty;r.sk=sk}else{r.gx+=(r.tx-r.gx)*.06;r.gy+=(r.ty-r.gy)*.06}   /* pruebas del dueño: el árbitro sigue su lugar de forma continua y suave (antes lo recalculaba cada 40 pasos y daba saltos) */
-   const dx=r.gx-r.x,dy=r.gy-r.y,d=dhyp(dx,dy)||1,sp0=Math.min(2.1,d*.1);
+   const dx=r.gx-r.x,dy=r.gy-r.y,d=dhyp(dx,dy)||1,sp0=d<6?0:Math.min(1.6,(d-6)*.06);   /* al trote (máx. 1,6) y frena antes de llegar: antes corría a 2,1 y se pasaba */
    const lejos=!!(S.sc&&S.sc.k=='cor'&&d>60);
-   let ax=dx/d*sp0,ay=dy/d*sp0;for(const q of P){if(q.off||(S.sc&&S.sc.k=='card'&&q===S.sc.cp))continue;const qd=dhyp(r.x-q.x,r.y-q.y);if(qd<R*2.6&&qd>.1){const k=(R*2.6-qd)/(R*2.6)*(lejos?.15:.45);ax+=(r.x-q.x)/qd*k;ay+=(r.y-q.y)/qd*k}}
-   r.vx=(r.vx||0)+(ax-(r.vx||0))*.13;r.vy=(r.vy||0)+(ay-(r.vy||0))*.13;r.x+=r.vx;r.y+=r.vy;   /* se mueve con la misma física que un jugador: acelera y frena igual (antes otra velocidad y empujones fuertes) */
+   let ax=dx/d*sp0,ay=dy/d*sp0;for(const q of P){if(q.off||(S.sc&&S.sc.k=='card'&&q===S.sc.cp))continue;const qd=dhyp(r.x-q.x,r.y-q.y);if(qd<R*2.6&&qd>.1){const k=(R*2.6-qd)/(R*2.6)*(lejos?.12:.25);ax+=(r.x-q.x)/qd*k;ay+=(r.y-q.y)/qd*k}}
+   r.vx=(r.vx||0)+(ax-(r.vx||0))*.08;r.vy=(r.vy||0)+(ay-(r.vy||0))*.08;r.x+=r.vx;r.y+=r.vy;   /* se mueve con la misma física que un jugador: acelera y frena igual (antes otra velocidad y empujones fuertes) */
    const sep=(ox,oy,md,rodea)=>{const ddx=r.x-ox,ddy=r.y-oy,dd=dhyp(ddx,ddy);if(dd<md){if(dd>.1){r.x+=ddx/dd*(md-dd);r.y+=ddy/dd*(md-dd);if(rodea){let ux=-ddy/dd,uy=ddx/dd;if(ux*dx+uy*dy<0){ux=-ux;uy=-uy}r.x+=ux*1.8;r.y+=uy*1.8}}else r.x+=md}};   /* «rodea» (MOT-07): yendo a su lugar en el córner, si un jugador quieto le tapa el camino, lo rodea de costado en vez de quedar empujando contra él */   // separación dura: es una ficha más, no atraviesa a nadie
    if(lejos){const k=r.gx+','+r.gy,dn=dhyp(r.gx-r.x,r.gy-r.y);if(r.tk!==k||dn<r.best-5){r.tk=k;r.best=dn;r.trab=0}else r.trab++}else r.trab=0;   // si yendo a su lugar no se acerca en 20 pasos, está trabado contra una pared de jugadores: pasa entre ellos hasta llegar
    if(!(lejos&&r.trab>20))for(const q of P){if(!q.off)sep(q.x,q.y,S.sc&&S.sc.k=='cor'&&!lejos?48:R+13,lejos)}sep(B.x,B.y,34);
    const sp=dhyp(r.vx,r.vy);if(sp>.25){const fx=r.fx||1,fy=r.fy||0,nx=fx+(r.vx/sp-fx)*.12,ny=fy+(r.vy/sp-fy)*.12,nn=dhyp(nx,ny)||1;r.fx=nx/nn;r.fy=ny/nn}
-   r.ph=(r.ph||0)+sp*.5;r.bob=dsin(r.ph)*clamp(sp-.3,0,1)*1.3;r.x=clamp(r.x,X0+10,X0+FW-10);r.y=clamp(r.y,Y0+12,Y0+FH-12)}   // el árbitro no corre detrás de la pelota: acompaña desde lejos, en diagonal
+   r.ph=(r.ph||0)+sp*.15;r.bob=dsin(r.ph)*clamp(sp-.4,0,1)*.5;   /* trote relajado: balanceo lento y chico (antes vibraba) */r.x=clamp(r.x,X0+10,X0+FW-10);r.y=clamp(r.y,Y0+12,Y0+FH-12)}   // el árbitro no corre detrás de la pelota: acompaña desde lejos, en diagonal
   [l1,l2].forEach(w=>{w.x+=clamp((w.tx-w.x)*.08,-1.8,1.8);w.y+=(w.ty-w.y)*.12})}   // árbitro cerca de la jugada; jueces de línea a la altura del último defensor
  cornerCross(){const S=this,sc=S.sc,B=S.B;if(sc.wall)sc.wall.forEach(p=>p.jp=S.n);   /* la barrera salta cuando se patea */const {gx,dir}=S.geo(sc.side),bx=sc.box,nr=B.y<H/2?-1:1,zone=sc.cc=='1'?'n':sc.cc=='2'?'f':sc.zn||['n','p','f'][Math.floor(rnd()*3)],
   L=zone=='n'?{x:gx-dir*30,y:H/2+nr*30}:zone=='f'?{x:gx-dir*40,y:H/2-nr*32}:{x:gx-dir*66,y:H/2+(rnd()-.5)*34},
