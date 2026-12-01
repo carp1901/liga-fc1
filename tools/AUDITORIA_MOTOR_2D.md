@@ -163,3 +163,13 @@ En el modelo B el local gana unos 43% y el visitante unos 27%, contra 36,7% y 34
 - fichas fuera de `test-sim` 649 → 530.
 
 **Lección para las fases siguientes:** una sola semilla de 120 partidos no alcanza para conclusiones sobre tasas de victoria. Para métricas de resultado se usan al menos 4 semillas (480 partidos).
+
+### Fase 1, segunda parte: P0-4 y P0-7
+- **P0-4:** el worker de cierre de temporada carga `sim2d.js` (`CXSCR` en `index.html`).
+  - Antes usaba roles genéricos en `exactSlots`, y `wideOf` fallaba en cada ataque, así que no había centros: el cierre en el worker simulaba distinto que la página.
+  - `test-cierre-worker` (en Chromium) comprueba ahora que el worker carga `sim2d.js`. El test de Node no podía detectarlo, porque en Node `sim2d` siempre está disponible por `require`.
+- **P0-7:** el 2D de la página usa los mismos atributos que el motor.
+  - **Offline:** los toma de `ENG.squadOf(sala, equipo)`, el mismo `sqOf` del motor, que incluye la evolución de la carrera realista (antes el 2D no la veía).
+  - **Online:** usa la misma regla que el servidor: planteles normalizados (`squadN`) sin comprimir. Antes comprimía los planteles crudos.
+  - Lo cubre `test-atributos-2d.js`.
+  - **Efecto:** en una carrera realista offline, tu partido (modelo B) ahora juega con los atributos evolucionados de los jugadores. Online cambia solo la animación del cliente.

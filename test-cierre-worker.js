@@ -98,6 +98,9 @@ async function equivalencia(nombre, makeCar) {
     ok(!res.err && res.season === 2027 && res.rosters, 'closeInWorker devuelve la temporada siguiente con planteles');
     ok(res.maxGap < 250, 'la página siguió respondiendo durante el cierre (' + res.ticks + ' ticks; pausa máxima ' + Math.round(res.maxGap) + ' ms; cierre ' + Math.round(res.ms) + ' ms en el Worker, ' + Math.round(res.msMain) + ' ms en la página)');
     ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+    // P0-4 (fase 1 del motor 2D): el worker carga los mismos scripts del juego que usa el motor en la página, sim2d.js incluido
+    const ws = await p.evaluate(() => [...document.scripts].map(s => s.src).filter(u => CXSCR.test(u)).map(u => u.split('/').pop().split('?')[0]));
+    ok(['squads.js', 'data.js', 'player-development.js', 'player-regens.js', 'engine.js', 'sim2d.js'].every(f => ws.includes(f)), 'el worker de cierre carga sim2d.js y los demás scripts del motor (' + ws.join(', ') + ')');
     const fb = await p.evaluate(async () => { const W = window.Worker; window.Worker = undefined; CXW = null; try { await closeInWorker({}, [], null, null); return 'resolvió'; } catch (e) { return 'rechazó: ' + e.message; } finally { window.Worker = W; } });
     ok(/rechazó/.test(fb), 'sin Worker, closeInWorker rechaza y la página cierra en el hilo principal (' + fb + ')');
   } finally { await browser.close(); srv.kill(); }
