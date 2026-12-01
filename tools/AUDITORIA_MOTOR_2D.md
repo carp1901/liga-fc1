@@ -128,3 +128,38 @@ Cada fase es un PR chico, medido con el banco contra esta línea de base, con lo
 node tools/banco-partidos.js --modelo todos --n 120 --semilla 1
 ```
 Y comparar con `tools/linea-base-motor-2026-12-01.json`.
+
+## 6. Fase 1: resultados (01/12/2026)
+
+**Arreglos en `public/sim2d.js`:** no tocan la calibración, el esquema de eventos ni el formato de guardado.
+- **P0-2:** al cortar una escena por tiempo, la pelota va al jugador activo más cercano (`cerca()`), y no siempre al arquero del equipo 0.
+- **P0-3:** la falta de una barrida pasa por `duelFoul`: zona, penal o tiro libre, `onFact` al motor y tarjetas cuando no hay motor.
+- **P0-5:** el defensor gambeteado queda desplazado al lado contrario de la gambeta, en x e y, dentro de la cancha.
+- **P0-6:** la semilla de cada jugada sale de un hash del id completo.
+- **Defecto que destapó P0-6:** un tiro libre directo atajado con el lado decidido podía cruzar al otro lado por la curva al azar. Ahora va recto a la estirada.
+- **P0-8 no se aplicó:** es una inferencia sin evidencia. En segundo plano también se frena el reloj del motor, así que el partido se pausa.
+
+**Medición del modelo B** (120 partidos por semilla; la base es `main` antes de la fase 1):
+
+| Semilla | Base: local / empate / visitante | Fase 1: local / empate / visitante | Goles base → fase 1 |
+|---|---|---|---|
+| 1 | 50 / 27,5 / 22,5 | 36,7 / 28,3 / 35 | 2,46 → 2,17 |
+| 2 | 40,8 / 32,5 / 26,7 | 42,5 / 28,3 / 29,2 | 2,45 → 2,33 |
+| 3 | 40,8 / 28,3 / 30,8 | 51,7 / 24,2 / 24,2 | 2,36 → 2,34 |
+| 4 | 39,2 / 33,3 / 27,5 | 44,2 / 33,3 / 22,5 | 2,16 → 2,25 |
+| **Promedio (480)** | **42,7 / 30,4 / 26,9** | **43,8 / 28,5 / 27,7** | **2,36 → 2,27** |
+
+**Conclusión:** P0-2 es un error real de código y queda corregido, pero **no explica la ventaja local del modelo B**. Con una semilla parecía que sí; con 480 partidos la diferencia está dentro del ruido (±2,2 puntos aproximadamente).
+
+En el modelo B el local gana unos 43% y el visitante unos 27%, contra 36,7% y 34,2% en el modelo A. La causa se investiga en la fase 2 (coherencia entre modelos). Candidatos:
+- quién saca en cada tiempo;
+- `simHome`;
+- el uso de `atkMul`;
+- algún otro caso de lado fijo.
+
+**Otros efectos:**
+- córners 1,7 → 1,9 por partido;
+- faltas sin cambio significativo (las barridas son pocas, unas 0,3 por partido);
+- fichas fuera de `test-sim` 649 → 530.
+
+**Lección para las fases siguientes:** una sola semilla de 120 partidos no alcanza para conclusiones sobre tasas de victoria. Para métricas de resultado se usan al menos 4 semillas (480 partidos).
