@@ -329,7 +329,7 @@ class Sim{
    const sp=dhyp(r.vx,r.vy);if(sp>.25){const fx=r.fx||1,fy=r.fy||0,nx=fx+(r.vx/sp-fx)*.12,ny=fy+(r.vy/sp-fy)*.12,nn=dhyp(nx,ny)||1;r.fx=nx/nn;r.fy=ny/nn}
    r.ph=(r.ph||0)+sp*.5;r.bob=dsin(r.ph)*clamp(sp-.3,0,1)*1.3;r.x=clamp(r.x,X0+10,X0+FW-10);r.y=clamp(r.y,Y0+12,Y0+FH-12)}   // el árbitro no corre detrás de la pelota: acompaña desde lejos, en diagonal
   [l1,l2].forEach(w=>{w.x+=clamp((w.tx-w.x)*.08,-1.8,1.8);w.y+=(w.ty-w.y)*.12})}   // árbitro cerca de la jugada; jueces de línea a la altura del último defensor
- cornerCross(){const S=this,sc=S.sc,B=S.B,{gx,dir}=S.geo(sc.side),bx=sc.box,nr=B.y<H/2?-1:1,zone=sc.cc=='1'?'n':sc.cc=='2'?'f':['n','p','f'][Math.floor(rnd()*3)],
+ cornerCross(){const S=this,sc=S.sc,B=S.B,{gx,dir}=S.geo(sc.side),bx=sc.box,nr=B.y<H/2?-1:1,zone=sc.cc=='1'?'n':sc.cc=='2'?'f':sc.zn||['n','p','f'][Math.floor(rnd()*3)],
   L=zone=='n'?{x:gx-dir*30,y:H/2+nr*30}:zone=='f'?{x:gx-dir*40,y:H/2-nr*32}:{x:gx-dir*66,y:H/2+(rnd()-.5)*34},
   tg=bx.length?bx.slice().sort((a,b)=>dist(a,L)-dist(b,L))[0]:sc.taker;let sp=(zone=='n'?7.4:zone=='f'?5.4:(sc.fkd?6.6:6))*S.fs;
   // 1º palo: pelota tensa y baja, desviada de cabeza; 2º palo: pelota alta y lenta que cae atrás; punto penal: intermedia. La pelota va a la zona (no al jugador): el rematador llega a ese punto
@@ -351,7 +351,7 @@ class Sim{
  // S.P.find(p=>!p.off), que es el arquero del equipo 0 (sesgo de posesión a favor del local).
  cerca(){const S=this,B=S.B;let b=null,bd=1e9;for(const p of S.P){if(p.off)continue;const d=dist(p,B);if(d<bd){bd=d;b=p}}return b}
  foulProb(dd,o){const S=this,t2=S.T[dd.s];return(S.foulBase||.02)*(.55+S.sv(dd,'agr')/100)*[.8,1,1.3][t2[1]]*[.9,1,1.1][t2[0]]*clamp(1+(S.sv(dd,'mar')-S.sv(o,'reg'))/220,.7,1.3)*(dd.yel?.6:1)*S.zoneK(dd,o)}
- zoneK(dd,o){const S=this,B=S.B,{gx}=S.geo(o.s),dg=Math.abs(B.x-gx),dy=Math.abs(B.y-H/2);const dm=dhyp(dg,dy)/6.5;return dg<108&&dy<135?.12:dm<=31?3:dm<=52?1.8:.75}   // en el área los defensores se cuidan más: el penal es raro
+ zoneK(dd,o){const S=this,B=S.B,{gx}=S.geo(o.s),dg=Math.abs(B.x-gx),dy=Math.abs(B.y-H/2);const dm=dhyp(dg,dy)/6.5;return dg<108&&dy<135?.45:dm<=31?3:dm<=52?1.8:.75}   // en el área los defensores se cuidan más. Pruebas del dueño: antes .12, y en el 2D casi no había penales (~0,06 por partido)
  duelFoul(dd,o){const S=this,B=S.B,as=o.s,{gx,dir}=S.geo(as),dg=Math.abs(B.x-gx),dy=Math.abs(B.y-H/2);S.foulC=S.n+240;
   const dmt=dhyp(dg,dy)/6.5,zone=dg<108&&dy<135?'pen':dmt<=31?'fkd':dmt<=52?'fkl':'plain',n1=(S.fouls=S.fouls||{})[dd.s+':'+dd.k]=((S.fouls||{})[dd.s+':'+dd.k]||0)+1;
   let cd=null;if(!S.onFact&&rnd()<(.14+(zone=='pen'?.15:0)+(n1>=2?.18:0))*(dd.yel?1.6:1)){cd=dd.yel||rnd()<.04?'r':'y';if(dd.yel&&cd=='r')cd='r2'}
@@ -402,7 +402,8 @@ class Sim{
   {const nA=dgm<31?3:2,atk=P.filter(p=>p.s==as&&!p.off&&p.k>=4&&p!==taker&&p!==edge).sort((a,b)=>b.k-a.k).slice(0,nA),aq=[[74,sgn*24],[102,-sgn*12],[86,-sgn*54],[128,sgn*44]].map(q=>({x:gx-dir*q[0],y:H/2+q[1]})),free=P.filter(p=>p.s==ds&&!p.off&&p.k>=1&&!wall.includes(p)),mine=[];
    atk.forEach((p,j)=>{put(p,aq[j].x,aq[j].y);mine.push(p)});
    atk.forEach((p,j)=>{if(!free.length)return;const q=aq[j],d=free.sort((a,b)=>dist(a,q)-dist(b,q)).shift();put(d,q.x+dir*15,q.y+(H/2-q.y)*.18)});
-   P.forEach(p=>{if(p===taker||wall.includes(p)||p===edge||p.off||p.k==0||mine.includes(p)||!(p.s==as||free.includes(p)))return;const h=S.hp(p),k=p.s==as?.6:.45;let tx=clamp(h.x+(ba.x-W/2)*k,X0+R,X0+FW-R),ty2=clamp(h.y+(ba.y-H/2)*.3,Y0+R,Y0+FH-R);
+   const cu=dgm>=20?S.counterUp(ds,dir,free):[];cu.forEach(p=>p.cs=0);   /* pruebas del dueño: en el tiro libre en contra (no en la puerta del área) quedan delanteros arriba para la contra */
+   P.forEach(p=>{if(p===taker||wall.includes(p)||p===edge||p.off||p.k==0||mine.includes(p)||cu.includes(p)||!(p.s==as||free.includes(p)))return;const h=S.hp(p),k=p.s==as?.6:.45;let tx=clamp(h.x+(ba.x-W/2)*k,X0+R,X0+FW-R),ty2=clamp(h.y+(ba.y-H/2)*.3,Y0+R,Y0+FH-R);
     if(p.s==ds&&dgm>=26&&Math.abs(tx-gx)<124&&Math.abs(ty2-H/2)<150)tx=gx-dir*(124+rnd()*30);   // tiro libre lejano: el que no marca ni está en la barrera se queda en el borde del área o afuera, no todos adentro
     put(p,tx,ty2)})}
   const gk=P.find(p=>p.s==ds&&p.k==0&&!p.off);S.tg(gk,gx-dir*10,H/2-(wall.length>=2?sgn*Math.min(24,Math.abs(ba.y-H/2)*.3):0)+(wall.length<2?clamp((ba.y-H/2)*.25,-30,30):0));
@@ -414,18 +415,21 @@ class Sim{
   fld.filter(p=>!near.includes(p)).forEach(p=>{const h=S.hp(p);let tx=clamp(h.x+(ba.x-W/2)*.5,X0+R,X0+FW-R);if(Math.abs(tx-gx)<132&&Math.abs(h.y-H/2)<146)tx=gx-dir*132;S.tg(p,tx,h.y)})}
   if(ps)S.psoLine(taker);const gk=P.find(p=>p.s==ds&&p.k==0&&!p.off),gw=P.find(p=>p.s==as&&p.k==0&&!p.off);S.tg(gk,gx-dir*8,H/2);if(gk)gk.vmx=3.6;if(ps){S.tg(gw,gx-dir*6,GY0-30);if(gw){gw.vmx=3;gw.pw={x:gx-dir*6,y:GY0-30}}if(gk)gk.pw=null}else if(gw)S.tg(gw,(gw.s?X0+FW:X0)+(gw.s?-1:1)*40,H/2);   /* pruebas del dueño: durante un penal, el arquero del que patea espera en su área (antes iba a 300 px del arco del penal, cerca de mitad de cancha) */
   B.x=ba.x;B.y=ba.y;B.vx=B.vy=0;B.own=null;B.recv=null;S.sc={k:'pen',e,side:as,ph:'set',t:0,x:e.x,sd:e.sd,dd:e.dd,ba,taker,gk,gw:ps?gw:null,gwp:{x:gx-dir*6,y:GY0-30},tpos:{x:ba.x-dir*24,y:ba.y},label:'PENAL'};S.fx={n:S.n,x:ba.x,y:ba.y}}
+ counterUp(ds,dir,df){const S=this,n=[1,1,2][S.T[ds][0]||0],fw=df.filter(p=>p.l==3&&!p.cs).slice(0,n);fw.forEach((p,j)=>{p.cs=1;S.tg(p,W/2-dir*12,H/2+(j?1:-1)*(n>1?70:20))});return fw}   // pelota parada en contra: los delanteros se quedan en mitad de cancha esperando la contra (1, o 2 con «ofensivo»)
  corSc(e,as){const S=this,{gx,dir,ds}=S.geo(as),P=S.P,B=S.B,top=rnd()<.5,fl={x:gx-dir*4,y:top?Y0+4:Y0+FH-4},at=P.filter(p=>p.s==as&&!p.off&&p.k>=3),taker=S.dsg(e,as,1)||S.near(at.length?at:P.filter(p=>p.s==as&&!p.off),fl),box=[];
-  S.tg(taker,gx+dir*11,fl.y+(top?8:-8),1);const sty=S.T[as][0],el=P.filter(p=>p.s==as&&!p.off&&p!==taker&&p.k>0&&(p.k>=5||(p.l==1&&!p.fb&&p.k>=2&&p.k<=3)||(sty==2&&p.l>=1))).sort((a,b)=>b.k-a.k).slice(0,sty==0?3:sty==2?8:5);const sg=top?-1:1,slots=[[58,sg*50],[104,sg*18],[52,-sg*54],[165,-sg*52],[165,sg*68],[205,0],[104,-sg*112],[108,sg*108]].map(q=>({x:gx-dir*q[0],y:H/2+q[1]})),mk=[];el.forEach((p,j)=>{const q=slots[j%slots.length];S.tg(p,q.x,q.y);box.push(p);mk.push(q)});   // cada atacante tiene su sitio: primer palo, punto penal, segundo palo, borde del área (rebote)...
+  S.tg(taker,gx+dir*11,fl.y+(top?8:-8),1);const sty=S.T[as][0],el=P.filter(p=>p.s==as&&!p.off&&p!==taker&&p.k>0&&(p.k>=5||(p.l==1&&!p.fb&&p.k>=2&&p.k<=3)||(sty==2&&p.l>=1))).sort((a,b)=>b.k-a.k).slice(0,sty==0?3:sty==2?6:5);/* pruebas del dueño: como mucho 6 en el área (antes 8 con ofensivo: se amontonaban) */const sg=top?-1:1,slots=[[58,sg*50],[104,sg*18],[52,-sg*54],[165,-sg*52],[165,sg*68],[205,0],[104,-sg*112],[108,sg*108]].map(q=>({x:gx-dir*q[0],y:H/2+q[1]})),mk=[];el.forEach((p,j)=>{const q=slots[j%slots.length];S.tg(p,q.x,q.y);box.push(p);mk.push(q)});   // cada atacante tiene su sitio: primer palo, punto penal, segundo palo, borde del área (rebote)...
   {let i=0;P.forEach(p=>{if(p===taker||p.off||p.k==0||p.s!==as||el.includes(p))return;const j=i++;S.tg(p,W/2-dir*40,H/2+((j%5)-2)*40)});   // el resto del que ataca queda en la contención
    const df=P.filter(p=>p.s==ds&&!p.off&&p.k>0),take=(q,pri)=>{let b=null,bd=1e9;df.forEach(p=>{if(p.cs)return;const d=dist(p,q)-(pri?0:0);if(d<bd){bd=d;b=p}});if(b){b.cs=1;S.tg(b,q.x,q.y)}return b};
    df.forEach(p=>p.cs=0);take({x:gx-dir*3,y:GY0+4});take({x:gx-dir*3,y:GY1-4});   // dos hombres en los palos
-   mk.slice(0,6).forEach(q=>take({x:gx-dir*Math.max(28,Math.abs(q.x-gx)-34),y:q.y-(q.y-H/2)*.1}));   // marca al hombre, del lado del arco
+   const cu=S.counterUp(ds,dir,df);   /* pruebas del dueño: 1 o 2 delanteros del que defiende quedan arriba para la contra, según su táctica */
+   if((S.T[ds][4]||0)==1)mk.slice(0,6).forEach(q=>take({x:gx-dir*Math.max(28,Math.abs(q.x-gx)-34),y:q.y-(q.y-H/2)*.1}));   // al hombre: cada uno marca a un atacante, del lado del arco
+   else{[[30,-44],[30,0],[30,44],[62,-sg*26],[62,sg*30]].forEach(q=>take({x:gx-dir*q[0],y:H/2+q[1]}))}   /* en zona: línea en el área chica y dos en el punto penal, sin pegarse a los atacantes (antes siempre al hombre: un defensor encima de cada atacante y el área amontonada) */
    if(mk.length>=3)take({x:gx-dir*134,y:H/2+sg*14});   // uno en el borde para el rechazo
-   df.forEach(p=>{if(!p.cs){const h=S.hp(p);S.tg(p,clamp(h.x+(0),X0+R,X0+FW-R),h.y)}p.cs=0})}
+   df.forEach(p=>{if(!p.cs&&!cu.includes(p)){const h=S.hp(p);S.tg(p,clamp(h.x+(0),X0+R,X0+FW-R),h.y)}p.cs=0})}
   const gk=P.find(p=>p.s==ds&&p.k==0&&!p.off);S.tg(gk,gx-dir*8,H/2);const cx0=fl.x-dir*6,cy0=fl.y+(top?6:-6),cd=dhyp(B.x-cx0,B.y-cy0),rt=(cd>60&&B.x>X0&&B.x<X0+FW&&B.y>Y0&&B.y<Y0+FH)?{x:cx0,y:cy0,v:Math.max(5,cd/34)}:null;if(!rt){B.x=cx0;B.y=cy0}B.vx=B.vy=0;B.own=null;B.recv=null;
   const sh0=(box.length&&(e.ask||rnd()<.3))?S.near(box,fl):null,sh=e.ask?null:sh0;if(sh0)S.tg(sh0,fl.x-dir*55,fl.y+(top?45:-45));
   const sh20=sh0?S.near(P.filter(p=>p.s==as&&!p.off&&p!==taker&&p!==sh0&&p.k>0&&!box.includes(p)),fl):null;if(sh20)S.tg(sh20,fl.x-dir*108,fl.y+(top?96:-96));
-  S.sc={k:'cor',e,side:as,ph:'set',t:0,x:e.x,taker,box,gk,sh,shc:e.ask?sh0:null,sh2:sh20,tpos:{x:gx+dir*11,y:fl.y+(top?8:-8)},label:sh?'CÓRNER CORTO':'CÓRNER',tk:0,rt};S.fx={n:S.n,x:cx0,y:cy0}}
+  S.sc={k:'cor',e,side:as,ph:'set',t:0,x:e.x,taker,box,gk,sh,shc:e.ask?sh0:null,sh2:sh20,tpos:{x:gx+dir*11,y:fl.y+(top?8:-8)},zn:e.cc=='1'?'n':e.cc=='2'?'f':['n','p','f'][Math.floor(rnd()*3)],label:sh?'CÓRNER CORTO':'CÓRNER',tk:0,rt};if(!S.sc.sh)S.sc.label+=S.sc.zn=='n'?' · PRIMER PALO':S.sc.zn=='f'?' · SEGUNDO PALO':' · AL PUNTO PENAL';S.fx={n:S.n,x:cx0,y:cy0}}
  // la pelota salió: sigue rodando un instante afuera y se reanuda (lateral, saque de arco o córner según quién la tocó último)
  outBall(edge){const S=this,B=S.B;S.outN=(S.outN||0)+1;S.sc={k:'oob',t:0,edge,x:B.x,side:S.prev?S.prev.s:0};
   if(edge=='t'||edge=='b'){B.vx=B.vy=0;S.P.forEach(p=>{if(!p.off)S.tg(p,p.x+p.vx*6,p.y+p.vy*6)})}   // lateral: la pelota queda donde salió y todos frenan
