@@ -5,7 +5,7 @@ import Data from "../public/data.js";
 import Engine from "../public/engine.js";
 import { addCareers, addTitle, offlineTitleRecord, rankRows, pointsForCareer, rankingCoaches, rankingFans, MIN_EQUIPOS as CAREERS_MIN_EQUIPOS } from "../src/careers.mjs";
 import * as Chat from "../src/chat.mjs";
-import { server2dEnabled } from "../src/worker.mjs";
+import { server2dEnabled, applyServer2d } from "../src/worker.mjs";
 import { readFileSync, readdirSync } from "node:fs";
 
 class MemoryStorage {
@@ -1645,7 +1645,7 @@ test("chat: por_id registra al autor y un moderador no puede modificar ni levant
   assert.equal(sanctions.has(targetId), false);
 });
 
-test("SERVER_2D queda apagado salvo SERVER_2D=\"1\"", async () => {
+test("SERVER_2D solo se enciende con SERVER_2D=\"1\" y producción lo tiene encendido", async () => {
   for (const value of [undefined, "", "0", "false", "true", "si", " 2 ", 1]) {
     assert.equal(server2dEnabled(value === undefined ? {} : { SERVER_2D: value }), value === 1, "SERVER_2D=" + value);
   }
@@ -1655,8 +1655,60 @@ test("SERVER_2D queda apagado salvo SERVER_2D=\"1\"", async () => {
   await worker.fetch(new Request("https://game.test/api/salas"), env);
   assert.equal(Engine.CFG.auth2dServer, false, "sin variable, el Worker usa el motor clásico");
   const wr = readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8");
-  assert.match(wr, /"SERVER_2D": "0"/);
+  assert.match(wr, /"SERVER_2D": "1"/, "unificación online/offline: producción usa el 2D del servidor");
   assert.doesNotMatch(wr, /CHAT_OWNER_USERNAME|Burzaco|"CHAT_OWNER_ID"\s*:/, "el propietario no va en vars (es un secreto)");
+});
+
+// Unificación online/offline: con SERVER_2D="1" el partido lo juega el 2D del servidor por las alarmas del Durable Object,
+// sigue alojado después de un reinicio (el 2D no se guarda: se vuelve a crear desde el minuto en que estaba) y termina.
+test("SERVER_2D=\"1\": el 2D del servidor juega por alarmas, sobrevive a un reinicio del Durable Object y termina el partido", async () => {
+  const { env, storages } = mockEnv();
+  env.SERVER_2D = "1";
+  const room = "srv2d4";
+  const division = Data.DIVS.find(item => item.id === "ar1");
+  const players = ["s2d-a", "s2d-b", "s2d-c", "s2d-d"];
+  Engine.removeRoom(room);
+  try {
+    for (let i = 0; i < players.length; i++) {
+      const response = await worker.fetch(post("https://game.test/act", {
+        a: i === 0 ? "create" : "pick", room, pid: players[i], name: "DT " + i,
+        ...(i === 0 ? { cfg: { div: "ar1", fmt: "liga1", n: 4 } } : {}),
+        ...(i === 0 ? {} : { team: division.teams[i].id })
+      }), env);
+      assert.equal(response.status, 200);
+    }
+    await worker.fetch(post("https://game.test/act", { a: "pick", room, pid: players[0], team: division.teams[0].id }), env);
+    for (const pid of players) await worker.fetch(post("https://game.test/act", { a: "ready", room, pid, v: true }), env);
+    assert.equal(Engine.CFG.auth2dServer, true, "el Worker enciende el 2D con SERVER_2D=1");
+    // Un tick por alarma. Las decisiones de penales y tiros libres se contestan como lo haría el jugador.
+    const tick = async coordinator => {
+      const r = Engine.rooms[room];
+      for (const m of (r && r.ms) || []) {
+        const p = m.pend;
+        if (p && p.id != null) { if (p.sh == null) p.sh = p.kind ? "-" : "C"; if (p.dv == null) p.dv = p.kind ? "-" : "L"; }
+      }
+      await coordinator.alarm();
+    };
+    const first = env.ROOMS.get(room).instance;
+    const partido = () => Engine.rooms[room] && Engine.rooms[room].ms && Engine.rooms[room].ms[0];
+    for (let i = 0; i < 400 && !(partido() && partido().clock >= 20); i++) await tick(first);
+    const antes = partido();
+    assert.ok(antes && antes.clock >= 20 && !antes.finished, "el partido llega al minuto 20");
+    assert.ok(antes.hosted && antes.headless && antes.sim, "el partido lo juega el 2D del servidor");
+    const minuto = antes.clock;
+    await first.persist(room);
+    Engine.removeRoom(room); // reinicio: el isolate pierde las salas en memoria y el Durable Object carga lo guardado
+    const restarted = new RoomCoordinator({ storage: storages.get(room) }, env);
+    await tick(restarted);
+    const despues = partido();
+    assert.ok(despues && despues.clock >= minuto, "la sala se recupera desde lo guardado");
+    assert.ok(despues.hosted && despues.headless && despues.sim, "después del reinicio el 2D se vuelve a crear");
+    for (let i = 0; i < 600 && !partido().finished; i++) await tick(restarted);
+    assert.ok(partido().finished && partido().clock >= 90, "el partido termina (minuto " + partido().clock + ")");
+  } finally {
+    Engine.removeRoom(room);
+    applyServer2d({});
+  }
 });
 
 test("Worker y Node comparten los mínimos de P2 (8 humanos / 8 equipos), sin copias propias", async () => {

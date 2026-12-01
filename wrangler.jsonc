@@ -7,10 +7,13 @@
   "preview_urls": false,
   // CHAT_OWNER_ID (id numérico de usuarios.id del propietario del chat) y DATABASE_URL son SECRETOS:
   // se cargan en el panel de Cloudflare o con "wrangler secret put", nunca acá. Sin CHAT_OWNER_ID válido nadie es propietario.
-  // SERVER_2D: "1" activa el 2D autoritativo del servidor; cualquier otro valor lo deja apagado.
+  // SERVER_2D: "1" activa el 2D autoritativo del servidor (unificación online/offline: el online usa el mismo motor que tu partido offline).
+  // Cualquier otro valor lo apaga y vuelve al motor minuto a minuto: es la vuelta atrás. Necesita el plan pago de Workers (ver tools/AUDITORIA_MOTOR_2D.md, secciones 8 y 9).
   "vars": {
     "FRONTEND_ORIGINS": "",
-    "SERVER_2D": "0"
+    "SERVER_2D": "1",
+    // Plan gratuito: tope de partidos con 2D por alarma (los demás, motor minuto a minuto). Subir a "2" si el panel muestra margen de CPU.
+    "SERVER_2D_MAX": "1"
   },
   "durable_objects": {
     "bindings": [
