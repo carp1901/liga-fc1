@@ -6,6 +6,7 @@ process.env.CHAT_OWNER_ID = '1000';
 process.env.ROOM_CREATE_MAX = '3';
 process.env.TITLE_IP_MAX = '100'; // para probar el tope por cuenta (30) por separado del de IP
 delete process.env.TRUST_PROXY;
+process.env.SERVER_2D = '1'; // unificación online/offline: el servidor local enciende el 2D con el mismo interruptor que el Worker
 const net = require('net'), path = require('path');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -22,6 +23,7 @@ const stub = new Proxy({}, { get: (t, k) => ({
 const storePath = require.resolve('./store');
 require.cache[storePath] = { id: storePath, filename: storePath, loaded: true, exports: stub };
 const server = require('./server');
+{ const E = require('./public/engine'); ok(E.CFG.auth2dServer === true && typeof E.CFG.Sim === 'function', 'el servidor local enciende el 2D con SERVER_2D=1, como el Worker (unificación online/offline)'); }
 
 // Cuerpo de una respuesta HTTP/1.1 (con o sin chunked encoding).
 function parseBody(out) {

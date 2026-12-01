@@ -256,3 +256,18 @@ Con el local en el lado 1 da 33,3 / 25,8 / 40,8. El efecto de lado que queda (un
 **`test-formas-2d.js`** (nuevo, rápido): falla si un jugador o la pelota suma una propiedad durante el partido y dice cuál hay que declarar. Sin el arreglo marca 32 propiedades de jugador y 3 de pelota.
 
 **El navegador también gana:** el mismo 2D anima tu partido. La página agrega 5 propiedades propias (cambios y final del partido), que también quedaron declaradas.
+
+
+## 10. Unificación online/offline, paso 4: el interruptor (01/12/2026)
+
+**Qué cambia:**
+- `wrangler.jsonc`: `SERVER_2D` pasa a `"1"`. Al publicar, los partidos online con al menos un humano los decide el 2D del servidor, el mismo motor que tu partido offline. Los partidos entre CPU siguen con el motor minuto a minuto, igual que offline.
+- `server.js` (servidor local) tiene el mismo interruptor: con `SERVER_2D=1` el 2D decide los partidos online, igual que en Cloudflare. Antes no podía usarlo nunca.
+
+**Vuelta atrás:** `SERVER_2D` en `"0"` (en `wrangler.jsonc` o en el panel de Cloudflare) y publicar. Las salas en curso siguen con el motor minuto a minuto desde ese momento.
+
+**Pruebas nuevas:**
+- Prueba de punta a punta en el Worker (`tests/cloudflare-worker.test.mjs`): con `SERVER_2D="1"`, una sala de 4 personas juega por las alarmas del Durable Object. A los 20 minutos el Durable Object se reinicia desde lo guardado, el 2D se vuelve a crear y el partido termina.
+- `test-servidor.js` comprueba que el servidor local enciende el 2D con `SERVER_2D=1`.
+
+**Requisito:** el plan pago de Workers. En el gratuito (10 ms de CPU por alarma), una sala con dos partidos promedia 4,5 ms por tick en régimen estable, pero 14,8 ms en la primera fecha (JIT en frío). Además, el costo crece con la cantidad de partidos de la sala.

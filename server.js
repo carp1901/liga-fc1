@@ -1,6 +1,8 @@
 // Servidor sin dependencias: HTTP + Server-Sent Events. Uso: node server.js (PORT opcional)
 const http=require('http'),fs=require('fs'),path=require('path'),E=require('./public/engine'),{DIVS,MIN_EQUIPOS}=require('./public/data'),store=require('./store'),{isOwnerId}=require('./shared/chat-owner');   // propietario del chat por CHAT_OWNER_ID (misma regla que el Worker)
 const PORT=process.env.PORT||3000,PUB=path.join(__dirname,'public'),rooms=E.rooms;E.CFG.tick=+process.env.TICK_MS||1000;
+// 2D en el servidor (unificación online/offline): el mismo interruptor que el Worker. Con SERVER_2D=1 el 2D decide los partidos online con humanos, igual que en Cloudflare; si no, el motor minuto a minuto.
+E.CFG.Sim=require('./public/sim2d').Sim;E.CFG.auth2dServer=String(process.env.SERVER_2D==null?'':process.env.SERVER_2D).trim()==='1';
 store.init();E.CFG.onTitle=rec=>store.register(rec);
 // Abandonos reiterados (solo con cuenta): 3 abandonos en 24 h = bloqueo de 30 min para salas públicas y partida aleatoria; al 2.º se avisa. En memoria; si hay base de datos también se registran.
 const AB=new Map(),abOf=u=>{let a=AB.get(u);if(!a){a={t:[],until:0};AB.set(u,a)}a.t=a.t.filter(x=>Date.now()-x<864e5);return a};
