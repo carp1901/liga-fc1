@@ -256,3 +256,24 @@ Con el local en el lado 1 da 33,3 / 25,8 / 40,8. El efecto de lado que queda (un
 **`test-formas-2d.js`** (nuevo, rápido): falla si un jugador o la pelota suma una propiedad durante el partido y dice cuál hay que declarar. Sin el arreglo marca 32 propiedades de jugador y 3 de pelota.
 
 **El navegador también gana:** el mismo 2D anima tu partido. La página agrega 5 propiedades propias (cambios y final del partido), que también quedaron declaradas.
+
+## 11. Plan gratuito de Cloudflare: que cada alarma entre en 10 ms de CPU (01/12/2026)
+
+El dueño no puede pagar hoy el plan pago, así que el 2D del servidor tiene que entrar en el tope del plan gratuito: 10 ms de CPU por alarma.
+
+**Cambios:**
+1. **2D:** en choques entre jugadores y separación entre compañeros, si están lejos se saltea la raíz cuadrada. Banco B idéntico; 14-16 s → 11 s.
+2. **Worker:** con el 2D encendido, un tick por alarma (antes hasta 8).
+3. **Tope:** `CFG.srvMax` limita los partidos con 2D por alarma. El Worker lo toma de `SERVER_2D_MAX`, por defecto 2. Los que sobran juegan todo el partido con el motor minuto a minuto. Lo cubre `test-tope-2d.js`.
+
+**Peor caso medido** (sala de 4 personas, 2 partidos, ms por tick; en este contenedor, la CPU de Cloudflare puede ser algo distinta):
+
+| Tope | Fecha 1 (en frío) | Fecha 2 | Régimen estable (p95) |
+|---|---:|---:|---:|
+| 2 | 9,8 | 5,2 | 4,4 (7,8) |
+| 1 | 6,5 | 4,5 | 3,6 (8,7) |
+
+**Lectura:**
+- Con tope 2, la primera fecha queda justo en el límite. Cloudflare tolera excesos ocasionales, pero no seguidos.
+- Con tope 1 hay margen, pero en una sala con dos partidos de personas solo uno usa el 2D.
+- Propuesta: publicar con `SERVER_2D_MAX=1`, mirar en el panel el tiempo de CPU por invocación y los errores `exceededCpu`, y subir a 2 si sobra margen.
