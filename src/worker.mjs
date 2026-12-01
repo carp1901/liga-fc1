@@ -23,6 +23,9 @@ export function server2dEnabled(env) {
 }
 export function applyServer2d(env) {
   Engine.CFG.auth2dServer = server2dEnabled(env);
+  // Plan gratuito (10 ms de CPU por alarma): tope de partidos con 2D por alarma. SERVER_2D_MAX lo cambia; por defecto 2.
+  const max = Number(env && env.SERVER_2D_MAX);
+  Engine.CFG.srvMax = Number.isFinite(max) && max >= 1 ? Math.floor(max) : 2;
   return Engine.CFG.auth2dServer;
 }
 Engine.CFG.Sim = Sim2D.Sim;
@@ -898,8 +901,11 @@ export class RoomCoordinator {
     const elapsed = Math.max(0, Math.min(5000, now - (room.lastTickAt || now - 1000)));
     room.lastTickAt = now;
     room.tickAcc = (room.tickAcc || 0) + elapsed * spd / 1000;
-    const nTicks = Math.max(1, Math.min(8, Math.floor(room.tickAcc + 1e-6)));
+    // Con el 2D en el servidor, un solo tick por alarma: repartir el trabajo para no pasar el límite de CPU por invocación (plan gratuito).
+    const maxTicks = Engine.CFG.auth2dServer ? 1 : 8;
+    const nTicks = Math.max(1, Math.min(maxTicks, Math.floor(room.tickAcc + 1e-6)));
     room.tickAcc = Math.max(0, room.tickAcc - nTicks);
+    if (Engine.CFG.auth2dServer) room.tickAcc = Math.min(1, room.tickAcc); // sin atrasos acumulados: el reloj sigue al ritmo de las alarmas
     for (let i = 0; i < nTicks; i++) Engine.tickRoom(code);
     await this.persist(code);
     for (const client of this.clients.values()) {

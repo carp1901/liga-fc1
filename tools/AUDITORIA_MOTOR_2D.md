@@ -270,4 +270,24 @@ Con el local en el lado 1 da 33,3 / 25,8 / 40,8. El efecto de lado que queda (un
 - Prueba de punta a punta en el Worker (`tests/cloudflare-worker.test.mjs`): con `SERVER_2D="1"`, una sala de 4 personas juega por las alarmas del Durable Object. A los 20 minutos el Durable Object se reinicia desde lo guardado, el 2D se vuelve a crear y el partido termina.
 - `test-servidor.js` comprueba que el servidor local enciende el 2D con `SERVER_2D=1`.
 
-**Requisito:** el plan pago de Workers. En el gratuito (10 ms de CPU por alarma), una sala con dos partidos promedia 4,5 ms por tick en régimen estable, pero 14,8 ms en la primera fecha (JIT en frío). Además, el costo crece con la cantidad de partidos de la sala.
+**Requisito:** el plan pago de Workers, o en el gratuito el tope `SERVER_2D_MAX` (sección 11). En el gratuito (10 ms de CPU por alarma), una sala con dos partidos promedia 4,5 ms por tick en régimen estable, pero 14,8 ms en la primera fecha (JIT en frío). Además, el costo crece con la cantidad de partidos de la sala.
+## 11. Plan gratuito de Cloudflare: que cada alarma entre en 10 ms de CPU (01/12/2026)
+
+El dueño no puede pagar hoy el plan pago, así que el 2D del servidor tiene que entrar en el tope del plan gratuito: 10 ms de CPU por alarma.
+
+**Cambios:**
+1. **2D:** en choques entre jugadores y separación entre compañeros, si están lejos se saltea la raíz cuadrada. Banco B idéntico; 14-16 s → 11 s.
+2. **Worker:** con el 2D encendido, un tick por alarma (antes hasta 8).
+3. **Tope:** `CFG.srvMax` limita los partidos con 2D por alarma. El Worker lo toma de `SERVER_2D_MAX`, por defecto 2. Los que sobran juegan todo el partido con el motor minuto a minuto. Lo cubre `test-tope-2d.js`.
+
+**Peor caso medido** (sala de 4 personas, 2 partidos, ms por tick; en este contenedor, la CPU de Cloudflare puede ser algo distinta):
+
+| Tope | Fecha 1 (en frío) | Fecha 2 | Régimen estable (p95) |
+|---|---:|---:|---:|
+| 2 | 9,8 | 5,2 | 4,4 (7,8) |
+| 1 | 6,5 | 4,5 | 3,6 (8,7) |
+
+**Lectura:**
+- Con tope 2, la primera fecha queda justo en el límite. Cloudflare tolera excesos ocasionales, pero no seguidos.
+- Con tope 1 hay margen, pero en una sala con dos partidos de personas solo uno usa el 2D.
+- Propuesta: publicar con `SERVER_2D_MAX=1`, mirar en el panel el tiempo de CPU por invocación y los errores `exceededCpu`, y subir a 2 si sobra margen.
