@@ -1,0 +1,100 @@
+// Interfaz del partido en tres páginas (Plantel · Partido · Competición), pestañas bajo la cancha y menú de engranaje.
+// Chromium (Playwright): escritorio 1440 px, tablet 900 px y celular Pixel 5. node test-ui-paginas.js [carpeta-capturas]
+'use strict';
+const { chromium, devices } = require('playwright'), { spawn } = require('child_process'), path = require('path');
+const PORT = 37000 + Math.floor(Math.random() * 1000), URL0 = 'http://127.0.0.1:' + PORT + '/', SHOTS = process.argv[2] || '';
+let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function partido(p) {   // torneo offline contra la IA hasta que se ve el partido
+  await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
+  await p.evaluate(async () => { await offline(); });
+  await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
+  await p.evaluate(() => { const b = document.querySelector('#pk [data-p]'); if (b) b.click(); });
+  await p.waitForSelector('#pk [data-rvr]', { timeout: 10000 }); await p.click('#pk [data-rvr]');   // rivales al azar
+  await p.waitForFunction(() => S && S.phase !== 'pick' && !document.querySelector('#pl').hidden, null, { timeout: 15000 });
+  await sleep(700);
+}
+const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].map(e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left), w: Math.round(r.width) }; }));
+
+(async () => {
+  const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  await new Promise((res, rej) => { srv.stdout.on('data', d => { if (/localhost/.test(d)) res(); }); setTimeout(() => rej(new Error('server no arrancó')), 20000); });
+  const browser = await chromium.launch();
+  try {
+    console.log('== Escritorio 1440 px: las tres páginas a la vez');
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: SHOTS ? 2 : 1 }), p = await ctx.newPage(), errs = [];
+      p.on('pageerror', e => errs.push(String(e)));
+      await partido(p);
+      let r = await rects(p);
+      ok(r.length === 3 && r.every(x => x.w > 200) && r[0].x < r[1].x && r[1].x < r[2].x && r[2].x + r[2].w <= 1440, 'tres páginas visibles, una al lado de la otra (' + r.map(x => x.w).join(' / ') + ' px)');
+      ok(r[1].w > r[0].w && r[1].w > r[2].w, 'el centro (partido) es la más ancha');
+      if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'escritorio.png') });
+      await p.click('[data-fold="0"]'); await sleep(200); r = await rects(p);
+      ok(r[0].w < 60, 'el costado izquierdo se pliega (' + r[0].w + ' px)');
+      await p.click('[data-fold="0"]'); await sleep(200); r = await rects(p);
+      ok(r[0].w > 200, 'y se vuelve a desplegar');
+      await p.click('#gear'); await sleep(150);
+      const g = await p.evaluate(() => { const m = document.querySelector('#gearm'), x = m.querySelector('.gx'); return { vis: !m.hidden, txt: m.textContent, bg: x && getComputedStyle(x).backgroundColor }; });
+      ok(g.vis && /Salir/.test(g.txt) && /Sonido/.test(g.txt) && /Velocidad/.test(g.txt) && /Guardar/i.test(g.txt) && /Omitir animaciones/.test(g.txt), 'el engranaje abre su menú: guardar, omitir animaciones, velocidad, sonido y salir' + (g.vis ? '' : ' (no se abrió)') + ' [' + g.txt.replace(/\s+/g, ' ').slice(0, 160) + ']');
+      ok(/rgb\(122, 31, 31\)/.test(g.bg || ''), 'Salir está en rojo');
+      await p.keyboard.press('Escape'); ok(await p.evaluate(() => document.querySelector('#gearm').hidden), 'Escape cierra el menú');
+      ok(!(await p.evaluate(() => [...document.querySelectorAll('#hd button')].some(b => /Salir/.test(b.textContent)))), 'Salir ya no está duplicado en la cabecera');
+      ok(await p.evaluate(() => !document.querySelector('#gol').hidden && /Goleadores|Asistencias/.test(document.querySelector('#gol').textContent)), 'goleadores y asistencias en un box de Competición');
+      ok(await p.evaluate(() => !document.querySelector('#cal').hidden && !!document.querySelector('#cal [data-calf]')), 'el calendario está en Competición, con selector de fecha');
+      ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+      await ctx.close();
+    }
+    console.log('\n== Tablet 900 px: una página por vez, con flechas');
+    {
+      const ctx = await browser.newContext({ viewport: { width: 900, height: 1100 }, deviceScaleFactor: SHOTS ? 2 : 1 }), p = await ctx.newPage(), errs = [];
+      p.on('pageerror', e => errs.push(String(e)));
+      await partido(p);
+      const vis = async () => (await rects(p)).findIndex(x => x.x >= -5 && x.x < 450);
+      ok(await vis() === 1, 'arranca en la página del partido');
+      ok(await p.isVisible('#gtop .pga[data-pgo="1"]') && await p.isVisible('#gtop .pga[data-pgo="-1"]'), 'flechas de navegación visibles');
+      if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'tablet.png') });
+      await p.click('#gtop .pga[data-pgo="1"]'); await sleep(700);
+      ok(await vis() === 2, 'la flecha › lleva a Competición');
+      await p.click('#gtop [data-pg="0"]'); await sleep(700);
+      ok(await vis() === 0, 'el botón «Plantel» lleva a Plantel y tácticas');
+      ok(await p.evaluate(() => { const r = document.querySelector('#tp').getBoundingClientRect(); return r.width > 0 && r.left >= 0; }), 'Titulares y cambios se ve en Plantel');
+      if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'tablet-plantel.png') });
+      // decisión pendiente: vuelve sola al partido (se simula el gancho de penShow)
+      await p.evaluate(() => { PGN.cur = 0; if (!pgWide() && PGN.cur !== 1) goPg(1); });
+      await sleep(700); ok(await vis() === 1, 'con una decisión pendiente vuelve a la página del partido');
+      ok(/goPg\(1\)/.test(await p.evaluate(() => penShow.toString())), 'penShow vuelve a la página del partido al mostrar una decisión');
+      await p.click('#tabs [data-tab="1"]'); await sleep(600);
+      ok(await p.evaluate(() => { const w = document.querySelector('#tabs .tabw'); return w.scrollLeft > w.clientWidth * .8; }), 'la pestaña «Relato» se desliza al minuto a minuto');
+      ok(/Gol/.test(await p.evaluate(() => mxmHTML({ a: Object.keys(TM)[0], b: Object.keys(TM)[1], evs: [{ k: 'att', x: 'g', m: 12, t: 0, n: 'Pérez' }, { k: 'foul', x: 'f', m: 20, t: 1, cd: 'y', fn: 'Gómez' }] }))), 'el relato describe goles y tarjetas');
+      ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+      await ctx.close();
+    }
+    console.log('\n== Celular Pixel 5: deslizar entre páginas sin interferir con la cancha');
+    {
+      const ctx = await browser.newContext({ ...devices['Pixel 5'], deviceScaleFactor: SHOTS ? 2 : devices['Pixel 5'].deviceScaleFactor }), p = await ctx.newPage(), errs = [];
+      p.on('pageerror', e => errs.push(String(e)));
+      await partido(p);
+      const vw = p.viewportSize().width, vis = async () => (await rects(p)).findIndex(x => x.x >= -5 && x.x < vw / 2);
+      ok(await vis() === 1, 'arranca en la página del partido');
+      if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'celular.png') });
+      const cdp = await ctx.newCDPSession(p);
+      const swipe = async (x0, y, x1) => { const pts = 8; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x0, y }] }); for (let i = 1; i <= pts; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x0 + (x1 - x0) * i / pts, y }] }); await sleep(16); } await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(800); };
+      const cv = await p.evaluate(() => { const r = document.querySelector('#cv').getBoundingClientRect(); return { y: r.top + r.height / 2 }; });
+      await swipe(vw * .85, cv.y, vw * .1);
+      ok(await vis() === 1, 'deslizar sobre la cancha no cambia de página');
+      await p.evaluate(() => document.querySelector('#hd').scrollIntoView({ block: 'center' })); await sleep(200);
+      const hy = await p.evaluate(() => { const r = document.querySelector('#hd').getBoundingClientRect(); return r.top + 12; });
+      await swipe(vw * .85, hy, vw * .1);
+      ok(await vis() === 2, 'deslizar sobre la cabecera pasa a Competición');
+      if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'celular-competicion.png') });
+      await p.click('#gtop [data-pg="1"]'); await sleep(700);
+      ok(await vis() === 1, 'el botón «Partido» vuelve al centro');
+      ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+      await ctx.close();
+    }
+  } catch (e) { ok(false, 'excepción: ' + (e && e.stack || e)); }
+  finally { await browser.close(); srv.kill(); }
+  console.log(fails ? '\n' + fails + ' FALLAS' : '\nTodo OK'); process.exit(fails ? 1 : 0);
+})();
