@@ -225,3 +225,34 @@ Con el local en el lado 1 da 33,3 / 25,8 / 40,8. El efecto de lado que queda (un
 - **Límite de Cloudflare:** cada alarma de una sala es una invocación con el límite de CPU del plan de Workers. En el plan pago es de 30 s y alcanza de sobra; en el gratuito es de 10 ms, y una sala con dos partidos lo superaría en cada tick.
 - Las partidas aleatorias comparten un único Durable Object (`RandomCoordinator`), así que su costo se suma.
 - **Antes de encender `SERVER_2D`:** abaratar el paso del 2D sin cambiar resultados (fase 6, verificable con el banco: misma semilla, mismos números) y confirmar el plan de la cuenta.
+
+## 9. Fase 6, adelantada: rendimiento del 2D sin cambiar resultados (01/12/2026)
+
+**Por qué ahora:** el costo del 2D en el servidor (sección 8) es lo que falta resolver para encender `SERVER_2D`.
+
+**Causa:** V8 optimiza el acceso a propiedades suponiendo que los objetos tienen pocas «formas» (el conjunto y el orden de sus propiedades). En el 2D, jugadores, pelota y `Sim` se creaban con pocas propiedades y sumaban el resto durante el partido, en órdenes distintos:
+- un jugador llegaba a 130 formas;
+- cada `Sim` sumaba unas 90 propiedades, así que, con varios partidos a la vez en el servidor, cada partido tenía su propia forma;
+- con tantas formas, cada `p.x` o `S.sc` del paso pasaba por la búsqueda genérica (lenta).
+
+**Arreglo** (solo `sim2d.js`):
+- jugadores, pelota y `Sim` se crean con todas sus propiedades;
+- las que antes no existían valen `U` (`undefined`), el mismo valor que se leía antes de asignarlas;
+- no cambia ninguna lectura: no hay `in`, `Object.keys` ni serialización de esos objetos (comprobado en `sim2d.js`, `engine.js` e `index.html`), y ningún nombre choca con un método del prototipo.
+
+**Verificación de que no cambia nada:**
+- Banco del modelo B, 72 partidos (semilla 1 con 48 y semilla 2 con 24): **todas las métricas idénticas** antes y después. Solo cambian los tiempos.
+- `test-sim` (fichas fuera, 530), `test-determinismo-2d`, `test-pelotas-paradas-2d` y `test-2d-nan`, sin cambios.
+
+**Rendimiento:**
+
+| | Antes | Después |
+|---|---:|---:|
+| Banco B, 48 partidos | 37,5 s | 14 a 16 s |
+| ms por paso del 2D (régimen estable) | 0,09 | 0,03 a 0,04 |
+| Sala con 2 partidos en el servidor, ms por tick, fecha 1 (JIT en frío) | 25,5 | 14,8 |
+| Ídem, fecha 3 (régimen estable) | 15,6 (p95 29,1) | **4,5 (p95 7,8)** |
+
+**`test-formas-2d.js`** (nuevo, rápido): falla si un jugador o la pelota suma una propiedad durante el partido y dice cuál hay que declarar. Sin el arreglo marca 32 propiedades de jugador y 3 de pelota.
+
+**El navegador también gana:** el mismo 2D anima tu partido. La página agrega 5 propiedades propias (cambios y final del partido), que también quedaron declaradas.
