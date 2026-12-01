@@ -1,7 +1,7 @@
 // Prueba de la física 2D sin navegador: node test-sim.js
 const {Sim,X0,Y0,FW,FH}=require('./public/sim2d');
 const S=new Sim();S.setup(0,1,'k');S.frozen=false;S.kickoff(0);let bad=0,out=0,goals=0;S.onGoal=()=>goals++;
-const chk=()=>{const B=S.B;if(![B.x,B.y,B.vx,B.vy].every(Number.isFinite))bad++;S.P.forEach(p=>{if(!Number.isFinite(p.x+p.y)||p.x<X0||p.x>X0+FW||p.y<Y0||p.y>Y0+FH)out++})};
+const chk=()=>{const B=S.B;if(![B.x,B.y,B.vx,B.vy].every(Number.isFinite))bad++;S.P.forEach(p=>{if(p.tg&&p.tg.out)return;/* el que saca un lateral está afuera a propósito: no cuenta */if(!Number.isFinite(p.x+p.y)||p.x<X0||p.x>X0+FW||p.y<Y0||p.y>Y0+FH)out++})};
 // 1) juego libre: ritmo de pases, posesión y llegada al último cuarto
 let poss=[0,0],q4=0,own=0,mx=[0,0];const N=60*60*4;
 for(let i=0;i<N;i++){S.step();chk();const o=S.B.own;if(o){poss[o.s]++;own++;const u=o.s?1-(S.B.x-X0)/FW:(S.B.x-X0)/FW;if(u>.75)q4++;mx[o.s]=Math.max(mx[o.s],u)}}
@@ -19,7 +19,7 @@ console.log(JSON.stringify({invalidos:bad,fichasFuera:out,juegoLibre:free,jugada
 // si la cola no se vacía. Las «fichas fuera» (649 en la línea de base del 01/12/2026, determinista) fallan solo si
 // superan 1,5× la base: es un comportamiento existente (jugadores que pisan la línea en córners y laterales) que se
 // revisa en la fase 1; acá solo se evita que empeore.
-const FUERA_BASE=649,fallas=[];
+const FUERA_BASE=480/* sin contar al que saca un lateral (está afuera a propósito); medido en main el 01/12/2026, antes del dibujo táctico (que la baja a 246) */,fallas=[];
 if(bad)fallas.push('valores inválidos: '+bad);
 for(const k in res)if(!res[k].startsWith('10/10'))fallas.push('jugada '+k+' no termina siempre: '+res[k]);
 if(S.sc||S.q.length)fallas.push('la cola de 10 jugadas no se vacía');
