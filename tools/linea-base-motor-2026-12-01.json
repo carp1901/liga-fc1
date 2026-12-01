@@ -1,0 +1,162 @@
+{
+ "descripcion": "Línea de base del motor (fase 0). Regenerar con: node tools/banco-partidos.js --modelo todos --n 120 --semilla 1 (determinista).",
+ "fecha": "2026-12-01",
+ "commit_base": "40815753",
+ "n": 120,
+ "semilla": 1,
+ "modelos": {
+  "A": {
+   "n": 120,
+   "segundos": 4.9,
+   "resumen": {
+    "goles": 3.04,
+    "golesLocal": 1.52,
+    "golesVisitante": 1.53,
+    "pctLocal": 36.67,
+    "pctEmpate": 29.17,
+    "pctVisitante": 34.17,
+    "pct00": 2.5,
+    "pct5omas": 18.33,
+    "marcadoresFrecuentes": [
+     "1-1 (15%)",
+     "2-1 (10%)",
+     "1-2 (8.33%)",
+     "0-2 (7.5%)",
+     "0-1 (7.5%)",
+     "2-2 (6.67%)"
+    ],
+    "remates": 23.6,
+    "rematesAlArco": 16.39,
+    "conversionPct": 12.89,
+    "atajadasPct": 81.44,
+    "xg": 3.29,
+    "xgMenosGoles": 0.24,
+    "posesionLocalPct": 52.21,
+    "corners": 3.3,
+    "faltas": 13.98,
+    "amarillas": 3.33,
+    "rojas": 0.37,
+    "offsides": 2.31,
+    "golesPorTipo": {
+     "att": 2.11,
+     "fk": 0.3,
+     "pen": 0.3,
+     "cor": 0.33
+    },
+    "pelotasParadasSinResolver": 0
+   }
+  },
+  "B": {
+   "n": 120,
+   "segundos": 80.5,
+   "resumen": {
+    "goles": 2.46,
+    "golesLocal": 1.43,
+    "golesVisitante": 1.02,
+    "pctLocal": 50,
+    "pctEmpate": 27.5,
+    "pctVisitante": 22.5,
+    "pct00": 4.17,
+    "pct5omas": 6.67,
+    "marcadoresFrecuentes": [
+     "1-1 (15.83%)",
+     "2-1 (15%)",
+     "1-0 (13.33%)",
+     "2-0 (8.33%)",
+     "0-1 (8.33%)",
+     "2-2 (6.67%)"
+    ],
+    "remates": 12.82,
+    "rematesAlArco": 9.16,
+    "conversionPct": 19.18,
+    "atajadasPct": 73.16,
+    "xg": 2.38,
+    "xgMenosGoles": -0.08,
+    "posesionLocalPct": 52.65,
+    "corners": 1.68,
+    "faltas": 5.72,
+    "amarillas": 1.26,
+    "rojas": 0.17,
+    "offsides": 1.98,
+    "golesPorTipo": {
+     "att": 2.17,
+     "cor": 0.16,
+     "pen": 0.07,
+     "fk": 0.06
+    },
+    "pelotasParadasSinResolver": 0,
+    "d2": {
+     "partidosAlojados": 120,
+     "pases": 120.75,
+     "filtrados": 1.33,
+     "filtradosOk": 0.82,
+     "centros": 4.71,
+     "cambiosDeFrente": 0.28,
+     "paredes": 2.42,
+     "tercerHombre": 14.55,
+     "gambetas": 5.53,
+     "gambetasOk": 1.56,
+     "quites": 11.32,
+     "barridas": 0.22,
+     "barridasFalta": 0.07,
+     "intercepciones": 4.32,
+     "malControl": 0,
+     "despejes": 10.84,
+     "contraataques": 1.04,
+     "desmarques": 69.6,
+     "piques": 1.83,
+     "sinPase": 50.68,
+     "postes": 0.53,
+     "rebotes": 1.48,
+     "estiradas": 8,
+     "pctTiempoPorTercio": [
+      38.61,
+      41.92,
+      19.47
+     ],
+     "fichasFueraPorMuestra": 0.07,
+     "nan": 0,
+     "msPorPaso": 0.08,
+     "pasosPorPartido": 7922,
+     "msPorPartido": 618
+    }
+   }
+  },
+  "rapido": {
+   "n": 120,
+   "segundos": 1.1,
+   "resumen": {
+    "goles": 1.77,
+    "golesLocal": 0.91,
+    "golesVisitante": 0.86,
+    "pctLocal": 38.33,
+    "pctEmpate": 31.67,
+    "pctVisitante": 30,
+    "pct00": 17.5,
+    "pct5omas": 2.5,
+    "marcadoresFrecuentes": [
+     "1-0 (17.5%)",
+     "0-0 (17.5%)",
+     "0-1 (15%)",
+     "1-1 (10.83%)",
+     "2-1 (8.33%)",
+     "2-0 (7.5%)"
+    ],
+    "remates": 18.73,
+    "rematesAlArco": 12.24,
+    "conversionPct": 9.43,
+    "atajadasPct": 85.57,
+    "xg": 2.1,
+    "xgMenosGoles": 0.34,
+    "posesionLocalPct": 52.76,
+    "corners": 2.91,
+    "faltas": 12.75,
+    "amarillas": 2.92,
+    "rojas": 0.29,
+    "offsides": 2.47,
+    "golesPorTipo": {},
+    "pelotasParadasSinResolver": 6.28
+   }
+  }
+ }
+}

@@ -1,0 +1,130 @@
+# Auditoría del motor 2D y plan de evolución gradual
+
+Fecha: 01/12/2026 · base: `main` `40815753` · aprobada por el dueño.
+
+**Objetivo:** partidos más realistas, inteligentes, variados y entretenidos, sin romper lo que funciona.
+**Reglas de todo el plan:**
+- No se tocan los parámetros de calibración: `CFG.shotN`, `S.atkCd`, `S.atkP` y `CFG.atkK`.
+- Nada de reescrituras: cambios chicos, cada uno medido contra la línea de base.
+- No se cambian el esquema de eventos ni el formato de guardado.
+
+Herramientas de esta fase:
+- `tools/banco-partidos.js` (el banco de medición);
+- `tools/linea-base-motor-2026-12-01.json` (la línea de base);
+- los tests `test-banco-partidos.js`, `test-determinismo-2d.js` y `test-sim.js`.
+
+## 1. Cómo está armado
+
+El «motor 2D» **no es autónomo**:
+- **El 2D (`public/sim2d.js`):** mueve jugadores, pasa, gambetea y quita en juego libre, pero **nunca remata**.
+- **El motor (`public/engine.js`):** decide cada remate, gol, atajada, offside y penal. El 2D los actúa.
+
+Hay tres modelos de partido:
+
+| Modelo | Código | Se usa en |
+|---|---|---|
+| **A. Minuto a minuto** | `simMin`, engine.js:145-171 | Todos los partidos online de hoy (`SERVER_2D=0`) y los partidos de la fecha offline que no son tuyos |
+| **B. 2D como fuente de juego** | `hostAttach`/`hostedAdvance`/`hostHeadless`, engine.js:58-98 | Tu propio partido offline. Online, solo si `SERVER_2D=1`. El 2D decide cuándo hay ataque, falta y córner y la geometría del remate; el motor decide el desenlace |
+| **Rápido** | `simGame`, engine.js:330 | Fechas simuladas de las carreras, playoffs, copas y los tests de balance |
+| **Poisson** | `preZ`/`preGoals`, engine.js:622-624 | Las otras categorías de una carrera, al cerrar la temporada |
+
+**Cómo decide el 2D:**
+- **Formaciones y posiciones:** `GEO`/`RS`/`roleLayout` (sim2d.js:12-27). Anclas según la pelota, la táctica y el rol (537-552).
+- **Fases de juego:** contraataque, salidas, desmarques y apoyos (554-592).
+- **Offside:** tope duro (595).
+- **Velocidad:** constante por rol, con cansancio `fq` (597, 50).
+- **Portador:** gambeta, pique, quite y suelta (611-617); conduce siempre hacia el centro del arco (599-601).
+- **Pases:** `pass0` (104-154) puntúa a cada compañero con unos 30 términos más ruido. El error depende de `pas` (99). La intercepción es solo física (627-634).
+- **Ataques:** `attackCheck` (343) le pide al motor la jugada; la escena de ataque la arma `attSc`/`finish` (186-216). En el modo B, `rsv` (198-201) mide la geometría para `hostShot` (engine.js:72-74).
+- **Defensa:** marcas zonales o al hombre (`assignMarks`, 276-290); presión de un solo hombre (581-586). En las escenas la defensa es decorativa (611, 629).
+- **Arquero:** la colocación y la estirada son animación; la atajada la decide el motor.
+- **Pelota parada:** córners (411-422, 510-514, duelo aéreo con probabilidades fijas), tiros libres (382-404), laterales y saques de arco.
+
+## 2. Línea de base (120 partidos por modelo, semilla 1, determinista)
+
+| Métrica | A (minuto a minuto) | B (2D alojado) | Rápido (`simGame`) |
+|---|---:|---:|---:|
+| Goles por partido | **3,04** | **2,46** | **1,77** |
+| % local / empate / visitante | 36,7 / 29,2 / 34,2 | **50 / 27,5 / 22,5** | 38,3 / 31,7 / 30 |
+| % 0-0 / % 5 goles o más | 2,5 / 18,3 | 4,2 / 6,7 | **17,5** / 2,5 |
+| Remates / al arco | 23,6 / 16,4 | **12,8** / 9,2 | 18,7 / 12,2 |
+| Conversión % / atajadas % | 12,9 / 81,4 | 19,2 / 73,2 | 9,4 / 85,6 |
+| xG − goles | 0,24 | −0,08 | 0,34 |
+| Posesión del local % | 52,2 | 52,7 | 52,8 |
+| Córners / faltas / amarillas | 3,3 / 14,0 / 3,3 | **1,7 / 5,7 / 1,3** | 2,9 / 12,8 / 2,9 |
+| Goles de tiro libre / penal / córner | 0,30 / 0,30 / 0,33 | **0,06 / 0,07** / 0,16 | — (`simGame` no guarda `gev`) |
+| Pelotas paradas sin resolver | 0 | 0 | **6,28** |
+
+**2D (modelo B), por partido:**
+- **Pases y juego:** 121 toques de pelota (el contador `passes` suma pases, despejes, saques y remates), 50 retenciones sin pase, 4,7 centros, 1,3 filtrados (0,8 buenos), 2,4 paredes, 0,3 cambios de frente.
+- **Duelos:** 5,5 gambetas intentadas (1,6 logradas), 11,3 quites, 4,3 intercepciones, 10,8 despejes, 1 contraataque.
+- **Tiempo con la pelota:** 39% en el primer tercio, 42% en el del medio, 19% en el último.
+- **Calidad técnica:** 0 NaN, 0,07 fichas fuera de la cancha por muestra.
+- **Rendimiento:** 0,08 ms por paso, unos 7.900 pasos y 0,6 s de CPU por partido.
+
+**Determinismo:** comprobado. La misma semilla da la misma traza, y dos partidos intercalados no se contaminan (`test-determinismo-2d.js`).
+
+## 3. Hallazgos que confirma la medición
+1. **Los tres modelos juegan fútbol distinto:** goles 3,04, 2,46 y 1,77 por partido, y el rápido con 17,5% de 0-0. Una carrera mezcla los tres.
+2. **El modelo B tiene una ventaja local muy fuerte:** 50% contra 22,5%, frente a 37% contra 34% en el A. Es compatible con P0-2 (el final de escena por tiempo da la pelota al arquero del equipo 0, sim2d.js:468/490). Se confirma en la fase 1.
+3. **El modelo B genera poco:**
+   - faltas: 5,7, porque las barridas no informan al motor (P0-3) y la tasa automática es baja;
+   - córners: 1,7;
+   - remates: 12,8;
+   - goles de tiro libre y de penal: casi ninguno.
+4. **El rápido deja 6,28 pelotas paradas sin resolver por partido** (P0-1).
+5. **El 2D es barato:** 0,6 s de CPU por partido, así que alojarlo en el servidor (`SERVER_2D=1`) es viable en CPU. Falta medir memoria y el tamaño del estado guardado.
+
+## 4. Problemas priorizados
+**P0 — errores con evidencia:**
+- **P0-1:** `simGame` no resuelve pelotas paradas (engine.js:114, 128, 330). **Decide el dueño:** cambia los goles de las fechas rápidas.
+- **P0-2:** sesgo local al cortar una escena por tiempo (sim2d.js:468, 490).
+- **P0-3:** las barridas no informan con `onFact` (sim2d.js:614).
+- **P0-4:** el worker de cierre no carga `sim2d.js` (index.html:941; engine.js:107).
+- **P0-5:** error de signo (sim2d.js:611).
+- **P0-6:** `sid()` borra las letras de los ids (sim2d.js:10).
+- **P0-7:** atributos distintos entre el 2D del cliente y el del servidor (index.html:1830).
+- **P0-8:** el reloj del partido offline depende de que el 2D avance (engine.js:93-95).
+
+**P1 — coherencia entre modelos:**
+- ritmo de ataques (`atkCd` 20 en el cliente contra 14 en el servidor);
+- posesión;
+- lógica duplicada: córner, xG del córner contado dos veces, tarjetas y cansancio;
+- filosofía ignorada en el modo B.
+
+**P2 — inteligencia y variedad:**
+- atributos sin uso: `vel`, `ace`, `res`, `cab`, `fue`, `cen`, `pot` y los del arquero;
+- conducción siempre al centro;
+- defensa decorativa en las escenas;
+- offside como tope, sin desmarque con timing;
+- ataques pedidos desde el propio campo;
+- presión de un solo hombre;
+- decisiones al azar;
+- revisar `sal`/`wing`.
+
+**P3 — rendimiento y limpieza:**
+- grabación de repetición y árbitros sin pantalla;
+- costo de `pass0`;
+- `strength()` recalculado;
+- código muerto;
+- índices fuera de rango que pueden dar NaN;
+- `facts`/`fouls` que crecen sin límite.
+
+## 5. Plan por fases
+Cada fase es un PR chico, medido con el banco contra esta línea de base, con los tests en verde y la aprobación del dueño.
+
+| Fase | Contenido |
+|---|---|
+| **0. Medición** (hecha) | Banco, línea de base, determinismo y aserciones en `test-sim` |
+| **1. Errores P0** | Primero P0-2, P0-3, P0-5, P0-6 y P0-8; después P0-4 y P0-7. P0-1, aparte y con decisión del dueño |
+| **2. Coherencia entre modelos** | Acercar goles, remates, córners, faltas y localía entre A y B sin tocar los parámetros protegidos; unificar duplicados |
+| **3. Atributos** | Velocidad y cansancio, juego aéreo, centros y arquero |
+| **4. Inteligencia del juego libre** | Conducción por espacio, desmarques y offside real, presión coordinada, elaboración, defensa activa |
+| **5. Variedad** | Tipos de jugada por táctica; decisiones por contexto |
+| **6. Rendimiento y limpieza** | Evaluar `SERVER_2D=1` online (REN-04, PR #89) |
+
+**Comparar una fase contra la base:**
+```
+node tools/banco-partidos.js --modelo todos --n 120 --semilla 1
+```
+Y comparar con `tools/linea-base-motor-2026-12-01.json`.

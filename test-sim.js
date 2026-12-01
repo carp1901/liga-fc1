@@ -15,3 +15,13 @@ for(const[k,x]of kinds){let ok=0,fr=0,mxf=0,g0=goals;for(let r=0;r<10;r++){S.kic
 // 3) cola con muchas jugadas juntas
 S.kickoff(0);for(let i=0;i<10;i++)S.event({k:'att',x:i%3?'o':'g',ch:[2,5,9,10],n:'T. Test'},i%2);let f=0;while((S.sc||S.q.length)&&f<6000){S.step();f++}
 console.log(JSON.stringify({invalidos:bad,fichasFuera:out,juegoLibre:free,jugadas:res,colaDe10:{segundos:+(f/60).toFixed(1),vacia:!S.sc&&!S.q.length}},null,1));
+// Fase 0 del motor 2D: antes este test solo imprimía. Ahora falla si hay valores inválidos, si una jugada no termina o
+// si la cola no se vacía. Las «fichas fuera» (649 en la línea de base del 01/12/2026, determinista) fallan solo si
+// superan 1,5× la base: es un comportamiento existente (jugadores que pisan la línea en córners y laterales) que se
+// revisa en la fase 1; acá solo se evita que empeore.
+const FUERA_BASE=649,fallas=[];
+if(bad)fallas.push('valores inválidos: '+bad);
+for(const k in res)if(!res[k].startsWith('10/10'))fallas.push('jugada '+k+' no termina siempre: '+res[k]);
+if(S.sc||S.q.length)fallas.push('la cola de 10 jugadas no se vacía');
+if(out>FUERA_BASE*1.5)fallas.push('fichas fuera '+out+' > 1,5× la base ('+FUERA_BASE+')');
+console.log(fallas.length?'\nFALLAS:\n'+fallas.join('\n'):'\nTodo OK');process.exit(fallas.length?1:0);
