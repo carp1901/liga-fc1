@@ -67,7 +67,7 @@ const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].m
       ok(/goPg\(1\)/.test(await p.evaluate(() => penShow.toString())), 'penShow vuelve a la página del partido al mostrar una decisión');
       await p.click('#tabs [data-tab="1"]'); await sleep(600);
       ok(await p.evaluate(() => { const w = document.querySelector('#tabs .tabw'); return w.scrollLeft > w.clientWidth * .8; }), 'la pestaña «Relato» se desliza al minuto a minuto');
-      ok(/Gol/.test(await p.evaluate(() => mxmHTML({ a: Object.keys(TM)[0], b: Object.keys(TM)[1], evs: [{ k: 'att', x: 'g', m: 12, t: 0, n: 'Pérez' }, { k: 'foul', x: 'f', m: 20, t: 1, cd: 'y', fn: 'Gómez' }] }))), 'el relato describe goles y tarjetas');
+      ok(/GOL/i.test(await p.evaluate(() => mxmHTML({ a: Object.keys(TM)[0], b: Object.keys(TM)[1], evs: [{ k: 'att', x: 'g', m: 12, t: 0, n: 'Pérez' }, { k: 'foul', x: 'f', m: 20, t: 1, cd: 'y', fn: 'Gómez' }] }))), 'el relato describe goles y tarjetas');
       ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
       await ctx.close();
     }
@@ -91,6 +91,36 @@ const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].m
       if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'celular-competicion.png') });
       await p.click('#gtop [data-pg="1"]'); await sleep(700);
       ok(await vis() === 1, 'el botón «Partido» vuelve al centro');
+      // bajar la pantalla tocando sobre la cancha no te devuelve arriba (antes el fin del toque reacomodaba la página y subía)
+      await p.evaluate(() => scrollTo(0, 0)); await sleep(200);
+      const cvy = await p.evaluate(() => { const r = document.querySelector('#cv').getBoundingClientRect(); return r.top + r.height / 2; });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: vw / 2, y: cvy }] });
+      for (let i = 1; i <= 10; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: vw / 2, y: cvy - i * 30 }] }); await sleep(16); }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await sleep(900);
+      const y1 = await p.evaluate(() => scrollY);
+      await p.evaluate(() => dispatchEvent(new Event('resize'))); await sleep(400);
+      const y2 = await p.evaluate(() => scrollY);
+      ok(y1 > 100 && Math.abs(y2 - y1) < 5, 'bajar la pantalla sobre la cancha la deja abajo, aun si el navegador redimensiona (' + Math.round(y1) + ' → ' + Math.round(y2) + ' px)');
+      // fixture, relato y carta: se adelanta la primera fecha sin esperas de animación
+      await p.evaluate(async () => { ENG.CFG.fastWaits = true; const room = Object.keys(ENG.rooms)[0]; for (let t = 0; t < 4000 && !(S.fh && S.fh.length); t++) { const R = ENG.rooms[room]; if (['pre', 'lobby'].includes(R.phase)) ENG.act({ a: 'ready', room, pid: Object.keys(R.pl).find(k => !R.pl[k].bot), v: true }); for (const m of R.ms || []) { const q = m.pend; if (q && q.id != null) { if (q.sh == null) q.sh = q.kind ? '-' : 'C'; if (q.dv == null) q.dv = q.kind ? '-' : 'L'; } } ENG.tickRoom(room); await new Promise(r => requestAnimationFrame(() => r())); } await new Promise(r => setTimeout(r, 600)); });   // un cuadro por minuto, como en el juego: el relato junta cada jugada
+      const rel = await p.evaluate(() => document.querySelectorAll('#mxm .mx').length);
+      await sleep(2500);
+      const rel2 = await p.evaluate(() => document.querySelectorAll('#mxm .mx').length);
+      ok(rel >= 5 && rel2 >= rel, 'el relato junta todas las jugadas y no las pierde (' + rel + ' → ' + rel2 + ')');
+      ok(await p.evaluate(() => [...document.querySelectorAll('#mxm .mx')].some(x => /<b>/.test(x.innerHTML))), 'cada incidencia dice qué jugador la hizo');
+      await p.evaluate(() => { goPg(2, true); FXS = 0; render(); }); await sleep(500);
+      ok(await p.evaluate(() => /Fixture/.test(document.querySelector('#fxt').textContent) && document.querySelectorAll('#fxt .fxr').length >= 2), 'Competición muestra el fixture de la fecha');
+      const tocables = await p.locator('#fxt [data-mk]').count();
+      ok(tocables > 0, 'los partidos terminados se pueden tocar (' + tocables + ')');
+      if (tocables) {
+        await p.locator('#fxt [data-mk]').first().click();
+        await p.waitForFunction(() => !document.querySelector('#mcard').hidden && /incidencias/i.test(document.querySelector('#mcard').innerText), null, { timeout: 6000 }).catch(() => {});
+        const c = await p.evaluate(() => document.querySelector('#mcard').innerText);
+        ok(/incidencias/i.test(c) && /estadísticas/i.test(c) && /Posesión/.test(c), 'la carta del partido muestra incidencias y estadísticas');
+        if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'carta.png') });
+        await p.mouse.click(5, 5); await sleep(200);
+        ok(await p.evaluate(() => document.querySelector('#mcard').hidden), 'tocar afuera cierra la carta');
+      }
       ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
       await ctx.close();
     }
