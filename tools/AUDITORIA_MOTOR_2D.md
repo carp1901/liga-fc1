@@ -198,3 +198,30 @@ En el modelo B el local gana unos 43% y el visitante unos 27%, contra 36,7% y 34
 Con el local en el lado 1 da 33,3 / 25,8 / 40,8. El efecto de lado que queda (unos 3 puntos) está dentro del ruido.
 
 **Test:** `test-lado-2d.js` falla en `main` (pelota dividida y saques) y pasa con los arreglos.
+
+## 8. Unificación online/offline: reinicio y rendimiento (01/12/2026)
+
+**Objetivo del dueño:** que el online use el mismo motor que el offline. Hoy tu partido offline lo decide el 2D (modelo B) y online lo decide el motor minuto a minuto (modelo A), porque `SERVER_2D` está en `"0"`. Con la ventaja local corregida (sección 7), faltaban dos cosas antes de encenderlo.
+
+**1. Reinicio del servidor** (`advanceMatch` en `engine.js`):
+- **Problema:** el 2D alojado no se guarda (`m.sim` no es enumerable), pero `m.hosted`, `m.headless` y `m.srvTried` sí. Después de un reinicio del Durable Object (por ejemplo, una publicación), el partido quedaba marcado como alojado sin 2D y seguía con el motor minuto a minuto hasta el final.
+- **Arreglo:** si el partido figura alojado y no tiene 2D, se limpian las marcas y el 2D se vuelve a crear desde el minuto en que estaba.
+- **Test:** `test-reinicio-2d.js` guarda y recarga la sala a mitad del primer tiempo, igual que el Worker. Falla sin el arreglo y pasa con él.
+
+**2. `test-2d-servidor.js` robusto:**
+- Antes usaba relojes reales y a veces agotaba el tiempo dentro de la suite.
+- Ahora usa el reloj del test (`externalClock` + `tickRoom`, como el Worker) y juega dos partidos completos.
+- Tarda unos 3 s, así que pasó a la lista rápida, junto con `test-reinicio-2d`, y corre en el CI.
+
+**3. Costo medido** (sala online de 4 personas con 2 partidos, solo ticks con partido en juego):
+
+| | Sin 2D en el servidor | Con 2D en el servidor |
+|---|---:|---:|
+| ms por tick, promedio | 0,36 | 20,1 |
+| ms por tick, p95 | 0,81 | 40,1 |
+| ms por tick, máximo | 3,1 | 50,3 |
+
+- El 2D da 80 pasos por minuto de partido (`CFG.spm`), a unos 0,135 ms cada uno: unos 11 ms por partido y por tick. Es casi todo el costo.
+- **Límite de Cloudflare:** cada alarma de una sala es una invocación con el límite de CPU del plan de Workers. En el plan pago es de 30 s y alcanza de sobra; en el gratuito es de 10 ms, y una sala con dos partidos lo superaría en cada tick.
+- Las partidas aleatorias comparten un único Durable Object (`RandomCoordinator`), así que su costo se suma.
+- **Antes de encender `SERVER_2D`:** abaratar el paso del 2D sin cambiar resultados (fase 6, verificable con el banco: misma semilla, mismos números) y confirmar el plan de la cuenta.
