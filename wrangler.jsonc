@@ -11,7 +11,9 @@
   // Cualquier otro valor lo apaga y vuelve al motor minuto a minuto: es la vuelta atrás. Necesita el plan pago de Workers (ver tools/AUDITORIA_MOTOR_2D.md, secciones 8 y 9).
   "vars": {
     "FRONTEND_ORIGINS": "",
-    "SERVER_2D": "1"
+    "SERVER_2D": "1",
+    // Plan gratuito: tope de partidos con 2D por alarma (los demás, motor minuto a minuto). Subir a "2" si el panel muestra margen de CPU.
+    "SERVER_2D_MAX": "1"
   },
   "durable_objects": {
     "bindings": [
