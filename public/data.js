@@ -358,6 +358,29 @@ function catalog(){const out=[];
  DIVS.filter(d=>d.ok).forEach(d=>out.push({key:d.id,id:d.id,cat:'clasico',name:d.name,region:d.country,clubs:d.teams.length,fmts:['liga1','liga2','copa']}));
  CUPS.forEach(c=>{const m=CUP_META[c.id]||{};out.push({key:'cup:'+c.id,id:c.id,cat:'barrial',name:c.name,title:c.title,region:m.region||'',clubs:c.clubs.length,fmts:(m.fmts||['liga1','liga2']).slice()})});
  return out.map(e=>({...e,sizes:Object.fromEntries(e.fmts.map(f=>[f,f=='copa'?KO_SIZES.filter(n=>n<=e.clubs):[...new Set([...LIGA_SIZES.filter(n=>n<=e.clubs),...(e.cat=='barrial'?[e.clubs]:[])])]])),random:e.clubs>=RANDOM_N,randomFmts:e.clubs>=RANDOM_N?e.fmts.filter(f=>f!='copa'):[]}))}
-const API={exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
+// Estadio de cada club (césped): calidad 1-5 estrellas según su división y un diseño propio y fijo (hash del id: igual en servidor, clientes y carreras).
+const STQ={ar1:5,ar2:4,ar3:3,ar5:3,ar4:2,ar6:1,uy1:4,uy2:2},STP=['v','h','d','c','m','u','i'];
+const stHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h>>>0};
+function stadiumOf(teamId,div){const h=stHash(teamId),r=k=>((stHash(teamId+'|'+k)%1000)/1000);const d=div||((DIVS.find(x=>x.teams&&x.teams.some(t=>t.id===teamId))||{}).id);const q=STQ[d]||3;
+ const pat=q>=5?['v','h','d','c','m','u'][h%6]:q<=1?['u','i','i','v','h'][h%5]:STP[h%STP.length];   // 5★: diseños prolijos (sin irregular); 1★: más irregulares
+ return{q,pat,hue:118+r('hue')*22,sat:38+r('sat')*16,lit:30+r('lit')*7,n:[8,10,12,14][stHash(teamId+'n')%4],ct:.035+r('ct')*.045*(q/5+.3),wear:Math.min(1,Math.max(0,(5-q)/4*.85+(r('wear')-.5)*.25)),seed:h}}
+// Sedes neutrales (escudo del centro de la cancha = club DUEÑO del estadio; o:null = estadio sin club, sin escudo). Actualizable por temporada:
+// para 2027 alcanza con agregar las entradas nuevas. Si una temporada no está cargada se usa la última disponible.
+const VENUES={
+ copa:{2026:[ // Copa Argentina 2026, sedes publicadas por la organización
+  {n:'Estadio Ciudad de Caseros',o:'estudiantesba'},{n:'Estadio Ciudad de Lanús',o:'lanus'},{n:'Estadio Florencio Sola',o:'banfield'},{n:'Estadio Julio Humberto Grondona',o:'arsenal'},
+  {n:'Estadio Norberto Tomaghello',o:'defensa'},{n:'Estadio Nuevo Francisco Urbano',o:'moron'},{n:'Estadio José Dellagiovanna',o:'tigre'},{n:'Estadio Centenario Ciudad de Quilmes',o:'quilmes'},
+  {n:'Estadio Alfredo Beranger',o:'temperley'},{n:'Estadio Eduardo Gallardón',o:'losandes'},
+  {n:'Estadio Único La Pedrera',o:null},{n:'Estadio Coloso Marcelo Bielsa',o:'newells'},{n:'Estadio 15 de Abril',o:'union'},{n:'Estadio Nuevo Monumental',o:'rafaela'},
+  {n:'Estadio Gigante de Arroyito',o:'rosario'},{n:'Estadio Padre Ernesto Martearena',o:null},{n:'Estadio Julio César Villagra',o:'belgrano'},{n:'Estadio Mario Alberto Kempes',o:null},
+  {n:'Estadio Único Madre de Ciudades',o:null},{n:'Estadio Malvinas Argentinas',o:null}]},
+ finales:{ // estadio realmente elegido para cada final
+  'ar1:apertura':{2026:{n:'Estadio Mario Alberto Kempes',o:null}},   // final Apertura 2026 (Córdoba, estadio provincial)
+  'ar1:clausura':{2026:{n:'Estadio Único Diego Armando Maradona',o:null}},   // final Clausura 2026 (La Plata, estadio provincial)
+  'ar2:final':{2026:{n:'Estadio Julio César Villagra',o:'belgrano'}}}};   // final Primera Nacional 2026 (Godoy Cruz - Tristán Suárez)
+const vYear=(o,y)=>{if(!o)return null;if(o[y])return o[y];const ks=Object.keys(o).map(Number).sort((a,b)=>a-b),k=ks.filter(x=>x<=y).pop()||ks[ks.length-1];return k!=null?o[k]:null};
+// Sede de un partido neutral: 'copa' elige una de las sedes de la temporada según el cruce (determinista); una final usa su estadio cargado.
+function venueFor(kind,year,key){if(kind==='copa'){const L=vYear(VENUES.copa,year);if(!L||!L.length)return null;return L[stHash(String(key))%L.length]}return vYear(VENUES.finales[kind],year)}
+const API={VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
 
 })();
