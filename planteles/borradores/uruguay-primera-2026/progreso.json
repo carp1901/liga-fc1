@@ -7,7 +7,7 @@
     "sin_fecha": [],
     "dorsales_asignados": [],
     "con_goles_fotmob": 18,
-    "media_promedio": 75.9
+    "media_promedio": 77.9
   },
   "uy_penarol": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
@@ -17,7 +17,7 @@
     "sin_fecha": [],
     "dorsales_asignados": [],
     "con_goles_fotmob": 22,
-    "media_promedio": 75.2
+    "media_promedio": 78.3
   },
   "uy_defensor": {
     "pagina": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club",
@@ -27,7 +27,7 @@
     "sin_fecha": [],
     "dorsales_asignados": [],
     "con_goles_fotmob": 15,
-    "media_promedio": 70
+    "media_promedio": 72.9
   },
   "uy_danubio": {
     "pagina": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
@@ -42,7 +42,7 @@
       "Máximo Cabral"
     ],
     "con_goles_fotmob": 11,
-    "media_promedio": 69
+    "media_promedio": 71.3
   },
   "uy_liverpool": {
     "pagina": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
@@ -55,7 +55,7 @@
       "Hebert Vergara"
     ],
     "con_goles_fotmob": 16,
-    "media_promedio": 71.4
+    "media_promedio": 72.5
   },
   "uy_wanderers": {
     "pagina": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
@@ -69,7 +69,7 @@
       "Mateo Levato"
     ],
     "con_goles_fotmob": 14,
-    "media_promedio": 68.7
+    "media_promedio": 71.1
   },
   "uy_cerro": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
@@ -102,7 +102,7 @@
       "Emiliano Rodríguez"
     ],
     "con_goles_fotmob": 10,
-    "media_promedio": 66.3
+    "media_promedio": 69.4
   },
   "uy_cerrolargo": {
     "pagina": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
@@ -119,7 +119,7 @@
       "Franco Delgado"
     ],
     "con_goles_fotmob": 13,
-    "media_promedio": 67.3
+    "media_promedio": 70.4
   },
   "uy_progreso": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
@@ -135,7 +135,7 @@
       "Federico Ruiz"
     ],
     "con_goles_fotmob": 12,
-    "media_promedio": 66.1
+    "media_promedio": 69.6
   },
   "uy_racing": {
     "pagina": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
@@ -151,7 +151,7 @@
       "Hugo Silveira"
     ],
     "con_goles_fotmob": 17,
-    "media_promedio": 67.2
+    "media_promedio": 69.1
   },
   "uy_boston": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
@@ -166,7 +166,7 @@
       "Kevin Rodríguez"
     ],
     "con_goles_fotmob": 14,
-    "media_promedio": 68.3
+    "media_promedio": 70.1
   },
   "uy_torque": {
     "pagina": "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
@@ -182,7 +182,7 @@
       "Mateo Aramburu"
     ],
     "con_goles_fotmob": 15,
-    "media_promedio": 69.5
+    "media_promedio": 73.3
   },
   "uy_juventud": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
@@ -196,7 +196,7 @@
       "Marcelo Pérez"
     ],
     "con_goles_fotmob": 15,
-    "media_promedio": 66.6
+    "media_promedio": 69.4
   },
   "uy_albion": {
     "pagina": "https://es.wikipedia.org/wiki/Albion_Football_Club",
@@ -208,7 +208,7 @@
       "Pablo Alcoba"
     ],
     "con_goles_fotmob": 8,
-    "media_promedio": 67.2
+    "media_promedio": 69.8
   },
   "uy_central": {
     "pagina": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
@@ -234,7 +234,7 @@
       "Matías Kusmanis"
     ],
     "con_goles_fotmob": 11,
-    "media_promedio": 66.3
+    "media_promedio": 68.3
   },
   "uy_maldonado": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
@@ -247,6 +247,6 @@
       "Bruno Centeno (repetía el 25)"
     ],
     "con_goles_fotmob": 11,
-    "media_promedio": 66.5
+    "media_promedio": 68.6
   }
 }

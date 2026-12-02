@@ -93,13 +93,17 @@ function seccionPlantel(txt) {
 
 // ---- estimación de la media (ANTES del +10). Determinista: la variación individual sale de un hash del nombre.
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
-const clubBase = r => 57 + (r - 49) * 0.47;   // nivel medio del plantel según el r del club: Nacional/Peñarol (68) ≈ 66, ascendidos (49) ≈ 57
+// Nivel medio del plantel según el r del club (escala acordada con el dueño, 03/12/2026): Nacional y Peñarol (r 68) quedan como los
+// clubes argentinos de segunda línea (Racing, Independiente, San Lorenzo, Estudiantes: promedio 76-80, once 82-85, tras el +10);
+// los recién ascendidos (r 49), como la Primera Nacional argentina (promedio ~68-69).
+const clubBase = r => 59 + (r - 49) * 0.45;
 function estimar(j, base, ga) {
   const a = j.edad, edadAj = a == null ? 0 : a <= 18 ? -7 : a == 19 ? -5 : a == 20 ? -4 : a == 21 ? -3 : a == 22 ? -2 : a == 23 ? -1 : a <= 30 ? 1 : a <= 32 ? 0 : a <= 34 ? -1 : -2;
   const sel = /absoluta/i.test(j.intl) ? 5 : /sub-?2[03]|sub-?17/i.test(j.intl) ? 2 : 0;
-  const gol = ga ? Math.min(4, Math.round((ga.g + ga.a * 0.6) / 3)) : 0;
-  const jit = (hash(j.nombre) % 7) - 3;
-  return Math.max(45, Math.min(82, Math.round(base + edadAj + sel + (j.cap ? 1 : 0) + gol + jit)));
+  const gol = ga ? Math.min(5, Math.round((ga.g + ga.a * 0.6) / 2.5)) : 0;
+  const ext = j.ext ? 2 : 0;   // llegó de un club del exterior (procedencia con bandera no uruguaya): suelen ser refuerzos del plantel principal
+  const jit = (hash(j.nombre) % 9) - 4;
+  return Math.max(45, Math.min(84, Math.round(base + edadAj + sel + (j.cap ? 1 : 0) + gol + ext + jit)));
 }
 
 function club([id, page, fmId], ga) {
@@ -110,7 +114,7 @@ function club([id, page, fmId], ga) {
     const p = params(t), crudo = p.nombre || p.name || '', nombre = limpiar(crudo).replace(/\s*\(C\)\s*$/i, '').trim(), pos = POSN[limpiar(p.pos).toUpperCase()];
     if (!nombre || !pos || vistos.has(norm(nombre))) return; vistos.add(norm(nombre));
     const b = nacimiento(p.edad || p.age || p.nacimiento || ''), num = parseInt(limpiar(p.num || p.no || p.número || ''), 10);
-    jug.push({ nombre, pos, dorsal: Number.isInteger(num) && num > 0 && num < 100 ? num : null, nat: natOf(p.nac || p.nat || ''), nac: b, edad: edadA(b, REF), cap: /cap[ií]t[aá]n|\(C\)/i.test(crudo + (p.nota || '')), intl: limpiar(p.internacional || '') });
+    jug.push({ nombre, pos, dorsal: Number.isInteger(num) && num > 0 && num < 100 ? num : null, nat: natOf(p.nac || p.nat || ''), nac: b, edad: edadA(b, REF), cap: /cap[ií]t[aá]n|\(C\)/i.test(crudo + (p.nota || '')), intl: limpiar(p.internacional || ''), ext: /\{\{\s*bandera\s*\|\s*(?!URU\b|Uruguay\b)[^}|]+\}\}/i.test(p.procedencia || '') });
   });
   // goles y asistencias de FotMob del mismo club, por apellido (y nombre si hace falta)
   const mios = ga.filter(x => x.team == fmId), buscar = j => { const n = norm(j.nombre).split(' '), ap = n[n.length - 1]; const c = mios.filter(x => norm(x.name).split(' ').includes(ap)); return c.length == 1 ? c[0] : c.find(x => norm(x.name).includes(n[0])) || null; };
