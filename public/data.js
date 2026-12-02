@@ -175,28 +175,32 @@ uy_defensor|Defensor Sporting|#6b2a8a|#ffffff|60
 uy_danubio|Danubio|#ffffff|#111111|57
 uy_liverpool|Liverpool (UY)|#1e4fa3|#111111|57
 uy_wanderers|Montevideo Wanderers|#111111|#ffffff|54
-uy_riverplate|River Plate (UY)|#d1001f|#ffffff|53
+uy_central|Central Español|#d1001f|#0a7d3b|49
 uy_cerro|Cerro|#7fb3e0|#ffffff|51
 uy_cerrolargo|Cerro Largo|#0b3d91|#ffffff|52
-uy_plaza|Plaza Colonia|#ffffff|#0b3d91|50
+uy_maldonado|Deportivo Maldonado|#0b3d91|#ffffff|49
 uy_progreso|Progreso|#0b3d91|#f4d000|49
 uy_racing|Racing (UY)|#0a7d3b|#ffffff|51
 uy_boston|Boston River|#0a7d3b|#f4d000|52
 uy_torque|Montevideo City Torque|#7fb3e0|#ffffff|56
 uy_juventud|Juventud (UY)|#d1001f|#ffffff|50
-uy_albion|Albion|#0b3d91|#d1001f|50`,R8=`uy_rentistas|Rentistas|#0b3d91|#d1001f|46
-uy_miramar|Miramar Misiones|#d1001f|#ffffff|45
+uy_albion|Albion|#0b3d91|#d1001f|50`,R8=`uy_riverplate|River Plate (UY)|#d1001f|#ffffff|48
+uy_plaza|Plaza Colonia|#ffffff|#0b3d91|48
+uy_rentistas|Rentistas|#0b3d91|#d1001f|46
+uy_miramar|Miramar Misiones|#d1001f|#ffffff|46
 uy_uruguaymvd|Uruguay Montevideo|#ffffff|#0b3d91|44
 uy_tacuarembo|Tacuarembó|#0b3d91|#ffffff|45
-uy_rampla|Rampla Juniors|#d1001f|#0a7d3b|46
-uy_maldonado|Deportivo Maldonado|#0b3d91|#ffffff|44
-uy_central|Central Español|#d1001f|#0a7d3b|45
-uy_sudamerica|Sud América|#d1001f|#ffffff|43
-uy_villaesp|Villa Española|#d1001f|#f4d000|43
 uy_fenix|Fénix|#6b2a8a|#ffffff|44
 uy_oriental|Oriental|#d1001f|#ffffff|42
-uy_canadian|Canadian|#d1001f|#111111|42
 uy_atenas|Atenas (UY)|#7fb3e0|#ffffff|42
+uy_cerrito|Cerrito|#f4d000|#0a7d3b|43
+uy_colon|Colón (UY)|#036a25|#ed0b0d|42
+uy_laluz|La Luz|#0d6139|#ffffff|43
+uy_huracan|Huracán (UY)|#0b3d91|#ffffff|41
+uy_paysandu|Paysandú FC|#ffffff|#0b3d91|41`,RX=`uy_rampla|Rampla Juniors|#d1001f|#0a7d3b|46
+uy_sudamerica|Sud América|#d1001f|#ffffff|43
+uy_villaesp|Villa Española|#d1001f|#f4d000|43
+uy_canadian|Canadian|#d1001f|#111111|42
 uy_artigas|Artigas|#0b3d91|#ffffff|41`;
 const DIVS=[{id:'ar1',country:'Argentina',name:'Primera División',ok:true,teams:mk(R1)},{id:'ar2',country:'Argentina',name:'Primera Nacional',ok:true,teams:mk(R2)},
 {id:'ar5',country:'Argentina',name:'Federal A',ok:true,teams:mk(R5)},
@@ -211,6 +215,8 @@ const LEAGUES=[
  {id:'uy',name:'Uruguay',order:['uy1','uy2'],cup:'Copa Uruguaya',real:true,kl:{2:'(Primera y Segunda)'}}];
 const teams=DIVS.flatMap(x=>x.teams);
 const TM={};teams.forEach(t=>TM[t.id]=t);
+// Clubes que ya no juegan en ninguna división cargada (p. ej. descendidos fuera de Segunda uruguaya): siguen en TM, ocultos, para que las carreras guardadas que los nombran no se rompan.
+mk(RX).forEach(t=>{if(!TM[t.id]){t.hid=1;TM[t.id]=t}});
 const FM=[[4,4,2],[4,3,3],[3,5,2],[4,5,1],[5,3,2],[4,5,1],[4,4,2],[3,4,3],[5,4,1],[4,4,2],[4,5,1],[4,5,1],[3,6,1],[5,2,3]];
 const FN=['4-4-2','4-3-3','3-5-2','4-5-1','5-3-2','4-2-3-1','4-2-2-2','3-4-3','5-4-1','4-3-1-2','4-1-4-1','4-4-1-1','3-4-2-1','5-2-3'];
 const slots=f=>{const[d,m,a]=FM[f];return['POR',...Array(d).fill('DEF'),...Array(m).fill('MED'),...Array(a).fill('DEL')]};

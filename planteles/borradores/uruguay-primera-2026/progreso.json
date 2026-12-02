@@ -1,0 +1,252 @@
+{
+  "uy_nacional": {
+    "pagina": "https://es.wikipedia.org/wiki/Club_Nacional_de_Football",
+    "seccion": "Plantel 2026",
+    "actualizacion_wikipedia": "2026-10-13",
+    "jugadores": 32,
+    "sin_fecha": [],
+    "dorsales_asignados": [],
+    "con_goles_fotmob": 18,
+    "media_promedio": 75.9
+  },
+  "uy_penarol": {
+    "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
+    "seccion": "Plantel",
+    "actualizacion_wikipedia": "2026-2-27",
+    "jugadores": 35,
+    "sin_fecha": [],
+    "dorsales_asignados": [],
+    "con_goles_fotmob": 22,
+    "media_promedio": 75.2
+  },
+  "uy_defensor": {
+    "pagina": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club",
+    "seccion": "Plantel",
+    "actualizacion_wikipedia": null,
+    "jugadores": 28,
+    "sin_fecha": [],
+    "dorsales_asignados": [],
+    "con_goles_fotmob": 15,
+    "media_promedio": 70
+  },
+  "uy_danubio": {
+    "pagina": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
+    "seccion": "Plantilla",
+    "actualizacion_wikipedia": null,
+    "jugadores": 29,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Facundo Saravia",
+      "Santiago Sosa",
+      "Benjamín Ilama",
+      "Máximo Cabral"
+    ],
+    "con_goles_fotmob": 11,
+    "media_promedio": 69
+  },
+  "uy_liverpool": {
+    "pagina": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
+    "seccion": "Plantel actual",
+    "actualizacion_wikipedia": null,
+    "jugadores": 28,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Yordi López",
+      "Hebert Vergara"
+    ],
+    "con_goles_fotmob": 16,
+    "media_promedio": 71.4
+  },
+  "uy_wanderers": {
+    "pagina": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
+    "seccion": "Plantel Actual",
+    "actualizacion_wikipedia": null,
+    "jugadores": 29,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Santiago Benítez",
+      "Sergi Oriol",
+      "Mateo Levato"
+    ],
+    "con_goles_fotmob": 14,
+    "media_promedio": 68.7
+  },
+  "uy_cerro": {
+    "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
+    "seccion": "Plantel",
+    "actualizacion_wikipedia": null,
+    "jugadores": 22,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Yonatan Irrazabal",
+      "Darío Denis",
+      "Diego Capdevila",
+      "Juan Cruz Guasone",
+      "Nahuel Arena",
+      "Martín Farías",
+      "Ariel Lima",
+      "Francisco Bregante",
+      "Gianni Rodríguez",
+      "Mateo Argüello",
+      "Nahuel Sena",
+      "Damián Suárez",
+      "Mauro Villar",
+      "Facundo Iraola",
+      "Axel Méndez",
+      "Alejandro Severo",
+      "Augusto Cambón",
+      "Nahuel Soria",
+      "Tiago Rijo",
+      "Cristian Barros",
+      "Bruno Morales",
+      "Emiliano Rodríguez"
+    ],
+    "con_goles_fotmob": 10,
+    "media_promedio": 66.3
+  },
+  "uy_cerrolargo": {
+    "pagina": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
+    "seccion": "Plantel actual",
+    "actualizacion_wikipedia": null,
+    "jugadores": 32,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Cristian González",
+      "Santiago Cappi",
+      "Santiago Marcel",
+      "Jeremías Gallard",
+      "Facundo Da Costa",
+      "Franco Delgado"
+    ],
+    "con_goles_fotmob": 13,
+    "media_promedio": 67.3
+  },
+  "uy_progreso": {
+    "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
+    "seccion": "Plantel",
+    "actualizacion_wikipedia": null,
+    "jugadores": 30,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Agustín Paz",
+      "Alexis Cuadro",
+      "José Vanetta",
+      "Jonathan dos Santos",
+      "Federico Ruiz"
+    ],
+    "con_goles_fotmob": 12,
+    "media_promedio": 66.1
+  },
+  "uy_racing": {
+    "pagina": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
+    "seccion": "Plantel",
+    "actualizacion_wikipedia": null,
+    "jugadores": 30,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Axel Atum",
+      "Rodrigo Teliz",
+      "Pablo Viudez",
+      "Nicolás Sosa",
+      "Hugo Silveira"
+    ],
+    "con_goles_fotmob": 17,
+    "media_promedio": 67.2
+  },
+  "uy_boston": {
+    "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
+    "seccion": "Plantel actual",
+    "actualizacion_wikipedia": null,
+    "jugadores": 26,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Federico Dafonte",
+      "Yair González",
+      "Brayan Alcócer",
+      "Kevin Rodríguez"
+    ],
+    "con_goles_fotmob": 14,
+    "media_promedio": 68.3
+  },
+  "uy_torque": {
+    "pagina": "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
+    "seccion": "Plantel actual",
+    "actualizacion_wikipedia": null,
+    "jugadores": 29,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Julián Pou",
+      "Kevin Silva",
+      "Agustín Álvarez",
+      "Tobías Correa",
+      "Mateo Aramburu"
+    ],
+    "con_goles_fotmob": 15,
+    "media_promedio": 69.5
+  },
+  "uy_juventud": {
+    "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
+    "seccion": "Plantel actual",
+    "actualizacion_wikipedia": null,
+    "jugadores": 33,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Emanuel Cecchini",
+      "Lautaro Vázquez",
+      "Marcelo Pérez"
+    ],
+    "con_goles_fotmob": 15,
+    "media_promedio": 66.6
+  },
+  "uy_albion": {
+    "pagina": "https://es.wikipedia.org/wiki/Albion_Football_Club",
+    "seccion": "Plantel profesional",
+    "actualizacion_wikipedia": null,
+    "jugadores": 26,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Pablo Alcoba"
+    ],
+    "con_goles_fotmob": 8,
+    "media_promedio": 67.2
+  },
+  "uy_central": {
+    "pagina": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
+    "seccion": "Plantilla",
+    "actualizacion_wikipedia": null,
+    "jugadores": 37,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Ernesto Aramburu",
+      "Álex Sabella",
+      "Nacho Rodríguez",
+      "Axel Vargas",
+      "Juan Herrera",
+      "Ezequiel Peisino",
+      "Facundo de Cuadro",
+      "Isaac Méndez",
+      "Martín Lencina",
+      "Nelson Alegre",
+      "Lucas Pino",
+      "Kevin Alaníz",
+      "Santiago Sequeira",
+      "Facundo Borges",
+      "Matías Kusmanis"
+    ],
+    "con_goles_fotmob": 11,
+    "media_promedio": 66.3
+  },
+  "uy_maldonado": {
+    "pagina": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
+    "seccion": "Plantel actual",
+    "actualizacion_wikipedia": null,
+    "jugadores": 22,
+    "sin_fecha": [],
+    "dorsales_asignados": [
+      "Nicolás Fuica",
+      "Bruno Centeno (repetía el 25)"
+    ],
+    "con_goles_fotmob": 11,
+    "media_promedio": 66.5
+  }
+}

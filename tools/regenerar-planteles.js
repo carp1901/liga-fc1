@@ -23,6 +23,7 @@ const ETAPAS = [
   ...[1, 2, 3, 4].map(n => ({ csv: `planteles/borradores/federal-a-2026-tanda-${n}/completo.csv` })),
   ...[1, 2, 3, 4].map(n => ({ csv: `planteles/borradores/primera-c-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-primera-c.json' : null })),
   ...[1, 2].map(n => ({ csv: `planteles/borradores/promocional-amateur-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-promocional.json' : null })),
+  { csv: 'planteles/borradores/uruguay-primera-2026/completo.csv', extra: ['--require-uy1-complete'] },   // Uruguay: Primera 2026 (medias estimadas e identificadas)
 ];
 
 // Todos los CSV que alimentan el juego, en orden de publicación (los usa también test-planteles-sync.js).
@@ -59,7 +60,7 @@ try {
   console.log('Primera + Primera Nacional:', run(unido, ['--require-both-divisions']));
   for (const e of ETAPAS) {
     if (SNAP && e.snapshot) fs.copyFileSync(path.join(OUT, 'squads.json'), path.join(SNAP, e.snapshot));
-    console.log(e.csv + ':', run(e.csv));
+    console.log(e.csv + ':', run(e.csv, e.extra || []));
   }
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 // Si se publicó en public/, squads.js cambió: actualizar su ?v en index.html (UI-02).
