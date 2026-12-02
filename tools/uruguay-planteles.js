@@ -17,7 +17,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const ROOT = path.join(__dirname, '..');
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const CACHE = path.resolve(arg('--cache') || path.join(require('os').tmpdir(), 'uy-planteles'));
-const OUT = path.join(ROOT, 'planteles/borradores/uruguay-primera-2026');
+const DIV = arg('--div') || 'uy1', OUT = path.join(ROOT, DIV == 'uy2' ? 'planteles/borradores/uruguay-segunda-2026' : 'planteles/borradores/uruguay-primera-2026');
 const REF = '2026-11-06', HOY = '2026-12-02', UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36';
 const D = require(path.join(ROOT, 'public/data.js'));
 
@@ -28,6 +28,9 @@ const CLUBES = [
   ['uy_progreso', 'Club_Atlético_Progreso', 1838], ['uy_racing', 'Racing_Club_de_Montevideo', 6043], ['uy_boston', 'Club_Atlético_Boston_River', 188313], ['uy_torque', 'Montevideo_City_Torque', 395613],
   ['uy_juventud', 'Club_Atlético_Juventud_(Las_Piedras)', 9883], ['uy_albion', 'Albion_Football_Club', 924934], ['uy_central', 'Central_Español_Fútbol_Club', 1834], ['uy_maldonado', 'Club_Deportivo_Maldonado', 1833],
 ];
+// Segunda 2026: solo los clubes con plantel 2026 en una fuente confiable (ver README de uruguay-segunda-2026). [id, fuente, página]
+const SEGUNDA = [['uy_riverplate', 'wiki', 'Club_Atlético_River_Plate_(Uruguay)'], ['uy_fenix', 'wiki', 'Centro_Atlético_Fénix'], ['uy_rentistas', 'canchallena', 'rentistas-1jo5chfqowzcapj5ut60tgj4k']];
+const CLL = 'https://canchallena.lanacion.com.ar';
 const wikiUrl = p => 'https://es.wikipedia.org/wiki/' + encodeURI(p);
 
 // ---- descarga con caché y pausas (Wikipedia limita los pedidos anónimos)
@@ -39,6 +42,7 @@ const get = (url, file) => {
   return fs.readFileSync(file, 'utf8');
 };
 const wiki = p => get('https://es.wikipedia.org/w/index.php?action=raw&redirect=yes&title=' + encodeURIComponent(p), path.join(CACHE, 'wp', p.replace(/[^\w]/g, '_') + '.txt'));
+const cll = (p, pausa) => get(CLL + p, path.join(CACHE, 'canchallena', p.replace(/[^\w]/g, '_') + '.html'));
 const fotmob = f => JSON.parse(get('https://data.fotmob.com/stats/161/season/31239/' + f + '.json', path.join(CACHE, 'fotmob', f + '.json')));
 
 // ---- lectura de plantillas de MediaWiki
@@ -93,50 +97,77 @@ function seccionPlantel(txt) {
 
 // ---- estimación de la media (ANTES del +10). Determinista: la variación individual sale de un hash del nombre.
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
-const clubBase = r => 57 + (r - 49) * 0.47;   // nivel medio del plantel según el r del club: Nacional/Peñarol (68) ≈ 66, ascendidos (49) ≈ 57
+// Nivel medio del plantel según el r del club (escala acordada con el dueño, 03/12/2026): Nacional y Peñarol (r 68) quedan como los
+// clubes argentinos de segunda línea (Racing, Independiente, San Lorenzo, Estudiantes: promedio 76-80, once 82-85, tras el +10);
+// los recién ascendidos (r 49), como la Primera Nacional argentina (promedio ~68-69).
+const clubBase = r => 59 + (r - 49) * 0.45;
 function estimar(j, base, ga) {
   const a = j.edad, edadAj = a == null ? 0 : a <= 18 ? -7 : a == 19 ? -5 : a == 20 ? -4 : a == 21 ? -3 : a == 22 ? -2 : a == 23 ? -1 : a <= 30 ? 1 : a <= 32 ? 0 : a <= 34 ? -1 : -2;
   const sel = /absoluta/i.test(j.intl) ? 5 : /sub-?2[03]|sub-?17/i.test(j.intl) ? 2 : 0;
-  const gol = ga ? Math.min(4, Math.round((ga.g + ga.a * 0.6) / 3)) : 0;
-  const jit = (hash(j.nombre) % 7) - 3;
-  return Math.max(45, Math.min(82, Math.round(base + edadAj + sel + (j.cap ? 1 : 0) + gol + jit)));
+  const gol = ga ? Math.min(5, Math.round((ga.g + ga.a * 0.6) / 2.5)) : 0;
+  const ext = j.ext ? 2 : 0;   // llegó de un club del exterior (procedencia con bandera no uruguaya): suelen ser refuerzos del plantel principal
+  const jit = (hash(j.nombre) % 9) - 4;
+  return Math.max(45, Math.min(84, Math.round(base + edadAj + sel + (j.cap ? 1 : 0) + gol + ext + jit)));
 }
 
+// Canchallena (datos Opta): tabla «Plantel» del equipo + ficha de cada jugador (nombre completo, pie, carrera con PJ/minutos/goles).
+const html2t = s => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+const GRUPO = { ARQUEROS: 'POR', DEFENSORES: 'DEF', MEDIOCAMPISTAS: 'MED', DELANTEROS: 'DEL' };
+const NAT3 = { ...NAT, URU: 'Uruguay' };
+function deCanchallena(slug, clubRe) {
+  const s = cll('/equipo/' + slug + '/'), i = s.indexOf('team-squad'), t = i > 0 ? s.slice(i, s.indexOf('</table>', i)) : '', jug = [], desc = [];
+  let pos = null;
+  for (const r of t.split(/<tr[^>]*>/).slice(1)) {
+    const celdas = [...r.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(m => m[1]), txt = html2t(celdas[0] || '').toUpperCase();
+    if (GRUPO[txt]) { pos = GRUPO[txt]; continue; }
+    const link = /href="(\/jugador\/[^"]+)"/.exec(r); if (!link || !pos) continue;
+    const ficha = cll(link[1]), tit = (/<title>([^<]+?) - perfil/.exec(ficha) || [])[1] || html2t(celdas[0]), pie = (/Pie h[aá]bil","value":"([^"]+)"/.exec(ficha) || [])[1] || '';
+    const nac = (/dateTime="(\d{4})-(\d{2})-(\d{2})"/.exec(r) || []).slice(1);
+    const car = ficha.slice(ficha.indexOf('Carrera')), fila = [...car.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(c => html2t(c[1])))[1] || [];
+    const corto = html2t(celdas[0]).replace(/^[A-ZÁÉÍÓÚÑ]\.\s*/, ''), largo = html2t(tit), nombre = corto && largo.includes(corto) && largo.split(' ').length > 2 ? largo.split(' ')[0] + ' ' + corto : largo;   // nombre de uso: primer nombre de la ficha + apellido de la tabla («R. Méndez» → «Ramiro Méndez»)
+    if (!clubRe.test(fila[1] || '') || !/26$/.test(fila[2] || '')) { desc.push(nombre + ' (' + (fila[1] || '?') + ' ' + (fila[2] || '') + ')'); continue; }   // sin 2026 en el club: dato viejo
+    const yy = (fila[2] || '').split('/').map(x => +x.slice(-2)), temps = yy.length > 1 ? yy[1] - yy[0] + 1 : 1, pj = +fila[4] || 0, min = +fila[5] || 0, gol = +fila[6] || 0;
+    jug.push({ nombre, pos, dorsal: null, nat: NAT3[html2t(celdas[1] || '').toUpperCase()] || '', nac: nac.length ? nac : null, edad: nac.length ? edadA(nac, REF) : null, cap: false, intl: '', ext: false, pie, ficha: CLL + link[1], regular: min / temps >= 1200 ? 1 : pj == 0 ? -1 : 0, gol, pj });
+  }
+  return { titulo: 'Plantel (canchallena)', act: null, jug, url: CLL + '/equipo/' + slug + '/', descartados: desc };
+}
+function cerrar(id, src, ga, fmId) {
+  const jug = src.jug, mios = ga.filter(x => x.team == fmId), buscar = j => { if (j.gol != null) return j.gol ? { g: j.gol, a: 0, m: j.pj } : null; const n = norm(j.nombre).split(' '), ap = n[n.length - 1]; const c = mios.filter(x => norm(x.name).split(' ').includes(ap)); return c.length == 1 ? c[0] : c.find(x => norm(x.name).includes(n[0])) || null; };
+  const base = clubBase(D.TM[id].r), usados = new Set();
+  jug.forEach(j => { if (j.dorsal != null && usados.has(j.dorsal)) { j.dorsalDup = j.dorsal; j.dorsal = null; } if (j.dorsal != null) usados.add(j.dorsal); });
+  let libre = 26; jug.forEach(j => { if (j.dorsal == null) { while (usados.has(libre)) libre++; j.dorsal = libre; j.asignado = 1; usados.add(libre); } });
+  jug.forEach(j => { const g = buscar(j); j.ga = g; j.base = Math.max(45, Math.min(84, estimar(j, base, g) + 2 * (j.regular || 0))); });
+  return { id, ...src, jug };
+}
 function club([id, page, fmId], ga) {
   const txt = wiki(page), { titulo, body } = seccionPlantel(txt), act = (/actualizaci[oó]n\s*=\s*\{\{fecha2?\|(\d+)\|(\d+)\|(\d{4})/i.exec(txt) || []).slice(1).reverse().join('-');
   const vistos = new Set(), jug = [];
   templates(body, 'Jugador de f').forEach(t => {
     if (/^Jugador de f[uú]tbol cedido/i.test(t) || /Cedido\s*\|\s*OUT/i.test(t)) return;   // cedidos a otros clubes: no son del plantel 2026
-    const p = params(t), crudo = p.nombre || p.name || '', nombre = limpiar(crudo).replace(/\s*\(C\)\s*$/i, '').trim(), pos = POSN[limpiar(p.pos).toUpperCase()];
+    const p = params(t), crudo = p.nombre || p.name || '', nombre = limpiar(crudo).replace(/\s*\(C\)\s*$/i, '').replace(/\s+\d+\s*[°º]\s*$/, '').trim(), pos = POSN[limpiar(p.pos).toUpperCase()];
     if (!nombre || !pos || vistos.has(norm(nombre))) return; vistos.add(norm(nombre));
     const b = nacimiento(p.edad || p.age || p.nacimiento || ''), num = parseInt(limpiar(p.num || p.no || p.número || ''), 10);
-    jug.push({ nombre, pos, dorsal: Number.isInteger(num) && num > 0 && num < 100 ? num : null, nat: natOf(p.nac || p.nat || ''), nac: b, edad: edadA(b, REF), cap: /cap[ií]t[aá]n|\(C\)/i.test(crudo + (p.nota || '')), intl: limpiar(p.internacional || '') });
+    jug.push({ nombre, pos, dorsal: Number.isInteger(num) && num > 0 && num < 100 ? num : null, nat: natOf(p.nac || p.nat || ''), nac: b, edad: edadA(b, REF), cap: /cap[ií]t[aá]n|\(C\)/i.test(crudo + (p.nota || '')), intl: limpiar(p.internacional || ''), ext: /\{\{\s*bandera\s*\|\s*(?!URU\b|Uruguay\b)[^}|]+\}\}/i.test(p.procedencia || '') });
   });
-  // goles y asistencias de FotMob del mismo club, por apellido (y nombre si hace falta)
-  const mios = ga.filter(x => x.team == fmId), buscar = j => { const n = norm(j.nombre).split(' '), ap = n[n.length - 1]; const c = mios.filter(x => norm(x.name).split(' ').includes(ap)); return c.length == 1 ? c[0] : c.find(x => norm(x.name).includes(n[0])) || null; };
-  const base = clubBase(D.TM[id].r);
-  // dorsales: se respetan los publicados; los repetidos o faltantes reciben un número libre (identificado como asignado)
-  const usados = new Set();
-  jug.forEach(j => { if (j.dorsal != null && usados.has(j.dorsal)) { j.dorsalDup = j.dorsal; j.dorsal = null; } if (j.dorsal != null) usados.add(j.dorsal); });
-  let libre = 26; jug.forEach(j => { if (j.dorsal == null) { while (usados.has(libre)) libre++; j.dorsal = libre; j.asignado = 1; usados.add(libre); } });
-  jug.forEach(j => { const g = buscar(j); j.ga = g; j.base = estimar(j, base, g); });
-  return { id, page, titulo, act, jug };
+  // goles y asistencias de FotMob del mismo club; dorsales publicados (repetidos o faltantes: número libre, identificado como asignado)
+  return cerrar(id, { page, titulo, act, jug, url: wikiUrl(page) }, ga, fmId);
 }
 
 const CSV_HEAD = 'club_id,nombre,posicion,rating,edad,dorsal,rol,fuente,consultado,pie,posiciones_secundarias,id,pas,ctl,reg,rem,des,mar,ant,ref,nat,abreviatura,fecha_nacimiento,rol_especifico,match_rating_2026,rating_apps_2026,rating_source,dorsal_source,fuente_edad,fuente_rol,nat_source,rating_base,ajuste_rating';
 const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const FUENTE_MEDIA = 'Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026';
 function filas(c) {
-  const url = wikiUrl(c.page);
-  return c.jug.map(j => [c.id, j.nombre, j.pos, j.base + 10, j.edad == null ? '' : j.edad, j.dorsal, ROL[j.pos], url, HOY, '', '', '', '', '', '', '', '', '', '', '', j.nat, '', iso(j.nac), j.pos == 'POR' ? 'POR' : '',
-    '', '', FUENTE_MEDIA + (j.ga ? ' (' + j.ga.g + ' goles, ' + j.ga.a + ' asistencias)' : ''), j.asignado ? 'Asignado internamente' : url, j.nac ? url : '', url, j.nat ? url : '', j.base, 10].map(q).join(','));
+  return c.jug.map(j => { const url = j.ficha || c.url; return [c.id, j.nombre, j.pos, j.base + 10, j.edad == null ? '' : j.edad, j.dorsal, ROL[j.pos], url, HOY, j.pie || '', '', '', '', '', '', '', '', '', '', '', j.nat, '', iso(j.nac), j.pos == 'POR' ? 'POR' : '',
+    '', '', (j.ficha ? FUENTE_MEDIA.replace('goles/asistencias FotMob 2026', 'partidos, minutos y goles de canchallena (Opta)') + (j.pj != null ? ' (' + j.pj + ' PJ, ' + j.gol + ' goles en el club)' : '') : FUENTE_MEDIA + (j.ga ? ' (' + j.ga.g + ' goles, ' + j.ga.a + ' asistencias)' : '')), j.asignado ? 'Asignado internamente' : url, j.nac ? url : '', url, j.nat ? url : '', j.base, 10].map(q).join(','); });
 }
 
 function main() {
   const G = fotmob('goals').TopLists[0].StatList, A = fotmob('goal_assist').TopLists[0].StatList, ga = {};
   G.forEach(x => { ga[x.ParticiantId] = { name: x.ParticipantName, team: x.TeamId, g: x.StatValue, a: 0, m: x.MatchesPlayed }; });
   A.forEach(x => { const o = ga[x.ParticiantId] || (ga[x.ParticiantId] = { name: x.ParticipantName, team: x.TeamId, g: 0, a: 0, m: x.MatchesPlayed }); o.a = x.StatValue; o.m = Math.max(o.m, x.MatchesPlayed); });
-  const lista = Object.values(ga), t = arg('--tanda') ? [+arg('--tanda')] : [1, 2, 3, 4], prog = {};
+  const lista = Object.values(ga);
+  if (DIV == 'uy2') return segunda(lista);
+  const t = arg('--tanda') ? [+arg('--tanda')] : [1, 2, 3, 4], prog = {};
   fs.mkdirSync(OUT, { recursive: true });
   const todas = [];
   for (const n of t) {
@@ -148,5 +179,17 @@ function main() {
   const pf = path.join(OUT, 'progreso.json'), viejo = fs.existsSync(pf) ? JSON.parse(fs.readFileSync(pf, 'utf8')) : {};
   fs.writeFileSync(pf, JSON.stringify({ ...viejo, ...prog }, null, 2) + '\n');
   if (t.length == 4) fs.writeFileSync(path.join(OUT, 'completo.csv'), CSV_HEAD + '\n' + todas.join('\n') + '\n');
+}
+function segunda(lista) {
+  fs.mkdirSync(OUT, { recursive: true });
+  const prog = {}, rows = [];
+  for (const [id, fuente, page] of SEGUNDA) {
+    const c = fuente == 'wiki' ? club([id, page, -1], lista) : cerrar(id, deCanchallena(page, /Rentistas/i), lista, -1);
+    rows.push(...filas(c));
+    prog[id] = { fuente: c.url, seccion: c.titulo, jugadores: c.jug.length, descartados_sin_2026: c.descartados || [], sin_fecha: c.jug.filter(j => !j.nac).map(j => j.nombre), dorsales_asignados: c.jug.filter(j => j.asignado).length, media_promedio: +(c.jug.reduce((s, j) => s + j.base + 10, 0) / c.jug.length).toFixed(1) };
+    console.log(id + ': ' + c.jug.length + ' jugadores · promedio ' + prog[id].media_promedio + ' · descartados ' + prog[id].descartados_sin_2026.length + ' · dorsales asignados ' + prog[id].dorsales_asignados);
+  }
+  fs.writeFileSync(path.join(OUT, 'completo.csv'), CSV_HEAD + '\n' + rows.join('\n') + '\n');
+  fs.writeFileSync(path.join(OUT, 'progreso.json'), JSON.stringify(prog, null, 2) + '\n');
 }
 main();

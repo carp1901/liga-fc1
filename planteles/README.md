@@ -68,3 +68,7 @@ Los seis bloques de Primera Nacional reúnen 36 clubes y 1.026 jugadores. Antes 
 Clubes según la temporada real (Wikipedia, Liga AUF Uruguaya 2026): suben Central Español y Deportivo Maldonado; bajan River Plate y Plaza Colonia. En Segunda entran Cerrito, Colón, Huracán (Paso de la Arena), La Luz y Paysandú FC; Rampla Juniors, Artigas, Sud América, Villa Española y Canadian quedan ocultos (siguen existiendo para carreras guardadas).
 
 Los 16 clubes de Primera tienen plantel real (468 jugadores) en `planteles/borradores/uruguay-primera-2026/`: nombres, dorsales, puestos, nacionalidades y fechas de nacimiento de Wikipedia. **Todas las medias son estimaciones propias identificadas** (EA FC no incluye la liga uruguaya) con el mismo +10 de calibración; el detalle está en el README de esa carpeta. La Segunda uruguaya sigue con planteles generados.
+
+### Uruguay — Segunda 2026 (03/12/2026)
+
+Plantel real para River Plate y Fénix (Wikipedia, plantel 2026) y Rentistas (canchallena/Opta): 96 jugadores, medias estimadas e identificadas. Los otros 11 clubes de la Segunda siguen generados: no hay plantel 2026 público y verificable (detalle de fuentes probadas en `planteles/borradores/uruguay-segunda-2026/README.md`). También se subió la escala de la Primera uruguaya: Nacional y Peñarol ~78 de promedio (como la segunda línea argentina).

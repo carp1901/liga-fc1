@@ -1,0 +1,29 @@
+{
+  "uy_riverplate": {
+    "fuente": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+    "seccion": "Plantel 2026",
+    "jugadores": 32,
+    "descartados_sin_2026": [],
+    "sin_fecha": [],
+    "dorsales_asignados": 8,
+    "media_promedio": 66
+  },
+  "uy_fenix": {
+    "fuente": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+    "seccion": "Plantel 2026",
+    "jugadores": 32,
+    "descartados_sin_2026": [],
+    "sin_fecha": [],
+    "dorsales_asignados": 2,
+    "media_promedio": 67.2
+  },
+  "uy_rentistas": {
+    "fuente": "https://canchallena.lanacion.com.ar/equipo/rentistas-1jo5chfqowzcapj5ut60tgj4k/",
+    "seccion": "Plantel (canchallena)",
+    "jugadores": 32,
+    "descartados_sin_2026": [],
+    "sin_fecha": [],
+    "dorsales_asignados": 32,
+    "media_promedio": 67
+  }
+}

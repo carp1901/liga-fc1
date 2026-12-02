@@ -25,6 +25,6 @@ try {
   ok(!missing.length, 'todo jugador de los CSV está en el juego' + (missing.length ? ': ' + missing.slice(0, 5).join(', ') + (missing.length > 5 ? ' …(' + missing.length + ')' : '') : ''));
   ok(!extra.length, 'el juego no tiene jugadores fuera de los CSV' + (extra.length ? ': ' + extra.slice(0, 5).join(', ') + (extra.length > 5 ? ' …(' + extra.length + ')' : '') : ''));
   ok(Object.keys(game).length === Object.keys(want).length, 'mismos clubes en CSV y juego (' + Object.keys(want).length + ')');
-  ok(csvs.length === 19, 'se leyeron los 19 CSV del pipeline');
+  ok(csvs.length === 20, 'se leyeron los 20 CSV del pipeline');
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 console.log(fails ? '\nFALLAS: ' + fails : '\nTodo OK'); process.exit(fails ? 1 : 0);

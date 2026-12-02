@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-30T22:10:25.000Z",
+  "updatedAt": "2026-12-02T08:01:55.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "1641 medias con fuente individual + 3650 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "1641 medias con fuente individual + 3746 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 40,
     "boca": 31,
@@ -189,7 +189,10 @@
     "uy_juventud": 33,
     "uy_albion": 26,
     "uy_central": 37,
-    "uy_maldonado": 22
+    "uy_maldonado": 22,
+    "uy_riverplate": 32,
+    "uy_fenix": 32,
+    "uy_rentistas": 32
   },
   "sources": {
     "sanlorenzo": {
@@ -5239,6 +5242,199 @@
       ],
       "roleSource": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
       "natSource": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado"
+    },
+    "uy_riverplate": {
+      "source": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Asignado internamente"
+      ],
+      "ratingSource": "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)"
+    },
+    "uy_fenix": {
+      "source": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Asignado internamente"
+      ],
+      "ratingSource": "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+      "roleSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+      "natSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix"
+    },
+    "uy_rentistas": {
+      "source": [
+        "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
+        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
+        "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
+        "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
+        "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-cabrera-32q5vct0m1qm77e0prbfs76s4/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-manuel-vega-zugarramurdi-862s28sldbe5xh2t9bg1rpkdm/",
+        "https://canchallena.lanacion.com.ar/jugador/anthony-posio-71wp4xnlm5n749cjqc0o36c5w/",
+        "https://canchallena.lanacion.com.ar/jugador/lautaro-dufur-2dg1370q09dw4zpvk4j3wvnro/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-nicolas-pirez-montes-5xx2neomtml914qsi8xrx5b6d/",
+        "https://canchallena.lanacion.com.ar/jugador/simon-bentancur-dluzniewski-30z29e2ftinwnib3c17ja80k/",
+        "https://canchallena.lanacion.com.ar/jugador/sebastian-diana-4ay9u95gq152tha6buxdmxy39/",
+        "https://canchallena.lanacion.com.ar/jugador/carlos-sanchez-c6auv7bx7m8tpfws9ncfnr4yd/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-carambula-ponce-de-leon-6z3pqhznta8lp0esd2s9x711w/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
+        "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
+        "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
+        "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-sebastian-mallet-konovaluk-ad4lw46c0kch11i9isnenmc5w/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-pintado-a4werkii7y3952gcnh8vjzaw9/",
+        "https://canchallena.lanacion.com.ar/jugador/thomas-chacon-hhrqf0zpymjvqwoxitlwp04p/",
+        "https://canchallena.lanacion.com.ar/jugador/douglas-jardel-bittencourt-correa-c52knwd09o3iwaahzx2ikmrjd/",
+        "https://canchallena.lanacion.com.ar/jugador/fabricio-roldan-32imo8xqrex2xnatvp89ap8no/",
+        "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
+        "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
+        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
+        "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [
+        "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
+        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
+        "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
+        "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
+        "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-cabrera-32q5vct0m1qm77e0prbfs76s4/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-manuel-vega-zugarramurdi-862s28sldbe5xh2t9bg1rpkdm/",
+        "https://canchallena.lanacion.com.ar/jugador/anthony-posio-71wp4xnlm5n749cjqc0o36c5w/",
+        "https://canchallena.lanacion.com.ar/jugador/lautaro-dufur-2dg1370q09dw4zpvk4j3wvnro/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-nicolas-pirez-montes-5xx2neomtml914qsi8xrx5b6d/",
+        "https://canchallena.lanacion.com.ar/jugador/simon-bentancur-dluzniewski-30z29e2ftinwnib3c17ja80k/",
+        "https://canchallena.lanacion.com.ar/jugador/sebastian-diana-4ay9u95gq152tha6buxdmxy39/",
+        "https://canchallena.lanacion.com.ar/jugador/carlos-sanchez-c6auv7bx7m8tpfws9ncfnr4yd/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-carambula-ponce-de-leon-6z3pqhznta8lp0esd2s9x711w/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
+        "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
+        "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
+        "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-sebastian-mallet-konovaluk-ad4lw46c0kch11i9isnenmc5w/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-pintado-a4werkii7y3952gcnh8vjzaw9/",
+        "https://canchallena.lanacion.com.ar/jugador/thomas-chacon-hhrqf0zpymjvqwoxitlwp04p/",
+        "https://canchallena.lanacion.com.ar/jugador/douglas-jardel-bittencourt-correa-c52knwd09o3iwaahzx2ikmrjd/",
+        "https://canchallena.lanacion.com.ar/jugador/fabricio-roldan-32imo8xqrex2xnatvp89ap8no/",
+        "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
+        "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
+        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
+        "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
+      ],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (27 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (0 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (16 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (54 PJ, 1 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (13 PJ, 1 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (87 PJ, 2 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (14 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (64 PJ, 1 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (20 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (26 PJ, 3 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (22 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (50 PJ, 16 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (3 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (7 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (60 PJ, 5 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (23 PJ, 1 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (10 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (58 PJ, 5 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (51 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (5 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (14 PJ, 1 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (27 PJ, 7 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (23 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (19 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (1 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (59 PJ, 11 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (4 PJ, 0 goles en el club)"
+      ],
+      "roleSource": [
+        "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
+        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
+        "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
+        "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
+        "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-cabrera-32q5vct0m1qm77e0prbfs76s4/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-manuel-vega-zugarramurdi-862s28sldbe5xh2t9bg1rpkdm/",
+        "https://canchallena.lanacion.com.ar/jugador/anthony-posio-71wp4xnlm5n749cjqc0o36c5w/",
+        "https://canchallena.lanacion.com.ar/jugador/lautaro-dufur-2dg1370q09dw4zpvk4j3wvnro/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-nicolas-pirez-montes-5xx2neomtml914qsi8xrx5b6d/",
+        "https://canchallena.lanacion.com.ar/jugador/simon-bentancur-dluzniewski-30z29e2ftinwnib3c17ja80k/",
+        "https://canchallena.lanacion.com.ar/jugador/sebastian-diana-4ay9u95gq152tha6buxdmxy39/",
+        "https://canchallena.lanacion.com.ar/jugador/carlos-sanchez-c6auv7bx7m8tpfws9ncfnr4yd/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-carambula-ponce-de-leon-6z3pqhznta8lp0esd2s9x711w/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
+        "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
+        "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
+        "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-sebastian-mallet-konovaluk-ad4lw46c0kch11i9isnenmc5w/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-pintado-a4werkii7y3952gcnh8vjzaw9/",
+        "https://canchallena.lanacion.com.ar/jugador/thomas-chacon-hhrqf0zpymjvqwoxitlwp04p/",
+        "https://canchallena.lanacion.com.ar/jugador/douglas-jardel-bittencourt-correa-c52knwd09o3iwaahzx2ikmrjd/",
+        "https://canchallena.lanacion.com.ar/jugador/fabricio-roldan-32imo8xqrex2xnatvp89ap8no/",
+        "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
+        "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
+        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
+        "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
+      ],
+      "natSource": [
+        "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
+        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
+        "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
+        "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
+        "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-cabrera-32q5vct0m1qm77e0prbfs76s4/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-manuel-vega-zugarramurdi-862s28sldbe5xh2t9bg1rpkdm/",
+        "https://canchallena.lanacion.com.ar/jugador/anthony-posio-71wp4xnlm5n749cjqc0o36c5w/",
+        "https://canchallena.lanacion.com.ar/jugador/lautaro-dufur-2dg1370q09dw4zpvk4j3wvnro/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-nicolas-pirez-montes-5xx2neomtml914qsi8xrx5b6d/",
+        "https://canchallena.lanacion.com.ar/jugador/simon-bentancur-dluzniewski-30z29e2ftinwnib3c17ja80k/",
+        "https://canchallena.lanacion.com.ar/jugador/sebastian-diana-4ay9u95gq152tha6buxdmxy39/",
+        "https://canchallena.lanacion.com.ar/jugador/carlos-sanchez-c6auv7bx7m8tpfws9ncfnr4yd/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-carambula-ponce-de-leon-6z3pqhznta8lp0esd2s9x711w/",
+        "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
+        "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
+        "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
+        "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
+        "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-sebastian-mallet-konovaluk-ad4lw46c0kch11i9isnenmc5w/",
+        "https://canchallena.lanacion.com.ar/jugador/nicolas-pintado-a4werkii7y3952gcnh8vjzaw9/",
+        "https://canchallena.lanacion.com.ar/jugador/thomas-chacon-hhrqf0zpymjvqwoxitlwp04p/",
+        "https://canchallena.lanacion.com.ar/jugador/douglas-jardel-bittencourt-correa-c52knwd09o3iwaahzx2ikmrjd/",
+        "https://canchallena.lanacion.com.ar/jugador/fabricio-roldan-32imo8xqrex2xnatvp89ap8no/",
+        "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
+        "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
+        "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
+        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
+        "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
+        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
+      ]
     }
   },
   "completePrimera": true,
@@ -5246,9 +5442,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 4773,
+    "assigned": 4869,
     "missing": 518,
-    "total": 5291,
+    "total": 5387,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -6179,15 +6375,30 @@
         "total": 22,
         "assigned": 22,
         "missing": 0
+      },
+      "uy_riverplate": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_fenix": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_rentistas": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
       }
     }
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 3777,
+    "assigned": 3873,
     "missing": 1514,
-    "birthDates": 2555,
-    "total": 5291,
+    "birthDates": 2651,
+    "total": 5387,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -7118,13 +7329,28 @@
         "total": 22,
         "assigned": 22,
         "missing": 0
+      },
+      "uy_riverplate": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_fenix": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_rentistas": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
       }
     }
   },
   "nationalityCoverage": {
-    "assigned": 4824,
+    "assigned": 4920,
     "missing": 467,
-    "total": 5291,
+    "total": 5387,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -7869,13 +8095,25 @@
       "uy_maldonado": {
         "total": 22,
         "assigned": 22
+      },
+      "uy_riverplate": {
+        "total": 32,
+        "assigned": 32
+      },
+      "uy_fenix": {
+        "total": 32,
+        "assigned": 32
+      },
+      "uy_rentistas": {
+        "total": 32,
+        "assigned": 32
       }
     }
   },
   "specificRoleCoverage": {
-    "assigned": 3505,
-    "missing": 1786,
-    "total": 5291,
+    "assigned": 3516,
+    "missing": 1871,
+    "total": 5387,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -8620,13 +8858,25 @@
       "uy_maldonado": {
         "total": 22,
         "specific": 2
+      },
+      "uy_riverplate": {
+        "total": 32,
+        "specific": 4
+      },
+      "uy_fenix": {
+        "total": 32,
+        "specific": 3
+      },
+      "uy_rentistas": {
+        "total": 32,
+        "specific": 4
       }
     }
   },
   "ratingCoverage": {
     "rated": 1641,
-    "estimated": 3650,
-    "total": 5291,
+    "estimated": 3746,
+    "total": 5387,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -9744,6 +9994,24 @@
         "verified": 0,
         "estimated": 22,
         "provisional": 0
+      },
+      "uy_riverplate": {
+        "total": 32,
+        "verified": 0,
+        "estimated": 32,
+        "provisional": 0
+      },
+      "uy_fenix": {
+        "total": 32,
+        "verified": 0,
+        "estimated": 32,
+        "provisional": 0
+      },
+      "uy_rentistas": {
+        "total": 32,
+        "verified": 0,
+        "estimated": 32,
+        "provisional": 0
       }
     },
     "source": "EA SPORTS FC 27/26 (EA, FCScoutDB, FIFAIndex/FIFACM), Sofascore, Statz.ai, Sportlumy y FotMob; estimaciones propias identificadas por separado.",
@@ -9751,22 +10019,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1184,
-    "derivedPlayers": 4107,
+    "derivedPlayers": 4203,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
-    "clubs": 186,
-    "players": 5291,
+    "clubs": 189,
+    "players": 5387,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1514,
     "playersMissingDorsal": 518,
     "verifiedRatings": 1641,
-    "estimatedRatings": 3650,
+    "estimatedRatings": 3746,
     "provisionalRatings": 0,
     "playersMissingNationality": 467,
-    "playersMissingFoot": 3255,
-    "playersMissingSpecificRole": 1786,
-    "playersWithoutManualAttributes": 4107
+    "playersMissingFoot": 3325,
+    "playersMissingSpecificRole": 1871,
+    "playersWithoutManualAttributes": 4203
   }
 }

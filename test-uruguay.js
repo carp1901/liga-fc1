@@ -14,7 +14,10 @@ ok(u1.every(id => { const n = S[id].map(p => p.number).filter(x => x != null); r
 ok(csv.slice(1).every(l => /Estimación propia identificada/.test(l)), 'todas las medias están identificadas como estimaciones propias (no EA)');
 ok(u1.every(id => S[id].every(p => p.r >= 55 && p.r <= 92)), 'medias dentro de la escala del juego (55 a 92)');
 const avg = id => S[id].reduce((s, p) => s + p.r, 0) / S[id].length;
-ok(avg('uy_nacional') > avg('uy_maldonado') + 5 && avg('uy_penarol') > avg('uy_central') + 5, 'los grandes quedan por encima de los recién ascendidos (Nacional ' + avg('uy_nacional').toFixed(1) + ' / Maldonado ' + avg('uy_maldonado').toFixed(1) + ')');
+ok(avg("uy_nacional") > 76 && avg("uy_penarol") > 76 && avg("uy_nacional") > avg("uy_maldonado") + 5 && avg('uy_penarol') > avg('uy_central') + 5, 'los grandes quedan por encima de los recién ascendidos (Nacional ' + avg('uy_nacional').toFixed(1) + ' / Maldonado ' + avg('uy_maldonado').toFixed(1) + ')');
+const S2 = ['uy_riverplate', 'uy_fenix', 'uy_rentistas'], csv2 = fs.readFileSync('planteles/borradores/uruguay-segunda-2026/completo.csv', 'utf8').trim().split('\n').slice(1);
+ok(S2.every(id => S[id] && S[id].length >= 18 && new Set(S[id].map(p => p.number)).size == S[id].length), 'Segunda: River Plate, Fénix y Rentistas con plantel real 2026 y sin dorsales repetidos');
+ok(csv2.length && csv2.every(l => /Estimación propia identificada/.test(l)), 'Segunda: todas las medias identificadas como estimaciones');
 const E = require('./public/engine'), cp = E.copaLiga('uy').teams;
 ok(cp.length == 30 && new Set(cp).size == 30 && [...u1, ...u2].every(id => cp.includes(id)), 'Copa AUF: el sorteo incluye a los 30 clubes uruguayos (llave de 32 con 2 pases libres)');
 for (const k in E.rooms) clearInterval(E.rooms[k].timer);
