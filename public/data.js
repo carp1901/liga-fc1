@@ -212,7 +212,7 @@ DIVS.forEach(d=>d.teams.sort((x,y)=>x.name.localeCompare(y.name,'es')));   // to
 // order = categorías de arriba a abajo · cup = copa nacional de ese país · real = ¿ya tiene el formato realista cargado? · kl = texto del selector de categorías
 const LEAGUES=[
  {id:'ar',name:'Argentina',order:['ar1','ar2','ar3','ar5','ar4','ar6'],cup:'Copa Argentina',real:true,kl:{2:'(Primera y Nacional)',4:'(hasta B Metro y Federal A)',5:'(+ Primera C)',6:'(+ Promocional Amateur)'}},
- {id:'uy',name:'Uruguay',order:['uy1','uy2'],cup:'Copa Uruguaya',real:true,kl:{2:'(Primera y Segunda)'}}];
+ {id:'uy',name:'Uruguay',order:['uy1','uy2'],cup:'Copa AUF Uruguay',real:true,kl:{2:'(Primera y Segunda)'}}];
 const teams=DIVS.flatMap(x=>x.teams);
 const TM={};teams.forEach(t=>TM[t.id]=t);
 // Clubes que ya no juegan en ninguna división cargada (p. ej. descendidos fuera de Segunda uruguaya): siguen en TM, ocultos, para que las carreras guardadas que los nombran no se rompan.
