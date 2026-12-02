@@ -32,7 +32,7 @@ export default [
   },
   // Tests con Playwright: las funciones de page.evaluate() corren dentro de la página, con sus globales; ahí no-undef no aplica
   {
-    files: ['test-ui-movil.js', 'test-ui-paginas.js', 'test-cliente-sse.js', 'test-guardados.js', 'test-cierre-worker.js'],
+    files: ['test-ui-movil.js', 'test-ui-paginas.js', 'test-ui-campeon.js', 'test-cliente-sse.js', 'test-guardados.js', 'test-cierre-worker.js'],
     rules: { 'no-undef': 'off' },
   },
   {
