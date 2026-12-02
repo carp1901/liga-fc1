@@ -10,23 +10,28 @@
       "Kevin Morgan",
       "Guillermo Reyes"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 69
   },
   "uy_rentistas": {
     "fuente": 32,
-    "jugadores": 35,
+    "jugadores": 32,
     "lista": 3,
     "wiki2025": 0,
     "relleno": 0,
     "arqueros": [
       "Carlos Techera",
-      "Alan Pastorino",
       "Matías Ruiz",
       "Ramiro Méndez"
     ],
+    "recortados_tope_32": [
+      "Alan Pastorino",
+      "Juan Carbajal",
+      "Maicol Pérez"
+    ],
     "descartados_sin_2026": [],
-    "media_promedio": 66.8
+    "media_promedio": 67.6
   },
   "uy_cerrito": {
     "fuente": 0,
@@ -39,6 +44,7 @@
       "Franko Ramos",
       "Juvenil (ARQ) 1"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 63
   },
@@ -53,12 +59,13 @@
       "Nahuel Sosa",
       "Francisco Coirolo"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 66
   },
   "uy_fenix": {
     "fuente": 32,
-    "jugadores": 35,
+    "jugadores": 32,
     "lista": 3,
     "wiki2025": 0,
     "relleno": 0,
@@ -67,23 +74,40 @@
       "Ernesto Hernández",
       "Nahuel Suárez"
     ],
+    "recortados_tope_32": [
+      "Nicholas Negro",
+      "Franco Ramos",
+      "Jeremías Silveira"
+    ],
     "descartados_sin_2026": [],
-    "media_promedio": 67.3
+    "media_promedio": 68
   },
   "uy_riverplate": {
     "fuente": 42,
-    "jugadores": 43,
+    "jugadores": 32,
     "lista": 1,
     "wiki2025": 0,
     "relleno": 0,
     "arqueros": [
       "Damián Frascarelli",
-      "Ian Colina",
       "José Arbio",
       "Franco Caro"
     ],
+    "recortados_tope_32": [
+      "Ian Colina",
+      "Lucas Camejo",
+      "Rodrigo Cabrera",
+      "Daniel Herrera",
+      "Ahmed Njankouo",
+      "Clemente Pérez",
+      "Diego Vera",
+      "Tomás Benardoni",
+      "Santiago Mier",
+      "Maximiliano Cabrera",
+      "Leandro Azurez"
+    ],
     "descartados_sin_2026": [],
-    "media_promedio": 66.1
+    "media_promedio": 67.5
   },
   "uy_colon": {
     "fuente": 0,
@@ -96,6 +120,7 @@
       "Juvenil (ARQ) 2",
       "Juvenil (ARQ) 3"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 63.2
   },
@@ -110,6 +135,7 @@
       "Juvenil (ARQ) 2",
       "Juvenil (ARQ) 3"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 64
   },
@@ -124,6 +150,7 @@
       "Lusiel Gómez",
       "Juvenil (ARQ) 1"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 63
   },
@@ -138,6 +165,7 @@
       "Juvenil (ARQ) 2",
       "Juvenil (ARQ) 3"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 66.7
   },
@@ -152,6 +180,7 @@
       "Juvenil (ARQ) 1",
       "Juvenil (ARQ) 2"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 61.8
   },
@@ -166,6 +195,7 @@
       "Juvenil (ARQ) 1",
       "Juvenil (ARQ) 2"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 62
   },
@@ -180,6 +210,7 @@
       "Matías Ramos",
       "Juvenil (ARQ) 1"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 64.5
   },
@@ -194,6 +225,7 @@
       "Lucero Lanterna",
       "Benjamín Gougeon"
     ],
+    "recortados_tope_32": [],
     "descartados_sin_2026": [],
     "media_promedio": 65.1
   }

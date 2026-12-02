@@ -152,6 +152,8 @@ function jugWiki(page) {
   return { titulo, act, jug };
 }
 // goles y asistencias de FotMob del mismo club; dorsales publicados (repetidos o faltantes: número libre, identificado como asignado)
+// Tope de 32 por plantel (tools/recorte-32.js): salen los menos relevantes (media y participación); los rellenos y los «plantel 2025» primero.
+function tope(c) { const { recortar } = require('./recorte-32.js'), sale = recortar(c.jug.map(j => ({ pos: j.pos, rating: j.base + 10, apps: j.pj != null ? j.pj : j.ga ? j.ga.m : 0, relleno: j.relleno, viejo: j.src == 'wiki2025', edad: j.edad }))); c.recortados = c.jug.filter((_, i) => sale.has(i)).map(j => j.nombre); c.jug = c.jug.filter((_, i) => !sale.has(i)); return c; }
 function club([id, page, fmId], ga) { const { titulo, act, jug } = jugWiki(page); return cerrar(id, { page, titulo, act, jug, url: wikiUrl(page) }, ga, fmId); }
 
 const CSV_HEAD = 'club_id,nombre,posicion,rating,edad,dorsal,rol,fuente,consultado,pie,posiciones_secundarias,id,pas,ctl,reg,rem,des,mar,ant,ref,nat,abreviatura,fecha_nacimiento,rol_especifico,match_rating_2026,rating_apps_2026,rating_source,dorsal_source,fuente_edad,fuente_rol,nat_source,rating_base,ajuste_rating';
@@ -172,9 +174,9 @@ function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const todas = [];
   for (const n of t) {
-    const cs = CLUBES.slice((n - 1) * 4, n * 4).map(c => club(c, lista)), rows = cs.flatMap(filas);
+    const cs = CLUBES.slice((n - 1) * 4, n * 4).map(c => tope(club(c, lista))), rows = cs.flatMap(filas);
     fs.writeFileSync(path.join(OUT, 'tanda' + n + '.csv'), CSV_HEAD + '\n' + rows.join('\n') + '\n');
-    cs.forEach(c => { prog[c.id] = { pagina: wikiUrl(c.page), seccion: c.titulo, actualizacion_wikipedia: c.act || null, jugadores: c.jug.length, sin_fecha: c.jug.filter(j => !j.nac).map(j => j.nombre), dorsales_asignados: c.jug.filter(j => j.asignado).map(j => j.nombre + (j.dorsalDup ? ' (repetía el ' + j.dorsalDup + ')' : '')), con_goles_fotmob: c.jug.filter(j => j.ga).length, media_promedio: +(c.jug.reduce((s, j) => s + j.base + 10, 0) / c.jug.length).toFixed(1) }; console.log('tanda ' + n + ' · ' + c.id + ': ' + c.jug.length + ' jugadores · promedio ' + prog[c.id].media_promedio + ' · sin fecha ' + prog[c.id].sin_fecha.length + ' · dorsales asignados ' + prog[c.id].dorsales_asignados.length); });
+    cs.forEach(c => { prog[c.id] = { pagina: wikiUrl(c.page), seccion: c.titulo, actualizacion_wikipedia: c.act || null, jugadores: c.jug.length, sin_fecha: c.jug.filter(j => !j.nac).map(j => j.nombre), dorsales_asignados: c.jug.filter(j => j.asignado).map(j => j.nombre + (j.dorsalDup ? ' (repetía el ' + j.dorsalDup + ')' : '')), con_goles_fotmob: c.jug.filter(j => j.ga).length, media_promedio: +(c.jug.reduce((s, j) => s + j.base + 10, 0) / c.jug.length).toFixed(1), recortados_tope_32: c.recortados || [] }; console.log('tanda ' + n + ' · ' + c.id + ': ' + c.jug.length + ' jugadores · promedio ' + prog[c.id].media_promedio + ' · sin fecha ' + prog[c.id].sin_fecha.length + ' · dorsales asignados ' + prog[c.id].dorsales_asignados.length); });
     todas.push(...rows);
   }
   const pf = path.join(OUT, 'progreso.json'), viejo = fs.existsSync(pf) ? JSON.parse(fs.readFileSync(pf, 'utf8')) : {};
@@ -218,8 +220,9 @@ function segunda(lista) {
     const orden = ['DEF', 'MED', 'DEL', 'MED', 'DEF']; let k = 0; while (jug.length < TOTAL) relleno(orden[k++ % orden.length]);
     const c = cerrar(id, { ...src, jug }, lista, -1);
     c.jug.forEach(j => { if (j.relleno) j.base = Math.max(45, j.base - 4); });   // los juveniles de relleno quedan al fondo del plantel
+    tope(c);
     rows.push(...filas(c));
-    prog[id] = { fuente: fijo ? c.url : LISTA, jugadores: c.jug.length, ...cuenta, arqueros: c.jug.filter(j => j.pos == 'POR').map(j => j.nombre), descartados_sin_2026: c.descartados || [], media_promedio: +(c.jug.reduce((s2, j) => s2 + j.base + 10, 0) / c.jug.length).toFixed(1) };
+    prog[id] = { fuente: fijo ? c.url : LISTA, jugadores: c.jug.length, ...cuenta, arqueros: c.jug.filter(j => j.pos == 'POR').map(j => j.nombre), recortados_tope_32: c.recortados || [], descartados_sin_2026: c.descartados || [], media_promedio: +(c.jug.reduce((s2, j) => s2 + j.base + 10, 0) / c.jug.length).toFixed(1) };
     console.log(id + ': ' + c.jug.length + ' jugadores (fuente ' + cuenta.fuente + ', lista ' + cuenta.lista + ', wiki 2025 ' + cuenta.wiki2025 + ', relleno ' + cuenta.relleno + ') · promedio ' + prog[id].media_promedio);
   }
   fs.writeFileSync(path.join(OUT, 'completo.csv'), CSV_HEAD + '\n' + rows.join('\n') + '\n');

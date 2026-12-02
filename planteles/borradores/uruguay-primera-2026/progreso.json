@@ -7,17 +7,23 @@
     "sin_fecha": [],
     "dorsales_asignados": [],
     "con_goles_fotmob": 18,
-    "media_promedio": 77.9
+    "media_promedio": 77.9,
+    "recortados_tope_32": []
   },
   "uy_penarol": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
     "seccion": "Plantel",
     "actualizacion_wikipedia": "2026-2-27",
-    "jugadores": 35,
+    "jugadores": 32,
     "sin_fecha": [],
     "dorsales_asignados": [],
     "con_goles_fotmob": 22,
-    "media_promedio": 78.3
+    "media_promedio": 79.2,
+    "recortados_tope_32": [
+      "Brian Barboza",
+      "Julio Daguer",
+      "Brandon Álvarez"
+    ]
   },
   "uy_defensor": {
     "pagina": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club",
@@ -27,7 +33,8 @@
     "sin_fecha": [],
     "dorsales_asignados": [],
     "con_goles_fotmob": 15,
-    "media_promedio": 72.9
+    "media_promedio": 72.9,
+    "recortados_tope_32": []
   },
   "uy_danubio": {
     "pagina": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
@@ -42,7 +49,8 @@
       "Máximo Cabral"
     ],
     "con_goles_fotmob": 11,
-    "media_promedio": 71.3
+    "media_promedio": 71.3,
+    "recortados_tope_32": []
   },
   "uy_liverpool": {
     "pagina": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
@@ -55,7 +63,8 @@
       "Hebert Vergara"
     ],
     "con_goles_fotmob": 16,
-    "media_promedio": 72.5
+    "media_promedio": 72.5,
+    "recortados_tope_32": []
   },
   "uy_wanderers": {
     "pagina": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
@@ -69,7 +78,8 @@
       "Mateo Levato"
     ],
     "con_goles_fotmob": 14,
-    "media_promedio": 71.1
+    "media_promedio": 71.1,
+    "recortados_tope_32": []
   },
   "uy_cerro": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
@@ -112,7 +122,8 @@
       "Emiliano Rodríguez"
     ],
     "con_goles_fotmob": 14,
-    "media_promedio": 68.9
+    "media_promedio": 68.9,
+    "recortados_tope_32": []
   },
   "uy_cerrolargo": {
     "pagina": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
@@ -129,7 +140,8 @@
       "Franco Delgado"
     ],
     "con_goles_fotmob": 13,
-    "media_promedio": 70.4
+    "media_promedio": 70.4,
+    "recortados_tope_32": []
   },
   "uy_progreso": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
@@ -145,7 +157,8 @@
       "Federico Ruiz"
     ],
     "con_goles_fotmob": 12,
-    "media_promedio": 69.6
+    "media_promedio": 69.6,
+    "recortados_tope_32": []
   },
   "uy_racing": {
     "pagina": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
@@ -161,7 +174,8 @@
       "Hugo Silveira"
     ],
     "con_goles_fotmob": 17,
-    "media_promedio": 69.3
+    "media_promedio": 69.3,
+    "recortados_tope_32": []
   },
   "uy_boston": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
@@ -176,7 +190,8 @@
       "Kevin Rodríguez"
     ],
     "con_goles_fotmob": 14,
-    "media_promedio": 70.1
+    "media_promedio": 70.1,
+    "recortados_tope_32": []
   },
   "uy_torque": {
     "pagina": "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
@@ -192,13 +207,14 @@
       "Mateo Aramburu"
     ],
     "con_goles_fotmob": 15,
-    "media_promedio": 73.3
+    "media_promedio": 73.3,
+    "recortados_tope_32": []
   },
   "uy_juventud": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
     "seccion": "Plantel actual",
     "actualizacion_wikipedia": null,
-    "jugadores": 33,
+    "jugadores": 32,
     "sin_fecha": [],
     "dorsales_asignados": [
       "Emanuel Cecchini",
@@ -206,7 +222,10 @@
       "Marcelo Pérez"
     ],
     "con_goles_fotmob": 15,
-    "media_promedio": 69.4
+    "media_promedio": 69.7,
+    "recortados_tope_32": [
+      "Diego Simoes"
+    ]
   },
   "uy_albion": {
     "pagina": "https://es.wikipedia.org/wiki/Albion_Football_Club",
@@ -218,13 +237,14 @@
       "Pablo Alcoba"
     ],
     "con_goles_fotmob": 8,
-    "media_promedio": 69.8
+    "media_promedio": 69.8,
+    "recortados_tope_32": []
   },
   "uy_central": {
     "pagina": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
     "seccion": "Plantilla",
     "actualizacion_wikipedia": null,
-    "jugadores": 37,
+    "jugadores": 32,
     "sin_fecha": [],
     "dorsales_asignados": [
       "Ernesto Aramburu",
@@ -238,13 +258,19 @@
       "Martín Lencina",
       "Nelson Alegre",
       "Lucas Pino",
-      "Kevin Alaníz",
       "Santiago Sequeira",
       "Facundo Borges",
       "Matías Kusmanis"
     ],
     "con_goles_fotmob": 11,
-    "media_promedio": 68.3
+    "media_promedio": 69,
+    "recortados_tope_32": [
+      "Juan Ignacio Dupont",
+      "Mateo Urrutia",
+      "Lautaro Gandulfo",
+      "Kevin Alaníz",
+      "Nicolás Campos"
+    ]
   },
   "uy_maldonado": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
@@ -257,6 +283,7 @@
       "Bruno Centeno (repetía el 25)"
     ],
     "con_goles_fotmob": 11,
-    "media_promedio": 68.6
+    "media_promedio": 68.6,
+    "recortados_tope_32": []
   }
 }
