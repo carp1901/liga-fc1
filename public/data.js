@@ -387,6 +387,9 @@ const VENUES={
 const vYear=(o,y)=>{if(!o)return null;if(o[y])return o[y];const ks=Object.keys(o).map(Number).sort((a,b)=>a-b),k=ks.filter(x=>x<=y).pop()||ks[ks.length-1];return k!=null?o[k]:null};
 // Sede de un partido neutral: 'copa' elige una de las sedes de la temporada según el cruce (determinista); una final usa su estadio cargado.
 function venueFor(kind,year,key){if(kind==='copa'){const L=vYear(VENUES.copa,year);if(!L||!L.length)return null;return L[stHash(String(key))%L.length]}return vYear(VENUES.finales[kind],year)}
-const API={VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
+// Tabla Anual de la Primera uruguaya 2025 (orden final; Wikipedia «Campeonato Uruguayo de Primera División 2025», fuente AUF, actualizado al 08/11/2025).
+// Define los 2 pases libres de la Copa AUF Uruguay 2026 (los 2 mejores de la temporada anterior). Desde la 2.ª temporada de una carrera se usa la tabla de la carrera.
+const UY_ANUAL_2025=['uy_nacional','uy_penarol','uy_liverpool','uy_juventud','uy_defensor','uy_boston','uy_racing','uy_torque','uy_cerrolargo','uy_cerro','uy_danubio','uy_progreso','uy_plaza','uy_wanderers','uy_riverplate','uy_miramar'];
+const API={UY_ANUAL_2025,VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
 
 })();

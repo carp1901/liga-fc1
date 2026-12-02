@@ -180,11 +180,15 @@ function mkFixtures(r){const ids=r.cfg.fixed&&r.cfg.teams&&r.cfg.teams.length==r
 // ---- Mata-mata: llave fija (ganador del cruce 2j vs ganador del 2j+1). Cada ronda se juega a 1 partido o ida y vuelta (cfg.legs); si el global empata, penales.
 const koSize=n=>{let p=1;while(p<n)p*=2;return p};
 function koBuild(r){const t=[...r.seedOrder],P=koSize(t.length),nb=P-t.length,L=r.cfg.legs||1,R=Math.log2(P),mk=(a,b,by)=>({a,b,l:[],g:null,w:by?a:null,pen:null,bye:!!by});
- const r0=[];for(let i=0;i<nb;i++)r0.push(mk(t.shift(),null,1));while(t.length)r0.push(mk(t.shift(),t.shift()));
+ let r0=[];for(let i=0;i<nb;i++)r0.push(mk(t.shift(),null,1));while(t.length)r0.push(mk(t.shift(),t.shift()));
+ if(r.cfg.uyc&&nb==2){const by=r0.splice(0,2),h=r0.length/2;r0=[by[0],...r0.slice(0,h),by[1],...r0.slice(h)]}   // Copa AUF: los 2 pases libres en mitades opuestas (lugares 0 y 8 de 16): solo pueden cruzarse en la final
  r.br=[r0];for(let k=1;k<R;k++)r.br.push(Array.from({length:r.br[k-1].length/2},()=>mk(null,null)));r.total=R*L}
 const copaPairs=r=>r.br&&r.br[r.rd]?r.br[r.rd].map(t=>r.leg?[t.b,t.a]:[t.a,t.b]):[];
 // ---- Tanda de penales (mata-mata): si el cruce queda igualado al cierre (partido único o global de la vuelta), cada humano elige 5 pateadores (cada uno solo los suyos), se juega con la misma definición de penal y gana quien no puede ser alcanzado; si sigue igualado, muerte súbita.
-function psoNeed(r){const L=r.cfg.legs||1;if(r.leg<L-1)return[];const rd=(r.br&&r.br[r.rd])||[],out=[];
+// Finales de liga uruguayas (Intermedio de Primera, Competencia de Segunda): partido único que, empatado, se define por penales.
+const uyFinalRound=r=>!!((r.cfg.uy&&r.round==UYF)||(r.cfg.uy2&&r.round==UY2F));
+const psoWin=(r,a,b)=>((r.psoItems||[]).find(i=>(i.ta==a&&i.tb==b)||(i.ta==b&&i.tb==a))||{}).w||null;
+function psoNeed(r){if(uyFinalRound(r))return r.ms.filter(m=>m.ga==m.gb).map(m=>({m,key:r.pl[m.a].team+'|'+r.pl[m.b].team}));const L=r.cfg.legs||1;if(r.leg<L-1)return[];const rd=(r.br&&r.br[r.rd])||[],out=[];
  r.ms.forEach(m=>{const A=r.pl[m.a].team,B=r.pl[m.b].team,t=rd.find(t=>!t.bye&&((t.a==A&&t.b==B)||(t.a==B&&t.b==A)));if(!t)return;const g=A==t.a?[m.ga,m.gb]:[m.gb,m.ga],sA=t.l.reduce((x,q)=>x+q[0],0)+g[0],sB=t.l.reduce((x,q)=>x+q[1],0)+g[1];if(sA==sB)out.push({m,key:t.a+'|'+t.b})});return out}
 function psoDef(r,pid,m,s){const P=r.pl[pid],sq=sqOf(r,P.team),gk=P.tac.xi[0],el=P.tac.xi.filter(i=>!m.off[s].has(i)),sc=i=>(i==P.tac.pk?1e6:0)+(i==gk?-1e5:0)+AV(sq[i],'rem');return{el,def:el.slice().sort((x,y)=>sc(y)-sc(x))}}
 function startPso(r,need){r.ps={step:0,items:need.map(({m,key})=>{const ia=psoDef(r,m.a,m,0),ib=psoDef(r,m.b,m,1);return{key,ta:r.pl[m.a].team,tb:r.pl[m.b].team,pa:m.a,pb:m.b,f:rnd()<.5?0:1,el:[ia.el,ib.el],def:[ia.def,ib.def],sel:[ia.def.slice(0,5),ib.def.slice(0,5)],gk:[r.pl[m.a].tac.xi[0],r.pl[m.b].tac.xi[0]],ok:[!!r.pl[m.a].bot,!!r.pl[m.b].bot],kicks:null,w:null,gF:[0,0]}})};
@@ -225,13 +229,13 @@ const tally=(r,m)=>{r.sc=r.sc||{};[0,1].forEach(s=>{const t=r.pl[s?m.b:m.a].team
  topSc=(r,k,o)=>Object.values(r.sc||{}).filter(e=>e[k]>0).sort((x,y)=>y[k]-x[k]||y[o]-x[o]||x.n.localeCompare(y.n)).slice(0,10).map(e=>({t:e.t,n:e.n,v:e[k]}));
 // Resumen chico de cada partido (fixture: carta al tocarlo): estadísticas, xG, offsides e incidentes [minuto, lado, tipo, nombre, asistencia]. Tipo: g gol, p penal, og en contra, y amarilla, r roja.
 const mdet=(r,m)=>{const ev=[];(m.gev||[]).forEach(e=>{if(!e||e.x!='g'||e.k=='pso')return;const as=!e.og&&e.ai!=null&&e.ai>=0?(nm(r,m,e.t?1:0,e.ai)||''):'';ev.push([e.m|0,e.t?1:0,e.og?'og':e.k=='pen'?'p':'g',e.n||'',as])});(m.cl||[]).forEach(c=>ev.push([c[0]|0,c[1]?1:0,c[3],c[2]||'','']));ev.sort((x,y)=>x[0]-y[0]);return{st:(m.st||[[],[]]).map(x=>x.slice(0,8)),xg:(m.xg||[0,0]).map(x=>Math.round(x*100)/100),of:m.of?[m.of[0]|0,m.of[1]|0]:[0,0],ev}};
-function endRound(r){if(r.cfg.fmt=='copa'&&!r.psoOK){const need=psoNeed(r);if(need.length){startPso(r,need);return}}
+function endRound(r){if((r.cfg.fmt=='copa'||uyFinalRound(r))&&!r.psoOK){const need=psoNeed(r);if(need.length){startPso(r,need);return}}
  developRound(r);r.order.forEach(p=>{const P=r.pl[p];if(!P.bot&&P.base){P.tac=P.base;P.base=null}});   // lo que cambiaste durante el partido no queda para los siguientes
- const res=[];if(r.cfg.fmt!='copa')r.prevRank=rankOf(r);r.ms.forEach(m=>{const A=r.pl[m.a].team,B=r.pl[m.b].team;let pen='';
+ const res=[];if(r.cfg.fmt!='copa')r.prevRank=rankOf(r);r.ms.forEach(m=>{const A=r.pl[m.a].team,B=r.pl[m.b].team;let pen=uyFinalRound(r)&&m.ga==m.gb?(psoWin(r,A,B)||''):'';
  if(r.cfg.fmt=='copa'||(r.cfg.uy&&r.round==UYF)||(r.cfg.uy2&&r.round==UY2F)){}else{const s=r.table;[[A,m.ga,m.gb],[B,m.gb,m.ga]].forEach(([t,f,c])=>{const q=s[t];q.pj++;q.gf+=f;q.ga+=c;q.pts+=f>c?3:f==c?1:0;q.g+=+(f>c);q.e+=+(f==c);q.p+=+(f<c)})}
  res.push({a:A,b:B,ga:m.ga,gb:m.gb,pen,d:mdet(r,m)});tally(r,m);r.pl[m.a].sus=[...m.off[0]];r.pl[m.b].sus=[...m.off[1]];[0,1].forEach(s=>{const P=r.pl[s?m.b:m.a];if(!P)return;P.inj=P.inj||{};Object.keys(P.inj).forEach(k=>{if(--P.inj[k]<=0)delete P.inj[k]});((m.injd||[[],[]])[s]).forEach(([i,g])=>{P.inj[i]=g});P.ft=P.ft||{};const psq=P.team?squad(P.team):[],n=psq.length,pl=new Set([...P.tac.xi,...(m.used?[...m.used[s]]:[])]);for(let i=0;i<n;i++){const stamina=Number(psq[i].at&&psq[i].at.res)||60,load=pl.has(i)?Math.round(9*clamp(1.25-stamina/200,.65,1.1)):-50;P.ft[i]=Math.max(0,Math.min(100,(P.ft[i]||0)+load))}})});r.order.forEach(p=>fixSus(r.pl[p]));r.res=res;r.ms=[];(r.hist=r.hist||[]).push(res);r.round++;
  if(r.cfg.seg){let c=0;if(r.cfg.seg.some(x=>(c+=x)==r.round))(r.segT=r.segT||[]).push(JSON.parse(JSON.stringify(r.table)))}
- if(r.cfg.uy||r.cfg.uy2)uyStep(r,res);
+ if(r.cfg.uy||r.cfg.uy2){uyStep(r,res);if(r.psoOK){r.psoItems=null;r.psoOK=false;r.pw=null}}
  if(r.cfg.fmt=='copa'){const fin=koResolve(r,res);r.psoItems=null;r.psoOK=false;r.pw=null;if(fin){r.phase='end';r.champ=r.alive[0];regTitle(r);recCareer(r);return}}
  else if(r.cfg.fmt=='mixto'&&r.round>=r.total){const ranked=Object.entries(r.table).map(([id,q])=>({id,...q})).sort(cmpT),q=Math.max(2,Math.min(ranked.length,r.cfg.playoff||4));r.cfg.displayFmt='mixto';r.cfg.fmt='copa';r.seedOrder=ranked.slice(0,q).map(x=>x.id);r.alive=r.seedOrder.slice();r.rd=0;r.leg=0;r.round=0;koBuild(r);r.phase='lobby';r.t=60;r.ms=[];r.order.forEach(p=>r.pl[p].ready=!!r.pl[p].bot);return}
  else if(r.round>=r.total){r.phase='end';{const mt=(r.order.map(p=>r.pl[p]).find(P=>!P.bot)||{}).team,zz=r.cfg.zone&&r.cfg.zones&&(r.cfg.zones.find(a=>a.includes(mt))||r.cfg.zones[0]);r.champ=Object.entries(r.table).filter(([id])=>!zz||zz.includes(id)).map(([id,q])=>({id,...q})).sort(cmpT)[0].id;if(r.cfg.uy&&r.segT&&r.segT[1])r.champ=uyEnd(r)}regTitle(r);recCareer(r);return}
@@ -585,10 +589,10 @@ const UYI=15,UYF=22,UYC=23,UYPJ=37,UY2F=7;   // Segunda: 0-6 Torneo Competencia 
 const uyStage=r=>r.cfg.uy2&&r.fx?(r.phase=='end'?'Final de temporada':r.round<UY2F?'Torneo Competencia':r.round==UY2F?'Final del Competencia':'Fase Regular'):!r.cfg.uy||!r.fx?null:r.phase=='end'?'Final de temporada':r.round<UYI?'Apertura':r.round<UYF?'Intermedio':r.round==UYF?'Final del Intermedio':'Clausura';
 function uyStep(r,res){const cl=()=>JSON.parse(JSON.stringify(r.table));
  if(r.cfg.uy2){if(r.round==UY2F){(r.segT=r.segT||[]).push(cl());const w=r.uyG.map(z=>z.map(id=>tabSub(r.table,null,id)).sort(cmpT)[0].id);r.fx[UY2F]=[[w[0],w[1]]]}
-  else if(r.round==UY2F+1){const f=res&&res[0];if(f)(r.segT=r.segT||[]).push({cw:f.ga>f.gb?f.a:f.gb>f.ga?f.b:(rnd()<.5?f.a:f.b)})}return}
+  else if(r.round==UY2F+1){const f=res&&res[0];if(f)(r.segT=r.segT||[]).push({cw:f.ga>f.gb?f.a:f.gb>f.ga?f.b:(f.pen||(rnd()<.5?f.a:f.b))})}return}
  if(r.round==UYI){(r.segT=r.segT||[]).push(cl());const o=Object.entries(r.table).map(([id,q])=>({id,...q})).sort(cmpT).map(q=>q.id),g=[o.filter((_,i)=>i%2==0),o.filter((_,i)=>i%2==1)],R=g.map(z=>rrRounds(z));r.uyG=g;for(let k=0;k<UYF-UYI;k++)r.fx[UYI+k]=R.flatMap(x=>x[k]||[])}
  else if(r.round==UYF){const S0=r.segT[0],w=r.uyG.map(z=>z.map(id=>tabSub(r.table,S0,id)).sort(cmpT)[0].id);r.fx[UYF]=[[w[0],w[1]]]}
- else if(r.round==UYC){(r.segT=r.segT||[]).push(cl());const f=res&&res[0];if(f)r.uyF={a:f.a,b:f.b,ga:f.ga,gb:f.gb,w:f.ga>f.gb?f.a:f.gb>f.ga?f.b:(rnd()<.5?f.a:f.b)}}}
+ else if(r.round==UYC){(r.segT=r.segT||[]).push(cl());const f=res&&res[0];if(f)r.uyF={a:f.a,b:f.b,ga:f.ga,gb:f.gb,pen:f.pen||'',w:f.ga>f.gb?f.a:f.gb>f.ga?f.b:(f.pen||(rnd()<.5?f.a:f.b))}}}
 // Campeonato Uruguayo: ca = campeón del Apertura, cc = del Clausura, ta = 1.º de la Tabla Anual.
 // Mismo club en Apertura y Clausura: campeón directo. Si el 1.º de la Anual es uno de los dos campeones: final entre ambos. Si no: semifinal entre los campeones y su ganador juega la final contra el 1.º de la Anual.
 function uyDef(ca,cc,ta){const rds=[];if(ca==cc)return{champ:ca,rds,why:'Ganó Apertura y Clausura'};
@@ -614,9 +618,12 @@ function uy2Close(car,mine,segT,mc){const ids=car.cats[1].teams;let an,cw;
  const s1=kt(pool[0],pool[3],1),s2=kt(pool[1],pool[2],1),w=kt(s1,s2,1),rds=[{n:'Semifinal',a:pool[0],b:pool[3],w:s1},{n:'Semifinal',a:pool[1],b:pool[2],w:s2},{n:'Final',a:s1,b:s2,w}];
  return{order:[an[0],an[1],w,...an.filter(id=>id!=an[0]&&id!=an[1]&&id!=w)],info:{cw,pool,rds,third:w}}}
 // Copa AUF Uruguay: 30 clubes (16 de Primera y 14 de Segunda), llave de 32 con 2 pases libres: la ronda preliminar (14 cruces Segunda-Primera, local Segunda) deja 16. Los 2 pases libres van a los 2 Primera de mayor nivel.
-function uyCopaDraw(){const g=id=>(DIVS.find(d=>d.id==id)||{teams:[]}).teams,P=g('uy1').slice().sort((a,b)=>b.r-a.r||a.id.localeCompare(b.id)).map(t=>t.id),S=shuf(g('uy2').map(t=>t.id)),R=shuf(P.slice(2)),o=[P[0],P[1]];S.forEach((x,i)=>o.push(x,R[i]));return o}
+// Participantes: los 16 de Primera y los 14 de Segunda de la carrera (o de las divisiones del juego en la Copa suelta). Pases libres: los 2 mejores
+// de la Tabla Anual de la temporada anterior (car.uyPrev; en la 1.ª temporada la real 2025, D.UY_ANUAL_2025), nunca por valoración interna.
+// Orden devuelto: [pase libre 1, pase libre 2, Segunda, Primera, Segunda, Primera…]; koBuild ubica los 2 pases libres en mitades opuestas del cuadro.
+function uyCopaDraw(car){const g=id=>(DIVS.find(d=>d.id==id)||{teams:[]}).teams.map(t=>t.id),P=car&&car.cats?car.cats[0].teams.slice():g('uy1'),S=shuf(car&&car.cats?car.cats[1].teams.slice():g('uy2')),prev=(car&&car.uyPrev)||D.UY_ANUAL_2025||[],rk=id=>{const i=prev.indexOf(id);return i<0?999:i},B=P.slice().sort((a,b)=>rk(a)-rk(b)||a.localeCompare(b)).slice(0,2),R=shuf(P.filter(id=>!B.includes(id))),o=[B[0],B[1]];S.forEach((x,i)=>o.push(x,R[i]));return o}
 function uyNew(o){const club=o.me&&o.me.club,divs=['uy1','uy2'].map(id=>DIVS.find(d=>d.id==id)),cats=divs.map(d=>({div:d.id,name:d.name,teams:d.teams.map(t=>t.id)})),mc=cats.findIndex(c=>c.teams.includes(club));if(!TM[club]||mc<0)return{error:'Elegí tu club'};
- const car={v:3,lg:'uy',mode:'real',season:2026,k:2,n:0,ud:3,fmts:['liga1','liga2'],cats,me:{club,cat:mc},hist:[],last:null,spd:clamp(+o.spd||1,.25,100)};car.pre=preGen(car);car.uyh=Object.fromEntries(uySim(cats[0].teams).AN.map(q=>[q.id,[q.pts,UYPJ]]));car.cp=copaInit(car);return car}
+ const car={v:3,lg:'uy',mode:'real',season:2026,k:2,n:0,ud:3,fmts:['liga1','liga2'],cats,me:{club,cat:mc},hist:[],last:null,spd:clamp(+o.spd||1,.25,100)};car.pre=preGen(car);car.uyh={};car.cp=copaInit(car);return car}   // promedio del descenso: arranca de cero (sin temporada anterior inventada); desde la 2.ª temporada arrastra la anterior (nextH)
 function primFrom(Z,table,seg,res,adj){const S0=seg&&seg[0];if(!S0)return null;const T={};table.forEach(q=>T[q.id]=q);const zo=f=>Z.map(zz=>zz.map(f).sort(cmpT).map(q=>q.id));
  return primPO(zo(id=>tabSub(S0,null,id)),zo(id=>tabSub(T,S0,id)),table.slice().sort(cmpT).map(q=>q.id),res,adj)}
 // Playoffs jugables del Apertura/Clausura: 16 clasificados (8 por zona) en cruces de zona contra zona (1A-8B, 2A-7B…), partido único, local el mejor ubicado, penales si empatan.
@@ -684,7 +691,7 @@ function careerClose(car,table,segT,winner){
  if(teams.some((t,i)=>t.length!=sz[i]))return{error:'Error interno: cantidad de equipos desbalanceada'};
  const nc={...car,adapt:nextAdapt,season:car.season+1,cup:car.cup?(RCUP[car.season+1]||car.cup):undefined,cats:car.cats.map((c,i)=>({...c,teams:teams[i]})),me:{club,cat:to},last:null,hist:[...(car.hist||[]),{y:car.season,cat:car.cats[mc].name,pos,champ,res}]};if(REG&&car.rosters){const gen=REG.next(car.rosters,nc.season),tam=REG.ajustarTamano?REG.ajustarTamano(gen.rosters,nc.season):{rosters:gen.rosters,events:[]};nc.rosters=tam.rosters;nc.regenLog=[...(car.regenLog||[]),...gen.events,...tam.events];loadSquads(nc.rosters)}
  if(car.zones)nc.zones=Object.fromEntries(car.cats.map((c,i)=>RZ[c.div]?[c.div,zsplit(teams[i],RZ[c.div].zs,c.div)]:null).filter(Boolean));
- nc.pre=preGen(nc);if(uyr)nc.uyh=uyr.nextH;if(uyr)nc.cp=copaInit(nc);
+ nc.pre=preGen(nc);if(uyr){nc.uyh=uyr.nextH;nc.uyPrev=Object.keys(uyr.nextH);nc.cp=copaInit(nc)}   // uyPrev: Tabla Anual de Primera de la temporada que termina (orden de nextH), para los pases libres de la Copa siguiente
  if(car.mode=='real'&&car.lg!='uy'){const L={};car.cats.forEach((c,i)=>L[c.div]=st[i]);const iA=car.cats.findIndex(c=>c.div=='ar2');
   if(iA>=0&&car.zones&&car.zones.ar2){const tb=car.zones.ar2.map((zz,j)=>iA==mc?(table||[]).filter(q=>zz.includes(q.id)).sort(cmpT):(car.pre&&car.pre[iA]&&car.pre[iA].z?preTab(car.pre[iA].z[j],zz):null));
    if(tb.every(Boolean)){const a=tb[0].map(q=>q.id),b=tb[1].map(q=>q.id),o=[];for(let i=0;i<7;i++)o.push(a[i],b[i]);o.push(...(cmpT(tb[0][7],tb[1][7])<=0?[a[7],b[7]]:[b[7],a[7]]));for(let i=8;i<a.length;i++)o.push(a[i],b[i]);L.ar2=o.filter(Boolean)}}
@@ -696,10 +703,10 @@ const COPA_Q={ar2:15,ar3:5,ar5:8,ar4:4,ar6:2};
 // rand=true (Copa suelta): cada categoría aporta su cupo al azar. Sin rand (modo realista): entran los mejor ubicados de cada lista (la lista viene ordenada por posición final).
 function copaQual(prim,lists,rand,must){const used=new Set(prim),low=[];Object.entries(COPA_Q).forEach(([d,n])=>{let c=0;(rand?(()=>{const L=shuf((lists[d]||[]).slice()),i=must?L.indexOf(must):-1;if(i>0){L.splice(i,1);L.unshift(must)}return L})():(lists[d]||[])).forEach(id=>{if(c<n&&!used.has(id)){used.add(id);low.push(id);c++}})});return{prim:[...prim],low}}
 function copaDraw(q){const L=shuf(q.low),P=shuf(q.prim),pr=[];P.forEach((p,i)=>pr.push(rnd()<.5?[p,L[i]]:[L[i],p]));for(let i=P.length;i+1<L.length;i+=2)pr.push([L[i],L[i+1]]);return shuf(pr).flat()}
-function copaLiga(lg,must){if(lg=='uy')return{teams:uyCopaDraw()};const t=(DIVS.find(d=>d.id==(lg=='uy'?'uy1':'ar1'))||{teams:[]}).teams.map(x=>x.id);let a=shuf([...t]).slice(0,16);if(must&&!a.includes(must))a[a.length-1]=must;return{teams:shuf(a)}}
+function copaLiga(lg,must){if(lg=='uy')return{teams:uyCopaDraw(null)};const t=(DIVS.find(d=>d.id==(lg=='uy'?'uy1':'ar1'))||{teams:[]}).teams.map(x=>x.id);let a=shuf([...t]).slice(0,16);if(must&&!a.includes(must))a[a.length-1]=must;return{teams:shuf(a)}}
 function copaSuelta(must){const g=id=>(DIVS.find(d=>d.id==id)||{teams:[]}).teams.map(t=>t.id),lists={};Object.keys(COPA_Q).forEach(d=>lists[d]=g(d));const q=copaQual(g('ar1'),lists,true,must);return{q,teams:copaDraw(q)}}
 function copaSimAll(teams,adj){let a=teams.slice();while(a.length>1){const n=[];for(let i=0;i<a.length;i+=2)n.push(kt(a[i],a[i+1],1,adj));a=n}return a[0]}
-function copaInit(car){if(car.lg=='uy')return{teams:uyCopaDraw(),rd:0,st:'live',in:0,snap:null,lg:null,champ:null,res:null,P:32,R:5,nm:'Copa AUF Uruguay'};const q=car.cq;if(!q)return null;const teams=copaDraw(q),inn=teams.includes(car.me.club);return{teams,rd:0,st:inn?'live':'done',in:0,snap:null,lg:null,champ:inn?null:copaSimAll(teams,careerTeamAdj(car)),res:inn?null:'No clasificó'}}
+function copaInit(car){if(car.lg=='uy')return{teams:uyCopaDraw(car),rd:0,st:'live',in:0,snap:null,lg:null,champ:null,res:null,P:32,R:5,nm:'Copa AUF Uruguay'};const q=car.cq;if(!q)return null;const teams=copaDraw(q),inn=teams.includes(car.me.club);return{teams,rd:0,st:inn?'live':'done',in:0,snap:null,lg:null,champ:inn?null:copaSimAll(teams,careerTeamAdj(car)),res:inn?null:'No clasificó'}}
 // Resuelve de golpe lo que falta de una sala de copa (cuando el jugador ya quedó eliminado).
 function copaFast(code){const r=rooms[code];if(!r||r.cfg.fmt!='copa'||!r.br)return null;if(r.phase=='end')return r.champ;
  while(r.rd<r.br.length){const rd=r.br[r.rd];rd.forEach(t=>{if(t.w==null)t.w=kt(t.a,t.b,1,r.cfg.teamAdj)});const w=rd.map(t=>t.w);r.alive=w;r.rd++;r.leg=0;if(w.length==1){r.phase='end';r.champ=w[0];break}r.br[r.rd].forEach((t,j)=>{const x=w[2*j],y=w[2*j+1],rk=r.cfg.rk;if(rk&&rk[y]<rk[x]){t.a=y;t.b=x}else{t.a=x;t.b=y}})}return r.champ}
