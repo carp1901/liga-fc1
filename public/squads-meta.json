@@ -1,36 +1,36 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-02T08:31:54.000Z",
+  "updatedAt": "2026-12-02T18:03:34.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "1641 medias con fuente individual + 4024 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "1611 medias con fuente individual + 3937 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
-    "sanlorenzo": 40,
+    "sanlorenzo": 32,
     "boca": 31,
     "river": 27,
-    "independiente": 35,
-    "estudiantes": 38,
+    "independiente": 32,
+    "estudiantes": 32,
     "velez": 30,
     "racing": 22,
-    "union": 33,
+    "union": 32,
     "newells": 31,
-    "lanus": 34,
+    "lanus": 32,
     "talleres": 32,
-    "rosario": 38,
+    "rosario": 32,
     "huracan": 31,
-    "gimnasia": 36,
-    "argentinos": 33,
-    "belgrano": 36,
-    "centralcba": 36,
-    "atletico": 35,
-    "barracas": 36,
+    "gimnasia": 32,
+    "argentinos": 32,
+    "belgrano": 32,
+    "centralcba": 32,
+    "atletico": 32,
+    "barracas": 32,
     "riestra": 32,
-    "instituto": 36,
+    "instituto": 32,
     "sarmiento": 30,
-    "aldosivi": 36,
-    "platense": 36,
-    "defensa": 36,
-    "tigre": 46,
-    "banfield": 35,
+    "aldosivi": 32,
+    "platense": 32,
+    "defensa": 32,
+    "tigre": 32,
+    "banfield": 32,
     "rivadavia": 28,
     "gimnasiamza": 31,
     "estudiantesrc": 32,
@@ -42,30 +42,30 @@
     "atlanta": 25,
     "chaco": 32,
     "moron": 29,
-    "estudiantesba": 33,
+    "estudiantesba": 32,
     "gimnasiajujuy": 31,
     "sanmartintuc": 25,
     "almagro": 23,
     "losandes": 32,
     "mitre": 30,
-    "sanmartinsj": 34,
+    "sanmartinsj": 32,
     "temperley": 32,
     "guemes": 32,
     "racingcba": 22,
-    "ciudadbolivar": 34,
+    "ciudadbolivar": 32,
     "colon": 32,
-    "tristansuarez": 33,
-    "agropecuario": 33,
-    "patronato": 34,
+    "tristansuarez": 32,
+    "agropecuario": 32,
+    "patronato": 32,
     "almirantebrown": 28,
     "gimnasiatiro": 32,
-    "quilmes": 33,
+    "quilmes": 32,
     "maipu": 26,
-    "godoycruz": 33,
+    "godoycruz": 32,
     "santelmo": 26,
     "centralnorte": 22,
     "sanmiguel": 28,
-    "midland": 33,
+    "midland": 32,
     "defensoresbelgrano": 26,
     "colegiales": 23,
     "acassuso": 25,
@@ -175,7 +175,7 @@
     "sat": 32,
     "udprovincial": 32,
     "uy_nacional": 32,
-    "uy_penarol": 35,
+    "uy_penarol": 32,
     "uy_defensor": 28,
     "uy_danubio": 29,
     "uy_liverpool": 28,
@@ -186,16 +186,16 @@
     "uy_racing": 31,
     "uy_boston": 26,
     "uy_torque": 29,
-    "uy_juventud": 33,
+    "uy_juventud": 32,
     "uy_albion": 26,
-    "uy_central": 37,
+    "uy_central": 32,
     "uy_maldonado": 22,
     "uy_plaza": 22,
-    "uy_rentistas": 35,
+    "uy_rentistas": 32,
     "uy_cerrito": 22,
     "uy_atenas": 23,
-    "uy_fenix": 35,
-    "uy_riverplate": 43,
+    "uy_fenix": 32,
+    "uy_riverplate": 32,
     "uy_colon": 23,
     "uy_miramar": 22,
     "uy_laluz": 22,
@@ -211,27 +211,19 @@
         "https://sanlorenzo.com.ar/futbol-profesional/plantel",
         "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/matias-reali/70703"
       ],
-      "consulted": [
-        "2026-11-05",
-        "2026-11-06"
-      ],
+      "consulted": "2026-11-05",
       "ageSource": [
         "https://www.mundodeportivo.com/resultados/futbol/liga-argentina-primera-division/equipo/2026-2027/san-lorenzo/plantilla",
-        "https://www.sanlorenzo.com.ar/futbol/plantel/agustin-perez",
         "https://contenidos2.sanlorenzo.com.ar/futbol-profesional/plantel/perfil/gonzalo-alassia",
         "https://www.transfermarkt.com.ar/matias-reali/profil/spieler/984692",
         "https://sanlorenzo.com.ar/futbol-profesional/plantel/perfil/rodrigo-auzmendi"
       ],
       "numberSource": [
         "https://sanlorenzo.com.ar/futbol-profesional/plantel",
-        "Asignado internamente: juvenil sin dorsal oficial publicado",
-        "https://fcscoutdb.com/clubs/san-lorenzo-de-almagro",
-        "Asignado internamente: sin dorsal oficial confirmado; evitar duplicar el 22"
+        "https://fcscoutdb.com/clubs/san-lorenzo-de-almagro"
       ],
       "ratingSource": [
         "https://fcscoutdb.com/clubs/san-lorenzo-de-almagro",
-        "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
-        "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/nahuel-arias/279196",
         "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/matias-reali/70703"
       ],
       "roleSource": [
@@ -298,15 +290,12 @@
       ],
       "ageSource": [
         "https://clubaindependiente.com.ar/futbol/plantel/perfil/rodrigorey",
-        "https://www.sofascore.com/es/football/player/juan-manuel-centurion/2082117",
         "https://www.auf.org.uy/santiago-mele/",
         "https://as.com/resultados/ficha/deportista/joaquin_blazquez/45075/",
-        "https://clubaindependiente.com.ar/futbol/plantel/perfil/fernandocloster",
         "https://www.mundodeportivo.com/resultados/futbol/liga-argentina-primera-division/equipo/2026-2027/independiente/plantilla",
         "https://www.transfermarkt.com.ar/joshua-velardez/profil/spieler/1330832",
         "https://clubaindependiente.com.ar/futbol/plantel/perfil/leonardogodoy",
         "https://www.transfermarkt.com.ar/club-atletico-independiente/kader/verein/1234",
-        "https://clubaindependiente.com.ar/futbol/plantel/matheo-benitez-machuca",
         "https://clubaindependiente.com.ar/futbol/plantel/ezequiel-avila"
       ],
       "numberSource": [
@@ -316,7 +305,6 @@
       "ratingSource": [
         "https://fcscoutdb.com/clubs/independiente",
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
-        "https://www.fifacm.com/26/player/81265",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/jonathan-de-irastorza/74818",
         "https://www.ea.com/en/games/ea-sports-fc/ratings/teams-ratings/independiente/110093"
       ],
@@ -345,9 +333,7 @@
         "https://www.transfermarkt.com.ar/tomas-palacios/profil/spieler/993645",
         "https://www.transfermarkt.com.ar/ramiro-funes-mori/profil/spieler/11111",
         "https://www.transfermarkt.com.ar/faustino-messina/profil/spieler/1298376",
-        "https://www.transfermarkt.com.ar/valente-pierani/profil/spieler/1000685",
         "https://www.transfermarkt.com.ar/joaquin-pereyra/profil/spieler/1243110",
-        "https://www.transfermarkt.com.ar/matias-magdaleno/profil/spieler/1298371",
         "https://www.transfermarkt.com.ar/eros-mancuso/profil/spieler/888545",
         "https://www.transfermarkt.com.ar/jose-sosa/profil/spieler/20137",
         "https://www.transfermarkt.com.ar/gabriel-neves/profil/spieler/454181",
@@ -357,14 +343,11 @@
         "https://www.transfermarkt.com.ar/baltasar-rodriguez/profil/spieler/1015246",
         "https://www.transfermarkt.com.ar/miguel-monsalve/rueckennummern/spieler/828045",
         "https://www.transfermarkt.com.ar/jalil-elias/profil/spieler/376859",
-        "https://www.transfermarkt.com.ar/franco-basualdo/profil/spieler/1298370",
         "https://www.transfermarkt.com.ar/bautista-kociubinski/profil/spieler/830318",
-        "https://www.transfermarkt.com.ar/leandro-alcaraz/profil/spieler/1378924",
         "https://as.com/resultados/ficha/deportista/guido_carrillo/29676/",
         "https://www.tycsports.com/liga-profesional-de-futbol/edwuin-cetre-es-el-quinto-refuerzo-de-estudiantes-id561583.html",
         "https://test-prf27k.estudiantesdelaplata.com/gaich-es-el-primer-refuerzo/",
         "https://www.transfermarkt.com.ar/fabricio-perez/profil/spieler/1298374",
-        "https://www.transfermarkt.com.ar/benjamin-sagues-barreiro/profil/spieler/1253295",
         "https://estudiantesdelaplata.com/jugador/marcos-rojo/"
       ],
       "numberSource": [
@@ -387,7 +370,6 @@
         "https://www.transfermarkt.com.ar/estudiantes-de-la-plata/kader/verein/288",
         "https://test-prf27k.estudiantesdelaplata.com/cuatro-juveniles-firmaron-su-contrato/",
         "https://www.sofascore.com/es/football/player/pereyra-joaquin/1818780",
-        "https://test-prf27k.estudiantesdelaplata.com/cuatro-nuevos-profesionales/",
         "https://estudiantesdelaplata.com/jugador/joaquin-tobio-burgos/",
         "https://www.transfermarkt.es/edwuin-cetre/profil/spieler/470390",
         "https://estudiantesdelaplata.com/jugador/marcos-rojo/"
@@ -591,7 +573,6 @@
       "ageSource": [
         "https://www.mundodeportivo.com/resultados/futbol/liga-argentina-primera-division/equipo/2026-2027/rosario-central/plantilla",
         "https://www.transfermarkt.com.ar/damian-fernandez/profil/spieler/1297991",
-        "https://www.transfermarkt.com.ar/ca-rosario-central-ii/startseite/verein/14838",
         "https://www.transfermarkt.com.ar/sebastian-zaracho/profil/spieler/750754",
         "https://www.transfermarkt.com.ar/agustin-sandez/profil/spieler/847023",
         "https://www.transfermarkt.com.ar/juan-cruz-komar/profil/spieler/319691",
@@ -607,10 +588,10 @@
       "ratingSource": [
         "https://fcscoutdb.com/clubs/rosario-central",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/damian-fernandez/75793",
-        "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/elias-veron/82213",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/jaminton-campaz/238230",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/lucas-ramos/84516",
+        "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/lisandro-duarte/85560"
       ],
       "roleSource": [
@@ -706,12 +687,10 @@
         "https://fcscoutdb.com/clubs/argentinos-juniors",
         "https://www.ea.com/es-mx/games/ea-sports-fc/ratings/player-ratings/agustin-mangiaut/75072",
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
-        "https://www.fifacm.com/players?foot=Left&nations=52&order=asc&page=1&sort=overallrating&teams=111019&vid=429",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/kevin-gutierrez/241833"
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/argentinos-juniors/kader/verein/1030",
-        "https://espndeportes.espn.com/futbol/jugador/_/id/408142/gaston-bouhier",
         "https://www.transfermarkt.com.ar/facundo-carrizo/profil/spieler/1401625",
         "https://en.wikipedia.org/wiki/Joaqu%C3%ADn_Gho"
       ],
@@ -730,7 +709,6 @@
       ],
       "numberSource": [
         "https://www.tycsports.com/belgrano-de-cordoba.html",
-        "https://www.bdfutbol.com/es/t/t2026-278023.html",
         "https://fcscoutdb.com/clubs/belgrano-de-cordoba"
       ],
       "ratingSource": [
@@ -739,10 +717,7 @@
         "https://www.ea.com/games/ea-sports-fc/ratings/teams-ratings/belgrano/111022",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/franco-vazquez/207471"
       ],
-      "roleSource": [
-        "https://www.transfermarkt.com.ar/ca-belgrano-de-cordoba/kader/verein/1290",
-        "https://us.soccerway.com/player/ortiz-marcos/Cv8t2ZD8/"
-      ],
+      "roleSource": "https://www.transfermarkt.com.ar/ca-belgrano-de-cordoba/kader/verein/1290",
       "natSource": "https://www.tycsports.com/belgrano-de-cordoba.html"
     },
     "centralcba": {
@@ -813,10 +788,8 @@
       ],
       "ageSource": [
         "https://www.barracascentral.com/plantel/",
-        "https://barracascentral.com/plantel/juan-insua",
         "https://www.transfermarkt.com.ar/enzo-taborda/profil/spieler/1298505",
-        "https://www.transfermarkt.com.ar/alex-juarez/profil/spieler/1029492",
-        "https://www.transfermarkt.com.ar/francisco-cora/profil/spieler/1404969"
+        "https://www.transfermarkt.com.ar/alex-juarez/profil/spieler/1029492"
       ],
       "numberSource": [
         "https://www.barracascentral.com/plantel/",
@@ -862,22 +835,16 @@
         "https://www.transfermarkt.com.ar/marcos-ledesma/profil/spieler/344421",
         "https://www.transfermarkt.com.ar/emanuel-sittaro/profil/spieler/717685",
         "https://www.transfermarkt.com.ar/hernan-de-la-fuente/profil/spieler/552628",
-        "https://www.transfermarkt.com.ar/lucas-olivera/profil/spieler/1428233",
-        "https://www.transfermarkt.com.ar/lautaro-luduena/profil/spieler/1379205",
         "https://www.transfermarkt.com.ar/diego-sosa/profil/spieler/464365",
         "https://www.transfermarkt.com.ar/lorenzo-albarracin/profil/spieler/1295877",
         "https://www.transfermarkt.com.ar/matias-fonseca/profil/spieler/538919",
         "https://www.transfermarkt.com.ar/nicolas-guerra/profil/spieler/129953",
-        "https://www.transfermarkt.com.ar/tomas-peralta/profil/spieler/1423763",
         "https://www.transfermarkt.com.ar/luca-rafaelli/profil/spieler/1402952",
         "https://www.transfermarkt.com.ar/manuel-romero/profil/spieler/835677",
         "https://www.transfermarkt.com.ar/facundo-suarez/profil/spieler/702259",
         "https://www.transfermarkt.com.ar/matias-tissera/profil/spieler/503001"
       ],
-      "numberSource": [
-        "https://www.tycsports.com/instituto.html",
-        "https://marcadores.diez.hn/v3/htmlCenter/data/deportes/futbol/primeraa/pages/es/planteles.html"
-      ],
+      "numberSource": "https://www.tycsports.com/instituto.html",
       "ratingSource": [
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://fcscoutdb.com/clubs/instituto-de-cordoba",
@@ -891,8 +858,7 @@
         "https://radiofonica.com/html/v3/htmlCenter/data/deportes/futbol/primeraa/pages/es/planteles.html",
         "https://truehighlights.com/liga-profesional-2026/team/instituto-cordoba",
         "https://www.transfermarkt.com.ar/augusto-coronel/profil/spieler/1322302",
-        "https://www.tycsports.com/instituto.html",
-        "https://www.transfermarkt.es/pedro-baster/profil/spieler/1327292"
+        "https://www.tycsports.com/instituto.html"
       ]
     },
     "sarmiento": {
@@ -928,17 +894,15 @@
         "https://fcscoutdb.com/clubs/aldosivi"
       ],
       "consulted": [
-        "2026-11-06",
-        "2026-11-05"
+        "2026-11-05",
+        "2026-11-06"
       ],
       "ageSource": [
         "https://www.mundodeportivo.com/resultados/futbol/liga-argentina-primera-division/equipo/aldosivi/plantilla",
         "https://www.zerozero.com.ar/jugador/pablo-argoytia/",
-        "https://pe.soccerway.com/jugador/lambardi-mateo/fqqZMmn2/",
         "https://www.transfermarkt.com.ar/club-atletico-aldosivi-ii/startseite/verein/72763",
         "https://www.transfermarkt.com.ar/nicolas-linares/profil/spieler/534616",
-        "https://www.transfermarkt.es/bautista-dadin/profil/spieler/1000691",
-        "https://www.transfermarkt.com.ar/augusto-fernandez/profil/spieler/1230644"
+        "https://www.transfermarkt.es/bautista-dadin/profil/spieler/1000691"
       ],
       "numberSource": [
         "https://www.tycsports.com/aldosivi.html",
@@ -946,13 +910,11 @@
         "https://www.mundoascenso.com.ar/plantel/53-aldosivi"
       ],
       "ratingSource": [
-        "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://fcscoutdb.com/clubs/aldosivi",
+        "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/games/ea-sports-fc/ratings/teams-ratings/aldosivi/111707",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/martin-garcia/80086",
-        "https://www.futship.com/26/team/111707-aldosivi",
-        "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/bautista-dadin/79389",
-        "https://careers.ea.com/es/games/ea-sports-fc/ratings/player-ratings/augusto-fernandez/85300"
+        "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/bautista-dadin/79389"
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/1006",
@@ -986,8 +948,6 @@
         "https://cap.org.ar/2026/10/ivan-gomez-cumplio-100-partidos-con-nuestra-camiseta/",
         "https://www.transfermarkt.com.ar/guido-mainero/leistungsdaten/spieler/441270",
         "https://cap.org.ar/2026/01/bautista-merlini-vuelve-a-platense-despues-de-mas-de-10-anos/",
-        "https://cap.org.ar/2024/01/franco-minerva-firmo-su-primer-contrato-y-es-jugador-profesional/",
-        "https://www.sofascore.com/es/football/player/demian-troya/2142456",
         "https://www.transfermarkt.com.ar/franco-zapiola/verletzungen/spieler/909349",
         "https://cap.org.ar/2026/01/hector-bobadilla-llega-a-platense-para-debutar-en-el-futbol-argentino/",
         "https://cap.org.ar/2026/08/luciano-gimenez-es-nuevo-delantero-de-platense/",
@@ -1006,7 +966,6 @@
       "ratingSource": [
         "https://fcscoutdb.com/clubs/platense",
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
-        "https://www.sofascore.com/es-la/football/player/mendia-mateo/1537927",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/santiago-dalmasso/74776"
       ],
       "roleSource": "https://www.transfermarkt.com.ar/ca-platense/kader/verein/1109",
@@ -1028,10 +987,7 @@
         "https://www.goal.com/es-ar/jugador/e-burdin/iSz_9qMCJaIQKj41wojho",
         "https://www.transfermarkt.com.ar/david-martinez/profil/spieler/621882",
         "https://www.transfermarkt.com.ar/ayrton-portillo/profil/spieler/1045567",
-        "https://www.transfermarkt.com.ar/csd-defensa-y-justicia-ii/startseite/verein/25358",
-        "https://www.transfermarkt.com.ar/mateo-aguiar/profil/spieler/1322877",
         "https://ar.soccerway.com/jugador/gagliardi-ramiro/S0s1w4HU/",
-        "https://ar.soccerway.com/jugador/martinez-thiago/fmi97Fr3/",
         "https://www.transfermarkt.com.ar/juan-pablo-moreno/profil/spieler/1305518",
         "https://www.transfermarkt.com.ar/nicolas-palavecino/profil/spieler/1083224",
         "https://www.transfermarkt.com.ar/maximiliano-porcel/profil/spieler/1304531",
@@ -1066,15 +1022,13 @@
         "https://gol.conmebol.com/sudamericana/es/news/tigre-en-la-conmebol-sudamericana-2026-resultados-plantel-y-calendario"
       ],
       "consulted": [
-        "2026-11-05",
-        "2026-11-06"
+        "2026-11-06",
+        "2026-11-05"
       ],
       "ageSource": [
         "https://www.mundodeportivo.com/resultados/futbol/liga-argentina-primera-division/equipo/2026-2027/tigre/plantilla",
         "https://www.transfermarkt.com.ar/ca-tigre/kader/verein/11831",
-        "https://www.transfermarkt.com.ar/ca-tigre-ii/kader/verein/15953",
         "https://catigre.com.ar/futbol/plantel_profesional/bruno-leyes/",
-        "https://www.bdfutbol.com/es/j/j716458.html",
         "https://www.transfermarkt.com.ar/santiago-lopez/profil/spieler/1000687",
         "https://www.transfermarkt.com.ar/mauro-mendez/profil/spieler/675468",
         "https://www.transfermarkt.com.ar/alfio-oviedo/profil/spieler/518354",
@@ -1088,7 +1042,6 @@
         "https://www.tycsports.com/liga-profesional-de-futbol/argentina-torneo-clausura-2026-huracan-vs-tigre-fecha-15-id769085.html"
       ],
       "ratingSource": [
-        "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/luka-fuster/73843",
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://fcscoutdb.com/clubs/tigre",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/teams-ratings/tigre/111715",
@@ -1098,8 +1051,7 @@
       "natSource": [
         "https://www.golmates.com/es/argentina/equipo/tigre/plantilla",
         "https://www.365scores.com/es/football/team/tigre-883/squad",
-        "https://www.tycsports.com/tigre.html",
-        "https://radiofonica.com/html/v3/htmlCenter/data/deportes/futbol/primeraa/pages/es/planteles.html"
+        "https://www.tycsports.com/tigre.html"
       ]
     },
     "banfield": {
@@ -1112,14 +1064,13 @@
       "numberSource": "https://www.tycsports.com/banfield.html",
       "ratingSource": [
         "https://fcscoutdb.com/clubs/banfield",
-        "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/lucas-palavecino/70443",
+        "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/matias-hernandez/269500"
       ],
       "roleSource": "https://www.transfermarkt.com.ar/ca-banfield/kader/verein/1120",
       "natSource": [
         "https://www.365scores.com/es/football/team/banfield-878/squad",
-        "https://www.ligaprofesional.ar/clubes/banfield",
         "https://www.tycsports.com/banfield.html"
       ]
     },
@@ -1583,7 +1534,6 @@
         "https://pelotita.com.ar/equipos/17352",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://www.soloascenso.com.ar/notas/estudiantes/el-pincha-de-caseros-sumo-un-joven-marcado-de-punta/224793",
-        "https://www.fichajes.com/jugador/matias-ezequiel-nunez/",
         "Estimación orientativa: mediocampista central (MC), inferido desde posición general MED; pendiente de ficha individual.",
         "https://www.transfermarkt.com.ar/teo-cohen/profil/spieler/1407838"
       ],
@@ -1913,9 +1863,7 @@
         "https://www.transfermarkt.com.ar/gonzalo-valderrama/profil/spieler/1292328",
         "https://www.transfermarkt.com.ar/joel-ledesma/profil/spieler/1319982",
         "Estimación orientativa: interior izquierdo (MI), inferido desde posición general MED; pendiente de ficha individual.",
-        "https://www.transfermarkt.com.ar/elias-romero/profil/spieler/1468526",
         "Mediocampista: https://www.soloascenso.com.ar/perfil/mateo-gridel/22381",
-        "https://fm10bolivar.com.ar/nota/43247/marcos-sotelo-ciudad-es-club-muy-ordenado-y-bolivar-es-una-ciudad-muy-linda-algunas-de-las-cosas-que-pesaron-sobre-mi-decision",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://www.fotmob.com/es/players/1134033/brian-duarte",
         "https://www.transfermarkt.es/camilo-garcia/profil/spieler/1425338",
@@ -2012,7 +1960,6 @@
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://www.transfermarkt.com.ar/damian-lemos/profil/spieler/68557",
         "Estimación orientativa: mediapunta (MP), inferido desde posición general MED; pendiente de ficha individual.",
-        "https://www.transfermarkt.es/martin-corda/profil/spieler/1379208",
         "https://es.besoccer.com/jugador/marcos-millanes-3505745",
         "https://www.transfermarkt.com.ar/brian-blando/profil/spieler/530444",
         "https://www.transfermarkt.com.ar/diego-vasquez/profil/spieler/952150",
@@ -2031,10 +1978,10 @@
         "https://canchallena.lanacion.com.ar/equipo/patronato-6dxnbgs53o32c955668uki7cr/",
         "https://pelotita.com.ar/equipos/10374",
         "https://www.transfermarkt.com.ar/bartolome-velasquez/profil/spieler/1192635",
-        "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://sortitoutsi.net/football-manager-data-update/team/3101457",
         "https://canchallena.lanacion.com.ar/jugador/facundo-heredia-b63ojekhiod69slyg0laqc844/",
-        "https://www.unoentrerios.com.ar/ovacion/patronato-aseguro-una-sus-promesas-n10238838.html"
+        "https://www.unoentrerios.com.ar/ovacion/patronato-aseguro-una-sus-promesas-n10238838.html",
+        "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual."
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/patronato-6dxnbgs53o32c955668uki7cr/"
     },
@@ -2262,8 +2209,7 @@
         "https://www.soloascenso.com.ar/perfil/fabricio-oviedo/20135 | nómina AFA: https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://clubgodoycruz.com.ar/plantel-profesional/"
+        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/"
       ],
       "consulted": [
         "2026-11-07",
@@ -2277,8 +2223,7 @@
         "https://www.transfermarkt.com.ar/fabricio-oviedo/profil/spieler/1022385",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://clubgodoycruz.com.ar/plantel-profesional/"
+        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/"
       ],
       "numberSource": [
         "Asignado internamente; pendiente de contraste con numeración oficial",
@@ -2309,16 +2254,14 @@
         "Delantero centro: https://www.transfermarkt.com.ar/fabricio-oviedo/profil/spieler/1022385",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://clubgodoycruz.com.ar/plantel-profesional/"
+        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/"
       ],
       "natSource": [
         "https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
         "https://www.soloascenso.com.ar/perfil/fabricio-oviedo/20135",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
         "https://clubgodoycruz.com.ar/plantel-profesional/ | https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/",
-        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://clubgodoycruz.com.ar/plantel-profesional/"
+        "https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional | https://canchallena.lanacion.com.ar/equipo/godoy-cruz-1we2nqwg18sjn6cevduuapbkf/"
       ]
     },
     "santelmo": {
@@ -5276,7 +5219,6 @@
     "uy_rentistas": {
       "source": [
         "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
-        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
         "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
         "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
         "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
@@ -5292,7 +5234,6 @@
         "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
         "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
         "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
-        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
         "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
         "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
         "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
@@ -5304,7 +5245,6 @@
         "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
         "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
         "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
-        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
         "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/",
         "Lista provista por el dueño (03/12/2026)"
@@ -5312,7 +5252,6 @@
       "consulted": "2026-12-02",
       "ageSource": [
         "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
-        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
         "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
         "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
         "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
@@ -5328,7 +5267,6 @@
         "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
         "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
         "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
-        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
         "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
         "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
         "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
@@ -5340,7 +5278,6 @@
         "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
         "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
         "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
-        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
         "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
       ],
@@ -5370,14 +5307,12 @@
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (27 PJ, 7 goles en el club)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (23 PJ, 0 goles en el club)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (19 PJ, 0 goles en el club)",
-        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (1 PJ, 0 goles en el club)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (59 PJ, 11 goles en el club)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (4 PJ, 0 goles en el club)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual"
       ],
       "roleSource": [
         "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
-        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
         "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
         "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
         "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
@@ -5393,7 +5328,6 @@
         "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
         "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
         "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
-        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
         "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
         "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
         "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
@@ -5405,14 +5339,12 @@
         "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
         "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
         "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
-        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
         "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/",
         "Lista provista por el dueño (03/12/2026)"
       ],
       "natSource": [
         "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
-        "https://canchallena.lanacion.com.ar/jugador/alan-facundo-pastorino-pais-1m2ldemblvngzy750mftkiihg/",
         "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
         "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
         "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
@@ -5428,7 +5360,6 @@
         "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
         "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
         "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
-        "https://canchallena.lanacion.com.ar/jugador/juan-antonio-carbajal-torres-242ww17ko4j8kpy5652aaatjo/",
         "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
         "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
         "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
@@ -5440,7 +5371,6 @@
         "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
         "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
         "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
-        "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
         "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
       ]
@@ -5677,13 +5607,13 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 5147,
+    "assigned": 5030,
     "missing": 518,
-    "total": 5665,
+    "total": 5548,
     "byClub": {
       "sanlorenzo": {
-        "total": 40,
-        "assigned": 40,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "boca": {
@@ -5697,13 +5627,13 @@
         "missing": 0
       },
       "independiente": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "estudiantes": {
-        "total": 38,
-        "assigned": 38,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "velez": {
@@ -5717,8 +5647,8 @@
         "missing": 0
       },
       "union": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "newells": {
@@ -5727,8 +5657,8 @@
         "missing": 0
       },
       "lanus": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "talleres": {
@@ -5737,8 +5667,8 @@
         "missing": 0
       },
       "rosario": {
-        "total": 38,
-        "assigned": 38,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "huracan": {
@@ -5747,33 +5677,33 @@
         "missing": 0
       },
       "gimnasia": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "argentinos": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "belgrano": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "centralcba": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "atletico": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "barracas": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "riestra": {
@@ -5782,8 +5712,8 @@
         "missing": 0
       },
       "instituto": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "sarmiento": {
@@ -5792,28 +5722,28 @@
         "missing": 0
       },
       "aldosivi": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "platense": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "defensa": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "tigre": {
-        "total": 46,
-        "assigned": 46,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "banfield": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "rivadavia": {
@@ -5872,8 +5802,8 @@
         "missing": 0
       },
       "estudiantesba": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "gimnasiajujuy": {
@@ -5902,8 +5832,8 @@
         "missing": 0
       },
       "sanmartinsj": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "temperley": {
@@ -5922,8 +5852,8 @@
         "missing": 0
       },
       "ciudadbolivar": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "colon": {
@@ -5932,18 +5862,18 @@
         "missing": 0
       },
       "tristansuarez": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "agropecuario": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "patronato": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "almirantebrown": {
@@ -5957,8 +5887,8 @@
         "missing": 0
       },
       "quilmes": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "maipu": {
@@ -5967,8 +5897,8 @@
         "missing": 0
       },
       "godoycruz": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "santelmo": {
@@ -5987,8 +5917,8 @@
         "missing": 0
       },
       "midland": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "defensoresbelgrano": {
@@ -6537,8 +6467,8 @@
         "missing": 0
       },
       "uy_penarol": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_defensor": {
@@ -6592,8 +6522,8 @@
         "missing": 0
       },
       "uy_juventud": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_albion": {
@@ -6602,8 +6532,8 @@
         "missing": 0
       },
       "uy_central": {
-        "total": 37,
-        "assigned": 37,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_maldonado": {
@@ -6617,8 +6547,8 @@
         "missing": 0
       },
       "uy_rentistas": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_cerrito": {
@@ -6632,13 +6562,13 @@
         "missing": 0
       },
       "uy_fenix": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_riverplate": {
-        "total": 43,
-        "assigned": 43,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_colon": {
@@ -6685,14 +6615,14 @@
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 3979,
+    "assigned": 3862,
     "missing": 1686,
-    "birthDates": 2699,
-    "total": 5665,
+    "birthDates": 2582,
+    "total": 5548,
     "byClub": {
       "sanlorenzo": {
-        "total": 40,
-        "assigned": 40,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "boca": {
@@ -6706,13 +6636,13 @@
         "missing": 0
       },
       "independiente": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "estudiantes": {
-        "total": 38,
-        "assigned": 38,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "velez": {
@@ -6726,8 +6656,8 @@
         "missing": 0
       },
       "union": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "newells": {
@@ -6736,8 +6666,8 @@
         "missing": 0
       },
       "lanus": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "talleres": {
@@ -6746,8 +6676,8 @@
         "missing": 0
       },
       "rosario": {
-        "total": 38,
-        "assigned": 38,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "huracan": {
@@ -6756,33 +6686,33 @@
         "missing": 0
       },
       "gimnasia": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "argentinos": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "belgrano": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "centralcba": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "atletico": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "barracas": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "riestra": {
@@ -6791,8 +6721,8 @@
         "missing": 0
       },
       "instituto": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "sarmiento": {
@@ -6801,28 +6731,28 @@
         "missing": 0
       },
       "aldosivi": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "platense": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "defensa": {
-        "total": 36,
-        "assigned": 36,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "tigre": {
-        "total": 46,
-        "assigned": 46,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "banfield": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "rivadavia": {
@@ -6881,8 +6811,8 @@
         "missing": 0
       },
       "estudiantesba": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "gimnasiajujuy": {
@@ -6911,8 +6841,8 @@
         "missing": 0
       },
       "sanmartinsj": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "temperley": {
@@ -6931,8 +6861,8 @@
         "missing": 0
       },
       "ciudadbolivar": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "colon": {
@@ -6941,18 +6871,18 @@
         "missing": 0
       },
       "tristansuarez": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "agropecuario": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "patronato": {
-        "total": 34,
-        "assigned": 34,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "almirantebrown": {
@@ -6966,8 +6896,8 @@
         "missing": 0
       },
       "quilmes": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "maipu": {
@@ -6976,8 +6906,8 @@
         "missing": 0
       },
       "godoycruz": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "santelmo": {
@@ -6996,8 +6926,8 @@
         "missing": 0
       },
       "midland": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "defensoresbelgrano": {
@@ -7546,8 +7476,8 @@
         "missing": 0
       },
       "uy_penarol": {
-        "total": 35,
-        "assigned": 35,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_defensor": {
@@ -7601,8 +7531,8 @@
         "missing": 0
       },
       "uy_juventud": {
-        "total": 33,
-        "assigned": 33,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_albion": {
@@ -7611,8 +7541,8 @@
         "missing": 0
       },
       "uy_central": {
-        "total": 37,
-        "assigned": 37,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_maldonado": {
@@ -7626,8 +7556,8 @@
         "missing": 9
       },
       "uy_rentistas": {
-        "total": 35,
-        "assigned": 32,
+        "total": 32,
+        "assigned": 29,
         "missing": 3
       },
       "uy_cerrito": {
@@ -7641,13 +7571,13 @@
         "missing": 22
       },
       "uy_fenix": {
-        "total": 35,
-        "assigned": 32,
+        "total": 32,
+        "assigned": 29,
         "missing": 3
       },
       "uy_riverplate": {
-        "total": 43,
-        "assigned": 42,
+        "total": 32,
+        "assigned": 31,
         "missing": 1
       },
       "uy_colon": {
@@ -7693,13 +7623,13 @@
     }
   },
   "nationalityCoverage": {
-    "assigned": 4969,
+    "assigned": 4852,
     "missing": 696,
-    "total": 5665,
+    "total": 5548,
     "byClub": {
       "sanlorenzo": {
-        "total": 40,
-        "assigned": 40
+        "total": 32,
+        "assigned": 32
       },
       "boca": {
         "total": 31,
@@ -7710,12 +7640,12 @@
         "assigned": 27
       },
       "independiente": {
-        "total": 35,
-        "assigned": 35
+        "total": 32,
+        "assigned": 32
       },
       "estudiantes": {
-        "total": 38,
-        "assigned": 38
+        "total": 32,
+        "assigned": 32
       },
       "velez": {
         "total": 30,
@@ -7726,84 +7656,84 @@
         "assigned": 22
       },
       "union": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "newells": {
         "total": 31,
         "assigned": 31
       },
       "lanus": {
-        "total": 34,
-        "assigned": 34
+        "total": 32,
+        "assigned": 32
       },
       "talleres": {
         "total": 32,
         "assigned": 32
       },
       "rosario": {
-        "total": 38,
-        "assigned": 38
+        "total": 32,
+        "assigned": 32
       },
       "huracan": {
         "total": 31,
         "assigned": 31
       },
       "gimnasia": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "argentinos": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "belgrano": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "centralcba": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "atletico": {
-        "total": 35,
-        "assigned": 35
+        "total": 32,
+        "assigned": 32
       },
       "barracas": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "riestra": {
         "total": 32,
         "assigned": 32
       },
       "instituto": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "sarmiento": {
         "total": 30,
         "assigned": 30
       },
       "aldosivi": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "platense": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "defensa": {
-        "total": 36,
-        "assigned": 36
+        "total": 32,
+        "assigned": 32
       },
       "tigre": {
-        "total": 46,
-        "assigned": 46
+        "total": 32,
+        "assigned": 32
       },
       "banfield": {
-        "total": 35,
-        "assigned": 35
+        "total": 32,
+        "assigned": 32
       },
       "rivadavia": {
         "total": 28,
@@ -7850,8 +7780,8 @@
         "assigned": 29
       },
       "estudiantesba": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "gimnasiajujuy": {
         "total": 31,
@@ -7874,8 +7804,8 @@
         "assigned": 30
       },
       "sanmartinsj": {
-        "total": 34,
-        "assigned": 34
+        "total": 32,
+        "assigned": 32
       },
       "temperley": {
         "total": 32,
@@ -7890,24 +7820,24 @@
         "assigned": 22
       },
       "ciudadbolivar": {
-        "total": 34,
-        "assigned": 34
+        "total": 32,
+        "assigned": 32
       },
       "colon": {
         "total": 32,
         "assigned": 32
       },
       "tristansuarez": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "agropecuario": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "patronato": {
-        "total": 34,
-        "assigned": 34
+        "total": 32,
+        "assigned": 32
       },
       "almirantebrown": {
         "total": 28,
@@ -7918,16 +7848,16 @@
         "assigned": 32
       },
       "quilmes": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "maipu": {
         "total": 26,
         "assigned": 26
       },
       "godoycruz": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "santelmo": {
         "total": 26,
@@ -7942,8 +7872,8 @@
         "assigned": 28
       },
       "midland": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "defensoresbelgrano": {
         "total": 26,
@@ -8382,8 +8312,8 @@
         "assigned": 32
       },
       "uy_penarol": {
-        "total": 35,
-        "assigned": 35
+        "total": 32,
+        "assigned": 32
       },
       "uy_defensor": {
         "total": 28,
@@ -8426,16 +8356,16 @@
         "assigned": 29
       },
       "uy_juventud": {
-        "total": 33,
-        "assigned": 33
+        "total": 32,
+        "assigned": 32
       },
       "uy_albion": {
         "total": 26,
         "assigned": 26
       },
       "uy_central": {
-        "total": 37,
-        "assigned": 37
+        "total": 32,
+        "assigned": 32
       },
       "uy_maldonado": {
         "total": 22,
@@ -8446,8 +8376,8 @@
         "assigned": 13
       },
       "uy_rentistas": {
-        "total": 35,
-        "assigned": 32
+        "total": 32,
+        "assigned": 29
       },
       "uy_cerrito": {
         "total": 22,
@@ -8458,12 +8388,12 @@
         "assigned": 0
       },
       "uy_fenix": {
-        "total": 35,
-        "assigned": 32
+        "total": 32,
+        "assigned": 29
       },
       "uy_riverplate": {
-        "total": 43,
-        "assigned": 42
+        "total": 32,
+        "assigned": 31
       },
       "uy_colon": {
         "total": 23,
@@ -8500,13 +8430,13 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 3549,
-    "missing": 2116,
-    "total": 5665,
+    "assigned": 3456,
+    "missing": 2092,
+    "total": 5548,
     "byClub": {
       "sanlorenzo": {
-        "total": 40,
-        "specific": 40
+        "total": 32,
+        "specific": 32
       },
       "boca": {
         "total": 31,
@@ -8517,12 +8447,12 @@
         "specific": 27
       },
       "independiente": {
-        "total": 35,
-        "specific": 35
+        "total": 32,
+        "specific": 32
       },
       "estudiantes": {
-        "total": 38,
-        "specific": 38
+        "total": 32,
+        "specific": 32
       },
       "velez": {
         "total": 30,
@@ -8533,84 +8463,84 @@
         "specific": 22
       },
       "union": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "newells": {
         "total": 31,
         "specific": 31
       },
       "lanus": {
-        "total": 34,
-        "specific": 34
+        "total": 32,
+        "specific": 32
       },
       "talleres": {
         "total": 32,
         "specific": 32
       },
       "rosario": {
-        "total": 38,
-        "specific": 38
+        "total": 32,
+        "specific": 32
       },
       "huracan": {
         "total": 31,
         "specific": 31
       },
       "gimnasia": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "argentinos": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "belgrano": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "centralcba": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "atletico": {
-        "total": 35,
-        "specific": 35
+        "total": 32,
+        "specific": 32
       },
       "barracas": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "riestra": {
         "total": 32,
         "specific": 32
       },
       "instituto": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "sarmiento": {
         "total": 30,
         "specific": 30
       },
       "aldosivi": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "platense": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "defensa": {
-        "total": 36,
-        "specific": 36
+        "total": 32,
+        "specific": 32
       },
       "tigre": {
-        "total": 46,
-        "specific": 46
+        "total": 32,
+        "specific": 32
       },
       "banfield": {
-        "total": 35,
-        "specific": 35
+        "total": 32,
+        "specific": 32
       },
       "rivadavia": {
         "total": 28,
@@ -8657,8 +8587,8 @@
         "specific": 29
       },
       "estudiantesba": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "gimnasiajujuy": {
         "total": 31,
@@ -8681,8 +8611,8 @@
         "specific": 30
       },
       "sanmartinsj": {
-        "total": 34,
-        "specific": 34
+        "total": 32,
+        "specific": 32
       },
       "temperley": {
         "total": 32,
@@ -8697,24 +8627,24 @@
         "specific": 22
       },
       "ciudadbolivar": {
-        "total": 34,
-        "specific": 34
+        "total": 32,
+        "specific": 32
       },
       "colon": {
         "total": 32,
         "specific": 32
       },
       "tristansuarez": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "agropecuario": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "patronato": {
-        "total": 34,
-        "specific": 34
+        "total": 32,
+        "specific": 32
       },
       "almirantebrown": {
         "total": 28,
@@ -8725,16 +8655,16 @@
         "specific": 32
       },
       "quilmes": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "maipu": {
         "total": 26,
         "specific": 26
       },
       "godoycruz": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "santelmo": {
         "total": 26,
@@ -8749,8 +8679,8 @@
         "specific": 28
       },
       "midland": {
-        "total": 33,
-        "specific": 33
+        "total": 32,
+        "specific": 32
       },
       "defensoresbelgrano": {
         "total": 26,
@@ -9189,7 +9119,7 @@
         "specific": 5
       },
       "uy_penarol": {
-        "total": 35,
+        "total": 32,
         "specific": 3
       },
       "uy_defensor": {
@@ -9233,7 +9163,7 @@
         "specific": 2
       },
       "uy_juventud": {
-        "total": 33,
+        "total": 32,
         "specific": 3
       },
       "uy_albion": {
@@ -9241,7 +9171,7 @@
         "specific": 2
       },
       "uy_central": {
-        "total": 37,
+        "total": 32,
         "specific": 2
       },
       "uy_maldonado": {
@@ -9253,8 +9183,8 @@
         "specific": 3
       },
       "uy_rentistas": {
-        "total": 35,
-        "specific": 4
+        "total": 32,
+        "specific": 3
       },
       "uy_cerrito": {
         "total": 22,
@@ -9265,12 +9195,12 @@
         "specific": 3
       },
       "uy_fenix": {
-        "total": 35,
+        "total": 32,
         "specific": 3
       },
       "uy_riverplate": {
-        "total": 43,
-        "specific": 4
+        "total": 32,
+        "specific": 3
       },
       "uy_colon": {
         "total": 23,
@@ -9307,15 +9237,15 @@
     }
   },
   "ratingCoverage": {
-    "rated": 1641,
-    "estimated": 4024,
-    "total": 5665,
+    "rated": 1611,
+    "estimated": 3937,
+    "total": 5548,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
-        "total": 40,
-        "verified": 36,
-        "estimated": 4,
+        "total": 32,
+        "verified": 32,
+        "estimated": 0,
         "provisional": 0
       },
       "boca": {
@@ -9331,15 +9261,15 @@
         "provisional": 0
       },
       "independiente": {
-        "total": 35,
-        "verified": 29,
-        "estimated": 6,
+        "total": 32,
+        "verified": 28,
+        "estimated": 4,
         "provisional": 0
       },
       "estudiantes": {
-        "total": 38,
-        "verified": 33,
-        "estimated": 5,
+        "total": 32,
+        "verified": 31,
+        "estimated": 1,
         "provisional": 0
       },
       "velez": {
@@ -9355,8 +9285,8 @@
         "provisional": 0
       },
       "union": {
-        "total": 33,
-        "verified": 28,
+        "total": 32,
+        "verified": 27,
         "estimated": 5,
         "provisional": 0
       },
@@ -9367,9 +9297,9 @@
         "provisional": 0
       },
       "lanus": {
-        "total": 34,
-        "verified": 26,
-        "estimated": 8,
+        "total": 32,
+        "verified": 25,
+        "estimated": 7,
         "provisional": 0
       },
       "talleres": {
@@ -9379,9 +9309,9 @@
         "provisional": 0
       },
       "rosario": {
-        "total": 38,
-        "verified": 34,
-        "estimated": 4,
+        "total": 32,
+        "verified": 31,
+        "estimated": 1,
         "provisional": 0
       },
       "huracan": {
@@ -9391,39 +9321,39 @@
         "provisional": 0
       },
       "gimnasia": {
-        "total": 36,
+        "total": 32,
         "verified": 25,
-        "estimated": 11,
+        "estimated": 7,
         "provisional": 0
       },
       "argentinos": {
-        "total": 33,
-        "verified": 31,
+        "total": 32,
+        "verified": 30,
         "estimated": 2,
         "provisional": 0
       },
       "belgrano": {
-        "total": 36,
-        "verified": 27,
-        "estimated": 9,
+        "total": 32,
+        "verified": 25,
+        "estimated": 7,
         "provisional": 0
       },
       "centralcba": {
-        "total": 36,
-        "verified": 28,
-        "estimated": 8,
+        "total": 32,
+        "verified": 26,
+        "estimated": 6,
         "provisional": 0
       },
       "atletico": {
-        "total": 35,
-        "verified": 32,
-        "estimated": 3,
+        "total": 32,
+        "verified": 30,
+        "estimated": 2,
         "provisional": 0
       },
       "barracas": {
-        "total": 36,
-        "verified": 31,
-        "estimated": 5,
+        "total": 32,
+        "verified": 30,
+        "estimated": 2,
         "provisional": 0
       },
       "riestra": {
@@ -9433,9 +9363,9 @@
         "provisional": 0
       },
       "instituto": {
-        "total": 36,
+        "total": 32,
         "verified": 27,
-        "estimated": 9,
+        "estimated": 5,
         "provisional": 0
       },
       "sarmiento": {
@@ -9445,33 +9375,33 @@
         "provisional": 0
       },
       "aldosivi": {
-        "total": 36,
-        "verified": 28,
-        "estimated": 8,
+        "total": 32,
+        "verified": 26,
+        "estimated": 6,
         "provisional": 0
       },
       "platense": {
-        "total": 36,
-        "verified": 33,
-        "estimated": 3,
+        "total": 32,
+        "verified": 30,
+        "estimated": 2,
         "provisional": 0
       },
       "defensa": {
-        "total": 36,
-        "verified": 31,
-        "estimated": 5,
+        "total": 32,
+        "verified": 29,
+        "estimated": 3,
         "provisional": 0
       },
       "tigre": {
-        "total": 46,
-        "verified": 28,
-        "estimated": 18,
+        "total": 32,
+        "verified": 27,
+        "estimated": 5,
         "provisional": 0
       },
       "banfield": {
-        "total": 35,
-        "verified": 32,
-        "estimated": 3,
+        "total": 32,
+        "verified": 31,
+        "estimated": 1,
         "provisional": 0
       },
       "rivadavia": {
@@ -9541,9 +9471,9 @@
         "provisional": 0
       },
       "estudiantesba": {
-        "total": 33,
+        "total": 32,
         "verified": 0,
-        "estimated": 33,
+        "estimated": 32,
         "provisional": 0
       },
       "gimnasiajujuy": {
@@ -9577,9 +9507,9 @@
         "provisional": 0
       },
       "sanmartinsj": {
-        "total": 34,
+        "total": 32,
         "verified": 0,
-        "estimated": 34,
+        "estimated": 32,
         "provisional": 0
       },
       "temperley": {
@@ -9601,9 +9531,9 @@
         "provisional": 0
       },
       "ciudadbolivar": {
-        "total": 34,
+        "total": 32,
         "verified": 0,
-        "estimated": 34,
+        "estimated": 32,
         "provisional": 0
       },
       "colon": {
@@ -9613,21 +9543,21 @@
         "provisional": 0
       },
       "tristansuarez": {
-        "total": 33,
+        "total": 32,
         "verified": 0,
-        "estimated": 33,
+        "estimated": 32,
         "provisional": 0
       },
       "agropecuario": {
-        "total": 33,
+        "total": 32,
         "verified": 0,
-        "estimated": 33,
+        "estimated": 32,
         "provisional": 0
       },
       "patronato": {
-        "total": 34,
+        "total": 32,
         "verified": 0,
-        "estimated": 34,
+        "estimated": 32,
         "provisional": 0
       },
       "almirantebrown": {
@@ -9643,9 +9573,9 @@
         "provisional": 0
       },
       "quilmes": {
-        "total": 33,
+        "total": 32,
         "verified": 0,
-        "estimated": 33,
+        "estimated": 32,
         "provisional": 0
       },
       "maipu": {
@@ -9655,8 +9585,8 @@
         "provisional": 0
       },
       "godoycruz": {
-        "total": 33,
-        "verified": 9,
+        "total": 32,
+        "verified": 8,
         "estimated": 24,
         "provisional": 0
       },
@@ -9679,9 +9609,9 @@
         "provisional": 0
       },
       "midland": {
-        "total": 33,
+        "total": 32,
         "verified": 3,
-        "estimated": 30,
+        "estimated": 29,
         "provisional": 0
       },
       "defensoresbelgrano": {
@@ -10339,9 +10269,9 @@
         "provisional": 0
       },
       "uy_penarol": {
-        "total": 35,
+        "total": 32,
         "verified": 0,
-        "estimated": 35,
+        "estimated": 32,
         "provisional": 0
       },
       "uy_defensor": {
@@ -10405,9 +10335,9 @@
         "provisional": 0
       },
       "uy_juventud": {
-        "total": 33,
+        "total": 32,
         "verified": 0,
-        "estimated": 33,
+        "estimated": 32,
         "provisional": 0
       },
       "uy_albion": {
@@ -10417,9 +10347,9 @@
         "provisional": 0
       },
       "uy_central": {
-        "total": 37,
+        "total": 32,
         "verified": 0,
-        "estimated": 37,
+        "estimated": 32,
         "provisional": 0
       },
       "uy_maldonado": {
@@ -10435,9 +10365,9 @@
         "provisional": 0
       },
       "uy_rentistas": {
-        "total": 35,
+        "total": 32,
         "verified": 0,
-        "estimated": 35,
+        "estimated": 32,
         "provisional": 0
       },
       "uy_cerrito": {
@@ -10453,15 +10383,15 @@
         "provisional": 0
       },
       "uy_fenix": {
-        "total": 35,
+        "total": 32,
         "verified": 0,
-        "estimated": 35,
+        "estimated": 32,
         "provisional": 0
       },
       "uy_riverplate": {
-        "total": 43,
+        "total": 32,
         "verified": 0,
-        "estimated": 43,
+        "estimated": 32,
         "provisional": 0
       },
       "uy_colon": {
@@ -10517,23 +10447,23 @@
     "formula": "Se prioriza OVR individual EA FC 27 y EA FC 26 como respaldo; después promedios de partido con al menos 10 apariciones. Sin evidencia individual, no se acepta una media por defecto."
   },
   "attributeCoverage": {
-    "manualPlayers": 1184,
-    "derivedPlayers": 4481,
+    "manualPlayers": 1122,
+    "derivedPlayers": 4426,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
     "clubs": 200,
-    "players": 5665,
+    "players": 5548,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1686,
     "playersMissingDorsal": 518,
-    "verifiedRatings": 1641,
-    "estimatedRatings": 4024,
+    "verifiedRatings": 1611,
+    "estimatedRatings": 3937,
     "provisionalRatings": 0,
     "playersMissingNationality": 696,
-    "playersMissingFoot": 3603,
-    "playersMissingSpecificRole": 2116,
-    "playersWithoutManualAttributes": 4481
+    "playersMissingFoot": 3566,
+    "playersMissingSpecificRole": 2092,
+    "playersWithoutManualAttributes": 4426
   }
 }

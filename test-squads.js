@@ -30,7 +30,7 @@ function validateClub(id,division){
 }
 for(const id of EXPECTED)validateClub(id,'primera');
 for(const id of NATIONAL)validateClub(id,'nacional');
-assert.strictEqual(totalPrimera,1012,'cambió inesperadamente el total de Primera');
-assert.strictEqual(totalNacional,1038,'cambió inesperadamente el total de Primera Nacional');   // 1038 = lo que dicen los CSV (E5: −1 por Villalba duplicado; antes 1039) (regeneración completa, 27/11/2026); antes el juego tenía 1026 por importaciones acumuladas
+assert.strictEqual(totalPrimera,933,'cambió inesperadamente el total de Primera');   // 03/12/2026: tope de 32 por plantel (antes 1012)
+assert.strictEqual(totalNacional,1026,'cambió inesperadamente el total de Primera Nacional');   // 1038 = lo que dicen los CSV (E5: −1 por Villalba duplicado; antes 1039) (regeneración completa, 27/11/2026); antes el juego tenía 1026 por importaciones acumuladas
 assert(keepers>0&&outfield>0);
 console.log('OK: 66 clubes, '+(totalPrimera+totalNacional)+' jugadores ('+totalPrimera+' Primera + '+totalNacional+' Nacional), medias/edades/dorsales/roles y '+ATTRS.length+' atributos completos; sin nombres ni dorsales duplicados.');

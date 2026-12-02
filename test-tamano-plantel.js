@@ -22,10 +22,10 @@ assert.equal(o.rosters.medio.length, 25, 'entre 20 y 32: no se toca');
 assert.deepStrictEqual(REG.ajustarTamano({ grande, chico }, 2027), REG.ajustarTamano({ grande, chico }, 2027), 'determinista');
 const uids = o.rosters.chico.map(p => p.uid); assert.equal(new Set(uids).size, uids.length, 'sin UID duplicados');
 
-// 2) Carrera real con Ciudad de Bolívar (34 en 2026). Tigre (46, datos sin tocar) está en la misma carrera.
+// 2) Carrera real con Ciudad de Bolívar. Desde el 03/12/2026 los planteles reales ya vienen con el tope de 32 (tools/recortar-planteles.js).
 //    Tras el primer cierre, todos los clubes quedan entre 20 y 32.
 const car = ENG.realNew({ me: { club: 'ciudadbolivar' } });
-assert(!car.error && car.rosters.ciudadbolivar.length > 32 && car.rosters.tigre.length > 32, 'Bolívar y Tigre arrancan con más de 32 (dato real 2026)');
+assert(!car.error && Object.values(car.rosters).every(sq => sq.length <= 32), 'todos los clubes arrancan con 32 o menos (tope aplicado a los datos reales)');
 car.pre = ENG.preparePre(car);
 const table = car.cats[car.me.cat].teams.map((id, i, a) => ({ id, pts: a.length - i, g: 0, gf: 0, ga: 0 }));
 const closed = ENG.careerClose(car, table);
@@ -34,5 +34,4 @@ const fuera = Object.entries(closed.car.rosters).filter(([, sq]) => sq.length < 
 assert.deepStrictEqual(fuera, [], 'todos los clubes de la carrera quedan entre 20 y 32');
 assert.equal(closed.car.rosters.tigre.length, 32, 'Tigre queda en 32');
 assert.equal(closed.car.rosters.ciudadbolivar.length, 32, 'Bolívar queda en 32');
-assert(closed.car.regenLog.some(e => e.club === 'tigre' && e.released), 'se registran las liberaciones');
 console.log('Tamaño de plantel OK: regla 20/30/32, arqueros, juveniles, determinismo y carrera real (' + Object.keys(closed.car.rosters).length + ' clubes).');

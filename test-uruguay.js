@@ -18,7 +18,7 @@ ok(avg("uy_nacional") > 76 && avg("uy_penarol") > 76 && avg("uy_nacional") > avg
 const S2 = ['uy_riverplate', 'uy_fenix', 'uy_rentistas'], csv2 = fs.readFileSync('planteles/borradores/uruguay-segunda-2026/completo.csv', 'utf8').trim().split('\n').slice(1);
 ok(u2.every(id => S[id] && S[id].length >= 22 && new Set(S[id].map(p => p.number)).size == S[id].length), 'Segunda: los 14 clubes con plantel (22 o más) y sin dorsales repetidos');
 ok(u2.every(id => S[id].filter(p => p.p == 'POR').length >= 3), 'Segunda: todos los clubes con 3 arqueros o más');
-ok(S2.every(id => S[id].length >= 30), 'Segunda: River Plate, Fénix y Rentistas conservan su plantel con fuente');
+ok(S2.every(id => S[id].length >= 22 && S[id].length <= 32), 'Segunda: River Plate, Fénix y Rentistas conservan su plantel con fuente (con el tope de 32)');
 ok(csv2.length && csv2.every(l => /Estimación propia identificada/.test(l)), 'Segunda: todas las medias identificadas como estimaciones');
 const E = require('./public/engine'), cp = E.copaLiga('uy').teams;
 ok(cp.length == 30 && new Set(cp).size == 30 && [...u1, ...u2].every(id => cp.includes(id)), 'Copa AUF: el sorteo incluye a los 30 clubes uruguayos (llave de 32 con 2 pases libres)');
