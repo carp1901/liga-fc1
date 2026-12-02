@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Banco de partidos del motor (fase 0 de la evolución del motor 2D). Mide, no decide: no falla por los números.
 //
-//   node tools/banco-partidos.js --modelo A|B|rapido|todos --n 120 --semilla 1 [--json salida.json]
+//   node tools/banco-partidos.js --modelo A|B|rapido|todos --n 120 --semilla 1 [--json salida.json] [--clima sol|nublado|lluvia1|lluvia2|viento1|viento2|nieve]
 //
 // Modelos (ver tools/AUDITORIA_MOTOR_2D.md):
 //   A       motor minuto a minuto (simMin), como en todos los partidos online de hoy.
@@ -153,7 +153,10 @@ module.exports = { correr };
 
 if (require.main === module) {
   const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
-  const modelo = arg('modelo', 'todos'), n = +arg('n', 60), semilla = +arg('semilla', 1), json = arg('json', null);
+  const modelo = arg('modelo', 'todos'), n = +arg('n', 60), semilla = +arg('semilla', 1), json = arg('json', null), clima = arg('clima', null);
+  // clima fijo para todos los partidos (informe del clima): sin la opción, el clima sale como en el juego
+  const CLIMAS = { sol: { k: 0, t: 18 }, nublado: { k: 1, t: 15 }, lluvia1: { k: 2, t: 12, ri: 1 }, lluvia2: { k: 2, t: 10, ri: 2 }, viento1: { k: 0, t: 16, wd: { a: 1.2, s: 1 } }, viento2: { k: 0, t: 16, wd: { a: 1.2, s: 2 } }, nieve: { k: 3, t: 0 } };
+  if (clima) { if (!CLIMAS[clima]) throw new Error('clima desconocido: ' + clima); E.CFG.wxForce = CLIMAS[clima]; }
   const modelos = modelo === 'todos' ? ['A', 'B', 'rapido'] : [modelo];
   const out = { fecha: new Date().toISOString().slice(0, 10), n, semilla, modelos: {} };
   for (const mo of modelos) { const r = correr({ modelo: mo, n, semilla }); out.modelos[mo] = { segundos: r.segundos, n: r.n, resumen: r.resumen }; if (json) out.modelos[mo].partidos = r.partidos; }
