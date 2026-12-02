@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-02T08:01:55.000Z",
+  "updatedAt": "2026-12-02T08:31:54.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "1641 medias con fuente individual + 3746 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "1641 medias con fuente individual + 4024 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 40,
     "boca": 31,
@@ -180,19 +180,30 @@
     "uy_danubio": 29,
     "uy_liverpool": 28,
     "uy_wanderers": 29,
-    "uy_cerro": 22,
+    "uy_cerro": 32,
     "uy_cerrolargo": 32,
     "uy_progreso": 30,
-    "uy_racing": 30,
+    "uy_racing": 31,
     "uy_boston": 26,
     "uy_torque": 29,
     "uy_juventud": 33,
     "uy_albion": 26,
     "uy_central": 37,
     "uy_maldonado": 22,
-    "uy_riverplate": 32,
-    "uy_fenix": 32,
-    "uy_rentistas": 32
+    "uy_plaza": 22,
+    "uy_rentistas": 35,
+    "uy_cerrito": 22,
+    "uy_atenas": 23,
+    "uy_fenix": 35,
+    "uy_riverplate": 43,
+    "uy_colon": 23,
+    "uy_miramar": 22,
+    "uy_laluz": 22,
+    "uy_tacuarembo": 23,
+    "uy_oriental": 22,
+    "uy_huracan": 22,
+    "uy_uruguaymvd": 22,
+    "uy_paysandu": 27
   },
   "sources": {
     "sanlorenzo": {
@@ -5050,6 +5061,7 @@
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)"
       ],
       "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
@@ -5243,29 +5255,23 @@
       "roleSource": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
       "natSource": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado"
     },
-    "uy_riverplate": {
-      "source": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
-      "consulted": "2026-12-02",
-      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
-      "numberSource": [
-        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
-        "Asignado internamente"
+    "uy_plaza": {
+      "source": [
+        "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Lista provista por el dueño (03/12/2026)"
       ],
-      "ratingSource": "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
-      "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
-      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)"
-    },
-    "uy_fenix": {
-      "source": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
       "consulted": "2026-12-02",
-      "ageSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
-      "numberSource": [
-        "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
-        "Asignado internamente"
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · plantel 2025 de Wikipedia, sin confirmar en 2026"
       ],
-      "ratingSource": "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
-      "roleSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
-      "natSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix"
+      "roleSource": [
+        "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Lista provista por el dueño (03/12/2026)"
+      ],
+      "natSource": "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes"
     },
     "uy_rentistas": {
       "source": [
@@ -5300,7 +5306,8 @@
         "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
         "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
-        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
+        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/",
+        "Lista provista por el dueño (03/12/2026)"
       ],
       "consulted": "2026-12-02",
       "ageSource": [
@@ -5365,7 +5372,8 @@
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (19 PJ, 0 goles en el club)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (1 PJ, 0 goles en el club)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (59 PJ, 11 goles en el club)",
-        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (4 PJ, 0 goles en el club)"
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y partidos, minutos y goles de canchallena (Opta) (4 PJ, 0 goles en el club)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual"
       ],
       "roleSource": [
         "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
@@ -5399,7 +5407,8 @@
         "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
         "https://canchallena.lanacion.com.ar/jugador/maicol-perez-adxp6rrnyctr8p2tlp5zlev4k/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
-        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
+        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/",
+        "Lista provista por el dueño (03/12/2026)"
       ],
       "natSource": [
         "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
@@ -5435,6 +5444,232 @@
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
         "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
       ]
+    },
+    "uy_cerrito": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
+        "Relleno del juego"
+      ],
+      "natSource": "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito"
+    },
+    "uy_atenas": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "natSource": []
+    },
+    "uy_fenix": {
+      "source": [
+        "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Lista provista por el dueño (03/12/2026)"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual"
+      ],
+      "roleSource": [
+        "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Lista provista por el dueño (03/12/2026)"
+      ],
+      "natSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix"
+    },
+    "uy_riverplate": {
+      "source": [
+        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Lista provista por el dueño (03/12/2026)"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual"
+      ],
+      "roleSource": [
+        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Lista provista por el dueño (03/12/2026)"
+      ],
+      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)"
+    },
+    "uy_colon": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "natSource": []
+    },
+    "uy_miramar": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "natSource": []
+    },
+    "uy_laluz": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
+        "Relleno del juego"
+      ],
+      "natSource": "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club"
+    },
+    "uy_tacuarembo": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "natSource": []
+    },
+    "uy_oriental": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "natSource": []
+    },
+    "uy_huracan": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "natSource": []
+    },
+    "uy_uruguaymvd": {
+      "source": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": [],
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
+      ],
+      "roleSource": [
+        "Lista provista por el dueño (03/12/2026)",
+        "Relleno del juego"
+      ],
+      "natSource": []
+    },
+    "uy_paysandu": {
+      "source": [
+        "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+        "Lista provista por el dueño (03/12/2026)"
+      ],
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán · plantel 2025 de Wikipedia, sin confirmar en 2026"
+      ],
+      "roleSource": [
+        "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+        "Lista provista por el dueño (03/12/2026)"
+      ],
+      "natSource": "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club"
     }
   },
   "completePrimera": true,
@@ -5442,9 +5677,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 4869,
+    "assigned": 5147,
     "missing": 518,
-    "total": 5387,
+    "total": 5665,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -6327,8 +6562,8 @@
         "missing": 0
       },
       "uy_cerro": {
-        "total": 22,
-        "assigned": 22,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_cerrolargo": {
@@ -6342,8 +6577,8 @@
         "missing": 0
       },
       "uy_racing": {
-        "total": 30,
-        "assigned": 30,
+        "total": 31,
+        "assigned": 31,
         "missing": 0
       },
       "uy_boston": {
@@ -6376,29 +6611,84 @@
         "assigned": 22,
         "missing": 0
       },
-      "uy_riverplate": {
-        "total": 32,
-        "assigned": 32,
-        "missing": 0
-      },
-      "uy_fenix": {
-        "total": 32,
-        "assigned": 32,
+      "uy_plaza": {
+        "total": 22,
+        "assigned": 22,
         "missing": 0
       },
       "uy_rentistas": {
-        "total": 32,
-        "assigned": 32,
+        "total": 35,
+        "assigned": 35,
+        "missing": 0
+      },
+      "uy_cerrito": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_atenas": {
+        "total": 23,
+        "assigned": 23,
+        "missing": 0
+      },
+      "uy_fenix": {
+        "total": 35,
+        "assigned": 35,
+        "missing": 0
+      },
+      "uy_riverplate": {
+        "total": 43,
+        "assigned": 43,
+        "missing": 0
+      },
+      "uy_colon": {
+        "total": 23,
+        "assigned": 23,
+        "missing": 0
+      },
+      "uy_miramar": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_laluz": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_tacuarembo": {
+        "total": 23,
+        "assigned": 23,
+        "missing": 0
+      },
+      "uy_oriental": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_huracan": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_uruguaymvd": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_paysandu": {
+        "total": 27,
+        "assigned": 27,
         "missing": 0
       }
     }
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 3873,
-    "missing": 1514,
-    "birthDates": 2651,
-    "total": 5387,
+    "assigned": 3979,
+    "missing": 1686,
+    "birthDates": 2699,
+    "total": 5665,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -7281,8 +7571,8 @@
         "missing": 0
       },
       "uy_cerro": {
-        "total": 22,
-        "assigned": 22,
+        "total": 32,
+        "assigned": 32,
         "missing": 0
       },
       "uy_cerrolargo": {
@@ -7296,8 +7586,8 @@
         "missing": 0
       },
       "uy_racing": {
-        "total": 30,
-        "assigned": 30,
+        "total": 31,
+        "assigned": 31,
         "missing": 0
       },
       "uy_boston": {
@@ -7330,27 +7620,82 @@
         "assigned": 22,
         "missing": 0
       },
-      "uy_riverplate": {
-        "total": 32,
-        "assigned": 32,
-        "missing": 0
-      },
-      "uy_fenix": {
-        "total": 32,
-        "assigned": 32,
-        "missing": 0
+      "uy_plaza": {
+        "total": 22,
+        "assigned": 13,
+        "missing": 9
       },
       "uy_rentistas": {
-        "total": 32,
+        "total": 35,
         "assigned": 32,
-        "missing": 0
+        "missing": 3
+      },
+      "uy_cerrito": {
+        "total": 22,
+        "assigned": 6,
+        "missing": 16
+      },
+      "uy_atenas": {
+        "total": 23,
+        "assigned": 1,
+        "missing": 22
+      },
+      "uy_fenix": {
+        "total": 35,
+        "assigned": 32,
+        "missing": 3
+      },
+      "uy_riverplate": {
+        "total": 43,
+        "assigned": 42,
+        "missing": 1
+      },
+      "uy_colon": {
+        "total": 23,
+        "assigned": 7,
+        "missing": 16
+      },
+      "uy_miramar": {
+        "total": 22,
+        "assigned": 10,
+        "missing": 12
+      },
+      "uy_laluz": {
+        "total": 22,
+        "assigned": 9,
+        "missing": 13
+      },
+      "uy_tacuarembo": {
+        "total": 23,
+        "assigned": 3,
+        "missing": 20
+      },
+      "uy_oriental": {
+        "total": 22,
+        "assigned": 10,
+        "missing": 12
+      },
+      "uy_huracan": {
+        "total": 22,
+        "assigned": 8,
+        "missing": 14
+      },
+      "uy_uruguaymvd": {
+        "total": 22,
+        "assigned": 7,
+        "missing": 15
+      },
+      "uy_paysandu": {
+        "total": 27,
+        "assigned": 11,
+        "missing": 16
       }
     }
   },
   "nationalityCoverage": {
-    "assigned": 4920,
-    "missing": 467,
-    "total": 5387,
+    "assigned": 4969,
+    "missing": 696,
+    "total": 5665,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -8057,8 +8402,8 @@
         "assigned": 29
       },
       "uy_cerro": {
-        "total": 22,
-        "assigned": 22
+        "total": 32,
+        "assigned": 32
       },
       "uy_cerrolargo": {
         "total": 32,
@@ -8069,8 +8414,8 @@
         "assigned": 30
       },
       "uy_racing": {
-        "total": 30,
-        "assigned": 30
+        "total": 31,
+        "assigned": 31
       },
       "uy_boston": {
         "total": 26,
@@ -8096,24 +8441,68 @@
         "total": 22,
         "assigned": 22
       },
-      "uy_riverplate": {
-        "total": 32,
-        "assigned": 32
-      },
-      "uy_fenix": {
-        "total": 32,
-        "assigned": 32
+      "uy_plaza": {
+        "total": 22,
+        "assigned": 13
       },
       "uy_rentistas": {
-        "total": 32,
+        "total": 35,
         "assigned": 32
+      },
+      "uy_cerrito": {
+        "total": 22,
+        "assigned": 1
+      },
+      "uy_atenas": {
+        "total": 23,
+        "assigned": 0
+      },
+      "uy_fenix": {
+        "total": 35,
+        "assigned": 32
+      },
+      "uy_riverplate": {
+        "total": 43,
+        "assigned": 42
+      },
+      "uy_colon": {
+        "total": 23,
+        "assigned": 0
+      },
+      "uy_miramar": {
+        "total": 22,
+        "assigned": 0
+      },
+      "uy_laluz": {
+        "total": 22,
+        "assigned": 2
+      },
+      "uy_tacuarembo": {
+        "total": 23,
+        "assigned": 0
+      },
+      "uy_oriental": {
+        "total": 22,
+        "assigned": 0
+      },
+      "uy_huracan": {
+        "total": 22,
+        "assigned": 0
+      },
+      "uy_uruguaymvd": {
+        "total": 22,
+        "assigned": 0
+      },
+      "uy_paysandu": {
+        "total": 27,
+        "assigned": 12
       }
     }
   },
   "specificRoleCoverage": {
-    "assigned": 3516,
-    "missing": 1871,
-    "total": 5387,
+    "assigned": 3549,
+    "missing": 2116,
+    "total": 5665,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -8820,7 +9209,7 @@
         "specific": 2
       },
       "uy_cerro": {
-        "total": 22,
+        "total": 32,
         "specific": 3
       },
       "uy_cerrolargo": {
@@ -8832,7 +9221,7 @@
         "specific": 2
       },
       "uy_racing": {
-        "total": 30,
+        "total": 31,
         "specific": 2
       },
       "uy_boston": {
@@ -8859,24 +9248,68 @@
         "total": 22,
         "specific": 2
       },
-      "uy_riverplate": {
-        "total": 32,
-        "specific": 4
-      },
-      "uy_fenix": {
-        "total": 32,
+      "uy_plaza": {
+        "total": 22,
         "specific": 3
       },
       "uy_rentistas": {
-        "total": 32,
+        "total": 35,
         "specific": 4
+      },
+      "uy_cerrito": {
+        "total": 22,
+        "specific": 3
+      },
+      "uy_atenas": {
+        "total": 23,
+        "specific": 3
+      },
+      "uy_fenix": {
+        "total": 35,
+        "specific": 3
+      },
+      "uy_riverplate": {
+        "total": 43,
+        "specific": 4
+      },
+      "uy_colon": {
+        "total": 23,
+        "specific": 3
+      },
+      "uy_miramar": {
+        "total": 22,
+        "specific": 3
+      },
+      "uy_laluz": {
+        "total": 22,
+        "specific": 3
+      },
+      "uy_tacuarembo": {
+        "total": 23,
+        "specific": 3
+      },
+      "uy_oriental": {
+        "total": 22,
+        "specific": 3
+      },
+      "uy_huracan": {
+        "total": 22,
+        "specific": 3
+      },
+      "uy_uruguaymvd": {
+        "total": 22,
+        "specific": 3
+      },
+      "uy_paysandu": {
+        "total": 27,
+        "specific": 3
       }
     }
   },
   "ratingCoverage": {
     "rated": 1641,
-    "estimated": 3746,
-    "total": 5387,
+    "estimated": 4024,
+    "total": 5665,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -9936,9 +10369,9 @@
         "provisional": 0
       },
       "uy_cerro": {
-        "total": 22,
+        "total": 32,
         "verified": 0,
-        "estimated": 22,
+        "estimated": 32,
         "provisional": 0
       },
       "uy_cerrolargo": {
@@ -9954,9 +10387,9 @@
         "provisional": 0
       },
       "uy_racing": {
-        "total": 30,
+        "total": 31,
         "verified": 0,
-        "estimated": 30,
+        "estimated": 31,
         "provisional": 0
       },
       "uy_boston": {
@@ -9995,22 +10428,88 @@
         "estimated": 22,
         "provisional": 0
       },
-      "uy_riverplate": {
-        "total": 32,
+      "uy_plaza": {
+        "total": 22,
         "verified": 0,
-        "estimated": 32,
-        "provisional": 0
-      },
-      "uy_fenix": {
-        "total": 32,
-        "verified": 0,
-        "estimated": 32,
+        "estimated": 22,
         "provisional": 0
       },
       "uy_rentistas": {
-        "total": 32,
+        "total": 35,
         "verified": 0,
-        "estimated": 32,
+        "estimated": 35,
+        "provisional": 0
+      },
+      "uy_cerrito": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "uy_atenas": {
+        "total": 23,
+        "verified": 0,
+        "estimated": 23,
+        "provisional": 0
+      },
+      "uy_fenix": {
+        "total": 35,
+        "verified": 0,
+        "estimated": 35,
+        "provisional": 0
+      },
+      "uy_riverplate": {
+        "total": 43,
+        "verified": 0,
+        "estimated": 43,
+        "provisional": 0
+      },
+      "uy_colon": {
+        "total": 23,
+        "verified": 0,
+        "estimated": 23,
+        "provisional": 0
+      },
+      "uy_miramar": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "uy_laluz": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "uy_tacuarembo": {
+        "total": 23,
+        "verified": 0,
+        "estimated": 23,
+        "provisional": 0
+      },
+      "uy_oriental": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "uy_huracan": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "uy_uruguaymvd": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "uy_paysandu": {
+        "total": 27,
+        "verified": 0,
+        "estimated": 27,
         "provisional": 0
       }
     },
@@ -10019,22 +10518,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1184,
-    "derivedPlayers": 4203,
+    "derivedPlayers": 4481,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
-    "clubs": 189,
-    "players": 5387,
+    "clubs": 200,
+    "players": 5665,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
-    "playersMissingAge": 1514,
+    "playersMissingAge": 1686,
     "playersMissingDorsal": 518,
     "verifiedRatings": 1641,
-    "estimatedRatings": 3746,
+    "estimatedRatings": 4024,
     "provisionalRatings": 0,
-    "playersMissingNationality": 467,
-    "playersMissingFoot": 3325,
-    "playersMissingSpecificRole": 1871,
-    "playersWithoutManualAttributes": 4203
+    "playersMissingNationality": 696,
+    "playersMissingFoot": 3603,
+    "playersMissingSpecificRole": 2116,
+    "playersWithoutManualAttributes": 4481
   }
 }

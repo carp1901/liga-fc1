@@ -1,0 +1,87 @@
+# Lista de planteles de la Segunda uruguaya 2026 provista por el dueño del juego el 03/12/2026.
+# Origen declarado: generada con ChatGPT; puede estar incompleta. No está verificada jugador por jugador.
+# La usa tools/uruguay-planteles.js --div uy2 (los huecos se completan como se explica en el README).
+
+1. PLAZA COLONIA
+Arqueros: Joaquín Silva, Kevin Morgan.
+Defensores: Máximo Lorenzi, Pablo Adorno, Modibo Traoré, Facundo Kidd, Miqueas Redín.
+Mediocampistas: Facundo Píriz, Tomás Escalante, Lucas Morgan, Yacouba Meité.
+Delanteros: Pablo García, Lucas Carrizo, Hebert Vergara, Joao Maleck, Michael López, Nahuel Bargas.
+
+2. RENTISTAS
+Arqueros: Ramiro Méndez.
+Defensores: Lautaro Dufur, Pablo Pírez, Joel Poiso, Facundo Vega, Sebastián Diana.
+Mediocampistas: Thomás Chacón, Carlos Sánchez, Douglas Bittencourt.
+Delanteros: Juan Moreira, Pablo Suárez, Luis Meneses, Hugo Sequeira.
+
+3. CERRITO
+Arqueros: Luis Barbat, Franko Ramos.
+Defensores: Mateo Vista, Santiago Ruiz, Tiago Simoni, Rodrigo Viega.
+Mediocampistas: Rodrigo Viera, Mateo Ayres, Ignacio Lemmo, Owen Falconis.
+Delanteros: Ignacio Yépez, Axel Pérez, Luis Machado, Diego Rolán, Simón Meza, Ezequiel Silveira, Francisco Casanova.
+
+4. ATENAS DE SAN CARLOS
+Arqueros: Marcos Donato, Nahuel Sosa, Francisco Coirolo.
+Defensores: Geovani Prado, Emilio Crespo, Maicol Borba, Lucas Medina, Pablo Fagúndez, Lucas Arzamendia, Lucas Bassadone.
+Mediocampistas: Fernando Chávez, Guido Sosa, Facundo Vigo, Vito Magno, Agustín da Rocha.
+Delanteros: Valentín Jara, Facundo Milán, Matías Núñez, Thiago Rucci, Maximiliano Rodríguez, Agustín Navarro, Guillermo Oroño.
+
+5. FÉNIX
+Arqueros: Nahuel Suárez.
+Defensores: Renzo Galeano, Fabián Píriz, Diego Rosa, Augusto Gallo, Alan Acevedo, Alex Silva.
+Mediocampistas: Ángel Rodríguez, Enzo Suárez, Bryan Olivera, Luca Babino, Bryan Fernández.
+Delanteros: Jeremías Silveira, Gastón Colmán, Heber Colman.
+
+6. RIVER PLATE
+Arqueros: José Arbio, Damián Frascarelli.
+Defensores: Facundo Pérez, Lucas Camejo.
+Mediocampistas: Tomás López, Bruno Téliz, Santiago Romero.
+Delanteros: Diego Sánchez, Gabriel Costa, Inti López, Vitinho, Diego Vera, Raúl Burruzo, Cristian Techera.
+
+7. COLÓN FC
+Arqueros:
+Defensores: Pablo López, Martín González, Jairo Guerra.
+Mediocampistas: Diego Núñez, Tomás Lerman, Ignacio Milans, Bryan Paz, Kevin Rivero.
+Delanteros: Juan Rivero, Lucas Zelaya, Juan Palacio, Bruno Airaldi, Facundo Barreto, Lucas Suárez, Luca Bastilla, Ramiro Quintana.
+
+8. MIRAMAR MISIONES
+Arqueros:
+Defensores: Bruno Serrón, Diego Mercapide, Enzo Siri, Rodrigo Pons, Juan Bado, Matías Funes.
+Mediocampistas: Oscar Díaz.
+Delanteros: Lucas Peña, Paul Ortiz, Denis Olivera, Bruno Abbate, Álex de Freitas.
+
+9. LA LUZ
+Arqueros: Juan Moreno, Lusiel Gómez.
+Defensores: Tadeo Aguiar.
+Mediocampistas: Pablo Porcile, Juan Pérez, Diego Vicente, Matías Silva, Luca Barreto, Lucas Suárez.
+Delanteros: Gonzalo Vega, Facundo Sosa, Nahuel Albano, Lucas Pias, Carlos Torres, Jhonathan Ramis.
+
+10. TACUAREMBÓ
+Arqueros:
+Defensores: Martín Marta, Lucas López, Ayrton Castro, Enzo Acosta, Mateo Pereyra, Luciano Píriz.
+Mediocampistas: Leonardo Olavarría, Joaquín Moreira, Anderson Brum, Agustín Coitto, Ian López, José Duarte, Mauro Estol.
+Delanteros: Diego Méndez, Geremy Mesa, Dilan Ilarraz, Pablo López, Lucão, Manuel Núñez, Tizian Varela.
+
+11. ORIENTAL
+Arqueros: Brian Lapaz.
+Defensores: Kauê Marques, Joaquín Viera.
+Mediocampistas: Claudio Innella, Nahuel Gómez, Franco Tejera.
+Delanteros: Julio Caballero, Braian Galván, Nahuel Soria, Bruno Motta, Matías Rigoleto, Benjamín Núñez.
+
+12. HURACÁN FC
+Arqueros: Aarón Soria.
+Defensores: Felipe Celli, Axel Müller.
+Mediocampistas: Jairo Coronel, Facundo Greno, Iván Salazar, Keiner Pérez, Dilan Flores.
+Delanteros: Anthony Cutti, Adriano, David Juárez, Rodrigo Rey, Sergio Cortelezzi, Franco Mederos.
+
+13. URUGUAY MONTEVIDEO
+Arqueros: Mateo Pisso, Matías Ramos.
+Defensores: Kevin Sotto, Agustín Peña, Juan Madrid, Mathías Abero.
+Mediocampistas: Tobías Correa, David Alfaro, Richard Núñez, Agustín Pons, Manuel Páez.
+Delanteros: Rodrigo Marín, Lucas Ortíz, Rodrigo Muniz, Luis Rojas.
+
+14. PAYSANDÚ FC
+Arqueros: Nazareno Ferreyra.
+Defensores: Leonardo Gómez, Agustín Vique, Nicolás Bicca, Andrew Teuten, Dilan Cardozo, Ulises Márquez, Nicolás Morales.
+Mediocampistas: Juan Silvera, Michel Acosta, Pablo Furtado, Jhon Guzmán, Axel Méndez, Camilo Lozano, Luca Guichón, Emiliano Arrieta, Ezequiel Amaro.
+Delanteros: Franco López, Gabriel López, Delis Vargas, Luis López, Carlos Duarte, Vicente Pesce, Maximiliano Cantera, Miguel Samudio.
