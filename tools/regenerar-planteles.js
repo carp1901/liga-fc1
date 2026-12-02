@@ -24,6 +24,7 @@ const ETAPAS = [
   ...[1, 2, 3, 4].map(n => ({ csv: `planteles/borradores/primera-c-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-primera-c.json' : null })),
   ...[1, 2].map(n => ({ csv: `planteles/borradores/promocional-amateur-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-promocional.json' : null })),
   { csv: 'planteles/borradores/uruguay-primera-2026/completo.csv', extra: ['--require-uy1-complete'] },   // Uruguay: Primera 2026 (medias estimadas e identificadas)
+  { csv: 'planteles/borradores/uruguay-segunda-2026/completo.csv' },   // Uruguay: Segunda 2026, solo los clubes con fuente 2026 (River Plate, Fénix, Rentistas)
 ];
 
 // Todos los CSV que alimentan el juego, en orden de publicación (los usa también test-planteles-sync.js).
