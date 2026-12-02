@@ -72,7 +72,7 @@ const limpiar = s => String(s || '').replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/
 const NAT = { URU: 'Uruguay', ARG: 'Argentina', BRA: 'Brasil', PAR: 'Paraguay', COL: 'Colombia', VEN: 'Venezuela', CHI: 'Chile', PER: 'Perú', ECU: 'Ecuador', BOL: 'Bolivia', PAN: 'Panamá', CRC: 'Costa Rica', MEX: 'México', USA: 'Estados Unidos', ESP: 'España', ITA: 'Italia', CUB: 'Cuba', HON: 'Honduras', DOM: 'República Dominicana', HAI: 'Haití', JAM: 'Jamaica', GUA: 'Guatemala', SLV: 'El Salvador', NCA: 'Nicaragua', JPN: 'Japón', POR: 'Portugal', FRA: 'Francia', GER: 'Alemania', CAN: 'Canadá', NGA: 'Nigeria', GHA: 'Ghana', CMR: 'Camerún', CIV: 'Costa de Marfil', SEN: 'Senegal', ANG: 'Angola', KOR: 'Corea del Sur', CHN: 'China', AUS: 'Australia', BEL: 'Bélgica', NED: 'Países Bajos', CRO: 'Croacia', SRB: 'Serbia', RUS: 'Rusia', TRI: 'Trinidad y Tobago' };
 const NAT_EN = { Uruguay: 'Uruguay', Argentina: 'Argentina', Brazil: 'Brasil', Brasil: 'Brasil', Paraguay: 'Paraguay', Colombia: 'Colombia', Venezuela: 'Venezuela', Chile: 'Chile', Peru: 'Perú', Perú: 'Perú', Ecuador: 'Ecuador', Bolivia: 'Bolivia', Panama: 'Panamá', Panamá: 'Panamá', 'Costa Rica': 'Costa Rica', Mexico: 'México', México: 'México', Spain: 'España', España: 'España', Italy: 'Italia', Italia: 'Italia', Cuba: 'Cuba', Honduras: 'Honduras', Japan: 'Japón', Japón: 'Japón', 'United States': 'Estados Unidos', 'Estados Unidos': 'Estados Unidos', Portugal: 'Portugal', France: 'Francia', Francia: 'Francia', Germany: 'Alemania', Alemania: 'Alemania', Canada: 'Canadá', Canadá: 'Canadá' };
 const natOf = v => { const s = limpiar(v).replace(/^bandera\|?/i, ''), up = s.toUpperCase(); return NAT[up] || NAT_EN[s] || (s.length > 3 ? s : ''); };
-const POSN = { POR: 'POR', ARQ: 'POR', GK: 'POR', DEF: 'DEF', DF: 'DEF', MED: 'MED', MC: 'MED', MF: 'MED', DEL: 'DEL', DC: 'DEL', FW: 'DEL', ATA: 'DEL' };
+const POSN = { POR: 'POR', ARQ: 'POR', VOL: 'MED', VOLANTE: 'MED', GK: 'POR', DEF: 'DEF', DF: 'DEF', MED: 'MED', MC: 'MED', MF: 'MED', DEL: 'DEL', DC: 'DEL', FW: 'DEL', ATA: 'DEL' };
 const ROL = { POR: 'Arquero', DEF: 'Defensor', MED: 'Mediocampista', DEL: 'Delantero' };
 function nacimiento(v) {
   let m = /\{\{\s*edad\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})\s*\|\s*(\d{4})/i.exec(v || '');
@@ -139,7 +139,7 @@ function cerrar(id, src, ga, fmId) {
   jug.forEach(j => { const g = buscar(j); j.ga = g; j.base = Math.max(45, Math.min(84, estimar(j, base, g) + 2 * (j.regular || 0))); });
   return { id, ...src, jug };
 }
-function club([id, page, fmId], ga) {
+function jugWiki(page) {
   const txt = wiki(page), { titulo, body } = seccionPlantel(txt), act = (/actualizaci[oó]n\s*=\s*\{\{fecha2?\|(\d+)\|(\d+)\|(\d{4})/i.exec(txt) || []).slice(1).reverse().join('-');
   const vistos = new Set(), jug = [];
   templates(body, 'Jugador de f').forEach(t => {
@@ -149,16 +149,17 @@ function club([id, page, fmId], ga) {
     const b = nacimiento(p.edad || p.age || p.nacimiento || ''), num = parseInt(limpiar(p.num || p.no || p.número || ''), 10);
     jug.push({ nombre, pos, dorsal: Number.isInteger(num) && num > 0 && num < 100 ? num : null, nat: natOf(p.nac || p.nat || ''), nac: b, edad: edadA(b, REF), cap: /cap[ií]t[aá]n|\(C\)/i.test(crudo + (p.nota || '')), intl: limpiar(p.internacional || ''), ext: /\{\{\s*bandera\s*\|\s*(?!URU\b|Uruguay\b)[^}|]+\}\}/i.test(p.procedencia || '') });
   });
-  // goles y asistencias de FotMob del mismo club; dorsales publicados (repetidos o faltantes: número libre, identificado como asignado)
-  return cerrar(id, { page, titulo, act, jug, url: wikiUrl(page) }, ga, fmId);
+  return { titulo, act, jug };
 }
+// goles y asistencias de FotMob del mismo club; dorsales publicados (repetidos o faltantes: número libre, identificado como asignado)
+function club([id, page, fmId], ga) { const { titulo, act, jug } = jugWiki(page); return cerrar(id, { page, titulo, act, jug, url: wikiUrl(page) }, ga, fmId); }
 
 const CSV_HEAD = 'club_id,nombre,posicion,rating,edad,dorsal,rol,fuente,consultado,pie,posiciones_secundarias,id,pas,ctl,reg,rem,des,mar,ant,ref,nat,abreviatura,fecha_nacimiento,rol_especifico,match_rating_2026,rating_apps_2026,rating_source,dorsal_source,fuente_edad,fuente_rol,nat_source,rating_base,ajuste_rating';
 const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const FUENTE_MEDIA = 'Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026';
 function filas(c) {
-  return c.jug.map(j => { const url = j.ficha || c.url; return [c.id, j.nombre, j.pos, j.base + 10, j.edad == null ? '' : j.edad, j.dorsal, ROL[j.pos], url, HOY, j.pie || '', '', '', '', '', '', '', '', '', '', '', j.nat, '', iso(j.nac), j.pos == 'POR' ? 'POR' : '',
-    '', '', (j.ficha ? FUENTE_MEDIA.replace('goles/asistencias FotMob 2026', 'partidos, minutos y goles de canchallena (Opta)') + (j.pj != null ? ' (' + j.pj + ' PJ, ' + j.gol + ' goles en el club)' : '') : FUENTE_MEDIA + (j.ga ? ' (' + j.ga.g + ' goles, ' + j.ga.a + ' asistencias)' : '')), j.asignado ? 'Asignado internamente' : url, j.nac ? url : '', url, j.nat ? url : '', j.base, 10].map(q).join(','); });
+  return c.jug.map(j => { const url = j.ficha || j.url || c.url; return [c.id, j.nombre, j.pos, j.base + 10, j.edad == null ? '' : j.edad, j.dorsal, ROL[j.pos], url, HOY, j.pie || '', '', '', '', '', '', '', '', '', '', '', j.nat, '', iso(j.nac), j.pos == 'POR' ? 'POR' : '',
+    '', '', (j.relleno ? 'Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)' : j.src == 'lista' ? FUENTE_MEDIA.replace(' y goles/asistencias FotMob 2026', '') + ' · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual' : j.src == 'wiki2025' ? FUENTE_MEDIA.replace(' y goles/asistencias FotMob 2026', '') + ' · plantel 2025 de Wikipedia, sin confirmar en 2026' : j.ficha ? FUENTE_MEDIA.replace('goles/asistencias FotMob 2026', 'partidos, minutos y goles de canchallena (Opta)') + (j.pj != null ? ' (' + j.pj + ' PJ, ' + j.gol + ' goles en el club)' : '') : FUENTE_MEDIA + (j.ga ? ' (' + j.ga.g + ' goles, ' + j.ga.a + ' asistencias)' : '')), j.asignado ? 'Asignado internamente' : url, j.nac ? url : '', url, j.nat ? url : '', j.base, 10].map(q).join(','); });
 }
 
 function main() {
@@ -180,14 +181,46 @@ function main() {
   fs.writeFileSync(pf, JSON.stringify({ ...viejo, ...prog }, null, 2) + '\n');
   if (t.length == 4) fs.writeFileSync(path.join(OUT, 'completo.csv'), CSV_HEAD + '\n' + todas.join('\n') + '\n');
 }
+// Segunda 2026: base = lista del dueño (lista-duenio.txt). River Plate, Fénix y Rentistas conservan su plantel con fuente y suman
+// los nombres de la lista que falten. Fecha de nacimiento y nacionalidad: del plantel de Wikipedia del club cuando el jugador figura.
+// Huecos (mínimo 3 POR, 6 DEF, 6 MED, 4 DEL, 22 en total): primero el plantel 2025 de Wikipedia (Plaza Colonia, Paysandú) y después
+// juveniles de relleno identificados como tales (sin nombre real).
+const LISTA_CLUB = { 'PLAZA COLONIA': 'uy_plaza', RENTISTAS: 'uy_rentistas', CERRITO: 'uy_cerrito', 'ATENAS DE SAN CARLOS': 'uy_atenas', 'FÉNIX': 'uy_fenix', 'RIVER PLATE': 'uy_riverplate', 'COLÓN FC': 'uy_colon', 'MIRAMAR MISIONES': 'uy_miramar', 'LA LUZ': 'uy_laluz', 'TACUAREMBÓ': 'uy_tacuarembo', ORIENTAL: 'uy_oriental', 'HURACÁN FC': 'uy_huracan', 'URUGUAY MONTEVIDEO': 'uy_uruguaymvd', 'PAYSANDÚ FC': 'uy_paysandu' };
+const WIKI_SEG = { uy_plaza: ['Club_Plaza_Colonia_de_Deportes', 1], uy_paysandu: ['Paysandú_Fútbol_Club', 1], uy_cerrito: ['Club_Sportivo_Cerrito', 0], uy_atenas: ['Club_Atlético_Atenas_(San_Carlos)', 0], uy_tacuarembo: ['Tacuarembó_Fútbol_Club', 0], uy_laluz: ['La_Luz_Fútbol_Club', 0] };   // [página, ¿sirve para tapar huecos? (plantel 2025)]
+const LPOS = { ARQUEROS: 'POR', DEFENSORES: 'DEF', MEDIOCAMPISTAS: 'MED', DELANTEROS: 'DEL' }, MIN = { POR: 3, DEF: 6, MED: 6, DEL: 4 }, TOTAL = 22;
+function leerLista() {
+  const out = {}; let id = null;
+  fs.readFileSync(path.join(OUT, 'lista-duenio.txt'), 'utf8').split('\n').forEach(l => {
+    const h = /^\d+\.\s*(.+?)\s*$/.exec(l); if (h) { id = LISTA_CLUB[h[1].toUpperCase()]; if (!id) throw Error('club desconocido en la lista: ' + h[1]); out[id] = []; return; }
+    const m = /^(Arqueros|Defensores|Mediocampistas|Delanteros):\s*(.*)$/i.exec(l.trim()); if (!m || !id) return;
+    m[2].replace(/\.\s*$/, '').split(',').map(x => x.trim()).filter(Boolean).forEach(n => out[id].push({ nombre: n, pos: LPOS[m[1].toUpperCase()] }));
+  });
+  return out;
+}
+const mismo = (a, b) => { const x = norm(a).split(' '), y = norm(b).split(' '); return x[x.length - 1] == y[y.length - 1] && (x[0] == y[0] || x[0][0] == y[0][0] && (x.length > 2 || y.length > 2)) || norm(a) == norm(b); };
 function segunda(lista) {
   fs.mkdirSync(OUT, { recursive: true });
-  const prog = {}, rows = [];
-  for (const [id, fuente, page] of SEGUNDA) {
-    const c = fuente == 'wiki' ? club([id, page, -1], lista) : cerrar(id, deCanchallena(page, /Rentistas/i), lista, -1);
+  const L = leerLista(), prog = {}, rows = [], LISTA = 'Lista provista por el dueño (03/12/2026)';
+  for (const id of Object.values(LISTA_CLUB)) {
+    const fijo = SEGUNDA.find(x => x[0] == id);
+    let src = fijo ? (fijo[1] == 'wiki' ? { ...jugWiki(fijo[2]), url: wikiUrl(fijo[2]) } : deCanchallena(fijo[2], /Rentistas/i)) : { titulo: 'Lista del dueño', act: null, jug: [], url: LISTA };
+    const jug = src.jug.map(j => ({ ...j, src: 'fuente' })), wk = WIKI_SEG[id] ? { ...jugWiki(WIKI_SEG[id][0]), url: wikiUrl(WIKI_SEG[id][0]), hueco: WIKI_SEG[id][1] } : null, cuenta = { fuente: jug.length, lista: 0, wiki2025: 0, relleno: 0 };
+    (L[id] || []).forEach(x => {
+      if (jug.some(j => mismo(j.nombre, x.nombre))) return;   // ya está con fuente
+      const w = wk && wk.jug.find(j => mismo(j.nombre, x.nombre));
+      jug.push({ nombre: x.nombre, pos: x.pos, dorsal: null, nat: w ? w.nat : '', nac: w ? w.nac : null, edad: w ? w.edad : null, cap: false, intl: '', ext: false, src: 'lista', url: w ? wk.url : LISTA }); cuenta.lista++;
+    });
+    const falta = () => Object.keys(MIN).filter(p => jug.filter(j => j.pos == p).length < MIN[p]);
+    if (wk && wk.hueco) wk.jug.forEach(w => { const p = w.pos; if (jug.some(j => mismo(j.nombre, w.nombre))) return; if (jug.filter(j => j.pos == p).length < MIN[p] || (jug.length < TOTAL && !falta().length)) { jug.push({ ...w, dorsal: null, cap: false, src: 'wiki2025', url: wk.url }); cuenta.wiki2025++; } });
+    const ROT = { POR: 'ARQ', DEF: 'DEF', MED: 'MED', DEL: 'DEL' }, n = { POR: 0, DEF: 0, MED: 0, DEL: 0 };
+    const relleno = p => { n[p]++; jug.push({ nombre: 'Juvenil (' + ROT[p] + ') ' + n[p], pos: p, dorsal: null, nat: '', nac: null, edad: 18 + (n[p] % 2), cap: false, intl: '', ext: false, relleno: 1, src: 'relleno', url: 'Relleno del juego' }); cuenta.relleno++; };
+    for (const p of Object.keys(MIN)) while (jug.filter(j => j.pos == p).length < MIN[p]) relleno(p);
+    const orden = ['DEF', 'MED', 'DEL', 'MED', 'DEF']; let k = 0; while (jug.length < TOTAL) relleno(orden[k++ % orden.length]);
+    const c = cerrar(id, { ...src, jug }, lista, -1);
+    c.jug.forEach(j => { if (j.relleno) j.base = Math.max(45, j.base - 4); });   // los juveniles de relleno quedan al fondo del plantel
     rows.push(...filas(c));
-    prog[id] = { fuente: c.url, seccion: c.titulo, jugadores: c.jug.length, descartados_sin_2026: c.descartados || [], sin_fecha: c.jug.filter(j => !j.nac).map(j => j.nombre), dorsales_asignados: c.jug.filter(j => j.asignado).length, media_promedio: +(c.jug.reduce((s, j) => s + j.base + 10, 0) / c.jug.length).toFixed(1) };
-    console.log(id + ': ' + c.jug.length + ' jugadores · promedio ' + prog[id].media_promedio + ' · descartados ' + prog[id].descartados_sin_2026.length + ' · dorsales asignados ' + prog[id].dorsales_asignados);
+    prog[id] = { fuente: fijo ? c.url : LISTA, jugadores: c.jug.length, ...cuenta, arqueros: c.jug.filter(j => j.pos == 'POR').map(j => j.nombre), descartados_sin_2026: c.descartados || [], media_promedio: +(c.jug.reduce((s2, j) => s2 + j.base + 10, 0) / c.jug.length).toFixed(1) };
+    console.log(id + ': ' + c.jug.length + ' jugadores (fuente ' + cuenta.fuente + ', lista ' + cuenta.lista + ', wiki 2025 ' + cuenta.wiki2025 + ', relleno ' + cuenta.relleno + ') · promedio ' + prog[id].media_promedio);
   }
   fs.writeFileSync(path.join(OUT, 'completo.csv'), CSV_HEAD + '\n' + rows.join('\n') + '\n');
   fs.writeFileSync(path.join(OUT, 'progreso.json'), JSON.stringify(prog, null, 2) + '\n');

@@ -75,7 +75,7 @@
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
     "seccion": "Plantel",
     "actualizacion_wikipedia": null,
-    "jugadores": 22,
+    "jugadores": 32,
     "sin_fecha": [],
     "dorsales_asignados": [
       "Yonatan Irrazabal",
@@ -92,6 +92,16 @@
       "Damián Suárez",
       "Mauro Villar",
       "Facundo Iraola",
+      "Alejo Macelli 12px|Capitán",
+      "Agustín Miranda",
+      "Emiliano Sosa",
+      "Jairo Amaro",
+      "Rodrigo Mederos",
+      "Brian Quinteros",
+      "Brahian Alemán",
+      "Pablo Nongoy",
+      "Alan Zamurio",
+      "Leonardo Pais",
       "Axel Méndez",
       "Alejandro Severo",
       "Augusto Cambón",
@@ -101,8 +111,8 @@
       "Bruno Morales",
       "Emiliano Rodríguez"
     ],
-    "con_goles_fotmob": 10,
-    "media_promedio": 69.4
+    "con_goles_fotmob": 14,
+    "media_promedio": 68.9
   },
   "uy_cerrolargo": {
     "pagina": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
@@ -141,7 +151,7 @@
     "pagina": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
     "seccion": "Plantel",
     "actualizacion_wikipedia": null,
-    "jugadores": 30,
+    "jugadores": 31,
     "sin_fecha": [],
     "dorsales_asignados": [
       "Axel Atum",
@@ -151,7 +161,7 @@
       "Hugo Silveira"
     ],
     "con_goles_fotmob": 17,
-    "media_promedio": 69.1
+    "media_promedio": 69.3
   },
   "uy_boston": {
     "pagina": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",

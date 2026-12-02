@@ -72,3 +72,5 @@ Los 16 clubes de Primera tienen plantel real (468 jugadores) en `planteles/borra
 ### Uruguay — Segunda 2026 (03/12/2026)
 
 Plantel real para River Plate y Fénix (Wikipedia, plantel 2026) y Rentistas (canchallena/Opta): 96 jugadores, medias estimadas e identificadas. Los otros 11 clubes de la Segunda siguen generados: no hay plantel 2026 público y verificable (detalle de fuentes probadas en `planteles/borradores/uruguay-segunda-2026/README.md`). También se subió la escala de la Primera uruguaya: Nacional y Peñarol ~78 de promedio (como la segunda línea argentina).
+
+Actualización 03/12/2026: los 14 clubes de la Segunda tienen plantel. Base: lista provista por el dueño (sin verificación individual), con los huecos tapados por el plantel 2025 de Wikipedia (Plaza Colonia, Paysandú) y juveniles de relleno identificados. Se corrigió además la lectura del puesto «VOL» (volante) de Wikipedia, que dejaba afuera a mediocampistas de River Plate, Cerro y Racing.

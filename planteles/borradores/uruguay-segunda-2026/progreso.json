@@ -1,29 +1,200 @@
 {
-  "uy_riverplate": {
-    "fuente": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
-    "seccion": "Plantel 2026",
-    "jugadores": 32,
+  "uy_plaza": {
+    "fuente": 0,
+    "jugadores": 22,
+    "lista": 17,
+    "wiki2025": 5,
+    "relleno": 0,
+    "arqueros": [
+      "Joaquín Silva",
+      "Kevin Morgan",
+      "Guillermo Reyes"
+    ],
     "descartados_sin_2026": [],
-    "sin_fecha": [],
-    "dorsales_asignados": 8,
+    "media_promedio": 69
+  },
+  "uy_rentistas": {
+    "fuente": 32,
+    "jugadores": 35,
+    "lista": 3,
+    "wiki2025": 0,
+    "relleno": 0,
+    "arqueros": [
+      "Carlos Techera",
+      "Alan Pastorino",
+      "Matías Ruiz",
+      "Ramiro Méndez"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 66.8
+  },
+  "uy_cerrito": {
+    "fuente": 0,
+    "jugadores": 22,
+    "lista": 17,
+    "wiki2025": 0,
+    "relleno": 5,
+    "arqueros": [
+      "Luis Barbat",
+      "Franko Ramos",
+      "Juvenil (ARQ) 1"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 63
+  },
+  "uy_atenas": {
+    "fuente": 0,
+    "jugadores": 23,
+    "lista": 22,
+    "wiki2025": 0,
+    "relleno": 1,
+    "arqueros": [
+      "Marcos Donato",
+      "Nahuel Sosa",
+      "Francisco Coirolo"
+    ],
+    "descartados_sin_2026": [],
     "media_promedio": 66
   },
   "uy_fenix": {
-    "fuente": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
-    "seccion": "Plantel 2026",
-    "jugadores": 32,
+    "fuente": 32,
+    "jugadores": 35,
+    "lista": 3,
+    "wiki2025": 0,
+    "relleno": 0,
+    "arqueros": [
+      "Santiago Rodríguez",
+      "Ernesto Hernández",
+      "Nahuel Suárez"
+    ],
     "descartados_sin_2026": [],
-    "sin_fecha": [],
-    "dorsales_asignados": 2,
-    "media_promedio": 67.2
+    "media_promedio": 67.3
   },
-  "uy_rentistas": {
-    "fuente": "https://canchallena.lanacion.com.ar/equipo/rentistas-1jo5chfqowzcapj5ut60tgj4k/",
-    "seccion": "Plantel (canchallena)",
-    "jugadores": 32,
+  "uy_riverplate": {
+    "fuente": 42,
+    "jugadores": 43,
+    "lista": 1,
+    "wiki2025": 0,
+    "relleno": 0,
+    "arqueros": [
+      "Damián Frascarelli",
+      "Ian Colina",
+      "José Arbio",
+      "Franco Caro"
+    ],
     "descartados_sin_2026": [],
-    "sin_fecha": [],
-    "dorsales_asignados": 32,
-    "media_promedio": 67
+    "media_promedio": 66.1
+  },
+  "uy_colon": {
+    "fuente": 0,
+    "jugadores": 23,
+    "lista": 16,
+    "wiki2025": 0,
+    "relleno": 7,
+    "arqueros": [
+      "Juvenil (ARQ) 1",
+      "Juvenil (ARQ) 2",
+      "Juvenil (ARQ) 3"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 63.2
+  },
+  "uy_miramar": {
+    "fuente": 0,
+    "jugadores": 22,
+    "lista": 12,
+    "wiki2025": 0,
+    "relleno": 10,
+    "arqueros": [
+      "Juvenil (ARQ) 1",
+      "Juvenil (ARQ) 2",
+      "Juvenil (ARQ) 3"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 64
+  },
+  "uy_laluz": {
+    "fuente": 0,
+    "jugadores": 22,
+    "lista": 15,
+    "wiki2025": 0,
+    "relleno": 7,
+    "arqueros": [
+      "Juan Moreno",
+      "Lusiel Gómez",
+      "Juvenil (ARQ) 1"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 63
+  },
+  "uy_tacuarembo": {
+    "fuente": 0,
+    "jugadores": 23,
+    "lista": 20,
+    "wiki2025": 0,
+    "relleno": 3,
+    "arqueros": [
+      "Juvenil (ARQ) 1",
+      "Juvenil (ARQ) 2",
+      "Juvenil (ARQ) 3"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 66.7
+  },
+  "uy_oriental": {
+    "fuente": 0,
+    "jugadores": 22,
+    "lista": 12,
+    "wiki2025": 0,
+    "relleno": 10,
+    "arqueros": [
+      "Brian Lapaz",
+      "Juvenil (ARQ) 1",
+      "Juvenil (ARQ) 2"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 61.8
+  },
+  "uy_huracan": {
+    "fuente": 0,
+    "jugadores": 22,
+    "lista": 14,
+    "wiki2025": 0,
+    "relleno": 8,
+    "arqueros": [
+      "Aarón Soria",
+      "Juvenil (ARQ) 1",
+      "Juvenil (ARQ) 2"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 62
+  },
+  "uy_uruguaymvd": {
+    "fuente": 0,
+    "jugadores": 22,
+    "lista": 15,
+    "wiki2025": 0,
+    "relleno": 7,
+    "arqueros": [
+      "Mateo Pisso",
+      "Matías Ramos",
+      "Juvenil (ARQ) 1"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 64.5
+  },
+  "uy_paysandu": {
+    "fuente": 0,
+    "jugadores": 27,
+    "lista": 25,
+    "wiki2025": 2,
+    "relleno": 0,
+    "arqueros": [
+      "Nazareno Ferreyra",
+      "Lucero Lanterna",
+      "Benjamín Gougeon"
+    ],
+    "descartados_sin_2026": [],
+    "media_promedio": 65.1
   }
 }
