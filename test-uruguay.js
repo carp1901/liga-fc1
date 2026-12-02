@@ -1,0 +1,21 @@
+// Uruguay 2026: clubes de cada división según la temporada real y planteles reales de la Primera. node test-uruguay.js
+'use strict';
+const D = require('./public/data'), S = require('./public/squads.json'), fs = require('fs');
+let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
+const u1 = D.DIVS.find(d => d.id == 'uy1').teams.map(t => t.id), u2 = D.DIVS.find(d => d.id == 'uy2').teams.map(t => t.id);
+ok(u1.length == 16 && u2.length == 14, 'Primera con 16 clubes y Segunda con 14 (' + u1.length + ' y ' + u2.length + ')');
+ok(['uy_central', 'uy_maldonado', 'uy_albion'].every(id => u1.includes(id)) && !u1.includes('uy_riverplate') && !u1.includes('uy_plaza'), 'Primera 2026: suben Central Español y Deportivo Maldonado; River Plate y Plaza Colonia juegan en Segunda');
+ok(['uy_riverplate', 'uy_plaza', 'uy_cerrito', 'uy_colon', 'uy_huracan', 'uy_laluz', 'uy_paysandu'].every(id => u2.includes(id)), 'Segunda 2026 con los dos descendidos y los cinco clubes nuevos');
+ok(['uy_rampla', 'uy_artigas', 'uy_sudamerica', 'uy_villaesp', 'uy_canadian'].every(id => D.TM[id] && D.TM[id].hid && !u1.includes(id) && !u2.includes(id)), 'los clubes que salieron siguen en TM (ocultos) para no romper carreras guardadas');
+ok([...u1, ...u2].every(id => fs.existsSync('public/crests/' + id + '.png')), 'todos los clubes uruguayos tienen escudo');
+const csv = fs.readFileSync('planteles/borradores/uruguay-primera-2026/completo.csv', 'utf8').trim().split('\n'), H = csv[0].split(','), iSrc = H.indexOf('rating_source');
+ok(u1.every(id => S[id] && S[id].length >= 18), 'los 16 clubes de Primera tienen plantel real (mínimo ' + Math.min(...u1.map(id => (S[id] || []).length)) + ' jugadores)');
+ok(u1.every(id => { const n = S[id].map(p => p.number).filter(x => x != null); return new Set(n).size == n.length; }), 'sin dorsales repetidos en ningún club');
+ok(csv.slice(1).every(l => /Estimación propia identificada/.test(l)), 'todas las medias están identificadas como estimaciones propias (no EA)');
+ok(u1.every(id => S[id].every(p => p.r >= 55 && p.r <= 92)), 'medias dentro de la escala del juego (55 a 92)');
+const avg = id => S[id].reduce((s, p) => s + p.r, 0) / S[id].length;
+ok(avg('uy_nacional') > avg('uy_maldonado') + 5 && avg('uy_penarol') > avg('uy_central') + 5, 'los grandes quedan por encima de los recién ascendidos (Nacional ' + avg('uy_nacional').toFixed(1) + ' / Maldonado ' + avg('uy_maldonado').toFixed(1) + ')');
+const E = require('./public/engine'), cp = E.copaLiga('uy').teams;
+ok(cp.length == 30 && new Set(cp).size == 30 && [...u1, ...u2].every(id => cp.includes(id)), 'Copa AUF: el sorteo incluye a los 30 clubes uruguayos (llave de 32 con 2 pases libres)');
+for (const k in E.rooms) clearInterval(E.rooms[k].timer);
+console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);

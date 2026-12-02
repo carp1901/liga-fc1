@@ -62,3 +62,9 @@ El mismo ajuste se aplicó a los 1.026 registros de Primera Nacional: promedio 6
 ## Integración Primera Nacional — 08/11/2026
 
 Los seis bloques de Primera Nacional reúnen 36 clubes y 1.026 jugadores. Antes de la publicación se detectaron y resolvieron todos los dorsales duplicados: se conservaron los números respaldados por fuentes de partido/club y se reasignaron números internos únicos sólo a las fichas marcadas como provisionales. El plantel de Godoy Cruz se contrastó con la formación del 31/10/2026. El flujo de GitHub Actions valida y publica en conjunto los 66 clubes (1.013 de Primera + 1.026 de Primera Nacional), preservando la Primera existente y verificando nombres, dorsales, edades, roles y atributos.
+
+## Uruguay — Primera 2026 (02/12/2026)
+
+Clubes según la temporada real (Wikipedia, Liga AUF Uruguaya 2026): suben Central Español y Deportivo Maldonado; bajan River Plate y Plaza Colonia. En Segunda entran Cerrito, Colón, Huracán (Paso de la Arena), La Luz y Paysandú FC; Rampla Juniors, Artigas, Sud América, Villa Española y Canadian quedan ocultos (siguen existiendo para carreras guardadas).
+
+Los 16 clubes de Primera tienen plantel real (468 jugadores) en `planteles/borradores/uruguay-primera-2026/`: nombres, dorsales, puestos, nacionalidades y fechas de nacimiento de Wikipedia. **Todas las medias son estimaciones propias identificadas** (EA FC no incluye la liga uruguaya) con el mismo +10 de calibración; el detalle está en el README de esa carpeta. La Segunda uruguaya sigue con planteles generados.

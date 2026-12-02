@@ -5,9 +5,9 @@
 // No inventa jugadores, dorsales ni edades. Las medias pueden ser oficiales o estimaciones propias claramente identificadas.
 // Los atributos estimados se guardan en CSV; los no observados se derivan en public/data.js según puesto y media.
 const fs=require('fs'),path=require('path');
-const file=process.argv[2],REQUIRE_PRIMERA=process.argv.includes('--require-primera-complete'),REQUIRE_BOTH=process.argv.includes('--require-both-divisions'),DRY_RUN=process.argv.includes('--dry-run');
+const file=process.argv[2],REQUIRE_PRIMERA=process.argv.includes('--require-primera-complete'),REQUIRE_BOTH=process.argv.includes('--require-both-divisions'),REQUIRE_UY1=process.argv.includes('--require-uy1-complete'),DRY_RUN=process.argv.includes('--dry-run');
 const AGE_REFERENCE_DATE='2026-11-06';
-if(!file){console.error('Uso: node import-squads.js archivo.csv [--dry-run] [--require-primera-complete | --require-both-divisions]');process.exit(1)}
+if(!file){console.error('Uso: node import-squads.js archivo.csv [--dry-run] [--require-primera-complete | --require-both-divisions | --require-uy1-complete]');process.exit(1)}
 function parseCSV(s){const rows=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c=='"'&&s[i+1]=='"'){v+='"';i++}else if(c=='"')q=false;else v+=c}else if(c=='"')q=true;else if(c==','){row.push(v);v=''}else if(c=='\n'){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,''));rows.push(row)}return rows}
 const POS={POR:'POR',ARQ:'POR',GK:'POR',GOALKEEPER:'POR',DEF:'DEF',DF:'DEF',DEFENDER:'DEF',MED:'MED',MC:'MED',MCD:'MED',MO:'MED',MID:'MED',MF:'MED',MIDFIELDER:'MED',DEL:'DEL',FW:'DEL',ATA:'DEL',ATTACKER:'DEL'};
 const ATTR=['pas','ctl','reg','rem','des','mar','ant','ref'];
@@ -55,6 +55,7 @@ rows.forEach((r,i)=>{
 if(avisos.length)console.warn(avisos.join('\n'));
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 if(!Object.keys(out).length)throw Error('No hay jugadores válidos para importar');
+if(REQUIRE_UY1){const D=require('./public/data.js'),required=D.DIVS.find(d=>d.id=='uy1').teams.map(t=>t.id),missing=required.filter(id=>!out[id]||out[id].length<11),extras=Object.keys(out).filter(id=>!required.includes(id));if(missing.length||extras.length)throw Error('Planteles de la Primera uruguaya incompletos. Faltan: '+missing.join(', ')+'; IDs ajenos: '+extras.join(', ')+'. No se modificó ningún archivo.')}
 if(REQUIRE_BOTH){const required=[...PRIMERA,...NACIONAL],missing=required.filter(id=>!out[id]||out[id].length<11),extras=Object.keys(out).filter(id=>!required.includes(id));if(missing.length||extras.length)throw Error('Planteles de Primera y Primera Nacional incompletos. Faltan: '+missing.join(', ')+'; IDs ajenos: '+extras.join(', ')+'. No se modificó ningún archivo.')}else if(REQUIRE_PRIMERA){const missing=PRIMERA.filter(id=>!out[id]||out[id].length<11),extras=Object.keys(out).filter(id=>!PRIMERA.includes(id));if(missing.length||extras.length)throw Error('Primera incompleta. Faltan: '+missing.join(', ')+'; IDs ajenos: '+extras.join(', ')+'. No se modificó ningún archivo.')}
 let previous={},previousMeta={};const pub=process.env.SQUADS_OUT_DIR?path.resolve(process.env.SQUADS_OUT_DIR):path.join(__dirname,'public');   // SQUADS_OUT_DIR: regenerar en otro directorio (pipeline y test de sincronización)
 try{previous=JSON.parse(fs.readFileSync(path.join(pub,'squads.json'),'utf8'))}catch(e){}try{previousMeta=JSON.parse(fs.readFileSync(path.join(pub,'squads-meta.json'),'utf8'))}catch(e){}

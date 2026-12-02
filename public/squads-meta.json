@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-30T21:45:33.000Z",
+  "updatedAt": "2026-11-30T22:10:25.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "1641 medias con fuente individual + 3182 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "1641 medias con fuente individual + 3650 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 40,
     "boca": 31,
@@ -173,7 +173,23 @@
     "juventudbernal": 29,
     "mandarinas": 30,
     "sat": 32,
-    "udprovincial": 32
+    "udprovincial": 32,
+    "uy_nacional": 32,
+    "uy_penarol": 35,
+    "uy_defensor": 28,
+    "uy_danubio": 29,
+    "uy_liverpool": 28,
+    "uy_wanderers": 29,
+    "uy_cerro": 22,
+    "uy_cerrolargo": 32,
+    "uy_progreso": 30,
+    "uy_racing": 30,
+    "uy_boston": 26,
+    "uy_torque": 29,
+    "uy_juventud": 33,
+    "uy_albion": 26,
+    "uy_central": 37,
+    "uy_maldonado": 22
   },
   "sources": {
     "sanlorenzo": {
@@ -4890,6 +4906,339 @@
         "BDFA ficha individual: Lautaro Thomas Sapaya, argentino, volante de Provincial (Lobos), 2026. https://www.bdfa.com.ar/jugadores-LAUTARO-THOMAS-SAPAYA-134386.html",
         "BDFA ficha individual: Lukas Gustavo González, argentino, volante de Provincial (Lobos), 2026. https://www.bdfa.com.ar/jugadores-LUKAS-GUSTAVO-GONZALEZ-121427.html"
       ]
+    },
+    "uy_nacional": {
+      "source": "https://es.wikipedia.org/wiki/Club_Nacional_de_Football",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Nacional_de_Football",
+      "numberSource": "https://es.wikipedia.org/wiki/Club_Nacional_de_Football",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 3 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (19 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (7 goles, 1 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Nacional_de_Football",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Nacional_de_Football"
+    },
+    "uy_penarol": {
+      "source": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
+      "numberSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 3 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (9 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 4 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (15 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol"
+    },
+    "uy_defensor": {
+      "source": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club",
+      "numberSource": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 3 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (8 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 1 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club",
+      "natSource": "https://es.wikipedia.org/wiki/Defensor_Sporting_Club"
+    },
+    "uy_danubio": {
+      "source": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (6 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (7 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 2 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
+      "natSource": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club"
+    },
+    "uy_liverpool": {
+      "source": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (6 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (14 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (9 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (7 goles, 0 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
+      "natSource": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club"
+    },
+    "uy_wanderers": {
+      "source": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (12 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 2 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
+      "natSource": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club"
+    },
+    "uy_cerro": {
+      "source": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
+      "numberSource": "Asignado internamente",
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro"
+    },
+    "uy_cerrolargo": {
+      "source": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (7 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 1 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
+      "natSource": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club"
+    },
+    "uy_progreso": {
+      "source": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (11 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 0 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso"
+    },
+    "uy_racing": {
+      "source": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (10 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (8 goles, 0 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
+      "natSource": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo"
+    },
+    "uy_boston": {
+      "source": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (6 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (7 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 3 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River"
+    },
+    "uy_torque": {
+      "source": "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (14 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (12 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (9 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
+      "natSource": "https://es.wikipedia.org/wiki/Montevideo_City_Torque"
+    },
+    "uy_juventud": {
+      "source": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (6 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (9 goles, 1 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)"
+    },
+    "uy_albion": {
+      "source": "https://es.wikipedia.org/wiki/Albion_Football_Club",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Albion_Football_Club",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Albion_Football_Club",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (4 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (7 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (18 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 2 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (8 goles, 0 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Albion_Football_Club",
+      "natSource": "https://es.wikipedia.org/wiki/Albion_Football_Club"
+    },
+    "uy_central": {
+      "source": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 2 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
+      "natSource": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club"
+    },
+    "uy_maldonado": {
+      "source": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
+      "consulted": "2026-12-02",
+      "ageSource": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
+      "numberSource": [
+        "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
+        "Asignado internamente"
+      ],
+      "ratingSource": [
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (2 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (7 goles, 1 asistencias)",
+        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)"
+      ],
+      "roleSource": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado",
+      "natSource": "https://es.wikipedia.org/wiki/Club_Deportivo_Maldonado"
     }
   },
   "completePrimera": true,
@@ -4897,9 +5246,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 4305,
+    "assigned": 4773,
     "missing": 518,
-    "total": 4823,
+    "total": 5291,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -5750,15 +6099,95 @@
         "total": 32,
         "assigned": 0,
         "missing": 32
+      },
+      "uy_nacional": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_penarol": {
+        "total": 35,
+        "assigned": 35,
+        "missing": 0
+      },
+      "uy_defensor": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "uy_danubio": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "uy_liverpool": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "uy_wanderers": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "uy_cerro": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_cerrolargo": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_progreso": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "uy_racing": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "uy_boston": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "uy_torque": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "uy_juventud": {
+        "total": 33,
+        "assigned": 33,
+        "missing": 0
+      },
+      "uy_albion": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "uy_central": {
+        "total": 37,
+        "assigned": 37,
+        "missing": 0
+      },
+      "uy_maldonado": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
       }
     }
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 3309,
+    "assigned": 3777,
     "missing": 1514,
-    "birthDates": 2087,
-    "total": 4823,
+    "birthDates": 2555,
+    "total": 5291,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -6609,13 +7038,93 @@
         "total": 32,
         "assigned": 0,
         "missing": 32
+      },
+      "uy_nacional": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_penarol": {
+        "total": 35,
+        "assigned": 35,
+        "missing": 0
+      },
+      "uy_defensor": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "uy_danubio": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "uy_liverpool": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "uy_wanderers": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "uy_cerro": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "uy_cerrolargo": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "uy_progreso": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "uy_racing": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "uy_boston": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "uy_torque": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "uy_juventud": {
+        "total": 33,
+        "assigned": 33,
+        "missing": 0
+      },
+      "uy_albion": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "uy_central": {
+        "total": 37,
+        "assigned": 37,
+        "missing": 0
+      },
+      "uy_maldonado": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
       }
     }
   },
   "nationalityCoverage": {
-    "assigned": 4356,
+    "assigned": 4824,
     "missing": 467,
-    "total": 4823,
+    "total": 5291,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -7296,13 +7805,77 @@
       "udprovincial": {
         "total": 32,
         "assigned": 22
+      },
+      "uy_nacional": {
+        "total": 32,
+        "assigned": 32
+      },
+      "uy_penarol": {
+        "total": 35,
+        "assigned": 35
+      },
+      "uy_defensor": {
+        "total": 28,
+        "assigned": 28
+      },
+      "uy_danubio": {
+        "total": 29,
+        "assigned": 29
+      },
+      "uy_liverpool": {
+        "total": 28,
+        "assigned": 28
+      },
+      "uy_wanderers": {
+        "total": 29,
+        "assigned": 29
+      },
+      "uy_cerro": {
+        "total": 22,
+        "assigned": 22
+      },
+      "uy_cerrolargo": {
+        "total": 32,
+        "assigned": 32
+      },
+      "uy_progreso": {
+        "total": 30,
+        "assigned": 30
+      },
+      "uy_racing": {
+        "total": 30,
+        "assigned": 30
+      },
+      "uy_boston": {
+        "total": 26,
+        "assigned": 26
+      },
+      "uy_torque": {
+        "total": 29,
+        "assigned": 29
+      },
+      "uy_juventud": {
+        "total": 33,
+        "assigned": 33
+      },
+      "uy_albion": {
+        "total": 26,
+        "assigned": 26
+      },
+      "uy_central": {
+        "total": 37,
+        "assigned": 37
+      },
+      "uy_maldonado": {
+        "total": 22,
+        "assigned": 22
       }
     }
   },
   "specificRoleCoverage": {
-    "assigned": 3466,
-    "missing": 1357,
-    "total": 4823,
+    "assigned": 3505,
+    "missing": 1786,
+    "total": 5291,
     "byClub": {
       "sanlorenzo": {
         "total": 40,
@@ -7983,13 +8556,77 @@
       "udprovincial": {
         "total": 32,
         "specific": 0
+      },
+      "uy_nacional": {
+        "total": 32,
+        "specific": 5
+      },
+      "uy_penarol": {
+        "total": 35,
+        "specific": 3
+      },
+      "uy_defensor": {
+        "total": 28,
+        "specific": 3
+      },
+      "uy_danubio": {
+        "total": 29,
+        "specific": 2
+      },
+      "uy_liverpool": {
+        "total": 28,
+        "specific": 2
+      },
+      "uy_wanderers": {
+        "total": 29,
+        "specific": 2
+      },
+      "uy_cerro": {
+        "total": 22,
+        "specific": 3
+      },
+      "uy_cerrolargo": {
+        "total": 32,
+        "specific": 2
+      },
+      "uy_progreso": {
+        "total": 30,
+        "specific": 2
+      },
+      "uy_racing": {
+        "total": 30,
+        "specific": 2
+      },
+      "uy_boston": {
+        "total": 26,
+        "specific": 2
+      },
+      "uy_torque": {
+        "total": 29,
+        "specific": 2
+      },
+      "uy_juventud": {
+        "total": 33,
+        "specific": 3
+      },
+      "uy_albion": {
+        "total": 26,
+        "specific": 2
+      },
+      "uy_central": {
+        "total": 37,
+        "specific": 2
+      },
+      "uy_maldonado": {
+        "total": 22,
+        "specific": 2
       }
     }
   },
   "ratingCoverage": {
     "rated": 1641,
-    "estimated": 3182,
-    "total": 4823,
+    "estimated": 3650,
+    "total": 5291,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -9011,6 +9648,102 @@
         "verified": 0,
         "estimated": 32,
         "provisional": 0
+      },
+      "uy_nacional": {
+        "total": 32,
+        "verified": 0,
+        "estimated": 32,
+        "provisional": 0
+      },
+      "uy_penarol": {
+        "total": 35,
+        "verified": 0,
+        "estimated": 35,
+        "provisional": 0
+      },
+      "uy_defensor": {
+        "total": 28,
+        "verified": 0,
+        "estimated": 28,
+        "provisional": 0
+      },
+      "uy_danubio": {
+        "total": 29,
+        "verified": 0,
+        "estimated": 29,
+        "provisional": 0
+      },
+      "uy_liverpool": {
+        "total": 28,
+        "verified": 0,
+        "estimated": 28,
+        "provisional": 0
+      },
+      "uy_wanderers": {
+        "total": 29,
+        "verified": 0,
+        "estimated": 29,
+        "provisional": 0
+      },
+      "uy_cerro": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "uy_cerrolargo": {
+        "total": 32,
+        "verified": 0,
+        "estimated": 32,
+        "provisional": 0
+      },
+      "uy_progreso": {
+        "total": 30,
+        "verified": 0,
+        "estimated": 30,
+        "provisional": 0
+      },
+      "uy_racing": {
+        "total": 30,
+        "verified": 0,
+        "estimated": 30,
+        "provisional": 0
+      },
+      "uy_boston": {
+        "total": 26,
+        "verified": 0,
+        "estimated": 26,
+        "provisional": 0
+      },
+      "uy_torque": {
+        "total": 29,
+        "verified": 0,
+        "estimated": 29,
+        "provisional": 0
+      },
+      "uy_juventud": {
+        "total": 33,
+        "verified": 0,
+        "estimated": 33,
+        "provisional": 0
+      },
+      "uy_albion": {
+        "total": 26,
+        "verified": 0,
+        "estimated": 26,
+        "provisional": 0
+      },
+      "uy_central": {
+        "total": 37,
+        "verified": 0,
+        "estimated": 37,
+        "provisional": 0
+      },
+      "uy_maldonado": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
       }
     },
     "source": "EA SPORTS FC 27/26 (EA, FCScoutDB, FIFAIndex/FIFACM), Sofascore, Statz.ai, Sportlumy y FotMob; estimaciones propias identificadas por separado.",
@@ -9018,22 +9751,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1184,
-    "derivedPlayers": 3639,
+    "derivedPlayers": 4107,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
-    "clubs": 170,
-    "players": 4823,
+    "clubs": 186,
+    "players": 5291,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1514,
     "playersMissingDorsal": 518,
     "verifiedRatings": 1641,
-    "estimatedRatings": 3182,
+    "estimatedRatings": 3650,
     "provisionalRatings": 0,
     "playersMissingNationality": 467,
-    "playersMissingFoot": 2787,
-    "playersMissingSpecificRole": 1357,
-    "playersWithoutManualAttributes": 3639
+    "playersMissingFoot": 3255,
+    "playersMissingSpecificRole": 1786,
+    "playersWithoutManualAttributes": 4107
   }
 }
