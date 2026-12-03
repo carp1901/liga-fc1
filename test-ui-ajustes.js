@@ -91,7 +91,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
     await p.evaluate(() => document.querySelector('#gear').click());
     ok(await p.evaluate(() => document.querySelectorAll('#gearm [data-gpal]').length == 5), 'el engranaje de la partida tiene la fila «Color»');
-    await p.click('#gearm [data-gpal=celeste]'); await p.waitForTimeout(300);
+    await p.click('#gearm [data-gpal=celeste]'); await p.waitForFunction(() => { const b = document.querySelector('#gtop .pgb button.on'); return b && getComputedStyle(b).backgroundColor == 'rgb(79, 179, 232)'; }, null, { timeout: 5000 }).catch(() => {});
     ok(await p.evaluate(() => document.documentElement.dataset.pal == 'celeste' && getComputedStyle(document.querySelector('#gtop .pgb button.on')).backgroundColor == 'rgb(79, 179, 232)'), 'desde la partida se cambia la paleta y la pestaña activa toma el color');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
     await ctx.close();
