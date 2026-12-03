@@ -1,6 +1,6 @@
 // Logros del técnico: UNA sola definición para el servidor Node (store.js) y el Worker (src/social.mjs).
 // Se calculan desde TODAS las filas de `carreras` de la cuenta (no hace falta guardar nada nuevo).
-// calcular(rows, { favorito, tier }) → 20 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
+// calcular(rows, { favorito, tier }) → 25 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
 //   tier(club, competicion): 0 = tercio más fuerte de su división, 2 = tercio más débil (Data.teamTier).
 'use strict';
 const Ranking = require('./ranking.js');
@@ -13,6 +13,10 @@ const campanas = rows => rows.filter(c => esLiga(c) && num(c.pj) >= 10);
 const uy = c => String(c.club || '').startsWith('uy_') || /^uy/.test(String(c.competicion || ''));
 const barrial = c => c.modalidad === 'barrial';
 const verificada = c => !esOffline(c) && c.competitivo === true;
+// La filosofía solo se guarda en carreras online (las arma el servidor); las offline no la traen.
+const FILOS = ['rustica', 'lirica', 'ofensiva'];
+const filosofiaValida = c => (c && c.mod !== 'offline' && FILOS.includes(c.fil) ? c.fil : null);
+const conFilo = (tit, f) => tit.some(c => !esOffline(c) && c.filosofia === f);
 
 function calcular(rows, opts) {
   const R = Array.isArray(rows) ? rows : [], o = opts || {}, fav = o.favorito || null;
@@ -38,6 +42,7 @@ function calcular(rows, opts) {
     ['batacazo', 'Batacazo', 'Salí campeón con uno de los clubes más modestos de su categoría.', 'oro', 'rayo', si(batacazo), 1],
     ['barrio', 'Del barrio', 'Ganá un torneo barrial o regional.', 'bronce', 'casa', si(tit.some(barrial)), 1],
     ['charrua', 'Charrúa', 'Salí campeón en el fútbol uruguayo.', 'plata', 'sol', si(tit.some(uy)), 1],
+    ['rioplatense', 'Rioplatense', 'Salí campeón en Argentina y en Uruguay.', 'oro', 'mate', si(tit.some(uy)) + si(tit.some(c => !uy(c))), 2],
     ['todoterreno', 'Todoterreno', 'Tené al menos un título online y uno offline.', 'plata', 'mundo', si(tit.some(esOffline)) + si(tit.some(c => !esOffline(c))), 2],
     // Campañas (liga con 10 partidos o más)
     ['invicto', 'Invicto', 'Terminá una liga de 10 partidos o más sin perder.', 'oro', 'escudo', si(camp.some(c => num(c.p) === 0)), 1],
@@ -47,8 +52,13 @@ function calcular(rows, opts) {
     ['paliza', 'Paliza', 'Terminá una liga con +25 de diferencia de gol.', 'oro', 'flecha', si(camp.some(c => num(c.gf) - num(c.gc) >= 25)), 1],
     // Online y trayectoria
     ['verificado', 'Campeón verificado', 'Ganá un torneo online competitivo (8 personas con cuenta o más).', 'oro', 'tilde', si(tit.some(verificada)), 1],
+    ['manoamano', 'Mano a mano', 'Ganá un mano a mano online.', 'bronce', 'vs', si(tit.some(c => !esOffline(c) && num(c.participantes) === 2)), 1],
+    // Filosofías (online)
+    ['rustica', 'Rústico', 'Salí campeón online jugando con filosofía rústica.', 'plata', 'micro', si(conFilo(tit, 'rustica')), 1],
+    ['lirica', 'Lírico', 'Salí campeón online jugando con filosofía lírica.', 'plata', 'galera', si(conFilo(tit, 'lirica')), 1],
+    ['ofensiva', 'Ofensivo', 'Salí campeón online jugando con filosofía ofensiva.', 'plata', 'botin', si(conFilo(tit, 'ofensiva')), 1],
     ['podio', 'Habitué del podio', 'Llegá 5 veces al podio en torneos online competitivos.', 'plata', 'podio', Math.min(podios, 5), 5],
-    ['trotamundos', 'Trotamundos', 'Dirigí 10 clubes distintos.', 'bronce', 'mapa', Math.min(clubes, 10), 10],
+    ['trotamundos', 'Trotamundos', 'Dirigí 10 clubes distintos.', 'bronce', 'valija', Math.min(clubes, 10), 10],
     ['fiel', 'Hincha fiel', 'Jugá 10 carreras con tu club favorito.', 'bronce', 'bandera', Math.min(conFav, 10), 10],
     ['maraton', 'Maratón', 'Dirigí 250 partidos.', 'oro', 'reloj', Math.min(pj, 250), 250]
   ];
@@ -57,6 +67,6 @@ function calcular(rows, opts) {
 // tier del club en su división real: si la competición no es una división (copa barrial, 'all', 'custom'), se usa la división del club.
 const tierDesde = Data => (club, comp) => (Data && Data.DIVS && Data.DIVS.some(t => t.teams.some(x => x.id === club))
   ? Data.teamTier(club, Data.DIVS.some(d => d.id === comp && d.teams.some(x => x.id === club)) ? comp : undefined) : 0);
-const COLUMNAS = 'club,modalidad,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo';
+const COLUMNAS = 'club,modalidad,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia';
 
-module.exports = { calcular, tierDesde, COLUMNAS };
+module.exports = { calcular, tierDesde, COLUMNAS, filosofiaValida };

@@ -8,7 +8,7 @@ const C = o => ({ club: 'boca', modalidad: 'clasico', competicion: 'ar1', format
 const camp = o => C({ campeon: true, posicion: 1, resultado: 'Campeón', ...o });
 
 const vacio = calc([]);
-ok(Object.keys(vacio).length === 20, '20 logros');
+ok(Object.keys(vacio).length === 25, '25 logros');
 ok(Object.values(vacio).every(x => !x.ok && x.prog === 0 && x.meta > 0 && x.nombre && x.desc && ['bronce', 'plata', 'oro'].includes(x.rango) && x.icono), 'sin carreras: todos bloqueados, con nombre, descripción, rango e ícono');
 
 ok(calc([camp()]).primera.ok, 'Primera vuelta olímpica: un título');
@@ -42,4 +42,9 @@ ok(calc(Array.from({ length: 10 }, () => C()), 'boca').fiel.ok && !calc(Array.fr
 const mar = calc(Array.from({ length: 25 }, () => C({ pj: 10 })));
 ok(mar.maraton.ok && mar.maraton.prog === 250 && !calc([C({ pj: 249 })]).maraton.ok, 'Maratón: 250 partidos');
 
+ok(calc([camp({ uy: 0 }), camp({ club: 'uy_penarol', competicion: 'uy1' })]).rioplatense.ok && !calc([camp(), camp()]).rioplatense.ok, 'Rioplatense: títulos en Argentina y en Uruguay');
+ok(calc([camp({ formato: 'copa', participantes: 2, pj: null })]).manoamano.ok && !calc([camp({ formato: 'copa', participantes: 2, modalidad: 'offline' })]).manoamano.ok, 'Mano a mano: ganar un mano a mano online');
+for (const f of ['rustica', 'lirica', 'ofensiva']) ok(calc([camp({ filosofia: f })])[f].ok && !calc([camp({ filosofia: f, modalidad: 'offline' })])[f].ok && !calc([C({ filosofia: f })])[f].ok, 'Filosofía ' + f + ': campeón online con esa filosofía');
+ok(!calc([camp()]).rustica.ok, 'Carreras viejas sin filosofía guardada no desbloquean');
+ok(L.filosofiaValida({ mod: 'clasico', fil: 'lirica' }) === 'lirica' && L.filosofiaValida({ mod: 'offline', fil: 'lirica' }) === null && L.filosofiaValida({ mod: 'clasico', fil: 'equilibrada' }) === null && L.filosofiaValida({ mod: 'clasico', fil: "x'; DROP" }) === null, 'Solo se guarda una filosofía válida y online');
 console.log(fails ? 'FALLAS: ' + fails : 'Todo OK'); process.exit(fails ? 1 : 0);
