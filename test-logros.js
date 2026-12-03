@@ -1,0 +1,45 @@
+// Logros del técnico (shared/logros.js): cada uno de los 20 se desbloquea con su carrera de ejemplo y no antes. node test-logros.js
+'use strict';
+const L = require('./shared/logros'), D = require('./public/data');
+let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
+const tier = L.tierDesde(D);
+const calc = (rows, fav) => Object.fromEntries(L.calcular(rows, { favorito: fav || null, tier }).map(x => [x.id, x]));
+const C = o => ({ club: 'boca', modalidad: 'clasico', competicion: 'ar1', formato: 'liga1', participantes: 8, posicion: 3, resultado: '3.º de 8', campeon: false, pj: 7, g: 3, e: 2, p: 2, gf: 9, gc: 8, pts: 11, competitivo: false, ...o });
+const camp = o => C({ campeon: true, posicion: 1, resultado: 'Campeón', ...o });
+
+const vacio = calc([]);
+ok(Object.keys(vacio).length === 20, '20 logros');
+ok(Object.values(vacio).every(x => !x.ok && x.prog === 0 && x.meta > 0 && x.nombre && x.desc && ['bronce', 'plata', 'oro'].includes(x.rango) && x.icono), 'sin carreras: todos bloqueados, con nombre, descripción, rango e ícono');
+
+ok(calc([camp()]).primera.ok, 'Primera vuelta olímpica: un título');
+ok(!calc([camp({ formato: 'copa', participantes: 8, pj: null })]).copero.ok && calc([camp({ formato: 'copa', participantes: 16, pj: null })]).copero.ok, 'Copero: mata-mata de 16 o más (8 no alcanza)');
+ok(!calc([camp({ formato: 'liga1', participantes: 20 })]).liguero.ok && calc([camp({ formato: 'liga2', participantes: 10 })]).liguero.ok, 'Liguero: liga de 2 ruedas con 10 o más');
+const bi = calc([camp(), camp({ club: 'river' })]);
+ok(!bi.bicampeon.ok && bi.bicampeon.prog === 1 && calc([camp(), camp()]).bicampeon.ok, 'Bicampeón: 2 títulos con el MISMO club');
+const din = calc([1, 2, 3, 4].map(() => camp()));
+ok(!din.dinastia.ok && din.dinastia.prog === 4 && calc([1, 2, 3, 4, 5].map(() => camp())).dinastia.ok, 'Dinastía: 5 títulos (progreso 4/5)');
+ok(!calc([camp()], 'river').corazon.ok && calc([camp()], 'boca').corazon.ok, 'Corazón: campeón con el club favorito');
+const debil = D.DIVS.find(d => d.id === 'ar1').teams.slice().sort((a, b) => a.r - b.r)[0].id;
+ok(!calc([camp({ club: 'boca' })]).batacazo.ok && calc([camp({ club: debil })]).batacazo.ok, 'Batacazo: campeón con un club del tercio más débil (' + debil + ')');
+ok(!calc([camp({ club: 'boca', modalidad: 'barrial', competicion: 'caba' })]).batacazo.ok, 'Batacazo: una copa barrial usa la división real del club (Boca no cuenta)');
+ok(calc([camp({ modalidad: 'barrial', competicion: 'sur', club: 'banfield' })]).barrio.ok && !calc([camp()]).barrio.ok, 'Del barrio: título barrial');
+ok(calc([camp({ club: 'uy_penarol', competicion: 'uy1' })]).charrua.ok && !calc([camp()]).charrua.ok, 'Charrúa: título en el fútbol uruguayo');
+ok(!calc([camp(), camp()]).todoterreno.ok && calc([camp(), camp({ modalidad: 'offline' })]).todoterreno.ok, 'Todoterreno: un título online y uno offline');
+
+const liga = o => C({ formato: 'liga2', pj: 10, ...o });
+ok(calc([liga({ p: 0 })]).invicto.ok && !calc([liga({ p: 0, pj: 9 })]).invicto.ok && !calc([liga({ p: 0, formato: 'copa' })]).invicto.ok, 'Invicto: liga de 10 partidos o más sin perder (9 no alcanza; copa no cuenta)');
+ok(calc([liga({ gc: 5 })]).muralla.ok && !calc([liga({ gc: 6 })]).muralla.ok, 'Muralla: menos de 0,6 goles en contra por partido');
+ok(calc([liga({ gf: 25 })]).aplanadora.ok && !calc([liga({ gf: 24 })]).aplanadora.ok, 'Aplanadora: 2,5 goles a favor por partido');
+ok(calc([liga({ pts: 24 })]).puntaje.ok && !calc([liga({ pts: 23 })]).puntaje.ok, 'Puntaje de lujo: 80 % de los puntos');
+ok(calc([liga({ gf: 30, gc: 5 })]).paliza.ok && !calc([liga({ gf: 29, gc: 5 })]).paliza.ok, 'Paliza: +25 de diferencia');
+
+ok(calc([camp({ competitivo: true })]).verificado.ok && !calc([camp({ competitivo: true, modalidad: 'offline' })]).verificado.ok && !calc([camp()]).verificado.ok, 'Campeón verificado: título online competitivo');
+const pod = n => Array.from({ length: n }, () => C({ competitivo: true, posicion: 2 }));
+ok(!calc(pod(4)).podio.ok && calc(pod(5)).podio.ok && !calc(Array.from({ length: 5 }, () => C({ posicion: 2 }))).podio.ok, 'Habitué del podio: 5 podios online competitivos');
+const clubs = D.DIVS.find(d => d.id === 'ar1').teams.slice(0, 10).map(t => C({ club: t.id }));
+ok(!calc(clubs.slice(0, 9)).trotamundos.ok && calc(clubs).trotamundos.ok, 'Trotamundos: 10 clubes distintos');
+ok(calc(Array.from({ length: 10 }, () => C()), 'boca').fiel.ok && !calc(Array.from({ length: 10 }, () => C()), 'river').fiel.ok, 'Hincha fiel: 10 carreras con el favorito');
+const mar = calc(Array.from({ length: 25 }, () => C({ pj: 10 })));
+ok(mar.maraton.ok && mar.maraton.prog === 250 && !calc([C({ pj: 249 })]).maraton.ok, 'Maratón: 250 partidos');
+
+console.log(fails ? 'FALLAS: ' + fails : 'Todo OK'); process.exit(fails ? 1 : 0);

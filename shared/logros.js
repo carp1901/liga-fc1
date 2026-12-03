@@ -1,0 +1,62 @@
+// Logros del técnico: UNA sola definición para el servidor Node (store.js) y el Worker (src/social.mjs).
+// Se calculan desde TODAS las filas de `carreras` de la cuenta (no hace falta guardar nada nuevo).
+// calcular(rows, { favorito, tier }) → 20 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
+//   tier(club, competicion): 0 = tercio más fuerte de su división, 2 = tercio más débil (Data.teamTier).
+'use strict';
+const Ranking = require('./ranking.js');
+
+const num = v => Number(v) || 0;
+const esLiga = c => c.formato === 'liga1' || c.formato === 'liga2';
+const esOffline = c => c.modalidad === 'offline';
+// Campaña = competición de liga con 10 partidos o más (para que no cuente una liga de 4 fechas).
+const campanas = rows => rows.filter(c => esLiga(c) && num(c.pj) >= 10);
+const uy = c => String(c.club || '').startsWith('uy_') || /^uy/.test(String(c.competicion || ''));
+const barrial = c => c.modalidad === 'barrial';
+const verificada = c => !esOffline(c) && c.competitivo === true;
+
+function calcular(rows, opts) {
+  const R = Array.isArray(rows) ? rows : [], o = opts || {}, fav = o.favorito || null;
+  const tier = typeof o.tier === 'function' ? o.tier : () => 0;
+  const tit = R.filter(c => c.campeon === true), camp = campanas(R);
+  const porClub = {};
+  tit.forEach(c => { porClub[c.club] = (porClub[c.club] || 0) + 1; });
+  const maxClub = Object.values(porClub).reduce((a, b) => Math.max(a, b), 0);
+  const clubes = new Set(R.map(c => c.club).filter(Boolean)).size;
+  const podios = R.filter(c => verificada(c) && Ranking.esPodio(c)).length;
+  const pj = R.reduce((a, c) => a + num(c.pj), 0);
+  const conFav = fav ? R.filter(c => c.club === fav).length : 0;
+  const batacazo = tit.some(c => { try { return tier(c.club, c.competicion) === 2; } catch (e) { return false; } });
+  const si = b => (b ? 1 : 0);
+  const L = [
+    // Títulos
+    ['primera', 'Primera vuelta olímpica', 'Ganá tu primer título.', 'bronce', 'trofeo', Math.min(tit.length, 1), 1],
+    ['copero', 'Copero', 'Ganá un mata-mata de 16 equipos o más.', 'plata', 'copa', si(tit.some(c => c.formato === 'copa' && num(c.participantes) >= 16)), 1],
+    ['liguero', 'Liguero', 'Ganá una liga de 2 ruedas con 10 equipos o más.', 'plata', 'tabla', si(tit.some(c => c.formato === 'liga2' && num(c.participantes) >= 10)), 1],
+    ['bicampeon', 'Bicampeón', 'Ganá 2 títulos con el mismo club.', 'plata', 'estrellas', Math.min(maxClub, 2), 2],
+    ['dinastia', 'Dinastía', 'Ganá 5 títulos.', 'oro', 'corona', Math.min(tit.length, 5), 5],
+    ['corazon', 'Corazón', 'Salí campeón con tu club favorito.', 'plata', 'corazon', si(fav && tit.some(c => c.club === fav)), 1],
+    ['batacazo', 'Batacazo', 'Salí campeón con uno de los clubes más modestos de su categoría.', 'oro', 'rayo', si(batacazo), 1],
+    ['barrio', 'Del barrio', 'Ganá un torneo barrial o regional.', 'bronce', 'casa', si(tit.some(barrial)), 1],
+    ['charrua', 'Charrúa', 'Salí campeón en el fútbol uruguayo.', 'plata', 'sol', si(tit.some(uy)), 1],
+    ['todoterreno', 'Todoterreno', 'Tené al menos un título online y uno offline.', 'plata', 'mundo', si(tit.some(esOffline)) + si(tit.some(c => !esOffline(c))), 2],
+    // Campañas (liga con 10 partidos o más)
+    ['invicto', 'Invicto', 'Terminá una liga de 10 partidos o más sin perder.', 'oro', 'escudo', si(camp.some(c => num(c.p) === 0)), 1],
+    ['muralla', 'Muralla', 'Recibí menos de 0,6 goles por partido en una liga de 10 partidos o más.', 'plata', 'muro', si(camp.some(c => num(c.gc) / num(c.pj) < 0.6)), 1],
+    ['aplanadora', 'Aplanadora', 'Hacé 2,5 goles por partido o más en una liga de 10 partidos o más.', 'plata', 'pelota', si(camp.some(c => num(c.gf) / num(c.pj) >= 2.5)), 1],
+    ['puntaje', 'Puntaje de lujo', 'Sumá el 80 % de los puntos en una liga de 10 partidos o más.', 'plata', 'estrella', si(camp.some(c => num(c.pts) * 5 >= 12 * num(c.pj))), 1],
+    ['paliza', 'Paliza', 'Terminá una liga con +25 de diferencia de gol.', 'oro', 'flecha', si(camp.some(c => num(c.gf) - num(c.gc) >= 25)), 1],
+    // Online y trayectoria
+    ['verificado', 'Campeón verificado', 'Ganá un torneo online competitivo (8 personas con cuenta o más).', 'oro', 'tilde', si(tit.some(verificada)), 1],
+    ['podio', 'Habitué del podio', 'Llegá 5 veces al podio en torneos online competitivos.', 'plata', 'podio', Math.min(podios, 5), 5],
+    ['trotamundos', 'Trotamundos', 'Dirigí 10 clubes distintos.', 'bronce', 'mapa', Math.min(clubes, 10), 10],
+    ['fiel', 'Hincha fiel', 'Jugá 10 carreras con tu club favorito.', 'bronce', 'bandera', Math.min(conFav, 10), 10],
+    ['maraton', 'Maratón', 'Dirigí 250 partidos.', 'oro', 'reloj', Math.min(pj, 250), 250]
+  ];
+  return L.map(([id, nombre, desc, rango, icono, prog, meta]) => ({ id, nombre, desc, rango, icono, ok: prog >= meta, prog, meta }));
+}
+// tier del club en su división real: si la competición no es una división (copa barrial, 'all', 'custom'), se usa la división del club.
+const tierDesde = Data => (club, comp) => (Data && Data.DIVS && Data.DIVS.some(t => t.teams.some(x => x.id === club))
+  ? Data.teamTier(club, Data.DIVS.some(d => d.id === comp && d.teams.some(x => x.id === club)) ? comp : undefined) : 0);
+const COLUMNAS = 'club,modalidad,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo';
+
+module.exports = { calcular, tierDesde, COLUMNAS };
