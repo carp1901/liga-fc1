@@ -38,6 +38,8 @@ const delCuadro = p => p.evaluate(() => S.br[0].map(t => t.bye ? 'bye:' + TM[t.a
       const byes = prim.filter(x => x.startsWith('bye:')); ok(byes.length == 2 && byes.some(x => x.includes('Nacional')) && byes.some(x => x.includes('Peñarol')) && await p.evaluate(() => DRW && DRW.P.steps[0].k == 'bye' && DRW.P.steps[1].k == 'bye'), 'primero salen los 2 pases libres: Nacional y Peñarol');
       ok(await p.evaluate(() => document.querySelector('#drw [data-col="0"] .bye') && document.querySelector('#drw [data-col="1"] .bye')), 'cada pase libre en una mitad distinta del cuadro');
       ok(await p.evaluate(() => { const c = document.querySelector('#dwcur'); return /LOCAL/.test(c.textContent) && /Cancha de/.test(c.textContent); }), 'Copa AUF: el cruce muestra al local (Segunda) y «Cancha de …»');
+      for (let k = 0; k < 6; k++) { await p.click('#dwn'); await sleep(120); }
+      ok(await p.evaluate(() => document.querySelector('#drw').scrollTop == 0 && scrollY == 0), 'al salir cruces la escena no baja sola: queda arriba');
       await p.click('#dwa'); await sleep(300);
       const esc = await enEscena(p), cua = await delCuadro(p);
       ok(await p.evaluate(() => [...document.querySelectorAll('#drw .dw-r:not(.bye)')].every(r => { const b = r.querySelector('b').textContent.trim(), s = (r.querySelector('.dw-rs') || {}).textContent || ''; return s.includes('Cancha de ' + b); })), 'Copa AUF: cada cruce indica la cancha del club de Segunda (local)');

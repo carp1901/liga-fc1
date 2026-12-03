@@ -2301,7 +2301,7 @@ function drawStep(manual,quick){const D=DRW;if(!D||D.i>=D.P.steps.length)return;
  const s=P.steps[D.i++];D.half=null;
  const cur=$('#dwcur');if(s.k=='bye'){cur.innerHTML=dwTeam(s.a,'PASE LIBRE'+(P.cols?' · '+P.cols[s.col]:''))}else{quita(s.a);quita(s.b);cur.innerHTML='<div class=dw-par><div class=dw-pr>'+dwTeam(s.a,s.loc||'')+'<span class=dw-vs>vs</span>'+dwTeam(s.b,'')+'</div>'+(s.sede?'<div class=dw-sede>'+esc(s.sede)+'</div>':'')+'</div>'}
  const mine=D.me&&(s.a==D.me||s.b==D.me),row=s.k=='bye'?`<div class="dw-r bye${mine?' me':''}">${cr(s.a,18)}<b>${esc(TM[s.a].name)}</b><em>pase libre a octavos</em></div>`:`<div class="dw-r${mine?' me':''}">${cr(s.a,18)}<b>${esc(TM[s.a].name)}</b><span>vs</span><b>${esc(TM[s.b].name)}</b>${cr(s.b,18)}${s.sede?'<small class=dw-rs>'+esc(s.sede)+'</small>':''}</div>`;
- const col=$('#drw [data-col="'+(P.cols?s.col:0)+'"]');if(col){col.insertAdjacentHTML('beforeend',row);if(!quick)col.lastElementChild.scrollIntoView({block:'nearest'})}
+ const col=$('#drw [data-col="'+(P.cols?s.col:0)+'"]');if(col)col.insertAdjacentHTML('beforeend',row);   // sin desplazar la página: la escena queda arriba (bombos y cruce actual a la vista)
  if(!quick)try{SND.clac()}catch(e){}
  if(D.i>=P.steps.length){clearInterval(D.t);D.t=null;['dwp','dwn','dwa','dws'].forEach(i=>$('#'+i).hidden=true);$('#dwok').hidden=false;if(quick){const np=P.steps.filter(x=>x.k=='par').length,nb=P.steps.length-np;cur.innerHTML='<span class=mu>Cuadro completo · '+np+' '+(np==1?'cruce':'cruces')+(nb?' y '+nb+' '+(nb==1?'pase libre':'pases libres'):'')+'</span>'}}}
 function drawClose(){if(DRW&&DRW.t)clearInterval(DRW.t);DRW=null;const o=$('#drw');if(o){o.hidden=true;o.innerHTML=''}}
