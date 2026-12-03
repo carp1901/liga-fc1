@@ -43,10 +43,20 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.evaluate(async () => { await CSTORE.put(1, { club: 'river', clubName: 'River Plate', comp: 'Liga Profesional', txt: '2.º · Fecha 12', season: 2026, pct: 40, at: Date.now(), state: { roto: 1 } }); goM('m6'); goHome(); });
     ok(await p.evaluate(() => { const b = $('#bof'); return b.classList.contains('cont') && !b.querySelector('.tag').hidden && /River Plate · 2\.º · Fecha 12/.test(b.textContent) && b.dataset.slot == '1' && !$('#bofl').hidden; }), 'con una carrera guardada, la tarjeta Offline dice «Continuar carrera» con el club');
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'ajustes-3-continuar.png') });
+    ok(await p.evaluate(() => { const g = [...document.querySelectorAll('#sl3g .s3')]; return !$('#sl3').hidden && g.length == 3 && g[1].dataset.s3 == '1' && g[0].classList.contains('e') && g[2].classList.contains('e'); }), 'debajo están las 3 ranuras: la guardada y dos libres');
+    await p.click('#sl3g [data-s3n="2"]');
+    ok(await p.evaluate(() => !document.querySelector('#m18').hidden && /Ranura 3/.test($('#nsl').textContent)), 'tocar una ranura libre arranca una carrera nueva en esa ranura');
+    await p.evaluate(() => goHome());
     await p.click('#bof');
     ok(await p.evaluate(() => !document.querySelector('#m8').hidden && /No se pudo cargar|inválida/.test($('#slm').textContent)), 'si la carrera no se puede abrir, lleva a la lista de carreras con el aviso');
     await p.evaluate(() => goHome()); await p.click('#bofl');
-    ok(await p.evaluate(() => !document.querySelector('#m8').hidden), '«Ver todas las carreras» abre la lista');
+    ok(await p.evaluate(() => !document.querySelector('#m8').hidden), '«Administrar» abre la lista de carreras');
+    // crear sala privada: chips sincronizados con los selectores y código al azar
+    await p.evaluate(() => { goHome(); goM('m1'); });
+    await p.click('#m1 .segc button[data-sv="16"]'); await p.click('#m1 .segc button[data-sv=copa]'); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => $('#np').value == '16' && $('#fm').value == 'copa' && !document.querySelector('#m1 .koopts').hidden && /Puede sumar/.test($('#rk1').textContent) && $('#rk1').classList.contains('ok')), 'crear sala: los chips de jugadores y formato cambian los selectores (y aparecen las opciones de mata-mata)');
+    await p.click('#cdr');
+    ok(await p.evaluate(() => /^[a-z]+\d{2}$/.test($('#cdc').value) && $('#cdc').value.length <= 12), 'el dado propone un código válido');
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
