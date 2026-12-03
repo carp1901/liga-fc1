@@ -652,7 +652,6 @@ main:has(#gm:not([hidden])){max-width:1000px}
 #m0 .hc{position:relative;width:100%;display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 15px;box-shadow:var(--sombra);border:1px solid var(--borde);background:var(--ficha);color:var(--tiza);text-align:left;cursor:pointer;font:inherit;margin:0;transition:transform .08s,filter .15s}
 #m0 .hc:active{transform:translateY(2px)}#m0 .hc:hover{filter:brightness(1.06)}
 #m0 .hc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#ffffff10;flex:none;overflow:hidden}
-#m0 .hc .ic img{width:42px;height:42px;object-fit:contain}
 #m0 .hc .tx{min-width:0;flex:1}
 #m0 .hc b{display:block;font:400 24px "Lilita One",sans-serif;color:#fff}
 #m0 .hc small{display:block;font:500 14px Barlow,sans-serif;color:var(--tiza2);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
@@ -747,7 +746,6 @@ main:has(#gm:not([hidden])){max-width:1000px}
 #m0 .sl3h .lk{margin:0;padding:2px 0;text-decoration:none;font:600 12.5px Barlow,sans-serif;letter-spacing:0;text-transform:none}
 #m0 .sl3g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #m0 .s3{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:9px 6px 11px;margin:0;border-radius:14px;border:1px solid var(--borde);background:var(--ficha);color:var(--tiza);font:inherit;cursor:pointer;overflow:hidden}
-#m0 .s3 img{width:30px;height:30px;object-fit:contain}
 #m0 .s3 b{max-width:100%;font:700 13px/1.15 Barlow,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #m0 .s3 small{max-width:100%;font:500 11px/1.15 Barlow,sans-serif;color:var(--tiza2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #m0 .s3 .n{position:absolute;top:5px;left:7px;font:400 12px "Lilita One",sans-serif;color:var(--tiza2)}
@@ -807,9 +805,9 @@ main:has(#gm:not([hidden])){max-width:1000px}
 #gearm .gl:first-child{border-top:0;padding-top:0}
 /* perfil */
 .pfs{gap:10px;align-items:stretch;text-align:left}
-.pban{position:relative;display:flex;align-items:center;gap:13px;padding:15px 14px;border-radius:18px;overflow:hidden;border:1px solid #ffffff30;box-shadow:var(--sombra);background:linear-gradient(90deg,#000a,#0004 70%,#0000),linear-gradient(115deg,var(--b1) 0 62%,color-mix(in srgb,var(--b2) 55%,var(--b1)) 62% 70%,var(--b1) 70%)}
+.pban{position:relative;display:flex;align-items:center;gap:13px;padding:15px 14px;border-radius:18px;overflow:hidden;border:1px solid #ffffff30;box-shadow:var(--sombra)}
+.pban .pbt>b,.pban .pbt>small,.pfr{text-shadow:0 1px 3px #000c,0 0 10px #0009}
 .pban .pbc{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#0006;border:2px solid #ffffff40}
-.pban .pbc img{width:60px;height:60px;object-fit:contain}
 .pban .pbt{min-width:0;flex:1}.pban .pbt>b{display:block;font:400 26px/1.05 "Lilita One",sans-serif;color:#fff;text-shadow:0 2px 0 #0008;overflow:hidden;text-overflow:ellipsis}
 .pban .pbt>small{display:block;font:500 13px Barlow,sans-serif;color:#ffffffd0;margin-top:2px}
 .pfr{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;font:italic 500 14px Barlow,sans-serif;color:#fff}
@@ -827,15 +825,15 @@ main:has(#gm:not([hidden])){max-width:1000px}
 .rnum{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:9px;text-align:center}.rnum span{font:500 11.5px Barlow,sans-serif;color:var(--tiza2)}
 .rnum b{display:block;font:400 21px "Lilita One",sans-serif;color:#fff}.rnum .g b{color:#6fe08f}.rnum .e b{color:#c9d0cd}.rnum .p b{color:#ff8a7f}.rnum span:last-child b{color:var(--sol)}
 .rgl{margin-top:8px;font:500 13px Barlow,sans-serif;color:var(--tiza2)}.rgl b{color:#fff}
-.best .brow{display:flex;align-items:center;gap:12px}.best .brow img{width:46px;height:46px;object-fit:contain}
+.best .brow{display:flex;align-items:center;gap:12px}
 .best .bres{display:block;font:400 22px "Lilita One",sans-serif;color:#fff}.best.tit{border-color:#f2b70599;background:linear-gradient(160deg,#f2b70522,#0b1a10ee)}.best.tit .bres{color:#ffd257}
 .best .brow div{font:500 13.5px Barlow,sans-serif;color:var(--tiza)}
 .cls{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x proximity}
 .clc{flex:none;width:104px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px;border-radius:14px;background:var(--ficha);border:1px solid var(--borde);text-align:center}
-.clc img{width:38px;height:38px;object-fit:contain}.clc b{max-width:100%;font:700 12.5px/1.15 Barlow,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clc small{font:500 11px Barlow,sans-serif;color:var(--tiza2)}
+.clc b{max-width:100%;font:700 12.5px/1.15 Barlow,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clc small{font:500 11px Barlow,sans-serif;color:var(--tiza2)}
 .hcs{display:flex;flex-direction:column;gap:7px}
 .hc2{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;background:var(--ficha);border:1px solid var(--borde)}
-.hc2 img{width:34px;height:34px;object-fit:contain;flex:none}.hc2 .hx{min-width:0;flex:1}.hc2 .hx b{display:block;font:700 14px Barlow,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc2 .cw{flex:none}.hc2 .hx{min-width:0;flex:1}.hc2 .hx b{display:block;font:700 14px Barlow,sans-serif;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hc2 .hx small,.hc2 .hr small{display:block;font:500 11.5px Barlow,sans-serif;color:var(--tiza2)}.hc2 .hr{flex:none;text-align:right}.hc2 .hr b{font:400 16px "Lilita One",sans-serif;color:#fff}
 .hc2.tit{border-color:#f2b70580}.hc2.tit .hr b{color:#ffd257}
 .pfw .nt{font:500 12px Barlow,sans-serif;color:var(--tiza2)}
@@ -2659,8 +2657,20 @@ function homeDraw(){const t=$('#bof');if(!t)return;let L=null,li=-1;try{if(CSTOR
 const ICO_PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
  ICO_CUP='<svg class="iic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>';
 const pfMes=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('es-AR',{month:'long',year:'numeric'})};
+// fondo con el diseño de la camiseta del club (mismos estilos que las fichas del partido: KIT_STYLES / kitDisc)
+function kitBg(id){const k=TM[id]?dispKit(id):['#2b6b3f','#173d25'],c=KIT_STYLES[id]||{},a=c.c1||k[0],b=c.c2||k[1],t=c.c3||thirdOf(id,k),u=c.c4||t;
+ switch(c.s){case'sash':return`linear-gradient(135deg,${a} 0 40%,${b} 40% 58%,${a} 58%)`;case'sash2':return`linear-gradient(135deg,${a} 0 36%,${b} 36% 46%,${a} 46% 52%,${t} 52% 62%,${a} 62%)`;
+  case'sash3':return`linear-gradient(135deg,${a} 0 40%,${t} 40% 56%,${b} 56%)`;case'hband':return`linear-gradient(180deg,${a} 0 36%,${b} 36% 64%,${a} 64%)`;
+  case'stripes':return`repeating-linear-gradient(90deg,${a} 0 34px,${b} 34px 68px)`;case'hstripes':return`repeating-linear-gradient(180deg,${a} 0 22px,${b} 22px 44px)`;
+  case'half':return`linear-gradient(90deg,${a} 50%,${b} 50%)`;case'diagHalf':return`linear-gradient(135deg,${b} 50%,${a} 50%)`;
+  case'tricolor':return`linear-gradient(90deg,${a} 0 33.3%,${b} 33.3% 66.6%,${t} 66.6%)`;case'quadri':return`linear-gradient(90deg,${a} 0 25%,${b} 25% 50%,${t} 50% 75%,${u} 75%)`;
+  case'cross':return`linear-gradient(${b},${b}) 0 50%/100% 24% no-repeat,linear-gradient(${b},${b}) 38% 0/11% 100% no-repeat,${a}`;
+  case'checker':return`repeating-conic-gradient(${a} 0 25%,${b} 0 50%) 0 0/44px 44px`;
+  case'v':case'v3':return`linear-gradient(150deg,transparent 0 46%,${b} 46% 54%,transparent 54%) 0 0/50% 100% no-repeat,linear-gradient(210deg,transparent 0 46%,${b} 46% 54%,transparent 54%) 100% 0/50% 100% no-repeat,${a}`;
+  case'diamond':return`linear-gradient(135deg,transparent 0 40%,${b} 40% 60%,transparent 60%),linear-gradient(45deg,transparent 0 40%,${b} 40% 60%,transparent 60%),${a}`;
+  default:return`linear-gradient(180deg,${a} 0 86%,${b} 86%)`}}
 function pfBanner(d,own){const id=d.clubFavorito,t=TM[id]||{},c1=t.c1||'#2b6b3f',c2=t.c2||'#173d25',fr=d.descripcion||'';
- return`<div class=pban style="--b1:${esc(c2)};--b2:${esc(c1)}"><div class=pbc>${TM[id]?cr(id,64):ICO.person}</div><div class=pbt><b>${esc(d.usuario||'')}</b><small>Técnico desde ${esc(pfMes(d.creado))}${TM[id]?' · hincha de '+esc(t.name):''}</small>
+ return`<div class=pban style="background:linear-gradient(90deg,#000b 0,#0007 48%,#0003 100%),${kitBg(id)}"><div class=pbc>${TM[id]?cr(id,64):ICO.person}</div><div class=pbt><b>${esc(d.usuario||'')}</b><small>Técnico desde ${esc(pfMes(d.creado))}${TM[id]?' · hincha de '+esc(t.name):''}</small>
 <div class=pfr id=pfr>${fr?'<q>'+esc(fr)+'</q>':own?'<span class=mu>Sumá tu frase de DT</span>':''}${own?`<button type=button class=pen id=pfpen title="Cambiar frase" aria-label="Cambiar frase">${ICO_PEN}</button>`:''}</div></div></div>`}
 function pfRes(h){if(!h)return'';if(h.campeon)return'Campeón';if(h.posicion&&h.participantes)return h.posicion+'.º de '+h.participantes;return h.resultado||''}
 function pfBody(d){const R=d.resumen||{},pj=R.pj||0,g=R.g||0,e=R.e||0,pp=R.p||0,ef=pj?Math.round(R.pts/(3*pj)*100):0,dg=(R.gf||0)-(R.gc||0),pc=x=>pj?(x/pj*100).toFixed(1):0,tile=(n,l)=>`<div><b>${n}</b>${l}</div>`;
