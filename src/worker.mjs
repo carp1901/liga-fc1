@@ -343,7 +343,7 @@ async function routeRequest(request, env) {
       const filters = {
         mod: ["online","clasico","barrial","offline"].includes(get("mod")) ? get("mod") : "online",
         comp: /^[a-z0-9]{1,30}$/.test(get("comp")) ? get("comp") : "",
-        fmt: ["liga","copa","mixto"].includes(get("fmt")) ? get("fmt") : "",
+        fmt: ["liga","copa","mixto","grupos"].includes(get("fmt")) ? get("fmt") : "",
         country: /^[A-Za-zÁÉÍÓÚáéíóúñÑ ]{2,30}$/.test(get("country")) ? get("country") : "",
         year
       };

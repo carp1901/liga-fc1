@@ -32,7 +32,7 @@ export async function addTitle(env,r) {
 export function offlineTitleRecord(b,D) {
   const tid=String(b.tid||""),comp=String(b.comp||""),club=String(b.club||""),fmt=String(b.fmt||""),n=Math.floor(Number(b.n));
   if(!/^[a-z0-9]{8,60}$/.test(tid))return "ID de torneo inválido";
-  if(!["liga1","liga2","copa","mixto"].includes(fmt))return "Formato inválido";
+  if(!["liga1","liga2","copa","mixto","grupos"].includes(fmt))return "Formato inválido";
   const cup=(D.CUPS||[]).find(x=>x.id===comp),dv=cup?null:(D.DIVS||[]).find(x=>x.id===comp&&x.ok),all=comp==="all",custom=comp==="custom",pers=["pers","real","custom"].includes(comp),real=comp==="real",arg=comp==="copaarg";
   const clubs=cup?cup.clubs:dv?dv.teams.map(x=>x.id):all?(D.DIVS||[]).flatMap(x=>x.teams.map(t=>t.id)):arg?(D.DIVS||[]).filter(x=>/^ar\d+$/.test(x.id)).flatMap(x=>x.teams.map(t=>t.id)):pers?Object.keys(D.TM||{}):null;   // REA-03: la Copa Argentina solo tiene clubes de divisiones argentinas
   if(!clubs)return "Competición inválida"; if(!clubs.includes(club)||!D.TM?.[club])return "El club no pertenece a esa competición";
@@ -43,7 +43,7 @@ export function offlineTitleRecord(b,D) {
 }
 function country(r){const c=String(r.competicion||"").toLowerCase(),club=String(r.club||"").toLowerCase();if(club.startsWith("uy_"))return "Uruguay";if(club.startsWith("br_"))return "Brasil";if(c==="uy"||c.startsWith("uy1")||c.startsWith("uy2"))return "Uruguay";if(c==="br"||c.startsWith("br1")||c.startsWith("br2"))return "Brasil";return "Argentina";}
 export function rankRows(rows,f={}) {
-  const mod=f.mod||"online",pass=r=>(mod==="online"?(r.modalidad==="clasico"||r.modalidad==="barrial"):r.modalidad===mod)&&(!f.comp||(f.comp==="all"?/^(ar|uy|br)\d+$/i.test(String(r.competicion||"")):r.competicion===f.comp))&&(!f.country||country(r)===f.country)&&(!f.fmt||(f.fmt==="copa"?r.formato==="copa":f.fmt==="mixto"?r.formato==="mixto":String(r.formato).startsWith("liga")));
+  const mod=f.mod||"online",pass=r=>(mod==="online"?(r.modalidad==="clasico"||r.modalidad==="barrial"):r.modalidad===mod)&&(!f.comp||(f.comp==="all"?/^(ar|uy|br)\d+$/i.test(String(r.competicion||"")):r.competicion===f.comp))&&(!f.country||country(r)===f.country)&&(!f.fmt||(f.fmt==="copa"?r.formato==="copa":f.fmt==="mixto"?r.formato==="mixto":f.fmt==="grupos"?r.formato==="grupos":String(r.formato).startsWith("liga")));
   const by=new Map();let total=0;for(const r of rows){if(!pass(r))continue;total++;const t=new Date(r.finalizado).getTime()||0,x=by.get(r.club);if(x){x.titulos++;if(t>=x.t){x.t=t;x.nombre=r.club_nombre;}}else by.set(r.club,{club:r.club,nombre:r.club_nombre,titulos:1,t});}
   const a=[...by.values()].sort((x,y)=>y.titulos-x.titulos||String(x.nombre).localeCompare(String(y.nombre),"es"));let pos=0;a.forEach((x,i)=>{if(i===0||x.titulos!==a[i-1].titulos)pos=i+1;x.pos=pos;});a.forEach(x=>{x.empate=a.filter(y=>y.pos===x.pos).length>1;x.ultimo=x.t?new Date(x.t).toISOString():null;delete x.t;});return {total,rows:a};
 }
