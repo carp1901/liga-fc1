@@ -714,14 +714,14 @@ function mockChatDatabase() {
         return { rows: user ? [{ usuario: user.usuario, club_favorito: profile?.club_favorito || null }] : [], rowCount: user ? 1 : 0 };
       }
       if (sql.startsWith("INSERT INTO chat_mensajes")) {
-        const row = { id: nextMessageId++, usuario_id: Number(params[0]), usuario: params[1], mensaje: params[2], creado: "2026-01-02T00:00:00Z", eliminado: false };
+        const row = { id: nextMessageId++, usuario_id: Number(params[0]), usuario: params[1], mensaje: params[2], canal: params[3] || "global", sala: params[4] || null, creado: "2026-01-02T00:00:00Z", eliminado: false };
         messages.push(row);
-        return { rows: [{ id: row.id, usuario: row.usuario, mensaje: row.mensaje, creado: row.creado }], rowCount: 1 };
+        return { rows: [{ id: row.id, usuario: row.usuario, mensaje: row.mensaje, creado: row.creado, canal: row.canal, sala: row.sala }], rowCount: 1 };
       }
       if (sql.startsWith("SELECT m.id,m.usuario,m.mensaje")) {
         const uid = params[1] == null ? null : Number(params[1]);
-        const rows = messages.filter(row => !row.eliminado).slice(-Number(params[0])).map(row => ({
-          id: row.id, usuario: row.usuario, mensaje: row.mensaje, creado: row.creado,
+        const rows = messages.filter(row => !row.eliminado && (row.canal || "global") === (params[3] || "global")).slice(-Number(params[0])).map(row => ({
+          id: row.id, usuario: row.usuario, mensaje: row.mensaje, creado: row.creado, canal: row.canal, sala: row.sala,
           club_favorito: profiles.get(row.usuario_id)?.club_favorito || null,
           likes: reactions.filter(v => v.mensaje_id === row.id && v.valor === 1).length,
           dislikes: reactions.filter(v => v.mensaje_id === row.id && v.valor === -1).length,
@@ -1906,4 +1906,37 @@ test("official rooms stay hidden until SALAS_OFICIALES is on, then open on first
   const own = await (await worker.fetch(post("https://game.test/api/pub", { op: "create", pid: "fake", name: "Falso", div: entry.key, fmt: "liga1", n: 10, oficial: "bnac" }), on)).json();
   rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
   assert.equal(rooms.find(r => r.code === own.room).oficial, 0);
+});
+
+test("chat: foros por país (solo hinchas de ese país escriben), invitaciones a sala cada 30 s y palabras repetidas", async () => {
+  const { env, users, profiles } = mockChatDatabase();
+  const { env: roomsEnv } = mockEnv();env.ROOMS = roomsEnv.ROOMS;
+  const ar = await createAccount(env, "HinchaAR");
+  const uy = await createAccount(env, "HinchaUY");
+  profiles.set(users[0].id, { club_favorito: "boca" });
+  profiles.set(users[1].id, { club_favorito: "uy_penarol" });
+  const auth = token => ({ authorization: "Bearer " + token, "content-type": "application/json" });
+  const send = (token, body) => worker.fetch(new Request("https://game.test/api/chat", { method: "POST", headers: auth(token), body: JSON.stringify(body) }), env);
+  // un hincha de Peñarol no escribe en el foro argentino, sí en el uruguayo y en el Global
+  const blocked = await send(uy.token, { mensaje: "Hola", canal: "ar" });
+  assert.equal(blocked.status, 403);assert.match((await blocked.json()).error, /Argentina/);
+  assert.equal((await send(uy.token, { mensaje: "Buenas desde Montevideo", canal: "uy" })).status, 200);
+  // cada foro tiene su historial
+  const hist = async c => (await (await worker.fetch(new Request("https://game.test/api/chat?canal=" + c), env)).json()).mensajes;
+  assert.equal((await hist("uy")).length, 1);assert.equal((await hist("ar")).length, 0);assert.equal((await hist("global")).length, 0);
+  // palabra repetida muchas veces: rechazado
+  const spam = await send(ar.token, { mensaje: "sala1 sala1 sala1 sala1 sala1", canal: "global" });
+  assert.equal(spam.status, 403);
+  // invitación: sala inexistente o en la que no estás → rechazada
+  assert.equal((await send(ar.token, { sala: "noexiste1", pid: "pp1", canal: "ar" })).status, 400);
+  const made = await worker.fetch(post("https://game.test/act", { a: "create", room: "picado22", pid: "pp1", name: "DT", cfg: { div: "ar1", fmt: "liga1", n: 8 } }), env);
+  assert.equal(made.status, 200);
+  assert.equal((await send(ar.token, { sala: "picado22", pid: "otro", canal: "ar" })).status, 403);
+  const inv = await send(ar.token, { sala: "picado22", pid: "pp1", canal: "ar" });
+  assert.equal(inv.status, 200);const m = (await inv.json()).mensaje;assert.equal(m.sala, "picado22");assert.equal(m.canal, "ar");
+  // la segunda invitación antes de 30 s se frena
+  assert.equal((await send(ar.token, { sala: "picado22", pid: "pp1", canal: "ar" })).status, 429);
+  // info pública de la sala para la tarjeta
+  const info = await (await worker.fetch(new Request("https://game.test/api/sala-info?code=picado22"), env)).json();
+  assert.equal(info.ok, true);assert.equal(info.n, 8);assert.equal(info.h, 1);assert.equal(info.abierta, true);assert.equal(info.miembro, undefined);
 });

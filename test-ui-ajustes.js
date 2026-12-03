@@ -86,12 +86,25 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.waitForFunction(() => /El que no hace, ve/.test(($('#pfr') || {}).textContent || ''), null, { timeout: 5000 }).catch(() => {});
     ok(frase == 'El que no hace, ve' && await p.evaluate(() => /El que no hace, ve/.test($('#pfr').textContent)), 'la frase del DT se edita desde el lápiz y se guarda');
     await p.unroute('**/api/auth/perfil'); await p.unroute('**/api/auth/descripcion'); await p.evaluate(() => { AUTH = null; });
+    // menús nuevos: tarjetas con resumen, copas barriales con todos los escudos y botón volver sin rebotes
+    const mn = await p.evaluate(() => { goHome(); goM('m18'); lgRefresh(); const r = {};
+      goM('m22'); r.clasico = document.querySelectorAll('#m22 .rowc small').length;
+      goM('m26'); r.pers = document.querySelectorAll('#m26 .rowc').length;
+      goM('m27'); r.suelto = document.querySelectorAll('#m27 .rowc').length;
+      buildCups(); goM('m3'); const c = DATA.CUPS.find(x => x.id == 'sur'), card = document.querySelector('#m3 [data-cup=sur]');
+      r.escudos = card && card.querySelectorAll('.cuc > *').length == c.clubs.filter(id => TM[id]).length && /conurbano/.test(card.textContent);
+      goHome(); goM('m18'); goM('m26'); goM('m27'); goM('m26'); goM('m27');
+      const back = () => { document.querySelector('#' + currentMenu() + ' .bk').click(); return currentMenu() };
+      r.volver = [back(), back(), back()].join(','); return r });
+    ok(mn.clasico == 2 && mn.pers == 2 && mn.suelto == 2, 'Modo clásico, Personalizado y Torneo suelto con tarjetas y resumen');
+    ok(mn.escudos, 'copa barrial: resumen y todos los escudos de sus clubes');
+    ok(mn.volver == 'm26,m18,m0', 'volver no rebota entre pantallas: ' + mn.volver);
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
     await p.evaluate(() => document.querySelector('#gear').click());
     ok(await p.evaluate(() => document.querySelectorAll('#gearm [data-gpal]').length == 5), 'el engranaje de la partida tiene la fila «Color»');
-    await p.click('#gearm [data-gpal=celeste]'); await p.waitForTimeout(300);
+    await p.click('#gearm [data-gpal=celeste]'); await p.waitForFunction(() => { const b = document.querySelector('#gtop .pgb button.on'); return b && getComputedStyle(b).backgroundColor == 'rgb(79, 179, 232)'; }, null, { timeout: 5000 }).catch(() => {});
     ok(await p.evaluate(() => document.documentElement.dataset.pal == 'celeste' && getComputedStyle(document.querySelector('#gtop .pgb button.on')).backgroundColor == 'rgb(79, 179, 232)'), 'desde la partida se cambia la paleta y la pestaña activa toma el color');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
     await ctx.close();

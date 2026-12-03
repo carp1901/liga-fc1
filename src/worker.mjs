@@ -130,6 +130,16 @@ export default {
   }
 };
 
+// Resumen público de una sala (para las invitaciones del chat): cupos, fase y si se puede entrar. miembro: si ese pid juega en la sala.
+async function roomInfo(env, code, pid) {
+  try {
+    if (!env.ROOMS) return { ok: false };
+    const stub = env.ROOMS.get(env.ROOMS.idFromName(code));
+    const res = await stub.fetch(new Request("https://room.internal/room/" + code + "/info?pid=" + encodeURIComponent(pid || "")));
+    return res.ok ? await res.json() : { ok: false };
+  } catch (error) { console.error("Room info failed:", error?.message || error); return { ok: false }; }
+}
+const CHAT_INVITE_TIMES = new Map();
 async function publishChat(env, tipo, data) {
   const id = env.CHAT.idFromName("global");
   const stub = env.CHAT.get(id);
@@ -402,6 +412,15 @@ async function routeRequest(request, env) {
       }
     }
 
+    if (request.method === "GET" && url.pathname === "/api/sala-info") {
+      const code = String(url.searchParams.get("code") || "").toLowerCase();
+      if (!Chat.SALA_RE.test(code)) return json({ error: "Código inválido" }, 400);
+      const ip = request.headers.get("cf-connecting-ip") || "unknown";
+      if (!allowAuthAttempt("sala-info:" + ip, 240)) return json({ error: "Demasiados pedidos" }, 429);
+      const info = await roomInfo(env, code, "");
+      delete info.miembro;
+      return json(info);
+    }
     if (url.pathname.startsWith("/api/chat")) {
       const chatPath = url.pathname;
       if (chatPath === "/api/chat/stream" && request.method === "GET") {
@@ -413,7 +432,7 @@ async function routeRequest(request, env) {
           let user = null;
           const token = Auth.tokenFromRequest(request);
           if (token) user = await Auth.userByToken(env, token);
-          return json(await Chat.history(env, url.searchParams.get("limit"), user?.id || null));
+          return json(await Chat.history(env, url.searchParams.get("limit"), user?.id || null, url.searchParams.get("canal")));
         } catch (error) {
           console.error("Chat history failed:", error?.message || error);
           return json({ error: "Chat no disponible" }, 503);
@@ -427,6 +446,21 @@ async function routeRequest(request, env) {
           const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body));
           if (!user) return json({ error: "Iniciá sesión para escribir en el chat" }, 401);
           const perms = await Chat.permissions(env, user);
+          const sala = body.sala ? String(body.sala).toLowerCase() : "";
+          if (sala) {
+            // Invitación a sala: solo el código (una palabra), de una sala esperando jugadores en la que estás; una cada 30 s.
+            if (!Chat.SALA_RE.test(sala)) return json({ error: "Código de sala inválido" }, 400);
+            const lastInv = CHAT_INVITE_TIMES.get(user.id) || 0, waitInv = 30000 - (Date.now() - lastInv);
+            if (!perms.owner && waitInv > 0) return json({ error: "Podés publicar el código de tu sala cada 30 segundos. Esperá " + Math.ceil(waitInv / 1000) + " s.", espera: Math.ceil(waitInv / 1000) }, 429);
+            const info = await roomInfo(env, sala, String(body.pid || "").slice(0, 40));
+            if (!info.ok || !info.abierta) return json({ error: "Esa sala no está esperando jugadores" }, 400);
+            if (!info.miembro) return json({ error: "Solo podés invitar a una sala en la que estés" }, 403);
+            const result = await Chat.sendMessage(env, user.id, "", body.canal, sala);
+            if (result.error) return json(result, 403);
+            if (!perms.owner) CHAT_INVITE_TIMES.set(user.id, Date.now());
+            await publishChat(env, "mensaje", result.mensaje);
+            return json(result);
+          }
           const interval = perms.owner ? 0 : perms.moderador ? 10000 : 20000;
           const last = CHAT_SEND_TIMES.get(user.id) || 0;
           const wait = interval - (Date.now() - last);
@@ -437,7 +471,7 @@ async function routeRequest(request, env) {
           const badWords = ["poronga","pija","verga","concha","cogida","cogido","coger","putita","putito","puta","puto","mierda"];
           const filter = new RegExp("(^|[^\\p{L}\\p{N}])(" + badWords.join("|") + ")(?=$|[^\\p{L}\\p{N}])", "giu");
           const filtered = String(body.mensaje || "").replace(filter, (all, left, word) => left + "•".repeat(word.length));
-          const result = await Chat.sendMessage(env, user.id, filtered);
+          const result = await Chat.sendMessage(env, user.id, filtered, body.canal);
           if (result.error) return json(result, 403);
           if (!perms.owner) CHAT_SEND_TIMES.set(user.id, Date.now());
           await publishChat(env, "mensaje", result.mensaje);
@@ -821,13 +855,21 @@ export class RoomCoordinator {
 
   async handle(request) {
     const url = new URL(request.url);
-    const match = url.pathname.match(/^\/room\/([a-z0-9]{3,12})\/(act|ev|state|session|public|public-list|public-player)$/i);
+    const match = url.pathname.match(/^\/room\/([a-z0-9]{3,12})\/(act|ev|state|session|public|public-list|public-player|info)$/i);
     if (!match) return json({ error: "Ruta no disponible" }, 404);
     const code = match[1].toLowerCase();
     const action = match[2];
     await this.load(code);
     this.installCallbacks();
 
+    if (action === "info" && request.method === "GET") {
+      const room = Engine.rooms[code], pid = String(url.searchParams.get("pid") || "").slice(0, 40);
+      if (!room || room.closed || room.offline) return json({ ok: false });
+      const e = Data.catalog().find(x => x.key === room.cfg.div) || {}, h = room.order.filter(p => !room.pl[p].bot).length;
+      return json({ ok: true, code, h, n: room.cfg.n, fase: room.phase, abierta: room.phase === "pick" && room.order.length < room.cfg.n && !room.pub,
+        comp: e.cat === "barrial" ? e.title : (e.name || Engine.titleName?.(room.cfg) || ""), fmt: room.cfg.displayFmt || room.cfg.fmt,
+        miembro: !!(pid && room.pl[pid] && !room.pl[pid].ai) });
+    }
     if (action === "public-list" && request.method === "GET") {
       return json(Engine.pubList().filter(room => room.code === code));
     }
