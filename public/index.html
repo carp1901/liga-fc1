@@ -1707,10 +1707,11 @@ setInterval(()=>{if(AUTH&&!document.hidden)amgLoad()},60000);amgSync();
 // ===== Chat general: historial público persistente + flujo en vivo. Los permisos nunca se muestran en los mensajes. =====
 let CHAT_STREAM=null,CHAT_IDS=new Set(),CHAT_PERMS={owner:false,moderador:false};
 const CHAT_DATA=new Map();
+function chatWhen(t){const d=new Date(t);if(isNaN(d))return'';const h=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}),k=x=>x.toDateString(),n=new Date(),y=new Date(n-864e5);return(k(d)==k(n)?'hoy':k(d)==k(y)?'ayer':d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:d.getFullYear()==n.getFullYear()?undefined:'2-digit'}))+' · '+h}
 function chatAppend(m){
  if(!m||m.id==null)return;CHAT_DATA.set(String(m.id),m);const o=$('#chatmsgs'),key=String(m.id);let d=o.querySelector('.chmsg[data-cid="'+key+'"]');
  if(!d){if(!CHAT_IDS.size&&!o.querySelector('.chmsg'))o.innerHTML='';CHAT_IDS.add(key);d=document.createElement('div');d.className='chmsg';d.dataset.cid=m.id;o.appendChild(d)}
- const time=m.creado?new Date(m.creado).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}):'';
+ const time=m.creado?chatWhen(m.creado):'';
  const likes=Number(m.likes)||0,dislikes=Number(m.dislikes)||0,my=Number(m.mi_voto)||0,mine=!!m.mio||!!(AUTH&&m.usuario&&AUTH.usuario.toLowerCase()===String(m.usuario).toLowerCase());
  const svg=(v)=>v===1?'<svg width="19" height="19" viewBox="0 0 24 24" aria-label="Me gusta" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8a3 3 0 0 1 2 3v5h5a2 2 0 0 1 2 2l-2 8a2 2 0 0 1-2 1H7"/></svg>':'<svg width="19" height="19" viewBox="0 0 24 24" aria-label="No me gusta" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14V3H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3Zm0 0 5 8a3 3 0 0 0 2-3v-5h5a2 2 0 0 0 2-2l-2-8a2 2 0 0 0-2-1H7"/></svg>';
  const vb=v=>AUTH&&!mine?`<button type=button class="chv${my===v?' on':''}" data-chat-vote="${m.id}" data-v="${v}" title="${v===1?'Me gusta':'No me gusta'}">${svg(v)}</button>`:`<span class=chv>${svg(v)}</span>`;
