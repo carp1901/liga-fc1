@@ -9,7 +9,7 @@ const { spawnSync } = require('child_process'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 const RAPIDOS = [
-  'test-sustituciones', 'test-auto-xi', 'test-sim2d-orientation', 'test-minimos', 'test-random', 'test-abandonos',
+  'test-sustituciones', 'test-auto-xi', 'test-sim2d-orientation', 'test-minimos', 'test-random', 'test-abandonos', 'test-lobby',
   'test-player-development', 'test-player-regens', 'test-career', 'test-career-development', 'test-career-regens', 'test-sim', 'test-2d-nan',
   'test-servidor', 'test-versiones', 'test-cache-fuerza', 'test-ranking', 'test-logros','test-importador',
   'test-plantel-calibration', 'test-squads', 'test-planteles-sync', 'test-bmetro-draft', 'test-bmetro-runtime',
