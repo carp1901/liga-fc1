@@ -121,8 +121,12 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
+    await p.waitForSelector('#pk .cgr', { timeout: 10000 });
     // Etapa 2 · elección de club en la partida: 3 por fila en el celular y tocar un club lo elige
     ok(await p.evaluate(() => getComputedStyle(document.querySelector('#pk .cgr')).gridTemplateColumns.split(' ').length == 3), 'elegir club en la partida: 3 recuadros por fila en el celular');
+    ok(await p.evaluate(() => { const t = document.querySelector('#pk .cbx'), a = t.getBoundingClientRect(), c = t.querySelector('.cw').getBoundingClientRect(), n = t.querySelector('.cbn').getBoundingClientRect(); return Math.abs((c.top - a.top) - (a.bottom - n.bottom)) <= 3; }), 'recuadros de club: escudo y nombre centrados en alto');
+    ok(await p.evaluate(() => { const h = document.createElement('div'), id = Object.keys(TM)[0], id2 = Object.keys(TM)[1]; h.innerHTML = clubGrid([{ t: 'x', ids: [id, id2] }], { key: 'tdt', occ: { [id]: 'ElProfe' }, dt: true, attr: () => '' }); const o = [...h.querySelectorAll('.cbo')].map(x => x.textContent); return o.length == 2 && o[0] == 'ElProfe' && o[1] == 'Libre'; }), 'grilla online: todos los recuadros reservan la línea del DT («Libre» si está libre)');
+    ok(await p.evaluate(() => { const h = document.createElement('div'); h.innerHTML = pillSel('uv', 'Ver', [['a', 'Apertura'], ['y', 'Tabla anual']], 'a'); document.body.appendChild(h); const sl = h.querySelector('select[data-psel=uv]'); sl.value = 'y'; sl.dispatchEvent(new Event('change', { bubbles: true })); const r = UVV == 'y' && !!h.querySelector('label.ovsel'); UVV = null; h.remove(); return r; }), 'tabla: zonas y torneos en un menú desplegable de píldora');
     await p.evaluate(() => document.querySelector('#gear').click());
     ok(await p.evaluate(() => document.querySelectorAll('#gearm [data-gpal]').length == 5), 'el engranaje de la partida tiene la fila «Color»');
     await p.click('#gearm [data-gpal=celeste]'); await p.waitForFunction(() => { const b = document.querySelector('#gtop .pgb button.on'); return b && getComputedStyle(b).backgroundColor == 'rgb(79, 179, 232)'; }, null, { timeout: 5000 }).catch(() => {});
