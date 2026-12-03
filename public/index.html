@@ -2666,7 +2666,7 @@ function kitBg(id){const k=TM[id]?dispKit(id):['#2b6b3f','#173d25'],c=KIT_STYLES
   case'tricolor':return`linear-gradient(90deg,${a} 0 33.3%,${b} 33.3% 66.6%,${t} 66.6%)`;case'quadri':return`linear-gradient(90deg,${a} 0 25%,${b} 25% 50%,${t} 50% 75%,${u} 75%)`;
   case'cross':return`linear-gradient(${b},${b}) 0 50%/100% 24% no-repeat,linear-gradient(${b},${b}) 38% 0/11% 100% no-repeat,${a}`;
   case'checker':return`repeating-conic-gradient(${a} 0 25%,${b} 0 50%) 0 0/44px 44px`;
-  case'v':case'v3':return`linear-gradient(150deg,transparent 0 46%,${b} 46% 54%,transparent 54%) 0 0/50% 100% no-repeat,linear-gradient(210deg,transparent 0 46%,${b} 46% 54%,transparent 54%) 100% 0/50% 100% no-repeat,${a}`;
+  case'v':case'v3':return`linear-gradient(210deg,transparent 0 46%,${b} 46% 54%,transparent 54%) 0 0/50% 100% no-repeat,linear-gradient(150deg,transparent 0 46%,${b} 46% 54%,transparent 54%) 100% 0/50% 100% no-repeat,${a}`;
   case'diamond':return`linear-gradient(135deg,transparent 0 40%,${b} 40% 60%,transparent 60%),linear-gradient(45deg,transparent 0 40%,${b} 40% 60%,transparent 60%),${a}`;
   default:return`linear-gradient(180deg,${a} 0 86%,${b} 86%)`}}
 function pfBanner(d,own){const id=d.clubFavorito,t=TM[id]||{},c1=t.c1||'#2b6b3f',c2=t.c2||'#173d25',fr=d.descripcion||'';
