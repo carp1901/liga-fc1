@@ -13,7 +13,7 @@ async function jugar(room,fmt,n,extra,div){let last=null;const pid='yo';
  {const {e,r,last,snap}=await jugar('grp8','grupos',8);ok(!e,'crea grupos+playoffs de 8 '+(e||''));
   ok(snap.grp&&snap.grp.length==2&&snap.grp.every(g=>g.length==4),'2 grupos de 4');
   const all=snap.grp.flat();ok(new Set(all).size==8,'los 8 clubes, sin repetir');
-  const rk=g=>g.map(id=>({id,...snap.table[id]})).sort((a,b)=>b.pts-a.pts||b.g-a.g||b.gf-a.gf||(b.gf-b.ga)-(a.gf-a.ga)).map(x=>x.id);
+  const rk=g=>g.map(id=>({id,...snap.table[id]})).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.g-a.g).map(x=>x.id);
   const A=rk(snap.grp[0]),B=rk(snap.grp[1]);
   ok(snap.br0.length==2,'semifinales: 2 cruces');
   ok(JSON.stringify(snap.br0)==JSON.stringify([[A[0],B[1]],[B[0],A[1]]]),'cruces 1.ºA–2.ºB y 1.ºB–2.ºA');
@@ -25,7 +25,7 @@ async function jugar(room,fmt,n,extra,div){let last=null;const pid='yo';
   ok(snap.grp&&snap.grp.length==3,'3 grupos');ok(snap.br0&&snap.br0.length==4&&snap.br0.every(m=>m[0]&&m[1]),'cuartos de final: 4 cruces sin pases libres');ok(!!last.champ,'termina con campeón')}
  // 3) liga y playoffs con 4 clasificados: 1.º vs 4.º, 2.º vs 3.º
  {const {e,last,snap}=await jugar('mix6','mixto',6,{playoff:4});ok(!e,'crea liga+playoffs de 6 '+(e||''));
-  const rk=Object.entries(snap.table).map(([id,q])=>({id,...q})).sort((a,b)=>b.pts-a.pts||b.g-a.g||b.gf-a.gf||(b.gf-b.ga)-(a.gf-a.ga)).map(x=>x.id);
+  const rk=Object.entries(snap.table).map(([id,q])=>({id,...q})).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.g-a.g).map(x=>x.id);
   ok(JSON.stringify(snap.br0)==JSON.stringify([[rk[0],rk[3]],[rk[1],rk[2]]]),'semis 1.º–4.º y 2.º–3.º');ok(!!last.champ,'termina con campeón')}
  // 4) validación
  ok(/8, 12, 16 o 32/.test(E.act({a:'create',off:1,room:'grpx',pid:'yo',name:'Yo',cfg:{div:'ar1',fmt:'grupos',n:10}})||''),'grupos con 10 equipos: no se permite');

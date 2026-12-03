@@ -104,13 +104,37 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     const lg = await p.evaluate(L => { goM('m20'); const o = document.querySelector('#pfb'); o.innerHTML = lgGrid(L, 'own'); const sin = L.filter(x => !LG_ART[x.icono]).map(x => x.id);
       o.querySelector('[data-lg="own:copero"]').click(); const f = document.querySelector('#lgsheet'); const r = { n: o.querySelectorAll('.lgc').length, ok: o.querySelectorAll('.lgc.ok').length, sin, ficha: !!f && !f.hidden && /Copero/.test(f.textContent) }; f.hidden = true; return r }, LGS);
     ok(lg.n == LGS.length && lg.ok == 2 && !lg.sin.length && lg.ficha, 'logros: ' + lg.n + ' en la grilla, ' + lg.ok + ' desbloqueados, todos con dibujo' + (lg.sin.length ? ' (faltan: ' + lg.sin + ')' : '') + ', la ficha abre');
+    // Etapa 2 · elegidor de la carrera (m25): chips y buscador filtran sin redibujar
+    const cx = await p.evaluate(() => { goHome(); cxTeamsOpen(); cxPick('me'); const r = {}, vis = () => [...document.querySelectorAll('#cxpl .cbx')].filter(b => b.offsetParent).length;
+      r.todos = vis(); document.querySelector('[data-cgg="cx|0"]').click(); r.primera = vis(); r.div0 = CXD[0].teams.length;
+      const i = document.querySelector('[data-cgq=cx]'); i.value = 'river'; i.dispatchEvent(new Event('input', { bubbles: true })); r.river = vis();
+      i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('[data-cgg="cx|-1"]').click(); return r });
+    ok(cx.todos > 100 && cx.primera == cx.div0 && cx.river >= 1 && cx.river <= 2, 'elegir club (carrera): chips por categoría y buscador filtran (' + cx.todos + ' → ' + cx.primera + ' → ' + cx.river + ')');
+    // Etapa 2 · rankings con API simulada: podio, filas en tarjetas y fila fija de «tu club»
+    const J = o => ({ contentType: 'application/json', body: JSON.stringify(o) }), RC = Object.keys(await p.evaluate(() => TM)).slice(0, 12);
+    await p.route('**/api/ranking?*', r => r.fulfill(J({ enabled: true, total: 40, rows: RC.map((c, i) => ({ pos: i + 1, club: c, nombre: 'Club ' + i, titulos: 12 - i, ultimo: '2026-11-01' })) })));
+    await p.evaluate(fav => { FAVC = fav; goM('m10'); rankingMode('clubes', false); }, RC[11]);
+    await p.waitForFunction(() => document.querySelectorAll('#rkb .rkpd').length == 3, null, { timeout: 5000 }).catch(() => {});
+    const rk = await p.evaluate(() => ({ pod: document.querySelectorAll('#rkb .rkpd').length, filas: document.querySelectorAll('#rkb .rkrows .rkr').length, mine: !!document.querySelector('#rkb .rkmine .rkr.me'), orden: [...document.querySelectorAll('#rkb .rkpd .rkbl')].map(x => x.textContent).join('') }));
+    ok(rk.pod == 3 && rk.orden == '213' && rk.filas == 9 && rk.mine, 'ranking: podio 2-1-3, filas desde el 4.º y fila fija de tu club');
+    await p.unroute('**/api/ranking?*'); await p.evaluate(() => { FAVC = ''; });
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
+    // Etapa 2 · elección de club en la partida: 3 por fila en el celular y tocar un club lo elige
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('#pk .cgr')).gridTemplateColumns.split(' ').length == 3), 'elegir club en la partida: 3 recuadros por fila en el celular');
     await p.evaluate(() => document.querySelector('#gear').click());
     ok(await p.evaluate(() => document.querySelectorAll('#gearm [data-gpal]').length == 5), 'el engranaje de la partida tiene la fila «Color»');
     await p.click('#gearm [data-gpal=celeste]'); await p.waitForFunction(() => { const b = document.querySelector('#gtop .pgb button.on'); return b && getComputedStyle(b).backgroundColor == 'rgb(79, 179, 232)'; }, null, { timeout: 5000 }).catch(() => {});
     ok(await p.evaluate(() => document.documentElement.dataset.pal == 'celeste' && getComputedStyle(document.querySelector('#gtop .pgb button.on')).backgroundColor == 'rgb(79, 179, 232)'), 'desde la partida se cambia la paleta y la pestaña activa toma el color');
+    // Etapa 2 · tocar un club lo elige; después, tabla con DG y «Próximos partidos» con el escudo junto al VS y el DT debajo
+    await p.evaluate(() => { const g = document.querySelector('#gearm'); if (g) g.hidden = true; document.querySelector('#pk [data-p]').click(); });
+    await p.waitForSelector('#pk [data-rvr]', { timeout: 10000 }); await p.click('#pk [data-rvr]');
+    await p.waitForFunction(() => S && S.phase !== 'pick' && S.nf && document.querySelector('#tb .tbl'), null, { timeout: 20000 });
+    const tb2 = await p.evaluate(() => { const ths = [...document.querySelectorAll('#tb .tbl th')].map(x => x.textContent), h = document.createElement('div'); h.innerHTML = nfHtml(S, S.me); const f = h.querySelector('.vx:not(.vxd)');
+      return { dg: ths.includes('DG') && ths.indexOf('DG') == ths.length - 2, zona: !!document.querySelector('#tb .tbl tr[data-z]'), nf: !!f && f.children[1].classList.contains('cw') && f.children[2].textContent == 'VS' && !!f.querySelector('.nm.l small') } });
+    ok(tb2.dg && tb2.zona, 'tabla de la partida: columna DG antes de Pts y filas de zona con color');
+    ok(tb2.nf, 'Próximos partidos: escudo pegado al VS y el DT debajo del nombre');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
     await ctx.close();
     // PC: la misma interfaz, con la pizarra a todo el ancho y sin desplazamiento horizontal

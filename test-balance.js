@@ -19,7 +19,7 @@ const CLASSICS={
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const CLP=Object.values(CLASSICS).flatMap(x=>x.split(',').map(p=>p.split('-')));
 const RGN=(()=>{const m={};DATA.CUPS.forEach(c=>c.clubs.forEach(id=>(m[id]=m[id]||[]).push(c.id)));return m})();
-const cmp=(a,b)=>b.pts-a.pts||b.g-a.g||b.gf-a.gf||(b.gf-b.ga)-(a.gf-a.ga);
+const cmp=(a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.g-a.g;
 const rrRounds=ids=>{const a=[...ids],R=[];if(a.length%2)a.push(null);const n=a.length;for(let k=0;k<n-1;k++){const x=[];for(let i=0;i<n/2;i++)x.push(k%2?[a[n-1-i],a[i]]:[a[i],a[n-1-i]]);R.push(x);a.splice(1,0,a.pop())}return R};
 function clasicos(zA,zB){
  const fb=shuffle(zB),out=[],used=new Set(),sA=new Set(zA),sB=new Set(zB),real=new Map();
