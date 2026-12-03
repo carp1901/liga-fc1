@@ -13,7 +13,9 @@
     "FRONTEND_ORIGINS": "",
     "SERVER_2D": "1",
     // Plan gratuito: tope de partidos con 2D por alarma (los demás, motor minuto a minuto). Subir a "2" si el panel muestra margen de CPU.
-    "SERVER_2D_MAX": "1"
+    "SERVER_2D_MAX": "1",
+    // Salas oficiales del sistema (B Nacional, Promocional Amateur, Copa Capo del Sur): "1" las abre en Salas públicas. Apagado hasta el lanzamiento.
+    "SALAS_OFICIALES": "0"
   },
   "durable_objects": {
     "bindings": [

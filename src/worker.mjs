@@ -343,7 +343,7 @@ async function routeRequest(request, env) {
       const filters = {
         mod: ["online","clasico","barrial","offline"].includes(get("mod")) ? get("mod") : "online",
         comp: /^[a-z0-9]{1,30}$/.test(get("comp")) ? get("comp") : "",
-        fmt: ["liga","copa","mixto"].includes(get("fmt")) ? get("fmt") : "",
+        fmt: ["liga","copa","mixto","grupos"].includes(get("fmt")) ? get("fmt") : "",
         country: /^[A-Za-zÁÉÍÓÚáéíóúñÑ ]{2,30}$/.test(get("country")) ? get("country") : "",
         year
       };
@@ -650,7 +650,26 @@ export class LobbyCoordinator {
     const active = results.filter(Boolean);
     const keep = active.map(item => item.code);
     if (keep.length !== codes.length) await this.state.storage.put("public-room-codes", keep);
-    return active.flatMap(item => item.rooms).sort((a,b)=>(b.vac>0)-(a.vac>0)||b.h-a.h);
+    const list = active.flatMap(item => item.rooms).sort((a,b)=>(b.vac>0)-(a.vac>0)||b.h-a.h);
+    return this.officialOn() ? [...await this.officialVirtual(list), ...list] : list;
+  }
+  officialOn() { return String(this.env?.SALAS_OFICIALES || "") === "1"; }
+  // Salas oficiales: si una plantilla no tiene sala esperando jugadores, se muestra una entrada «virtual» (código of:<id>).
+  // El primero que entra la abre de verdad; cuando esa sala arranca (o se cierra), la entrada vuelve a aparecer: siempre hay una disponible.
+  async officialVirtual(list) {
+    const state = (await this.state.storage.get("official-rooms")) || {}, out = [];let dirty = false;
+    for (const t of Data.SALAS_OFICIALES || []) {
+      const cur = state[t.id] || {}, open = cur.code && list.find(r => r.code === cur.code && r.status === "esperando");
+      if (open) continue;
+      if (cur.code) { delete cur.code; dirty = true; }
+      if (!cur.next) { cur.next = Data.fmtAzar(t); dirty = true; }
+      state[t.id] = cur;
+      if (!cur.next) continue;
+      const e = Data.catalog().find(x => x.key === t.div) || {}, bar = e.cat === "barrial";
+      out.push({ code: "of:" + t.id, oficial: 1, tpl: t.id, name: t.titulo, cat: bar ? "barrial" : "clasico", comp: bar ? e.title : e.name, region: bar ? e.region : "", fmt: cur.next, n: t.n, h: 0, free: t.n, vac: 0, status: "esperando", left: 0, phase: "pick", round: 0, total: 0, rd: 0, spec: 0 });
+    }
+    if (dirty) await this.state.storage.put("official-rooms", state);
+    return out;
   }
   async abandon(uid) {
     if (!Number.isSafeInteger(Number(uid)) || Number(uid)<1) return;
@@ -699,7 +718,27 @@ export class LobbyCoordinator {
         if((await existing.json()).ok)return json({room:code});
       }
     }
+    delete body.oficial;
     let code=String(body.room||"").toLowerCase();
+    if(op==="play"&&code.startsWith("of:")){
+      const t=this.officialOn()&&(Data.SALAS_OFICIALES||[]).find(x=>"of:"+x.id===code);
+      if(!t)return json({error:"Esa sala ya no existe o se cerró"},404);
+      const state=(await this.state.storage.get("official-rooms"))||{},cur=state[t.id]||{};
+      if(cur.code&&codes.includes(cur.code)){
+        const join=await this.roomFetch(cur.code,"public","POST",{...body,op:"play",pid,room:cur.code});
+        if(join.ok)return json(await join.json(),join.status);
+      }
+      const alphabet="0123456789abcdefghijklmnopqrstuvwxyz",bytes=new Uint8Array(5);
+      do{crypto.getRandomValues(bytes);code="pub"+Array.from(bytes,value=>alphabet[value%alphabet.length]).join("");}while(codes.includes(code));
+      const fmt=cur.next||Data.fmtAzar(t);
+      const made=await this.roomFetch(code,"public","POST",{...body,op:"create",pid,room:code,div:t.div,fmt,n:t.n,title:t.titulo,oficial:t.id});
+      const res=await made.json();
+      if(made.ok&&res.room===code){
+        const latest=await this.roomCodes();if(!latest.includes(code))await this.state.storage.put("public-room-codes",[...latest,code]);
+        state[t.id]={code};await this.state.storage.put("official-rooms",state);
+      }
+      return json(res,made.status);
+    }
     if(op==="create"){
       if(codes.length>=60)return json({error:"Servidor lleno"},400);
       const alphabet="0123456789abcdefghijklmnopqrstuvwxyz";

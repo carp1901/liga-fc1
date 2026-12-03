@@ -1869,3 +1869,41 @@ test("SEG-07: el tope de login por usuario cuenta IP + usuario (no bloquea la cu
   assert.equal((await login("198.51.100.50")).status, 429, "desde la IP atacante, el intento 21 se frena");
   assert.notEqual((await login("198.51.100.51")).status, 429, "desde otra IP el dueño puede seguir intentando");
 });
+
+test("official rooms stay hidden until SALAS_OFICIALES is on, then open on first join and reappear when one starts", async () => {
+  const { env } = mockEnv();
+  let rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), env)).json();
+  assert.equal(rooms.filter(r => r.oficial).length, 0);
+  env.SALAS_OFICIALES = "1";
+  const { env: on } = mockEnv();on.SALAS_OFICIALES = "1";
+  rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
+  const off = rooms.filter(r => r.oficial);
+  assert.deepEqual(off.map(r => r.code).sort(), ["of:bnac", "of:capo", "of:promo"]);
+  const bnac = off.find(r => r.code === "of:bnac");
+  assert.equal(bnac.n, 8);assert.equal(bnac.h, 0);assert.equal(bnac.status, "esperando");
+  assert.ok(["liga1", "liga2", "copa", "mixto", "grupos"].includes(bnac.fmt), bnac.fmt);
+  const capo = off.find(r => r.code === "of:capo");assert.equal(capo.fmt, "liga1");assert.equal(capo.n, 12);
+  // entra el primero: se abre la sala real, con el mismo formato sorteado y marcada oficial
+  const j1 = await (await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:bnac", pid: "of-p1", name: "Uno" }), on)).json();
+  assert.match(j1.room || "", /^pub[a-z0-9]{5}$/, JSON.stringify(j1));
+  rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
+  const real = rooms.find(r => r.code === j1.room);
+  assert.equal(real.oficial, 1);assert.equal(real.name, "B Nacional");assert.equal(real.h, 1);assert.equal(real.fmt, bnac.fmt);
+  assert.equal(rooms.filter(r => r.tpl === "bnac").length, 1, "mientras espera jugadores no se duplica");
+  // el segundo que toca la entrada oficial cae en la misma sala
+  const j2 = await (await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:bnac", pid: "of-p2", name: "Dos" }), on)).json();
+  assert.equal(j2.room, j1.room);
+  // el anfitrión no puede cerrarla
+  const cl = await (await worker.fetch(post("https://game.test/api/pub", { op: "close", room: j1.room, pid: "of-p1", name: "Uno" }), on)).json();
+  assert.match(cl.error || "", /oficiales/);
+  // se llena: arranca y la plantilla vuelve a aparecer vacía
+  for (let i = 3; i <= 8; i++) await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:bnac", pid: "of-p" + i, name: "DT " + i }), on);
+  rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
+  assert.equal(rooms.find(r => r.code === j1.room).status !== "esperando", true);
+  assert.ok(rooms.find(r => r.code === "of:bnac" && r.h === 0), "se repone la sala oficial");
+  // un cliente no puede marcar como oficial una sala propia
+  const entry = Data.catalog().find(item => item.sizes.liga1 && item.sizes.liga1.includes(10));
+  const own = await (await worker.fetch(post("https://game.test/api/pub", { op: "create", pid: "fake", name: "Falso", div: entry.key, fmt: "liga1", n: 10, oficial: "bnac" }), on)).json();
+  rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
+  assert.equal(rooms.find(r => r.code === own.room).oficial, 0);
+});

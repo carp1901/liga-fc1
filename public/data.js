@@ -360,10 +360,13 @@ const CUP_META={sur:{region:'Conurbano Sur',fmts:['liga1','liga2','copa']},oeste
 // ---- Catálogo único de competiciones (Bloque 1). Lo usan salas privadas, partida aleatoria y salas públicas: una sola fuente de verdad.
 // Mata-mata: solo llaves completas (4, 8, 16 o 32), sin byes. Partida aleatoria: RANDOM_N (= MIN_HUMANOS) personas, solo competiciones con al menos esa cantidad de clubes y solo liga.
 const KO_SIZES=[4,8,16,32],LIGA_SIZES=[4,6,8,10,12,16,20],CUSTOM_KO_SIZES=[4,8,16,32,64],CUSTOM_LIGA_SIZES=[4,6,8,10,12,14,16,18,20,22,24,26,28,30],MIN_HUMANOS=8,MIN_EQUIPOS=8,RANDOM_N=MIN_HUMANOS;   // mínimos compartidos (cliente, servidor, Worker, motor, ranking): MIN_HUMANOS = personas reales (salas públicas, partida aleatoria, ranking online); MIN_EQUIPOS = equipos del torneo para sumar al ranking
+// Salas oficiales del sistema (se encienden con SALAS_OFICIALES="1" en el Worker). fmt 'azar': se sortea entre los formatos válidos para ese tamaño al abrir cada sala.
+const SALAS_OFICIALES=[{id:'bnac',titulo:'B Nacional',div:'ar2',n:8,fmt:'azar'},{id:'promo',titulo:'Promocional Amateur',div:'ar6',n:10,fmt:'azar'},{id:'capo',titulo:'Copa Capo del Sur',div:'cup:sur',n:12,fmt:'liga1'}];
+function fmtAzar(t,r){const e=catalog().find(x=>x.key==t.div);if(!e)return null;const ok=e.fmts.filter(f=>(e.sizes[f]||[]).includes(t.n));if(t.fmt!='azar')return ok.includes(t.fmt)?t.fmt:null;return ok.length?ok[Math.floor((r==null?Math.random():r)*ok.length)%ok.length]:null}
 function catalog(){const out=[];
- DIVS.filter(d=>d.ok).forEach(d=>out.push({key:d.id,id:d.id,cat:'clasico',name:d.name,region:d.country,clubs:d.teams.length,fmts:['liga1','liga2','copa']}));
+ DIVS.filter(d=>d.ok).forEach(d=>out.push({key:d.id,id:d.id,cat:'clasico',name:d.name,region:d.country,clubs:d.teams.length,fmts:['liga1','liga2','copa','mixto','grupos']}));
  CUPS.forEach(c=>{const m=CUP_META[c.id]||{};out.push({key:'cup:'+c.id,id:c.id,cat:'barrial',name:c.name,title:c.title,region:m.region||'',clubs:c.clubs.length,fmts:(m.fmts||['liga1','liga2']).slice()})});
- return out.map(e=>({...e,sizes:Object.fromEntries(e.fmts.map(f=>[f,f=='copa'?KO_SIZES.filter(n=>n<=e.clubs):[...new Set([...LIGA_SIZES.filter(n=>n<=e.clubs),...(e.cat=='barrial'?[e.clubs]:[])])]])),random:e.clubs>=RANDOM_N,randomFmts:e.clubs>=RANDOM_N?e.fmts.filter(f=>f!='copa'):[]}))}
+ return out.map(e=>({...e,sizes:Object.fromEntries(e.fmts.map(f=>[f,f=='copa'?KO_SIZES.filter(n=>n<=e.clubs):f=='grupos'?[8,12,16,32].filter(n=>n<=e.clubs):[...new Set([...LIGA_SIZES.filter(n=>n<=e.clubs),...(e.cat=='barrial'?[e.clubs]:[])])]])),random:e.clubs>=RANDOM_N,randomFmts:e.clubs>=RANDOM_N?e.fmts.filter(f=>f=='liga1'||f=='liga2'):[]}))}
 // Estadio de cada club (césped): calidad 1-5 estrellas según su división y un diseño propio y fijo (hash del id: igual en servidor, clientes y carreras).
 const STQ={ar1:5,ar2:4,ar3:3,ar5:3,ar4:2,ar6:1,uy1:4,uy2:2},STP=['v','h','d','c','m','u','i'];
 const stHash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h>>>0};
@@ -392,6 +395,6 @@ function venueFor(kind,year,key){if(kind==='uy:copa'){const o=vYear(VENUES.uycop
 // Tabla Anual de la Primera uruguaya 2025 (orden final; Wikipedia «Campeonato Uruguayo de Primera División 2025», fuente AUF, actualizado al 08/11/2025).
 // Define los 2 pases libres de la Copa AUF Uruguay 2026 (los 2 mejores de la temporada anterior). Desde la 2.ª temporada de una carrera se usa la tabla de la carrera.
 const UY_ANUAL_2025=['uy_nacional','uy_penarol','uy_liverpool','uy_juventud','uy_defensor','uy_boston','uy_racing','uy_torque','uy_cerrolargo','uy_cerro','uy_danubio','uy_progreso','uy_plaza','uy_wanderers','uy_riverplate','uy_miramar'];
-const API={UY_ANUAL_2025,VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
+const API={UY_ANUAL_2025,VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,fmtAzar,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
 
 })();
