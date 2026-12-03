@@ -45,5 +45,42 @@ for (let s = 0; s < 30 && !visto; s++) {
 }
 ok(!!visto, 'se encontró una final del Competencia empatada para probar');
 if (visto) ok(visto.pso && !!visto.f.pen && visto.cw == visto.f.pen, 'final empatada: tanda de penales y campeón = ganador de los penales (' + visto.f.a + ' ' + visto.f.ga + '-' + visto.f.gb + ' ' + visto.f.b + ', penales: ' + visto.f.pen + ')');
+// 5) definición del Campeonato jugable: si el club del jugador está en la definición, la sala de la liga no fija campeón (queda pendiente)
+{ const ids = D.DIVS.find(d => d.id == 'uy1').teams.map(x => x.id), z = () => ({ pj: 0, g: 0, e: 0, p: 0, gf: 0, ga: 0, pts: 0 });
+  const S0 = {}, S1 = {}, T = {}; ids.forEach((id, i) => { S0[id] = { ...z(), pts: i == 0 ? 40 : 10 + i % 5 }; S1[id] = { ...S0[id], pts: S0[id].pts + (i == 2 ? 60 : 3) }; T[id] = { ...S1[id], pts: S1[id].pts + (i == 1 ? 30 : 2) } });
+  const mk = (code, me) => { let e = E.act({ a: 'create', pid: 'h', name: 'x', room: code, uid: 'u', off: 1, cfg: { div: 'custom', fmt: 'liga1', n: 16, teams: ids, real: 1, uy: 1 } }); if (!e) e = E.act({ a: 'pick', room: code, pid: 'h', team: me }); const r = E.rooms[code]; r.table = JSON.parse(JSON.stringify(T)); r.segT = [JSON.parse(JSON.stringify(S0)), JSON.parse(JSON.stringify(S1))]; return r };
+  const r1 = mk('uydef1', ids[0]), c1 = E._uyEnd(r1);
+  ok(c1 === null && r1.uyDefPend && r1.uyDefPend.ca == ids[0] && r1.uyDefPend.cc == ids[1] && r1.uyDefPend.ta == ids[2] && r1.segT[2].pend, 'definición con el club del jugador: queda pendiente (sin campeón simulado) con Apertura, Clausura y 1.º de la Anual');
+  const r2 = mk('uydef2', ids[9]), c2 = E._uyEnd(r2);
+  ok(typeof c2 == 'string' && [ids[0], ids[1], ids[2]].includes(c2) && !r2.uyDefPend, 'definición sin el club del jugador: se simula como antes');
+  [r1, r2].forEach(r => { clearInterval(r.timer); delete E.rooms[r.code] });
+  // cierre con la definición jugada
+  const cu = E.realNew({ lg: 'uy', me: { club: ids[1] } }); cu.pre = cu.pre || E.preparePre(cu); const P = cu.cats[0].teams, Tt = {}, A0 = {}, A1 = {};
+  P.forEach(id => { const k = ids.indexOf(id); A0[id] = S0[id] || z(); A1[id] = S1[id] || z(); Tt[id] = T[id] || z(); void k });
+  const jug = { champ: ids[1], rds: [{ n: 'Semifinal', a: ids[0], b: ids[1], w: ids[1] }, { n: 'Final', a: ids[1], b: ids[2], w: ids[1] }], why: 'Semifinal entre campeones y final contra el 1.º de la Anual' };
+  cu.uyd = { def: jug };
+  const cl = E.careerClose(cu, P.map(id => ({ id, ...Tt[id] })), [A0, A1, { def: { champ: ids[2], rds: [] }, pend: 1 }], 0);
+  ok(!cl.error && cl.summary.uy.def.champ == ids[1] && cl.summary.uy.played && cl.summary.me.champ, 'cierre: el campeón uruguayo es el de la definición jugada (no el simulado)');
+  ok(!cl.error && cl.car.uyd === undefined && cl.car.po === undefined, 'cierre: la definición jugada no pasa a la temporada siguiente'); }
+// 6) playoffs del 3.er ascenso jugados y Segunda sin descensos
+{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_cerrito' } }); cs.pre = cs.pre || E.preparePre(cs); const T2 = cs.cats[1].teams, tab = T2.map((id, i, a) => ({ id, pj: 34, pts: (a.length - i) * 3, g: 0, e: 0, p: 0, gf: 0, ga: 0 }));
+  const sd = E.uy2Seeds(tab, []);
+  ok(sd.pool.join() == T2.slice(2, 6).join(), 'playoffs del 3.er ascenso: 3.º a 6.º de la Tabla Anual');
+  ok(E.uy2Seeds(tab, [{ cw: T2[9] }]).pool[3] == T2[9], 'playoffs: el campeón del Competencia fuera de los 6 desplaza al 6.º');
+  cs.uy2po = { pool: sd.pool, rds: [{ n: 'Final', a: T2[3], b: T2[5], w: T2[5] }], third: T2[5] };
+  const cl = E.careerClose(cs, tab, []);
+  ok(!cl.error && cl.summary.uy2.third == T2[5] && cl.summary.uy2.played && [T2[0], T2[1], T2[5]].every(id => cl.car.cats[0].teams.includes(id)), 'cierre: asciende el ganador del playoff jugado (junto al 1.º y 2.º)');
+  ok(!cl.error && cl.car.cats[0].teams.length == 16 && cl.car.cats[1].teams.length == 14 && cl.car.uy2po === undefined, 'Segunda sin descensos: 3 suben y 3 bajan desde Primera, Segunda sigue con 14');
+  ok(!cl.error && T2.filter(id => ![T2[0], T2[1], T2[5]].includes(id)).every(id => cl.car.cats[1].teams.includes(id)), 'Segunda sin descensos: ningún club de Segunda queda afuera de la carrera'); }
+// 7) salas chicas de la definición (3 equipos, pase libre del 1.º de la Anual a la final; sede Centenario) y del playoff (4)
+{ const u = D.DIVS.find(d => d.id == 'uy1').teams.map(x => x.id), run = (code, cfg, me) => { let e = E.act({ a: 'create', pid: 'h', name: 'x', room: code, uid: 'u', off: 1, cfg }); if (!e) e = E.act({ a: 'pick', room: code, pid: 'h', team: me }); const R = E.rooms[code]; for (let i = 0; i < 80 && R && !(R.ms && R.ms.length && R.br); i++) { if (['pre', 'lobby'].includes(R.phase)) E.act({ a: 'ready', room: code, pid: 'h', v: true }); E.tickRoom(code) } return { e, R } };
+  const d3 = run('uyx3', { div: 'custom', fmt: 'copa', n: 3, teams: [u[2], u[0], u[1]], rk: { [u[2]]: 1, [u[0]]: 2, [u[1]]: 3 }, fixed: 1, legs: 1, uyx: 1, sede: 'uy:def', sy: 2026 }, u[0]);
+  ok(!d3.e && d3.R.br[0][0].bye && d3.R.br[0][0].a == u[2] && [d3.R.br[0][1].a, d3.R.br[0][1].b].join() == [u[0], u[1]].join(), 'definición de 3: semifinal Apertura-Clausura y pase libre a la final del 1.º de la Anual');
+  ok(!d3.e && d3.R.ms.every(m => m.vn && /Centenario/.test(m.vn.n)), 'definición: se juega en el Estadio Centenario (cancha neutral)');
+  if (!d3.e) { E.copaFast('uyx3'); const x = E.uyFromRoom('uyx3'); ok(x && x.rds.length == 2 && x.rds[1].n == 'Final' && [x.rds[1].a, x.rds[1].b].includes(u[2]) && x.champ == x.rds[1].w, 'definición de 3: resultado con semifinal y final contra el 1.º de la Anual') }
+  ok(!!E.act({ a: 'create', pid: 'h', name: 'x', room: 'uyx3b', uid: 'u', off: 1, cfg: { div: 'custom', fmt: 'copa', n: 3, teams: [u[2], u[0], u[1]], fixed: 1, legs: 1 } }), 'sin la marca uyx no se aceptan copas de 3');
+  const p4 = run('uyx4', { div: 'custom', fmt: 'copa', n: 4, teams: [u[3], u[6], u[4], u[5]], rk: { [u[3]]: 1, [u[4]]: 2, [u[5]]: 3, [u[6]]: 4 }, fixed: 1, legs: 1, uyx: 1 }, u[4]);
+  ok(!p4.e && [p4.R.br[0][0].a, p4.R.br[0][0].b].join() == [u[3], u[6]].join() && [p4.R.br[0][1].a, p4.R.br[0][1].b].join() == [u[4], u[5]].join(), 'playoff de 4: semifinales 3.º-6.º y 4.º-5.º con localía del mejor ubicado');
+  ['uyx3', 'uyx4', 'uyx3b'].forEach(k => { if (E.rooms[k]) { clearInterval(E.rooms[k].timer); delete E.rooms[k] } }); }
 for (const k in E.rooms) clearInterval(E.rooms[k].timer);
 console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);
