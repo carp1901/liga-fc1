@@ -2688,7 +2688,7 @@ document.addEventListener('click',e=>{const pen=e.target.closest&&e.target.close
  const save=async()=>{const b=$('#pfok');b.disabled=true;$('#pfer').textContent='Guardando…';try{const r=await apiFetch('/api/auth/descripcion',{method:'POST',headers:{...authH(),'Content-Type':'application/json'},body:JSON.stringify({descripcion:inp.value})}),j=await r.json();if(!r.ok||j.error){$('#pfer').textContent=j.error||'No se pudo guardar';b.disabled=false;return}perfilLoad()}catch(x){$('#pfer').textContent='No hay conexión con el servidor';b.disabled=false}};
  $('#pfok').onclick=save;inp.onkeydown=k=>{if(k.key=='Enter')save();if(k.key=='Escape')perfilLoad()}});
 // pantalla de Ajustes
-function setDraw(){const seg=(k,opts,cur)=>`<div class=mini role=group>${opts.map(([v,l])=>`<button type=button data-pk="${k}" data-pv="${v}" class="${String(v)==String(cur)?'on':''}" aria-pressed="${String(v)==String(cur)}">${l}</button>`).join('')}</div>`;
+function setDraw(){const seg=(k,opts,cur)=>`<div class=mini role=group>${opts.map(([v,l])=>`<button type=button data-pk="${k}" data-av="${v}" class="${String(v)==String(cur)?'on':''}" aria-pressed="${String(v)==String(cur)}">${l}</button>`).join('')}</div>`;
  $('#setc').innerHTML=`<div class=sl>Color del menú y del partido</div><div class=sws>${PALS.map(([k,n,a,b,c,d])=>`<button type=button class="sw ${PREF.pal==k?'on':''}" data-pal="${k}" aria-pressed="${PREF.pal==k}"><span class=pv><span style="background:linear-gradient(135deg,${a},${b})"></span><span style="background:linear-gradient(160deg,${c},${d})"></span></span><b>${n}</b></button>`).join('')}</div>
 <div class=r2><div class=l><b>Sonido</b><small>Hinchada, silbato y goles</small></div>${seg('snd',[['1','Activado'],['0','Silencio']],SND.muted?'0':'1')}</div>
 <div class=r2><div class=l><b>Vibrar en los goles</b><small>Solo en celulares que lo permiten</small></div><button type=button class="tg ${PREF.vib?'on':''}" data-pk="vib" aria-pressed="${PREF.vib}" aria-label="Vibrar en los goles"></button></div>
@@ -2696,7 +2696,7 @@ function setDraw(){const seg=(k,opts,cur)=>`<div class=mini role=group>${opts.ma
 <div class="r2 w"><div class=l><b>Repetición de goles</b><small>La jugada repetida después de cada gol</small></div>${seg('rp',[['completa','Completa'],['corta','Corta'],['no','No']],PREF.rp)}</div>
 <div class=r2><div class=l><b>Movimiento</b><small>Reduce las animaciones del menú</small></div>${seg('mov',[['a','Animado'],['r','Reducido']],PREF.mov)}</div>
 <p class=note>Se guarda en este dispositivo.</p>`}
-$('#setc').onclick=e=>{const p=e.target.closest('.sw[data-pal]');if(p){PREF.pal=p.dataset.pal}else{const b=e.target.closest('[data-pk]');if(!b)return;const k=b.dataset.pk,v=b.dataset.pv;
+$('#setc').onclick=e=>{const p=e.target.closest('.sw[data-pal]');if(p){PREF.pal=p.dataset.pal}else{const b=e.target.closest('[data-pk]');if(!b)return;const k=b.dataset.pk,v=b.dataset.av;
  if(k=='snd'){if(SND.muted!==(v=='0'))SND.toggle()}else if(k=='vib'){PREF.vib=!PREF.vib;if(PREF.vib&&navigator.vibrate)try{navigator.vibrate(60)}catch(x){}}else if(k=='spd')PREF.spd=+v;else if(k=='rp')PREF.rp=v;else if(k=='mov')PREF.mov=v}
  prefSave();prefApply();setDraw()};
 $('#bset').onclick=()=>{setDraw();goM('m40')};
