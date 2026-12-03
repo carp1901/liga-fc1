@@ -61,8 +61,9 @@ const delCuadro = p => p.evaluate(() => S.br[0].map(t => t.bye ? 'bye:' + TM[t.a
       await nueva(); await p.evaluate(() => { LG = 'ar'; try { localStorage.lg = 'ar' } catch (e) {} return cupGo('boca'); });
       await p.waitForFunction(() => !document.querySelector('#drw').hidden, null, { timeout: 15000 }).catch(() => {});
       ok(await abierta(p) && await p.evaluate(() => [...document.querySelectorAll('#drw .dw-pw span')].map(x => x.textContent).join(' ').includes('Ascenso')), 'Copa Argentina: escena con bombos Primera y Ascenso');
-      await p.click('#dwn'); await sleep(250);
-      ok(await p.evaluate(() => !!document.querySelector('#dwcur .dw-hueco') && divOf(DRW.half) == 'ar1'), 'Copa Argentina: la primera bolilla del cruce sale del bolillero de Primera');
+      await p.click('#dwn'); await p.waitForFunction(() => !!document.querySelector('#dwcur .dw-hueco'), null, { timeout: 3000 }).catch(() => {});
+      const b1 = await p.evaluate(() => ({ h: !!document.querySelector('#dwcur .dw-hueco'), half: DRW.half, dv: DRW.half ? divOf(DRW.half) : null, i: DRW.i, run: !!DRW.run }));
+      ok(b1.h && b1.dv == 'ar1', 'Copa Argentina: la primera bolilla del cruce sale del bolillero de Primera' + (b1.h && b1.dv == 'ar1' ? '' : ' ' + JSON.stringify(b1)));
       await p.click('#dwn'); await sleep(250); if (SHOTS) await p.screenshot({ path: path.join(SHOTS, nom + '-3-arg-sorteando.png') });
       ok(await p.evaluate(() => !/LOCAL/.test(document.querySelector('#dwcur').textContent) && /Sede:/.test(document.querySelector('#dwcur').textContent)), 'Copa Argentina: sin «LOCAL», con la sede del cruce');
       await p.click('#dwa'); await sleep(300);
