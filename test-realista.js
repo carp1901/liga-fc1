@@ -36,7 +36,7 @@ const sg=ids=>[Object.fromEntries(ids.map((id,i)=>[id,{pj:16,gf:20,ga:10,pts:30-
   ok(last.total==32&&last.table.every(q=>q.pj==32),'32 fechas y 32 partidos por club (14 de zona + 2 interzonales, por torneo)');
   ok(last.segT&&last.segT.length==2&&Object.values(last.segT[0]).every(q=>q.pj==16),'tabla del Apertura guardada a la fecha 16');
   const zi=cf.zones.findIndex(z=>z.includes('boca')),tm={};last.table.forEach(q=>tm[q.id]=q);
-  const r=E.careerClose(car,last.table,last.segT),ord=last.table.slice().sort((a,b)=>b.pts-a.pts||b.g-a.g||b.gf-a.gf||(b.gf-b.ga)-(a.gf-a.ga)).map(q=>q.id);
+  const r=E.careerClose(car,last.table,last.segT),ord=last.table.slice().sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.g-a.g).map(q=>q.id);
   ok(!r.error&&r.summary.cats[0].champ==ord[0],'campeón anual = el de más puntos sumando los dos torneos');
   ok(r.summary.cats[0].down.join()==ord.slice(-2).join()||r.summary.cats[0].down.slice().sort().join()==ord.slice(-2).slice().sort().join(),'bajan los 2 últimos de la tabla anual');
   ok(r.summary.cats[0].po.tor.length==2&&r.summary.cats[0].po.tor.every(t=>t.rds[0].m.length==8&&t.rds.length==4),'playoffs de Apertura y Clausura: 16 equipos, octavos a final');
