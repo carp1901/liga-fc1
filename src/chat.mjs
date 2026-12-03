@@ -2,6 +2,22 @@ import { dbQuery } from "./db.mjs";
 import ChatOwner from "../shared/chat-owner.js";
 
 const USER_RE = /^[A-Za-z0-9_.-]{3,16}$/;
+// Foros: Global (todos) y uno por país; en el de un país solo escriben hinchas de clubes de ese país (por el club favorito, que es fijo).
+export const CANALES = ["global", "ar", "uy"];
+export const CANAL_NOMBRE = { ar: "Argentina", uy: "Uruguay" };
+export const canalOf = value => CANALES.includes(String(value || "")) ? String(value) : "global";
+export const clubPais = club => String(club || "").startsWith("uy_") ? "uy" : "ar";
+export const SALA_RE = /^[a-z0-9]{3,12}$/;
+// Anti-spam de contenido: ninguna palabra repetida 5 veces o más en un mensaje (p. ej. pegar un código de sala muchas veces).
+export function repeatedWord(text) {
+  const count = {};
+  for (const w of String(text || "").toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
+    if (w.length < 3) continue;
+    count[w] = (count[w] || 0) + 1;
+    if (count[w] >= 5) return w;
+  }
+  return "";
+}
 // Propietario del chat por CHAT_OWNER_ID: la regla vive en shared/chat-owner.js (la misma que usa el servidor Node).
 export const ownerId = ChatOwner.ownerId;
 export const isOwnerId = ChatOwner.isOwnerId;
@@ -16,10 +32,10 @@ export async function permissions(env, user) {
   const owner = isOwner(user, env);
   return { owner, moderador: owner || await isModerator(env, user.id) };
 }
-export async function history(env, limit, uid) {
+export async function history(env, limit, uid, canal) {
   const n = Math.max(1, Math.min(150, Math.floor(Number(limit) || 80)));
   const owner = ownerId(env);
-  const result = await dbQuery(env, `SELECT m.id,m.usuario,m.mensaje,m.creado,p.club_favorito,
+  const result = await dbQuery(env, `SELECT m.id,m.usuario,m.mensaje,m.creado,m.canal,m.sala,p.club_favorito,
     COALESCE(v.likes,0)::int AS likes,COALESCE(v.dislikes,0)::int AS dislikes,
     COALESCE(mv.valor,0)::int AS mi_voto,(m.usuario_id=$2) AS mio,
     COALESCE(m.usuario_id=$3,false) AS es_owner
@@ -27,13 +43,17 @@ export async function history(env, limit, uid) {
     LEFT JOIN (SELECT mensaje_id,COUNT(*) FILTER(WHERE valor=1) AS likes,
       COUNT(*) FILTER(WHERE valor=-1) AS dislikes FROM chat_reacciones GROUP BY mensaje_id) v ON v.mensaje_id=m.id
     LEFT JOIN chat_reacciones mv ON mv.mensaje_id=m.id AND mv.usuario_id=$2
-    WHERE m.eliminado=false ORDER BY m.id DESC LIMIT $1`, [n, uid || null, owner]);
+    WHERE m.eliminado=false AND m.canal=$4 ORDER BY m.id DESC LIMIT $1`, [n, uid || null, owner, canalOf(canal)]);
   return { enabled: true, mensajes: result.rows.reverse() };
 }
-export async function sendMessage(env, uid, message) {
-  const value = String(message || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 300);
+export async function sendMessage(env, uid, message, canal, sala) {
+  const ch = canalOf(canal), room = sala ? String(sala).toLowerCase() : "";
+  if (room && !SALA_RE.test(room)) return { error: "Código de sala inválido" };
+  const value = room || String(message || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 300);
   if (!value) return { error: "El mensaje debe tener entre 1 y 300 caracteres" };
-  if (String(message || "").trim().length > 300) return { error: "El mensaje debe tener entre 1 y 300 caracteres" };
+  if (!room && String(message || "").trim().length > 300) return { error: "El mensaje debe tener entre 1 y 300 caracteres" };
+  const rep = room ? "" : repeatedWord(value);
+  if (rep) return { error: "No repitas tanto la misma palabra en un mensaje." };
   const sanction = await dbQuery(env,
     "SELECT tipo,hasta FROM chat_sanciones WHERE usuario_id=$1 AND (tipo='suspension' OR (tipo='mute' AND (hasta IS NULL OR hasta>now())))",
     [uid]
@@ -49,9 +69,10 @@ export async function sendMessage(env, uid, message) {
   );
   if (!user.rows.length) return { error: "Cuenta inexistente" };
   if (!user.rows[0].club_favorito) return { error: "Primero elegí tu club favorito para completar el perfil" };
+  if (ch !== "global" && clubPais(user.rows[0].club_favorito) !== ch) return { error: "Este foro es para hinchas de clubes de " + CANAL_NOMBRE[ch] + ". Podés comentar en el Global." };
   const inserted = await dbQuery(env,
-    "INSERT INTO chat_mensajes(usuario_id,usuario,mensaje) VALUES($1,$2,$3) RETURNING id,usuario,mensaje,creado",
-    [uid, user.rows[0].usuario, value]
+    "INSERT INTO chat_mensajes(usuario_id,usuario,mensaje,canal,sala) VALUES($1,$2,$3,$4,$5) RETURNING id,usuario,mensaje,creado,canal,sala",
+    [uid, user.rows[0].usuario, value, ch, room || null]
   );
   return { ok: 1, mensaje: { ...inserted.rows[0], club_favorito: user.rows[0].club_favorito } };
 }

@@ -86,6 +86,9 @@ CREATE TABLE IF NOT EXISTS chat_mensajes(
  eliminado BOOLEAN NOT NULL DEFAULT false
 );
 CREATE INDEX IF NOT EXISTS chat_mensajes_id_idx ON chat_mensajes(id DESC);
+ALTER TABLE chat_mensajes ADD COLUMN IF NOT EXISTS canal TEXT NOT NULL DEFAULT 'global';
+ALTER TABLE chat_mensajes ADD COLUMN IF NOT EXISTS sala TEXT;
+CREATE INDEX IF NOT EXISTS chat_mensajes_canal_idx ON chat_mensajes(canal,id DESC);
 CREATE TABLE IF NOT EXISTS chat_reacciones(
  mensaje_id BIGINT NOT NULL REFERENCES chat_mensajes(id) ON DELETE CASCADE,
  usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
@@ -284,17 +287,19 @@ async function definirFavorito(uid,club){
  return{error:'El club favorito ya fue elegido y no se puede cambiar',clubFavorito:ex.rows[0]?.club_favorito||null};
 }
 // ===================== CHAT GENERAL =====================
-async function chatHistorial(limit,uid){
+const CANALES=['global','ar','uy'],CANAL_NOMBRE={ar:'Argentina',uy:'Uruguay'},canalOf=v=>CANALES.includes(String(v||''))?String(v):'global',clubPais=c=>String(c||'').startsWith('uy_')?'uy':'ar';
+function palabraRepetida(t){const c={};for(const w of String(t||'').toLowerCase().split(/[^\p{L}\p{N}]+/u)){if(w.length<3)continue;c[w]=(c[w]||0)+1;if(c[w]>=5)return w}return''}
+async function chatHistorial(limit,uid,canal){
  if(!configured)return{enabled:false,mensajes:[]};await ensure();
  const n=Math.max(1,Math.min(150,Math.floor(+limit||80)));
- const r=await pool.query(`SELECT m.id,m.usuario,m.mensaje,m.creado,p.club_favorito,
+ const r=await pool.query(`SELECT m.id,m.usuario,m.mensaje,m.creado,m.canal,m.sala,p.club_favorito,
   COALESCE(v.likes,0)::int AS likes,COALESCE(v.dislikes,0)::int AS dislikes,
   COALESCE(mv.valor,0)::int AS mi_voto,(m.usuario_id=$2) AS mio,
   COALESCE(m.usuario_id=$3,false) AS es_owner
   FROM chat_mensajes m LEFT JOIN perfiles p ON p.usuario_id=m.usuario_id
   LEFT JOIN (SELECT mensaje_id,COUNT(*) FILTER(WHERE valor=1) AS likes,COUNT(*) FILTER(WHERE valor=-1) AS dislikes FROM chat_reacciones GROUP BY mensaje_id) v ON v.mensaje_id=m.id
   LEFT JOIN chat_reacciones mv ON mv.mensaje_id=m.id AND mv.usuario_id=$2
-  WHERE m.eliminado=false ORDER BY m.id DESC LIMIT $1`,[n,uid||null,ChatOwner.ownerId(process.env)]);
+  WHERE m.eliminado=false AND m.canal=$4 ORDER BY m.id DESC LIMIT $1`,[n,uid||null,ChatOwner.ownerId(process.env),canalOf(canal)]);
  return{enabled:true,mensajes:r.rows.reverse()};
 }
 async function chatEliminar(uid,id,owner,moderador){
@@ -330,14 +335,15 @@ async function chatReaccionUsuarios(id,valor){
  const r=await pool.query(`SELECT u.usuario FROM chat_reacciones cr JOIN usuarios u ON u.id=cr.usuario_id WHERE cr.mensaje_id=$1 AND cr.valor=$2 ORDER BY cr.creada DESC,u.usuario ASC`,[id,valor]);
  return{ok:1,usuarios:r.rows.map(x=>x.usuario)};
 }
-async function chatEnviar(uid,mensaje){
- if(!configured)return{error:'El chat no está disponible en este servidor'};
- mensaje=String(mensaje||'').trim();if(!mensaje||mensaje.length>300)return{error:'El mensaje debe tener entre 1 y 300 caracteres'};
+async function chatEnviar(uid,mensaje,canal,sala){
+ if(!configured)return{error:'El chat no está disponible en este servidor'};const ch=canalOf(canal),room=sala?String(sala).toLowerCase():'';if(room&&!/^[a-z0-9]{3,12}$/.test(room))return{error:'Código de sala inválido'};
+ mensaje=room||String(mensaje||'').trim();if(!mensaje||mensaje.length>300)return{error:'El mensaje debe tener entre 1 y 300 caracteres'};if(!room&&palabraRepetida(mensaje))return{error:'No repitas tanto la misma palabra en un mensaje.'};
  await ensure();
  const sancion=await pool.query(`SELECT tipo,hasta FROM chat_sanciones WHERE usuario_id=$1 AND (tipo='suspension' OR (tipo='mute' AND (hasta IS NULL OR hasta>now())))`,[uid]);
  if(sancion.rowCount)return{error:sancion.rows[0].tipo=='suspension'?'Tu cuenta está suspendida del chat.':'Tenés silenciado el chat hasta '+new Date(sancion.rows[0].hasta).toLocaleString('es-AR')};
  const u=await pool.query(`SELECT u.usuario,p.club_favorito FROM usuarios u LEFT JOIN perfiles p ON p.usuario_id=u.id WHERE u.id=$1`,[uid]);if(!u.rowCount)return{error:'Cuenta inexistente'};if(!u.rows[0].club_favorito)return{error:'Primero elegí tu club favorito para completar el perfil'};
- const r=await pool.query(`INSERT INTO chat_mensajes(usuario_id,usuario,mensaje) VALUES($1,$2,$3) RETURNING id,usuario,mensaje,creado`,[uid,u.rows[0].usuario,mensaje]);
+ if(ch!='global'&&clubPais(u.rows[0].club_favorito)!=ch)return{error:'Este foro es para hinchas de clubes de '+CANAL_NOMBRE[ch]+'. Podés comentar en el Global.'};
+ const r=await pool.query(`INSERT INTO chat_mensajes(usuario_id,usuario,mensaje,canal,sala) VALUES($1,$2,$3,$4,$5) RETURNING id,usuario,mensaje,creado,canal,sala`,[uid,u.rows[0].usuario,mensaje,ch,room||null]);
  return{ok:1,mensaje:{...r.rows[0],club_favorito:u.rows[0].club_favorito}};
 }
 async function chatEsModerador(uid){
