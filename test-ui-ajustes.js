@@ -111,12 +111,12 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('[data-cgg="cx|-1"]').click(); return r });
     ok(cx.todos > 100 && cx.primera == cx.div0 && cx.river >= 1 && cx.river <= 2, 'elegir club (carrera): chips por categoría y buscador filtran (' + cx.todos + ' → ' + cx.primera + ' → ' + cx.river + ')');
     // Etapa 2 · rankings con API simulada: podio, filas en tarjetas y fila fija de «tu club»
-    const J = o => ({ contentType: 'application/json', body: JSON.stringify(o) }), RC = Object.keys(await p.evaluate(() => TM)).slice(0, 12);
-    await p.route('**/api/ranking?*', r => r.fulfill(J({ enabled: true, total: 40, rows: RC.map((c, i) => ({ pos: i + 1, club: c, nombre: 'Club ' + i, titulos: 12 - i, ultimo: '2026-11-01' })) })));
-    await p.evaluate(fav => { FAVC = fav; goM('m10'); rankingMode('clubes', false); }, RC[11]);
+    const J = o => ({ contentType: 'application/json', body: JSON.stringify(o) }), RC = Object.keys(await p.evaluate(() => TM)).slice(0, 14);
+    await p.route('**/api/ranking?*', r => r.fulfill(J({ enabled: true, total: 40, rows: RC.map((c, i) => ({ pos: i + 1, club: c, nombre: 'Club ' + i, titulos: 14 - i, ultimo: '2026-11-01' })) })));
+    await p.evaluate(fav => { FAVC = fav; goM('m10'); rankingMode('clubes', false); }, RC[13]);
     await p.waitForFunction(() => document.querySelectorAll('#rkb .rkpd').length == 3, null, { timeout: 5000 }).catch(() => {});
     const rk = await p.evaluate(() => ({ pod: document.querySelectorAll('#rkb .rkpd').length, filas: document.querySelectorAll('#rkb .rkrows .rkr').length, mine: !!document.querySelector('#rkb .rkmine .rkr.me'), orden: [...document.querySelectorAll('#rkb .rkpd .rkbl')].map(x => x.textContent).join('') }));
-    ok(rk.pod == 3 && rk.orden == '213' && rk.filas == 9 && rk.mine, 'ranking: podio 2-1-3, filas desde el 4.º y fila fija de tu club');
+    ok(rk.pod == 3 && rk.orden == '213' && rk.filas == 11 && rk.mine, 'ranking: podio 2-1-3, filas desde el 4.º y fila fija de tu club');
     await p.unroute('**/api/ranking?*'); await p.evaluate(() => { FAVC = ''; });
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
