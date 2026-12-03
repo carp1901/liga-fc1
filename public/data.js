@@ -383,10 +383,12 @@ const VENUES={
  finales:{ // estadio realmente elegido para cada final
   'ar1:apertura':{2026:{n:'Estadio Mario Alberto Kempes',o:null}},   // final Apertura 2026 (Córdoba, estadio provincial)
   'ar1:clausura':{2026:{n:'Estadio Único Diego Armando Maradona',o:null}},   // final Clausura 2026 (La Plata, estadio provincial)
-  'ar2:final':{2026:{n:'Estadio Julio César Villagra',o:'belgrano'}}}};   // final Primera Nacional 2026 (Godoy Cruz - Tristán Suárez)
+  'ar2:final':{2026:{n:'Estadio Julio César Villagra',o:'belgrano'}}},
+ // Copa AUF Uruguay: semifinales y final en cancha neutral (reglamento 2026; sedes 2026 según Wikipedia «Copa AUF Uruguay 2026»). Octavos y cuartos con localía.
+ uycopa:{2026:{sf:[{n:'Estadio Silvestre Octavio Landoni (Durazno)',o:null},{n:'Estadio Parque Alfredo Víctor Viera',o:'uy_wanderers'}],f:{n:'Estadio Centenario',o:null}}}};   // final Primera Nacional 2026 (Godoy Cruz - Tristán Suárez)
 const vYear=(o,y)=>{if(!o)return null;if(o[y])return o[y];const ks=Object.keys(o).map(Number).sort((a,b)=>a-b),k=ks.filter(x=>x<=y).pop()||ks[ks.length-1];return k!=null?o[k]:null};
 // Sede de un partido neutral: 'copa' elige una de las sedes de la temporada según el cruce (determinista); una final usa su estadio cargado.
-function venueFor(kind,year,key){if(kind==='copa'){const L=vYear(VENUES.copa,year);if(!L||!L.length)return null;return L[stHash(String(key))%L.length]}return vYear(VENUES.finales[kind],year)}
+function venueFor(kind,year,key){if(kind==='uy:copa'){const o=vYear(VENUES.uycopa,year);if(!o)return null;return key==='final'?o.f:o.sf[(+key||0)%o.sf.length]}if(kind==='copa'){const L=vYear(VENUES.copa,year);if(!L||!L.length)return null;return L[stHash(String(key))%L.length]}return vYear(VENUES.finales[kind],year)}
 // Tabla Anual de la Primera uruguaya 2025 (orden final; Wikipedia «Campeonato Uruguayo de Primera División 2025», fuente AUF, actualizado al 08/11/2025).
 // Define los 2 pases libres de la Copa AUF Uruguay 2026 (los 2 mejores de la temporada anterior). Desde la 2.ª temporada de una carrera se usa la tabla de la carrera.
 const UY_ANUAL_2025=['uy_nacional','uy_penarol','uy_liverpool','uy_juventud','uy_defensor','uy_boston','uy_racing','uy_torque','uy_cerrolargo','uy_cerro','uy_danubio','uy_progreso','uy_plaza','uy_wanderers','uy_riverplate','uy_miramar'];
