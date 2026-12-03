@@ -99,6 +99,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     ok(mn.clasico == 2 && mn.pers == 2 && mn.suelto == 2, 'Modo clásico, Personalizado y Torneo suelto con tarjetas y resumen');
     ok(mn.escudos, 'copa barrial: resumen y todos los escudos de sus clubes');
     ok(mn.volver == 'm26,m18,m0', 'volver no rebota entre pantallas: ' + mn.volver);
+    // logros: cada uno de los del servidor tiene dibujo, la grilla muestra todos y tocar uno abre su ficha
+    const LGS = require('./shared/logros').calcular([{ club: 'boca', modalidad: 'clasico', competicion: 'ar1', formato: 'copa', participantes: 16, campeon: true }], { tier: () => 0 });
+    const lg = await p.evaluate(L => { goM('m20'); const o = document.querySelector('#pfb'); o.innerHTML = lgGrid(L, 'own'); const sin = L.filter(x => !LG_ART[x.icono]).map(x => x.id);
+      o.querySelector('[data-lg="own:copero"]').click(); const f = document.querySelector('#lgsheet'); const r = { n: o.querySelectorAll('.lgc').length, ok: o.querySelectorAll('.lgc.ok').length, sin, ficha: !!f && !f.hidden && /Copero/.test(f.textContent) }; f.hidden = true; return r }, LGS);
+    ok(lg.n == LGS.length && lg.ok == 2 && !lg.sin.length && lg.ficha, 'logros: ' + lg.n + ' en la grilla, ' + lg.ok + ' desbloqueados, todos con dibujo' + (lg.sin.length ? ' (faltan: ' + lg.sin + ')' : '') + ', la ficha abre');
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });

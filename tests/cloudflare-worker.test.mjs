@@ -387,6 +387,7 @@ function mockSocialDatabase() {
   const sessions = [];
   const profiles = new Map();
   const friendships = [];
+  const carreras = new Map();
   let nextUserId = 1;
   let nextFriendId = 1;
   const env = {
@@ -443,6 +444,10 @@ function mockSocialDatabase() {
       }
       if (sql.startsWith("SELECT torneo_id,club,club_nombre")) return { rows: [], rowCount: 0 };
       if (sql.startsWith("SELECT club, max(club_nombre)")) return { rows: [], rowCount: 0 };
+      if (sql.startsWith("SELECT club,modalidad,competicion,formato")) {
+        const rows = carreras.get(Number(params[0])) || [];
+        return { rows, rowCount: rows.length };
+      }
       if (sql.startsWith("SELECT club,club_nombre,modalidad,competicion_nombre")) return { rows: [], rowCount: 0 };
       if (sql.startsWith("UPDATE perfiles SET descripcion=")) {
         const profile = profiles.get(Number(params[0]));
@@ -526,7 +531,7 @@ function mockSocialDatabase() {
       throw new Error("Unexpected SQL in social test: " + sql);
     }
   };
-  return { env, users, profiles, friendships };
+  return { env, users, profiles, friendships, carreras };
 }
 
 async function createAccount(env, username) {
@@ -598,6 +603,25 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
 
   const pub = await (await worker.fetch(new Request("https://game.test/api/tecnico?usuario=FraseDT"), env)).json();
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
+});
+
+test("logros: el perfil propio y el público traen los 25 logros calculadas desde todas las carreras", async () => {
+  const { env, carreras } = mockSocialDatabase();
+  const account = await createAccount(env, "Medallas");
+  const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
+  await worker.fetch(new Request("https://game.test/api/auth/favorito", { method: "POST", headers, body: JSON.stringify({ club: "boca" }) }), env);
+  const fila = o => ({ club: "boca", modalidad: "clasico", competicion: "ar1", formato: "liga2", participantes: 10, posicion: 1, resultado: "Campeón", campeon: true, pj: 18, g: 15, e: 3, p: 0, gf: 50, gc: 8, pts: 48, competitivo: false, ...o });
+  carreras.set(1, [fila({ filosofia: "lirica" }), fila({ campeon: false, posicion: 4, resultado: "4.º", p: 5, pts: 30 })]);
+
+  const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
+  assert.equal(own.logros.length, 25);
+  const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
+  for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "puntaje", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
+  for (const id of ["copero", "rustica", "ofensiva", "bicampeon", "dinastia", "verificado", "maraton"]) assert.ok(!ok.has(id), "bloqueado: " + id);
+  assert.deepEqual(own.logros.find(l => l.id === "fiel"), { ...own.logros.find(l => l.id === "fiel"), prog: 2, meta: 10, ok: false });
+
+  const pub = await (await worker.fetch(new Request("https://game.test/api/tecnico?usuario=Medallas"), env)).json();
+  assert.deepEqual(pub.logros, own.logros, "el perfil público muestra los mismos logros");
 });
 
 test("friends API supports request, receive, accept, list and remove", async () => {
@@ -1001,6 +1025,8 @@ test("authenticated career endpoint accepts only validated offline career record
   assert.equal(inserts[0].params[0], 42);
   assert.equal(inserts[0].params[4], "offline");
   assert.equal(inserts[0].params[5], "offline");
+  assert.equal(inserts[0].params[23], null, "una carrera offline no guarda filosofía");
+  assert.match(inserts[0].sql, /finalizado,filosofia\)/);
 });
 
 

@@ -1,8 +1,16 @@
 import { dbQuery } from "./db.mjs";
 import { eligibleCareerSql, rankingCoaches } from "./careers.mjs";
 import Ranking from "../shared/ranking.js";
+import Logros from "../shared/logros.js";
+import Data from "../public/data.js";
 
 const USER_RE = /^[A-Za-z0-9_.-]{3,16}$/;
+const TIER = Logros.tierDesde(Data);
+// Logros: se calculan con TODAS las carreras de la cuenta (ver shared/logros.js).
+async function logrosDe(env, uid, favorito) {
+  const result = await dbQuery(env, `SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`, [uid]);
+  return Logros.calcular(result.rows, { favorito, tier: TIER });
+}
 const AMG_MAX = 100;
 const AMG_PEND = 30;
 
@@ -22,12 +30,13 @@ export async function profile(env, uid) {
     "SELECT usuario,creado FROM usuarios WHERE id=$1", [uid]
   );
   if (!userResult.rows.length) return { error: "Usuario inexistente" };
-  const [profileResult, historyResult, statsResult, clubsResult, bestResult] = await Promise.all([
+  const [profileResult, historyResult, statsResult, clubsResult, bestResult, logrosRows] = await Promise.all([
     dbQuery(env, "SELECT club_favorito,descripcion FROM perfiles WHERE usuario_id=$1", [uid]),
     dbQuery(env, "SELECT torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 ORDER BY finalizado DESC, id DESC LIMIT 100", [uid]),
     dbQuery(env, `SELECT count(*)::int AS carreras, count(*) FILTER (WHERE campeon)::int AS campeonatos, count(*) FILTER (WHERE modalidad<>'offline')::int AS online, count(DISTINCT club)::int AS clubes, ${TOTALS_SQL} FROM carreras WHERE usuario_id=$1`, [uid]),
     dbQuery(env, CLUBS_SQL, [uid]),
-    dbQuery(env, BEST_SQL, [uid])
+    dbQuery(env, BEST_SQL, [uid]),
+    dbQuery(env, `SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`, [uid])
   ]);
   const stats = statsResult.rows[0] || {};
   const profile = profileResult.rows[0] || null;
@@ -50,7 +59,8 @@ export async function profile(env, uid) {
     },
     clubes: clubsResult.rows.map(r => ({ club: r.club, nombre: r.nombre || r.club, carreras: Number(r.n || 0), titulos: Number(r.t || 0) })),
     mejor: bestResult.rows[0] || null,
-    historial: historyResult.rows
+    historial: historyResult.rows,
+    logros: Logros.calcular(logrosRows.rows, { favorito: profile?.club_favorito || null, tier: TIER })
   };
 }
 
@@ -108,7 +118,7 @@ export async function publicProfile(env, username) {
   if (!user) return { error: "No existe ese técnico" };
 
   // SEG-04: dos rankings separados (online verificado y offline informado); el historial marca de cuál es cada carrera.
-  const [online, offline, historyResult] = await Promise.all([
+  const [online, offline, historyResult, logros] = await Promise.all([
     rankingCoaches(env, "historico", "online"),
     rankingCoaches(env, "historico", "offline"),
     dbQuery(env,
@@ -116,7 +126,8 @@ export async function publicProfile(env, username) {
        FROM carreras c WHERE c.usuario_id=$1 AND ${eligibleCareerSql("c", "todas")}
        ORDER BY finalizado DESC LIMIT 20`,
       [user.id]
-    )
+    ),
+    logrosDe(env, user.id, user.club_favorito)
   ]);
   return {
     enabled: true,
@@ -126,7 +137,8 @@ export async function publicProfile(env, username) {
     descripcion: user.descripcion || "",
     resumen: Ranking.resumenDe(online.rows, user.usuario),
     resumenOffline: Ranking.resumenDe(offline.rows, user.usuario),
-    historial: historyResult.rows.map(row => ({ ...row, tipo: Ranking.tipoDeCarrera(row) }))
+    historial: historyResult.rows.map(row => ({ ...row, tipo: Ranking.tipoDeCarrera(row) })),
+    logros
   };
 }
 
