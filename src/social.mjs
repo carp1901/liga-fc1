@@ -22,10 +22,12 @@ export async function profile(env, uid) {
     "SELECT usuario,creado FROM usuarios WHERE id=$1", [uid]
   );
   if (!userResult.rows.length) return { error: "Usuario inexistente" };
-  const [profileResult, historyResult, statsResult] = await Promise.all([
+  const [profileResult, historyResult, statsResult, clubsResult, bestResult] = await Promise.all([
     dbQuery(env, "SELECT club_favorito,descripcion FROM perfiles WHERE usuario_id=$1", [uid]),
     dbQuery(env, "SELECT torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 ORDER BY finalizado DESC, id DESC LIMIT 100", [uid]),
-    dbQuery(env, "SELECT count(*)::int AS carreras, count(*) FILTER (WHERE campeon)::int AS campeonatos, count(*) FILTER (WHERE modalidad<>'offline')::int AS online, count(DISTINCT club)::int AS clubes FROM carreras WHERE usuario_id=$1", [uid])
+    dbQuery(env, `SELECT count(*)::int AS carreras, count(*) FILTER (WHERE campeon)::int AS campeonatos, count(*) FILTER (WHERE modalidad<>'offline')::int AS online, count(DISTINCT club)::int AS clubes, ${TOTALS_SQL} FROM carreras WHERE usuario_id=$1`, [uid]),
+    dbQuery(env, CLUBS_SQL, [uid]),
+    dbQuery(env, BEST_SQL, [uid])
   ]);
   const stats = statsResult.rows[0] || {};
   const profile = profileResult.rows[0] || null;
@@ -43,10 +45,39 @@ export async function profile(env, uid) {
       campeonatos: Number(stats.campeonatos || 0),
       online,
       offline: total - online,
-      clubes: Number(stats.clubes || 0)
+      clubes: Number(stats.clubes || 0),
+      ...totalsOf(stats)
     },
+    clubes: clubsResult.rows.map(r => ({ club: r.club, nombre: r.nombre || r.club, carreras: Number(r.n || 0), titulos: Number(r.t || 0) })),
+    mejor: bestResult.rows[0] || null,
     historial: historyResult.rows
   };
+}
+
+// Totales de todas las carreras de la cuenta (récord y efectividad del perfil), clubes dirigidos y mejor campaña.
+const TOTALS_SQL = "coalesce(sum(pj),0)::int AS pj, coalesce(sum(g),0)::int AS g, coalesce(sum(e),0)::int AS e, coalesce(sum(p),0)::int AS p, coalesce(sum(gf),0)::int AS gf, coalesce(sum(gc),0)::int AS gc, coalesce(sum(pts),0)::int AS pts";
+const CLUBS_SQL = "SELECT club, max(club_nombre) AS nombre, count(*)::int AS n, count(*) FILTER (WHERE campeon)::int AS t FROM carreras WHERE usuario_id=$1 GROUP BY club ORDER BY t DESC, n DESC, max(finalizado) DESC LIMIT 40";
+const BEST_SQL = "SELECT club,club_nombre,modalidad,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 AND (campeon OR posicion IS NOT NULL) ORDER BY campeon DESC, (posicion::float/NULLIF(participantes,0)) ASC NULLS LAST, participantes DESC NULLS LAST, finalizado DESC LIMIT 1";
+function totalsOf(x) {
+  const out = {};
+  for (const k of ["pj", "g", "e", "p", "gf", "gc", "pts"]) out[k] = Number(x[k] || 0);
+  return out;
+}
+
+// Frase del DT: hasta 60 caracteres, una sola línea, sin caracteres de control.
+export const DESC_MAX = 60;
+export function cleanDescription(text) {
+  return String(text ?? "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, " ").replace(/\s+/g, " ").trim();
+}
+export async function setDescription(env, uid, text) {
+  const value = cleanDescription(text);
+  if ([...value].length > DESC_MAX) return { error: `La frase puede tener hasta ${DESC_MAX} caracteres` };
+  const result = await dbQuery(env,
+    "UPDATE perfiles SET descripcion=$2, actualizado=now() WHERE usuario_id=$1 RETURNING descripcion",
+    [uid, value]
+  );
+  if (!result.rows[0]) return { error: "Primero elegí tu club favorito para completar el perfil" };
+  return { ok: 1, descripcion: result.rows[0].descripcion };
 }
 
 export async function setFavorite(env, uid, club) {
