@@ -57,6 +57,33 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     ok(await p.evaluate(() => $('#np').value == '16' && $('#fm').value == 'copa' && !document.querySelector('#m1 .koopts').hidden && /Puede sumar/.test($('#rk1').textContent) && $('#rk1').classList.contains('ok')), 'crear sala: los chips de jugadores y formato cambian los selectores (y aparecen las opciones de mata-mata)');
     await p.click('#cdr');
     ok(await p.evaluate(() => /^[a-z]+\d{2}$/.test($('#cdc').value) && $('#cdc').value.length <= 12), 'el dado propone un código válido');
+    // Online: filosofías con 4 ventajas y 4 desventajas, y la elegida marcada
+    await p.evaluate(() => { goHome(); goM('m6'); });
+    ok(await p.evaluate(() => { const c = [...document.querySelectorAll('#m6 .phk')]; return c.length == 3 && c.every(x => x.querySelectorAll('.up li').length == 4 && x.querySelectorAll('.dn li').length == 4); }), 'Online: 3 filosofías, cada una con 4 ventajas y 4 desventajas');
+    await p.click('#m6 [data-ph=lirica]');
+    ok(await p.evaluate(() => PHL == 'lirica' && /ELEGIDA/.test(document.querySelector('#m6 [data-ph=lirica]').textContent) && !/opcional|obligatori/i.test($('#m6').textContent)), 'tocar una filosofía la marca como elegida (sin decir «opcional» ni «obligatoria»)');
+    // crear sala / unirse con el estilo nuevo
+    await p.click('#bcr');
+    await p.click('#sw1');
+    ok(await p.evaluate(() => $('#spub').checked && $('#sw1').classList.contains('on') && /Pública/.test($('#swh').textContent)), 'Crear sala: la tarjeta «Pública» activa el modo público');
+    await p.click('#sw0'); await p.click('#cmc');
+    ok(await p.evaluate(() => !$('#spub').checked && !document.querySelector('#m1').hidden), 'con «Privada» elegida, Modo clásico abre la sala privada');
+    await p.evaluate(() => goM('m15')); await p.click('#bpriv');
+    ok(await p.evaluate(() => !document.querySelector('#m17').hidden && $('#cd').classList.contains('cdi') && $('#bj').classList.contains('cta')), 'Unirse › Con código: campo de código grande y botón Entrar');
+    // perfil (con el servidor simulado): banner, récord, mejor campaña, clubes dirigidos, historial y frase del DT
+    let frase = '';
+    const H = [{ torneo_id: 't1', club: 'river', club_nombre: 'River Plate', modalidad: 'online', competicion_nombre: 'Liga Profesional', formato: 'liga1', participantes: 16, posicion: 1, resultado: 'Campeón', campeon: true, pj: 15, g: 11, e: 3, p: 1, gf: 30, gc: 9, pts: 36, finalizado: '2026-11-02T10:00:00Z' },
+      { torneo_id: 't2', club: 'velez', club_nombre: 'Vélez Sarsfield', modalidad: 'offline', competicion_nombre: 'Copa', formato: 'copa', participantes: 8, posicion: 3, resultado: 'Semifinal', campeon: false, pj: 3, g: 2, e: 0, p: 1, gf: 5, gc: 3, pts: 6, finalizado: '2026-10-01T10:00:00Z' }];
+    await p.route('**/api/auth/perfil', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ enabled: true, usuario: 'Burzaco', creado: '2026-03-01T00:00:00Z', perfilCompleto: true, clubFavorito: 'river', descripcion: frase,
+      resumen: { carreras: 2, campeonatos: 1, online: 1, offline: 1, clubes: 2, pj: 18, g: 13, e: 3, p: 2, gf: 35, gc: 12, pts: 42 }, clubes: [{ club: 'river', nombre: 'River Plate', carreras: 1, titulos: 1 }, { club: 'velez', nombre: 'Vélez Sarsfield', carreras: 1, titulos: 0 }], mejor: H[0], historial: H }) }));
+    await p.route('**/api/auth/descripcion', r => { frase = JSON.parse(r.request().postData()).descripcion; r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: 1, descripcion: frase }) }); });
+    await p.evaluate(() => { AUTH = { tok: 'x', usuario: 'Burzaco' }; goM('m20'); return perfilLoad(); });
+    ok(await p.evaluate(() => !!document.querySelector('#pffav .pban img') && /Técnico desde/.test($('#pffav').textContent) && /78%/.test($('#pfb .rec').textContent) && /Campeón/.test($('#pfb .best').textContent) && document.querySelectorAll('#pfb .clc').length == 2 && document.querySelectorAll('#pfb .hc2').length == 2), 'perfil: banner del club, récord con efectividad, mejor campaña, clubes dirigidos e historial en tarjetas');
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'ajustes-4-perfil.png') });
+    await p.click('#pfpen'); await p.fill('#pfin', 'El que no hace, ve'); await p.click('#pfok');
+    await p.waitForFunction(() => /El que no hace, ve/.test(($('#pfr') || {}).textContent || ''), null, { timeout: 5000 }).catch(() => {});
+    ok(frase == 'El que no hace, ve' && await p.evaluate(() => /El que no hace, ve/.test($('#pfr').textContent)), 'la frase del DT se edita desde el lápiz y se guarda');
+    await p.unroute('**/api/auth/perfil'); await p.unroute('**/api/auth/descripcion'); await p.evaluate(() => { AUTH = null; });
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
@@ -66,6 +93,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     ok(await p.evaluate(() => document.documentElement.dataset.pal == 'celeste' && getComputedStyle(document.querySelector('#gtop .pgb button.on')).backgroundColor == 'rgb(79, 179, 232)'), 'desde la partida se cambia la paleta y la pestaña activa toma el color');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
     await ctx.close();
+    // PC: la misma interfaz, con la pizarra a todo el ancho y sin desplazamiento horizontal
+    const pc = await browser.newContext({ viewport: { width: 1440, height: 900 } }), q = await pc.newPage();
+    await q.goto(URL0); await q.evaluate(() => CSTORE.whenReady);
+    ok(await q.evaluate(() => document.querySelector('#menu .bd').getBoundingClientRect().width >= 1380 && document.documentElement.scrollWidth <= innerWidth), 'en PC la pizarra ocupa todo el ancho, sin desplazamiento horizontal');
+    await pc.close();
   } finally { await browser.close(); srv.kill(); }
   console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

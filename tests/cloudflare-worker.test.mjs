@@ -439,9 +439,17 @@ function mockSocialDatabase() {
         return { rows: profile ? [{ club_favorito: profile.club_favorito }] : [], rowCount: profile ? 1 : 0 };
       }
       if (sql.startsWith("SELECT count(*)::int AS carreras")) {
-        return { rows: [{ carreras: 0, campeonatos: 0, online: 0, clubes: 0 }], rowCount: 1 };
+        return { rows: [{ carreras: 0, campeonatos: 0, online: 0, clubes: 0, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 }], rowCount: 1 };
       }
       if (sql.startsWith("SELECT torneo_id,club,club_nombre")) return { rows: [], rowCount: 0 };
+      if (sql.startsWith("SELECT club, max(club_nombre)")) return { rows: [], rowCount: 0 };
+      if (sql.startsWith("SELECT club,club_nombre,modalidad,competicion_nombre")) return { rows: [], rowCount: 0 };
+      if (sql.startsWith("UPDATE perfiles SET descripcion=")) {
+        const profile = profiles.get(Number(params[0]));
+        if (!profile) return { rows: [], rowCount: 0 };
+        profile.descripcion = params[1];
+        return { rows: [{ descripcion: params[1] }], rowCount: 1 };
+      }
       if (sql.startsWith("SELECT u.id,u.usuario,u.creado,p.club_favorito,p.descripcion")) {
         const user = users.find(item => item.usuario_lc === params[0]);
         if (!user) return { rows: [], rowCount: 0 };
@@ -558,6 +566,38 @@ test("profile endpoint and favorite club preserve one-time selection", async () 
     method: "POST", headers, body: JSON.stringify({ club: "not-a-club" })
   }), env);
   assert.equal(invalidClub.status, 400);
+});
+
+test("profile totals and the coach's phrase (descripcion)", async () => {
+  const { env, profiles } = mockSocialDatabase();
+  const account = await createAccount(env, "FraseDT");
+  const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
+  const send = text => worker.fetch(new Request("https://game.test/api/auth/descripcion", { method: "POST", headers, body: JSON.stringify({ descripcion: text }) }), env);
+
+  const early = await send("Antes del club");
+  assert.equal(early.status, 400, "sin club favorito todavía no hay perfil para guardar la frase");
+  await worker.fetch(new Request("https://game.test/api/auth/favorito", { method: "POST", headers, body: JSON.stringify({ club: "boca" }) }), env);
+
+  const saved = await send("  El que no hace,\n\u200bve  ");
+  assert.equal(saved.status, 200);
+  assert.deepEqual(await saved.json(), { ok: 1, descripcion: "El que no hace, ve" });
+  assert.equal(profiles.get(1).descripcion, "El que no hace, ve");
+
+  const long = await send("x".repeat(61));
+  assert.equal(long.status, 400);
+  assert.equal(profiles.get(1).descripcion, "El que no hace, ve", "una frase de más de 60 caracteres no se guarda");
+
+  const anon = await worker.fetch(new Request("https://game.test/api/auth/descripcion", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ descripcion: "hola" }) }), env);
+  assert.equal(anon.status, 401);
+
+  const profile = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
+  assert.equal(profile.descripcion, "El que no hace, ve");
+  for (const key of ["pj", "g", "e", "p", "gf", "gc", "pts"]) assert.equal(profile.resumen[key], 0, "el resumen trae el total " + key);
+  assert.deepEqual(profile.clubes, []);
+  assert.equal(profile.mejor, null);
+
+  const pub = await (await worker.fetch(new Request("https://game.test/api/tecnico?usuario=FraseDT"), env)).json();
+  assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
 });
 
 test("friends API supports request, receive, accept, list and remove", async () => {
