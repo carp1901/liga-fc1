@@ -231,8 +231,8 @@ select{pointer-events:none}
 body:has(#m10:not([hidden])){overflow:hidden}
 body:has(#m10:not([hidden])) #menu{display:grid;place-items:center;overflow:hidden;padding:8px}
 body:has(#m10:not([hidden])) #menu .tt{flex:none;margin:2px 0 5px;font-size:clamp(17px,3.2vw,25px)}
-#m10{width:100%;align-self:stretch;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;align-items:stretch;padding:8px clamp(4px,1.8vw,22px) 18px;gap:10px;scrollbar-gutter:stable}
-#m10>*{width:100%;max-width:980px;margin-left:auto;margin-right:auto;box-sizing:border-box}#m10>.mt{text-align:center;margin:2px auto 0}
+#m10{width:100%;align-self:stretch;flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;align-items:stretch;padding:8px clamp(4px,1.8vw,22px) 18px;gap:10px;scrollbar-gutter:stable both-edges}
+#m10>*{width:100%;max-width:980px;margin-left:auto;margin-right:auto;box-sizing:border-box}#m10>.mt{text-align:center;margin:2px auto 0}#menu #m10>.tb{width:auto;max-width:none;top:-8px;margin:-8px calc(-1*clamp(4px,1.8vw,22px)) 4px}
 #m10 .ranking-main-tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:2px auto 4px;background:#000a;border:1px solid var(--borde);border-radius:14px;backdrop-filter:blur(6px)}
 #m10 .ranking-main-tabs button{min-width:0;min-height:44px;padding:8px 4px;border:0;border-radius:10px;box-shadow:none;background:none;color:inherit;font:400 clamp(13px,3.6vw,17px) "Lilita One",sans-serif;letter-spacing:.3px;opacity:.75}
 #m10 .ranking-main-tabs button.on{background:var(--ac);color:var(--act);opacity:1}
