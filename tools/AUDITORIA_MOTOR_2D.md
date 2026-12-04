@@ -291,3 +291,4 @@ El dueño no puede pagar hoy el plan pago, así que el 2D del servidor tiene que
 - Con tope 2, la primera fecha queda justo en el límite. Cloudflare tolera excesos ocasionales, pero no seguidos.
 - Con tope 1 hay margen, pero en una sala con dos partidos de personas solo uno usa el 2D.
 - Propuesta: publicar con `SERVER_2D_MAX=1`, mirar en el panel el tiempo de CPU por invocación y los errores `exceededCpu`, y subir a 2 si sobra margen.
+- **04/12/2026:** se sube a `SERVER_2D_MAX=2` a pedido del dueño, para probar online con unos 6 amigos (3 partidos por sala: 2 con 2D y 1 minuto a minuto). Si aparecen errores `exceededCpu` o partidos trabados, se vuelve a 1.
