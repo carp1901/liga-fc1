@@ -507,7 +507,7 @@ function recCareer(r){if(r.careered)return;r.careered=1;if(CFG.onEnd)try{CFG.onE
  r.order.forEach(p=>{const P=r.pl[p];if(!P||P.bot||!P.team||!TM[P.team])return;if(!r.offline&&!P.uid)return;
   const t=P.team,q=r.table[t]||{},champ=r.champ==t,pos=rk?(rk[t]||null):null,{competidores,competitivo}=competitivoInfo(r);
   recs.push({uid:P.uid,tid:r.tid,club:t,clubNombre:TM[t].name,mod:r.offline?'offline':cup?'barrial':'clasico',origen,comp:cup?cup.id:r.cfg.div,compNombre:cup?cup.title:dv?dv.name:(r.cfg.div=='all'?'Todas las divisiones':r.cfg.fixed?'Copa Argentina':String(r.cfg.div)),fmt:r.cfg.displayFmt||r.cfg.fmt,n:r.cfg.n,competitivo,humanos:competidores,fil:r.offline?null:(P.phil||'equilibrada'),
-   pos,resultado:champ?'Campeón':copa?copaRes(r,t):(pos?pos+'.º de '+r.cfg.n:'—'),campeon:champ,pj:copa?null:q.pj,g:copa?null:q.g,e:copa?null:q.e,p:copa?null:q.p,gf:copa?null:q.gf,gc:copa?null:q.ga,pts:copa?null:q.pts,at:Date.now()})});
+   pos,resultado:!r.offline&&Number(r.cfg.n)==2?(champ?'Ganó el mano a mano':'Perdió el mano a mano'):champ?'Campeón':copa?copaRes(r,t):(pos?pos+'.º de '+r.cfg.n:'—'),campeon:champ,pj:copa?null:q.pj,g:copa?null:q.g,e:copa?null:q.e,p:copa?null:q.p,gf:copa?null:q.gf,gc:copa?null:q.ga,pts:copa?null:q.pts,at:Date.now()})});
  if(recs.length)try{CFG.onCareer(recs)}catch(e){console.error('carrera:',e.message)}}
 // ---- Clásico personalizado: temporadas con ascensos y descensos.
 // Una carrera = k categorías con n clubes cada una y ud ascensos/descensos entre categorías vecinas. La categoría del jugador se juega en una sala normal

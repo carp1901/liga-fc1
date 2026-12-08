@@ -13,13 +13,17 @@ const campanas = rows => rows.filter(c => esLiga(c) && num(c.pj) >= 10);
 const uy = c => String(c.club || '').startsWith('uy_') || /^uy/.test(String(c.competicion || ''));
 const barrial = c => c.modalidad === 'barrial';
 const verificada = c => !esOffline(c) && c.competitivo === true;
+// Mano a mano: partido online de 2 jugadores. Va aparte: no cuenta como torneo (ni títulos, ni carreras, ni logros de campeón).
+const esManoAMano = c => !!c && c.modalidad !== 'offline' && c.mod !== 'offline' && num(c.participantes != null ? c.participantes : c.n) === 2;
+const MANO_SQL = (a = '') => `NOT (${a}modalidad<>'offline' AND ${a}participantes=2)`;
 // La filosofía solo se guarda en carreras online (las arma el servidor); las offline no la traen.
 const FILOS = ['rustica', 'lirica', 'ofensiva'];
 const filosofiaValida = c => (c && c.mod !== 'offline' && FILOS.includes(c.fil) ? c.fil : null);
 const conFilo = (tit, f) => tit.some(c => !esOffline(c) && c.filosofia === f);
 
 function calcular(rows, opts) {
-  const R = Array.isArray(rows) ? rows : [], o = opts || {}, fav = o.favorito || null;
+  const todas = Array.isArray(rows) ? rows : [], o = opts || {}, fav = o.favorito || null;
+  const R = todas.filter(c => !esManoAMano(c)), MM = todas.filter(esManoAMano);   // R: torneos · MM: mano a mano
   const tier = typeof o.tier === 'function' ? o.tier : () => 0;
   const tit = R.filter(c => c.campeon === true), camp = campanas(R);
   const porClub = {};
@@ -27,7 +31,7 @@ function calcular(rows, opts) {
   const maxClub = Object.values(porClub).reduce((a, b) => Math.max(a, b), 0);
   const clubes = new Set(R.map(c => c.club).filter(Boolean)).size;
   const podios = R.filter(c => verificada(c) && Ranking.esPodio(c)).length;
-  const pj = R.reduce((a, c) => a + num(c.pj), 0);
+  const pj = todas.reduce((a, c) => a + num(c.pj), 0);   // Maratón: los partidos de los mano a mano también se jugaron
   const conFav = fav ? R.filter(c => c.club === fav).length : 0;
   const batacazo = tit.some(c => { try { return tier(c.club, c.competicion) === 2; } catch (e) { return false; } });
   const si = b => (b ? 1 : 0);
@@ -52,7 +56,7 @@ function calcular(rows, opts) {
     ['paliza', 'Paliza', 'Terminá una liga con +25 de diferencia de gol.', 'oro', 'flecha', si(camp.some(c => num(c.gf) - num(c.gc) >= 25)), 1],
     // Online y trayectoria
     ['verificado', 'Campeón verificado', 'Ganá un torneo online competitivo (8 personas con cuenta o más).', 'oro', 'tilde', si(tit.some(verificada)), 1],
-    ['manoamano', 'Mano a mano', 'Ganá un mano a mano online.', 'bronce', 'vs', si(tit.some(c => !esOffline(c) && num(c.participantes) === 2)), 1],
+    ['manoamano', 'Mano a mano', 'Ganá un mano a mano online.', 'bronce', 'vs', si(MM.some(c => c.campeon === true)), 1],
     // Filosofías (online)
     ['rustica', 'Rústico', 'Salí campeón online jugando con filosofía rústica.', 'plata', 'micro', si(conFilo(tit, 'rustica')), 1],
     ['lirica', 'Lírico', 'Salí campeón online jugando con filosofía lírica.', 'plata', 'galera', si(conFilo(tit, 'lirica')), 1],
@@ -69,4 +73,4 @@ const tierDesde = Data => (club, comp) => (Data && Data.DIVS && Data.DIVS.some(t
   ? Data.teamTier(club, Data.DIVS.some(d => d.id === comp && d.teams.some(x => x.id === club)) ? comp : undefined) : 0);
 const COLUMNAS = 'club,modalidad,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia';
 
-module.exports = { calcular, tierDesde, COLUMNAS, filosofiaValida };
+module.exports = { calcular, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL };
