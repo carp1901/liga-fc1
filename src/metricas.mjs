@@ -3,7 +3,7 @@ import { dbQuery } from "./db.mjs";
 // Contadores diarios para el panel del dueño (tabla metricas_dia: dia, clave, n).
 // CREATE TABLE metricas_dia (dia date NOT NULL, clave text NOT NULL, n integer NOT NULL DEFAULT 0, PRIMARY KEY (dia, clave));
 // Nunca guardan datos de jugadores: solo cantidades por día (hora argentina).
-export const CLAVES = ["partidos", "torneos", "errores"];
+export const CLAVES = ["partidos", "torneos", "manoamano", "errores"];
 export const hoyAR = (t = Date.now()) => new Date(t - 3 * 3600e3).toISOString().slice(0, 10);
 
 export async function sumar(env, valores) {

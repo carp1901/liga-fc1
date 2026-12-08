@@ -6,6 +6,17 @@ import Data from "../public/data.js";
 
 const USER_RE = /^[A-Za-z0-9_.-]{3,16}$/;
 const TIER = Logros.tierDesde(Data);
+const NO_MM = Logros.MANO_SQL();   // los mano a mano (online de 2) van aparte: no cuentan como torneo
+const MM_SQL = `modalidad<>'offline' AND participantes=2`;
+// Récord de mano a mano de una cuenta: jugados, ganados, perdidos y los últimos 5.
+async function manoAManoDe(env, uid) {
+  const [t, u] = await Promise.all([
+    dbQuery(env, `SELECT count(*)::int AS jugados, count(*) FILTER (WHERE campeon)::int AS ganados FROM carreras WHERE usuario_id=$1 AND ${MM_SQL}`, [uid]),
+    dbQuery(env, `SELECT club,club_nombre,competicion_nombre,campeon,gf,gc,finalizado FROM carreras WHERE usuario_id=$1 AND ${MM_SQL} ORDER BY finalizado DESC, id DESC LIMIT 5`, [uid])
+  ]);
+  const jugados = Number(t.rows[0]?.jugados || 0), ganados = Number(t.rows[0]?.ganados || 0);
+  return { jugados, ganados, perdidos: jugados - ganados, ultimos: u.rows };
+}
 // Logros: se calculan con TODAS las carreras de la cuenta (ver shared/logros.js).
 async function logrosDe(env, uid, favorito) {
   const result = await dbQuery(env, `SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`, [uid]);
@@ -30,13 +41,14 @@ export async function profile(env, uid) {
     "SELECT usuario,creado FROM usuarios WHERE id=$1", [uid]
   );
   if (!userResult.rows.length) return { error: "Usuario inexistente" };
-  const [profileResult, historyResult, statsResult, clubsResult, bestResult, logrosRows] = await Promise.all([
+  const [profileResult, historyResult, statsResult, clubsResult, bestResult, logrosRows, manoAMano] = await Promise.all([
     dbQuery(env, "SELECT club_favorito,descripcion FROM perfiles WHERE usuario_id=$1", [uid]),
-    dbQuery(env, "SELECT torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 ORDER BY finalizado DESC, id DESC LIMIT 100", [uid]),
-    dbQuery(env, `SELECT count(*)::int AS carreras, count(*) FILTER (WHERE campeon)::int AS campeonatos, count(*) FILTER (WHERE modalidad<>'offline')::int AS online, count(DISTINCT club)::int AS clubes, ${TOTALS_SQL} FROM carreras WHERE usuario_id=$1`, [uid]),
+    dbQuery(env, `SELECT torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 AND ${NO_MM} ORDER BY finalizado DESC, id DESC LIMIT 100`, [uid]),
+    dbQuery(env, `SELECT count(*)::int AS carreras, count(*) FILTER (WHERE campeon)::int AS campeonatos, count(*) FILTER (WHERE modalidad<>'offline')::int AS online, count(DISTINCT club)::int AS clubes, ${TOTALS_SQL} FROM carreras WHERE usuario_id=$1 AND ${NO_MM}`, [uid]),
     dbQuery(env, CLUBS_SQL, [uid]),
     dbQuery(env, BEST_SQL, [uid]),
-    dbQuery(env, `SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`, [uid])
+    dbQuery(env, `SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`, [uid]),
+    manoAManoDe(env, uid)
   ]);
   const stats = statsResult.rows[0] || {};
   const profile = profileResult.rows[0] || null;
@@ -60,14 +72,15 @@ export async function profile(env, uid) {
     clubes: clubsResult.rows.map(r => ({ club: r.club, nombre: r.nombre || r.club, carreras: Number(r.n || 0), titulos: Number(r.t || 0) })),
     mejor: bestResult.rows[0] || null,
     historial: historyResult.rows,
+    manoAMano,
     logros: Logros.calcular(logrosRows.rows, { favorito: profile?.club_favorito || null, tier: TIER })
   };
 }
 
 // Totales de todas las carreras de la cuenta (récord y efectividad del perfil), clubes dirigidos y mejor campaña.
 const TOTALS_SQL = "coalesce(sum(pj),0)::int AS pj, coalesce(sum(g),0)::int AS g, coalesce(sum(e),0)::int AS e, coalesce(sum(p),0)::int AS p, coalesce(sum(gf),0)::int AS gf, coalesce(sum(gc),0)::int AS gc, coalesce(sum(pts),0)::int AS pts";
-const CLUBS_SQL = "SELECT club, max(club_nombre) AS nombre, count(*)::int AS n, count(*) FILTER (WHERE campeon)::int AS t FROM carreras WHERE usuario_id=$1 GROUP BY club ORDER BY t DESC, n DESC, max(finalizado) DESC LIMIT 40";
-const BEST_SQL = "SELECT club,club_nombre,modalidad,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 AND (campeon OR posicion IS NOT NULL) ORDER BY campeon DESC, (posicion::float/NULLIF(participantes,0)) ASC NULLS LAST, participantes DESC NULLS LAST, finalizado DESC LIMIT 1";
+const CLUBS_SQL = "SELECT club, max(club_nombre) AS nombre, count(*)::int AS n, count(*) FILTER (WHERE campeon)::int AS t FROM carreras WHERE usuario_id=$1 AND " + Logros.MANO_SQL() + " GROUP BY club ORDER BY t DESC, n DESC, max(finalizado) DESC LIMIT 40";
+const BEST_SQL = "SELECT club,club_nombre,modalidad,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 AND " + Logros.MANO_SQL() + " AND (campeon OR posicion IS NOT NULL) ORDER BY campeon DESC, (posicion::float/NULLIF(participantes,0)) ASC NULLS LAST, participantes DESC NULLS LAST, finalizado DESC LIMIT 1";
 function totalsOf(x) {
   const out = {};
   for (const k of ["pj", "g", "e", "p", "gf", "gc", "pts"]) out[k] = Number(x[k] || 0);
@@ -118,7 +131,7 @@ export async function publicProfile(env, username) {
   if (!user) return { error: "No existe ese técnico" };
 
   // SEG-04: dos rankings separados (online verificado y offline informado); el historial marca de cuál es cada carrera.
-  const [online, offline, historyResult, logros] = await Promise.all([
+  const [online, offline, historyResult, logros, manoAMano] = await Promise.all([
     rankingCoaches(env, "historico", "online"),
     rankingCoaches(env, "historico", "offline"),
     dbQuery(env,
@@ -127,7 +140,8 @@ export async function publicProfile(env, username) {
        ORDER BY finalizado DESC LIMIT 20`,
       [user.id]
     ),
-    logrosDe(env, user.id, user.club_favorito)
+    logrosDe(env, user.id, user.club_favorito),
+    manoAManoDe(env, user.id)
   ]);
   return {
     enabled: true,
@@ -138,6 +152,7 @@ export async function publicProfile(env, username) {
     resumen: Ranking.resumenDe(online.rows, user.usuario),
     resumenOffline: Ranking.resumenDe(offline.rows, user.usuario),
     historial: historyResult.rows.map(row => ({ ...row, tipo: Ranking.tipoDeCarrera(row) })),
+    manoAMano,
     logros
   };
 }

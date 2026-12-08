@@ -848,7 +848,7 @@ export class RoomCoordinator {
     Engine.CFG.onTitle = record => Careers.addTitle(this.env, record);
     this.metricas = this.metricas || new Metricas.Contador(this.env);
     Engine.CFG.onRound = (room, n) => this.metricas.add("partidos", n);
-    Engine.CFG.onEnd = () => this.metricas.add("torneos");
+    Engine.CFG.onEnd = room => this.metricas.add(Number(room && room.cfg && room.cfg.n) === 2 ? "manoamano" : "torneos");
     Engine.CFG.onAbandon = (uid, room) => {
       if (!this.env.LOBBY) return;
       const id = this.env.LOBBY.idFromName("global");
@@ -1080,7 +1080,7 @@ export class RandomCoordinator {
     Engine.CFG.onTitle = record => Careers.addTitle(this.env, record);
     this.metricas = this.metricas || new Metricas.Contador(this.env);
     Engine.CFG.onRound = (room, n) => this.metricas.add("partidos", n);
-    Engine.CFG.onEnd = () => this.metricas.add("torneos");
+    Engine.CFG.onEnd = room => this.metricas.add(Number(room && room.cfg && room.cfg.n) === 2 ? "manoamano" : "torneos");
     Engine.CFG.onAbandon = (uid, room) => {
       if (!this.env.LOBBY) return;
       const pending = this.env.LOBBY.get(this.env.LOBBY.idFromName("global")).fetch(new Request("https://lobby.internal/abandon", {

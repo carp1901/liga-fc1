@@ -442,6 +442,14 @@ function mockSocialDatabase() {
       if (sql.startsWith("SELECT count(*)::int AS carreras")) {
         return { rows: [{ carreras: 0, campeonatos: 0, online: 0, clubes: 0, pj: 0, g: 0, e: 0, p: 0, gf: 0, gc: 0, pts: 0 }], rowCount: 1 };
       }
+      if (sql.startsWith("SELECT count(*)::int AS jugados")) {
+        const mm = (carreras.get(Number(params[0])) || []).filter(c => c.modalidad !== "offline" && Number(c.participantes) === 2);
+        return { rows: [{ jugados: mm.length, ganados: mm.filter(c => c.campeon).length }], rowCount: 1 };
+      }
+      if (sql.startsWith("SELECT club,club_nombre,competicion_nombre,campeon")) {
+        const mm = (carreras.get(Number(params[0])) || []).filter(c => c.modalidad !== "offline" && Number(c.participantes) === 2);
+        return { rows: mm.slice(0, 5), rowCount: Math.min(5, mm.length) };
+      }
       if (sql.startsWith("SELECT torneo_id,club,club_nombre")) return { rows: [], rowCount: 0 };
       if (sql.startsWith("SELECT club, max(club_nombre)")) return { rows: [], rowCount: 0 };
       if (sql.startsWith("SELECT club,modalidad,competicion,formato")) {
@@ -2069,4 +2077,50 @@ test("daily metrics: rooms batch match counts, server errors are counted and onl
   assert.equal(data.dias.length, 3);
   assert.equal(data.cuentasTotales, 2);
   assert.equal(data.dias.at(-1).partidos, 7, "el día más viejo trae lo que guardó la base");
+});
+
+test("mano a mano: va aparte y no suma títulos ni logros de campeón (tampoco los de filosofía)", async () => {
+  const { env, carreras } = mockSocialDatabase();
+  const account = await createAccount(env, "Duelista");
+  const headers = { authorization: "Bearer " + account.token };
+  const fila = o => ({ club: "boca", modalidad: "clasico", competicion: "ar1", formato: "copa", participantes: 2, posicion: null, resultado: "Ganó el mano a mano", campeon: true, pj: 1, g: 1, e: 0, p: 0, gf: 2, gc: 1, pts: null, competitivo: false, filosofia: "rustica", ...o });
+  carreras.set(1, [fila(), fila({ campeon: false, resultado: "Perdió el mano a mano", g: 0, p: 1, gf: 0, gc: 3 })]);
+
+  const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
+  const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
+  assert.ok(ok.has("manoamano"), "ganar un mano a mano desbloquea «Mano a mano»");
+  for (const id of ["primera", "rustica", "todoterreno", "corazon", "bicampeon"]) assert.ok(!ok.has(id), "un mano a mano no da: " + id);
+  assert.deepEqual({ j: own.manoAMano.jugados, g: own.manoAMano.ganados, p: own.manoAMano.perdidos }, { j: 2, g: 1, p: 1 });
+  assert.equal(own.manoAMano.ultimos.length, 2);
+  assert.equal(own.logros.find(l => l.id === "maraton").prog, 2, "los partidos de los mano a mano cuentan para Maratón");
+
+  // Un torneo online de 4 ganado con filosofía rústica sí da título y «Rústico».
+  carreras.set(1, [fila(), fila({ participantes: 4, resultado: "Campeón", pj: 2 })]);
+  const own2 = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
+  const ok2 = new Set(own2.logros.filter(l => l.ok).map(l => l.id));
+  for (const id of ["primera", "rustica", "manoamano"]) assert.ok(ok2.has(id), "torneo de 4: " + id);
+
+  const pub = await (await worker.fetch(new Request("https://game.test/api/tecnico?usuario=Duelista"), env)).json();
+  assert.equal(pub.manoAMano.jugados, 1, "el perfil público también trae el récord de mano a mano");
+
+  // El resumen y el historial del perfil excluyen los mano a mano (filtro en SQL).
+  const sqls = [];
+  const base = env.__DB_QUERY__;
+  env.__DB_QUERY__ = async (sql, params) => { sqls.push(sql); return base(sql, params); };
+  await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env);
+  for (const p of ["SELECT count(*)::int AS carreras", "SELECT torneo_id,club,club_nombre", "SELECT club, max(club_nombre)", "SELECT club,club_nombre,modalidad,competicion_nombre"]) {
+    const q = sqls.find(x => x.startsWith(p));
+    assert.ok(q && q.includes("NOT (modalidad<>'offline' AND participantes=2)"), "excluye mano a mano: " + p);
+  }
+});
+
+test("mano a mano: la métrica diaria lo cuenta aparte de los torneos", async () => {
+  const writes = [], jobs = [];
+  const room = new RoomCoordinator({ storage: new MemoryStorage(), waitUntil: j => jobs.push(j) }, { __DB_QUERY__: async (sql, p) => { if (sql.startsWith("INSERT INTO metricas_dia")) writes.push(p); return { rows: [], rowCount: 1 }; } });
+  room.installCallbacks();
+  Engine.CFG.onEnd({ cfg: { n: 2 } });
+  Engine.CFG.onEnd({ cfg: { n: 8 } });
+  await room.persist("mm1");
+  await Promise.all(jobs);
+  assert.deepEqual(writes[0].slice(1), ["manoamano", 1, "torneos", 1]);
 });
