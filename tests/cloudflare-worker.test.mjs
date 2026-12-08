@@ -1966,3 +1966,44 @@ test("chat: foros por país (solo hinchas de ese país escriben), invitaciones a
   const info = await (await worker.fetch(new Request("https://game.test/api/sala-info?code=picado22"), env)).json();
   assert.equal(info.ok, true);assert.equal(info.n, 8);assert.equal(info.h, 1);assert.equal(info.abierta, true);assert.equal(info.miembro, undefined);
 });
+
+test("account deletion requires the password and removes the user's data", async () => {
+  const { env } = mockSocialDatabase();
+  const account = await createAccount(env, "BorrarMe");
+  const base = env.__DB_QUERY__, log = [];
+  let usuarios = [{ id: 1, usuario: "BorrarMe" }];
+  env.__DB_QUERY__ = async (sql, params) => {
+    if (sql.startsWith("SELECT id, usuario, pass_hash FROM usuarios WHERE id=")) {
+      const r = await base("SELECT id, usuario, pass_hash FROM usuarios WHERE usuario_lc=$1", ["borrarme"]);
+      return { rows: r.rows.filter(u => u.id === params[0] && usuarios.some(x => x.id === u.id)), rowCount: 1 };
+    }
+    if (sql.startsWith("DELETE FROM chat_mensajes") || sql.startsWith("UPDATE titulos SET dt") || sql.startsWith("DELETE FROM usuarios WHERE id")) {
+      log.push([sql.split(" ").slice(0, 3).join(" "), params]);
+      if (sql.startsWith("DELETE FROM usuarios")) usuarios = usuarios.filter(u => u.id !== params[0]);
+      return { rows: [], rowCount: 1 };
+    }
+    if (sql.startsWith("SELECT u.id, u.usuario FROM sesiones") && !usuarios.length) return { rows: [], rowCount: 0 };
+    return base(sql, params);
+  };
+  const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
+  const send = (h, body) => worker.fetch(new Request("https://game.test/api/auth/borrar", { method: "POST", headers: h, body: JSON.stringify(body) }), env);
+
+  assert.equal((await send({ "content-type": "application/json" }, { clave: "clave-segura-123" })).status, 401, "sin sesión no se borra nada");
+  const wrong = await send(headers, { clave: "otra-clave" });
+  assert.equal(wrong.status, 400);
+  assert.equal(log.length, 0, "con la contraseña equivocada no se toca la base");
+
+  const ok = await send(headers, { clave: "clave-segura-123" });
+  assert.equal(ok.status, 200);
+  assert.deepEqual(log.map(x => x[0]), ["DELETE FROM chat_mensajes", "UPDATE titulos SET", "DELETE FROM usuarios"]);
+  assert.deepEqual(log[1][1], ["BorrarMe", "Cuenta eliminada"]);
+  assert.deepEqual(log[2][1], [1]);
+  const yo = await worker.fetch(new Request("https://game.test/api/auth/yo", { headers }), env);
+  assert.equal(yo.status, 401, "la sesión deja de valer");
+
+  const ownerEnv = mockSocialDatabase().env;
+  ownerEnv.CHAT_OWNER_ID = "1";
+  const owner = await createAccount(ownerEnv, "DuenoChat");
+  const blocked = await worker.fetch(new Request("https://game.test/api/auth/borrar", { method: "POST", headers: { authorization: "Bearer " + owner.token, "content-type": "application/json" }, body: JSON.stringify({ clave: "clave-segura-123" }) }), ownerEnv);
+  assert.equal(blocked.status, 403, "la cuenta dueña del chat no se borra desde el juego");
+});
