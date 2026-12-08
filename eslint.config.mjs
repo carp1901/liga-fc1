@@ -12,7 +12,8 @@ export default [
   {
     files: ['public/*.js', 'shared/*.js', '.lint/*.js'],
     languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...globals.commonjs, ...juego } },
-    rules: reglas,
+    // UI-01: nada de alert()/confirm()/prompt() nativos en la página: usar uiAlert/uiConfirm (los WebView pueden bloquearlos)
+    rules: { ...reglas, 'no-alert': 'error' },
   },
   {
     files: ['public/cierre-worker.js'],
