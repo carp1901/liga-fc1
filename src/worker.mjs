@@ -6,6 +6,7 @@ import { dbQuery } from "./db.mjs";
 import * as Social from "./social.mjs";
 import * as Chat from "./chat.mjs";
 import * as Careers from "./careers.mjs";
+import * as Metricas from "./metricas.mjs";
 import { ChatHub } from "./chat-hub.mjs";
 
 const JSON_HEADERS = {
@@ -120,13 +121,18 @@ async function readJson(request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     applyServer2d(env);
     const origin = request.headers.get("origin") || "";
     const allowed = String(env.FRONTEND_ORIGINS || "").split(",").map(value => value.trim()).filter(Boolean);
     if (origin && !allowed.includes(origin)) return json({ error: "Origen no autorizado" }, 403);
     if (request.method === "OPTIONS") return addCors(new Response(null, { status: 204 }), origin);
-    return addCors(await routeRequest(request, env), origin);
+    const response = await routeRequest(request, env);
+    if (response.status >= 500) {
+      const job = Metricas.sumar(env, { errores: 1 }).catch(() => {});
+      if (ctx && ctx.waitUntil) ctx.waitUntil(job);
+    }
+    return addCors(response, origin);
   }
 };
 
@@ -214,6 +220,14 @@ async function routeRequest(request, env) {
       }
     }
 
+    if (request.method === "GET" && authPath === "/api/admin/metricas") {
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request));
+        if (!user) return json({ error: "Sesión inválida o vencida" }, 401);
+        if (!Chat.isOwner(user, env)) return json({ error: "No autorizado" }, 403);
+        return json(await Metricas.resumen(env, Number(url.searchParams.get("dias")) || 14));
+      } catch (error) { console.error("Metrics read failed:", error?.message || error); return json({ error: "Base de datos no disponible" }, 503); }
+    }
     if (request.method === "POST" && authPath === "/api/auth/borrar") {
       const body = await readJson(request.clone());
       if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
@@ -832,6 +846,9 @@ export class RoomCoordinator {
       return pending;
     };
     Engine.CFG.onTitle = record => Careers.addTitle(this.env, record);
+    this.metricas = this.metricas || new Metricas.Contador(this.env);
+    Engine.CFG.onRound = (room, n) => this.metricas.add("partidos", n);
+    Engine.CFG.onEnd = () => this.metricas.add("torneos");
     Engine.CFG.onAbandon = (uid, room) => {
       if (!this.env.LOBBY) return;
       const id = this.env.LOBBY.idFromName("global");
@@ -853,7 +870,12 @@ export class RoomCoordinator {
 
   // Plan gratuito de Cloudflare: 100.000 filas escritas por día en toda la cuenta (cada put y cada setAlarm es una fila).
   // En los ticks del reloj la sala se guarda cada SAVE_EVERY_MS o cuando cambia la fase/fecha; las acciones de los jugadores se guardan siempre.
+  flushMetricas() {
+    if (this.metricas) this.metricas.flush(this.state.waitUntil ? job => this.state.waitUntil(job) : null);
+  }
+
   async persist(code, fromTick = false) {
+    this.flushMetricas();
     const room = Engine.rooms[code];
     const mark = room ? [room.phase, room.round, room.closed ? 1 : 0, (room.ms || []).filter(m => m.finished).length].join("|") : "";
     if (fromTick && room && this.savedMark === mark && Date.now() - (this.savedAt || 0) < SAVE_EVERY_MS) {
@@ -1056,6 +1078,9 @@ export class RandomCoordinator {
       return pending;
     };
     Engine.CFG.onTitle = record => Careers.addTitle(this.env, record);
+    this.metricas = this.metricas || new Metricas.Contador(this.env);
+    Engine.CFG.onRound = (room, n) => this.metricas.add("partidos", n);
+    Engine.CFG.onEnd = () => this.metricas.add("torneos");
     Engine.CFG.onAbandon = (uid, room) => {
       if (!this.env.LOBBY) return;
       const pending = this.env.LOBBY.get(this.env.LOBBY.idFromName("global")).fetch(new Request("https://lobby.internal/abandon", {
@@ -1084,6 +1109,7 @@ export class RandomCoordinator {
   }
 
   async persistAll(fromTick = false) {
+    if (this.metricas) this.metricas.flush(this.state.waitUntil ? job => this.state.waitUntil(job) : null);
     const codes = Object.values(Engine.rooms).filter(room => room.rand).map(room => room.code);
     const keep = new Set(codes);
     const entries = await this.state.storage.list({ prefix: "random-room:" });
