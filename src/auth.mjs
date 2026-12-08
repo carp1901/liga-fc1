@@ -126,3 +126,20 @@ export function tokenFromRequest(request, body) {
   const header = String(request.headers.get("authorization") || "");
   return header.startsWith("Bearer ") ? header.slice(7).trim() : String(body?.tok || "");
 }
+
+// Borrado de cuenta pedido por el propio usuario (política de privacidad): confirma con la contraseña.
+// Las tablas que referencian usuarios se borran en cascada (sesiones, perfil, carreras, amistades, reacciones, sanciones,
+// moderación); los mensajes del chat quedaban con usuario_id NULL y el nombre a la vista, así que se borran explícitamente,
+// y en los títulos públicos el técnico pasa a «Cuenta eliminada».
+export const DELETED_DT = "Cuenta eliminada";
+export async function deleteAccount(env, userId, password) {
+  const result = await dbQuery(env, "SELECT id, usuario, pass_hash FROM usuarios WHERE id=$1", [userId]);
+  const user = result.rows[0];
+  const valid = await verifyPassword(String(password || ""), user ? user.pass_hash : "");
+  if (!user || !valid) return { error: "Contraseña incorrecta" };
+  await dbQuery(env, "DELETE FROM chat_mensajes WHERE usuario_id=$1", [user.id]);
+  await dbQuery(env, "UPDATE titulos SET dt=$2 WHERE dt=$1", [user.usuario, DELETED_DT]);
+  await dbQuery(env, "DELETE FROM usuarios WHERE id=$1", [user.id]);
+  for (const [hash, cached] of USER_CACHE) if (cached.id === user.id) USER_CACHE.delete(hash);
+  return { ok: 1 };
+}

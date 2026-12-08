@@ -214,6 +214,22 @@ async function routeRequest(request, env) {
       }
     }
 
+    if (request.method === "POST" && authPath === "/api/auth/borrar") {
+      const body = await readJson(request.clone());
+      if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+      const ip = request.headers.get("cf-connecting-ip") || "unknown";
+      if (!allowAuthAttempt("delete:" + ip, 10)) return json({ error: "Demasiados intentos; probá más tarde" }, 429);
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body));
+        if (!user) return json({ error: "Sesión inválida o vencida" }, 401);
+        if (Chat.isOwner(user, env)) return json({ error: "Esta cuenta administra el chat y no se puede borrar desde el juego" }, 403);
+        const result = await Auth.deleteAccount(env, user.id, body.clave);
+        return json(result, result.error ? 400 : 200);
+      } catch (error) {
+        console.error("Account deletion failed:", error?.message || error);
+        return json({ error: "Base de datos no disponible" }, 503);
+      }
+    }
     if (request.method === "GET" && authPath === "/api/auth/perfil") {
       try {
         const user = await Auth.userByToken(env, Auth.tokenFromRequest(request));
