@@ -794,6 +794,9 @@ export class LobbyCoordinator {
   }
 }
 
+const SAVE_EVERY_MS = 5000;
+const alarmDelay = room => Math.max(250, Math.round(1000 / Math.max(0.5, Math.min(5, Number(room && room.spd) || 1))));
+
 export class RoomCoordinator {
   constructor(state, env) {
     applyServer2d(env);
@@ -832,18 +835,27 @@ export class RoomCoordinator {
     this.loadedCode = code;
   }
 
-  async persist(code) {
+  // Plan gratuito de Cloudflare: 100.000 filas escritas por día en toda la cuenta (cada put y cada setAlarm es una fila).
+  // En los ticks del reloj la sala se guarda cada SAVE_EVERY_MS o cuando cambia la fase/fecha; las acciones de los jugadores se guardan siempre.
+  async persist(code, fromTick = false) {
+    const room = Engine.rooms[code];
+    const mark = room ? [room.phase, room.round, room.closed ? 1 : 0, (room.ms || []).filter(m => m.finished).length].join("|") : "";
+    if (fromTick && room && this.savedMark === mark && Date.now() - (this.savedAt || 0) < SAVE_EVERY_MS) {
+      if (this.state.storage.setAlarm) await this.state.storage.setAlarm(Date.now() + alarmDelay(room));
+      return;
+    }
     const snapshot = Engine.saveRoom(code);
     if (snapshot) {
       await this.state.storage.put("game-room", snapshot);
-      await this.state.storage.put("room-code", code);
+      if (this.savedCode !== code) { await this.state.storage.put("room-code", code); this.savedCode = code; }
+      this.savedMark = mark; this.savedAt = Date.now();
       if (this.state.storage.setAlarm) {
-        const spd = Math.max(0.5, Math.min(5, Number(Engine.rooms[code] && Engine.rooms[code].spd) || 1));
-        await this.state.storage.setAlarm(Date.now() + Math.max(250, Math.round(1000 / spd)));
+        await this.state.storage.setAlarm(Date.now() + alarmDelay(Engine.rooms[code]));
       }
     } else {
       await this.state.storage.delete("game-room");
       await this.state.storage.delete("room-code");
+      this.savedCode = null; this.savedMark = null;
     }
   }
 
@@ -1001,7 +1013,7 @@ export class RoomCoordinator {
     room.tickAcc = Math.max(0, room.tickAcc - nTicks);
     if (Engine.CFG.auth2dServer) room.tickAcc = Math.min(1, room.tickAcc); // sin atrasos acumulados: el reloj sigue al ritmo de las alarmas
     for (let i = 0; i < nTicks; i++) Engine.tickRoom(code);
-    await this.persist(code);
+    await this.persist(code, true);
     for (const client of this.clients.values()) {
       try { client.controller.enqueue(new TextEncoder().encode(":ping\n\n")); }
       catch { /* A canceled stream is removed by its cancel handler. */ }
@@ -1018,6 +1030,7 @@ export class RandomCoordinator {
     this.loaded = false;
     this.clients = new Map();
     this.queue = Promise.resolve();
+    this.saved = new Map();
   }
 
   installCallbacks() {
@@ -1054,19 +1067,22 @@ export class RandomCoordinator {
     this.loaded = true;
   }
 
-  async persistAll() {
+  async persistAll(fromTick = false) {
     const codes = Object.values(Engine.rooms).filter(room => room.rand).map(room => room.code);
     const keep = new Set(codes);
     const entries = await this.state.storage.list({ prefix: "random-room:" });
     for (const key of entries.keys()) {
       const code = key.slice("random-room:".length);
-      if (!keep.has(code)) await this.state.storage.delete(key);
+      if (!keep.has(code)) { await this.state.storage.delete(key); this.saved.delete(code); }
     }
     for (const code of codes) {
+      const room = Engine.rooms[code], mark = [room.phase, room.round, room.closed ? 1 : 0, (room.ms || []).filter(m => m.finished).length].join("|"), prev = this.saved.get(code);
+      if (fromTick && prev && prev.mark === mark && Date.now() - prev.at < SAVE_EVERY_MS) continue;   // mismo criterio que RoomCoordinator.persist
       const snapshot = Engine.saveRoom(code);
-      if (snapshot) await this.state.storage.put("random-room:" + code, snapshot);
+      if (snapshot) { await this.state.storage.put("random-room:" + code, snapshot); this.saved.set(code, { mark, at: Date.now() }); }
     }
-    await this.state.storage.put("random-queue-code", Engine.randomQueueCode());
+    const qc = Engine.randomQueueCode();
+    if (!fromTick || qc !== this.savedQueue) { await this.state.storage.put("random-queue-code", qc); this.savedQueue = qc; }
     if (this.state.storage.setAlarm && codes.length) await this.state.storage.setAlarm(Date.now() + 1000);
     else if (!codes.length && this.state.storage.deleteAlarm) await this.state.storage.deleteAlarm();
   }
@@ -1185,7 +1201,7 @@ export class RandomCoordinator {
       if (idle && !connected) Engine.removeRoom(code);
       else Engine.tickRoom(code);
     }
-    await this.persistAll();
+    await this.persistAll(true);
     for (const client of this.clients.values()) {
       try { client.controller.enqueue(new TextEncoder().encode(":ping\n\n")); } catch {}
     }
