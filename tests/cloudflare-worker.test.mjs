@@ -2007,3 +2007,66 @@ test("account deletion requires the password and removes the user's data", async
   const blocked = await worker.fetch(new Request("https://game.test/api/auth/borrar", { method: "POST", headers: { authorization: "Bearer " + owner.token, "content-type": "application/json" }, body: JSON.stringify({ clave: "clave-segura-123" }) }), ownerEnv);
   assert.equal(blocked.status, 403, "la cuenta dueña del chat no se borra desde el juego");
 });
+
+test("daily metrics: rooms batch match counts, server errors are counted and only the owner reads them", async () => {
+  const writes = [];
+  const recorder = base => async (sql, params) => {
+    if (sql.startsWith("INSERT INTO metricas_dia")) { writes.push(params); return { rows: [], rowCount: 1 }; }
+    return base ? base(sql, params) : { rows: [], rowCount: 0 };
+  };
+
+  // Una fecha jugada suma los partidos de una sola vez cuando la sala se guarda.
+  const jobs = [];
+  const roomEnv = { __DB_QUERY__: recorder(null) };
+  const room = new RoomCoordinator({ storage: new MemoryStorage(), waitUntil: job => jobs.push(job) }, roomEnv);
+  room.installCallbacks();
+  Engine.CFG.onRound({}, 3);
+  Engine.CFG.onRound({}, 2);
+  Engine.CFG.onEnd({});
+  await room.persist("met1");
+  await Promise.all(jobs);
+  assert.equal(writes.length, 1, "una sola escritura por guardado");
+  assert.deepEqual(writes[0].slice(1), ["partidos", 5, "torneos", 1]);
+  await room.persist("met1");
+  await Promise.all(jobs);
+  assert.equal(writes.length, 1, "sin novedades no se escribe nada");
+
+  // Si la base falla, la sala sigue funcionando.
+  const brokenEnv = { __DB_QUERY__: async () => { throw new Error("caída"); } };
+  const broken = new RoomCoordinator({ storage: new MemoryStorage(), waitUntil: job => jobs.push(job) }, brokenEnv);
+  broken.installCallbacks();
+  Engine.CFG.onRound({}, 1);
+  await broken.persist("met2");
+  await Promise.all(jobs);
+
+  // Un 503 del servidor suma un error.
+  const errEnv = {};
+  errEnv.__DB_QUERY__ = async (sql, params) => { if (sql.startsWith("INSERT INTO metricas_dia")) { writes.push(params); return { rows: [], rowCount: 1 }; } throw new Error("sin base"); };
+  const ctxJobs = [];
+  const res = await worker.fetch(new Request("https://game.test/api/auth/yo", { headers: { authorization: "Bearer " + "x".repeat(40) } }), errEnv, { waitUntil: job => ctxJobs.push(job) });
+  assert.equal(res.status, 503);
+  await Promise.all(ctxJobs);
+  assert.deepEqual(writes.at(-1).slice(1), ["errores", 1]);
+
+  // Solo la cuenta dueña lee las estadísticas.
+  const { env } = mockSocialDatabase();
+  env.CHAT_OWNER_ID = "1";
+  const owner = await createAccount(env, "DuenoJuego");
+  const other = await createAccount(env, "OtroJugador");
+  const base = env.__DB_QUERY__;
+  env.__DB_QUERY__ = async (sql, params) => {
+    if (sql.startsWith("SELECT to_char(dia")) return { rows: [{ dia: params[0], clave: "partidos", n: 7 }], rowCount: 1 };
+    if (sql.startsWith("SELECT to_char((creado")) return { rows: [], rowCount: 0 };
+    if (sql.startsWith("SELECT count(*)::int AS n FROM usuarios")) return { rows: [{ n: 2 }], rowCount: 1 };
+    return base(sql, params);
+  };
+  const read = token => worker.fetch(new Request("https://game.test/api/admin/metricas?dias=3", { headers: token ? { authorization: "Bearer " + token } : {} }), env);
+  assert.equal((await read(null)).status, 401);
+  assert.equal((await read(other.token)).status, 403);
+  const ok = await read(owner.token);
+  assert.equal(ok.status, 200);
+  const data = await ok.json();
+  assert.equal(data.dias.length, 3);
+  assert.equal(data.cuentasTotales, 2);
+  assert.equal(data.dias.at(-1).partidos, 7, "el día más viejo trae lo que guardó la base");
+});

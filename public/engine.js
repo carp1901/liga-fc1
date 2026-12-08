@@ -237,6 +237,7 @@ const tally=(r,m)=>{r.sc=r.sc||{};[0,1].forEach(s=>{const t=r.pl[s?m.b:m.a].team
 // Resumen chico de cada partido (fixture: carta al tocarlo): estadísticas, xG, offsides e incidentes [minuto, lado, tipo, nombre, asistencia]. Tipo: g gol, p penal, og en contra, y amarilla, r roja.
 const mdet=(r,m)=>{const ev=[];(m.gev||[]).forEach(e=>{if(!e||e.x!='g'||e.k=='pso')return;const as=!e.og&&e.ai!=null&&e.ai>=0?(nm(r,m,e.t?1:0,e.ai)||''):'';ev.push([e.m|0,e.t?1:0,e.og?'og':e.k=='pen'?'p':'g',e.n||'',as])});(m.cl||[]).forEach(c=>ev.push([c[0]|0,c[1]?1:0,c[3],c[2]||'','']));ev.sort((x,y)=>x[0]-y[0]);return{st:(m.st||[[],[]]).map(x=>x.slice(0,8)),xg:(m.xg||[0,0]).map(x=>Math.round(x*100)/100),of:m.of?[m.of[0]|0,m.of[1]|0]:[0,0],ev}};
 function endRound(r){if((r.cfg.fmt=='copa'||uyFinalRound(r))&&!r.psoOK){const need=psoNeed(r);if(need.length){startPso(r,need);return}}
+ if(CFG.onRound)try{CFG.onRound(r,(r.ms||[]).filter(m=>!(r.pl[m.a]||{}).bot||!(r.pl[m.b]||{}).bot).length)}catch(e){}   // métricas del servidor: partidos con al menos una persona
  developRound(r);r.order.forEach(p=>{const P=r.pl[p];if(!P.bot&&P.base){P.tac=P.base;P.base=null}});   // lo que cambiaste durante el partido no queda para los siguientes
  const res=[];if(r.cfg.fmt!='copa')r.prevRank=rankOf(r);r.ms.forEach(m=>{const A=r.pl[m.a].team,B=r.pl[m.b].team;let pen=uyFinalRound(r)&&m.ga==m.gb?(psoWin(r,A,B)||''):'';
  if(r.cfg.fmt=='copa'||(r.cfg.uy&&r.round==UYF)||(r.cfg.uy2&&r.round==UY2F)){}else{const s=r.table;[[A,m.ga,m.gb],[B,m.gb,m.ga]].forEach(([t,f,c])=>{const q=s[t];q.pj++;q.gf+=f;q.ga+=c;q.pts+=f>c?3:f==c?1:0;q.g+=+(f>c);q.e+=+(f==c);q.p+=+(f<c)})}
@@ -500,7 +501,7 @@ function restore(json,o){o=o||{};if(!CFG.offline)return{error:'Cargar carreras s
 // Online: solo jugadores con cuenta (uid, puesto por el servidor). Offline: el único jugador humano; el cliente envía el registro solo si tiene sesión iniciada.
 function copaRes(r,t){let last=0;(r.br||[]).forEach(rd=>{if(rd.some(x=>x.a==t||x.b==t))last=rd.length});
  return last==1?'Finalista':last==2?'Eliminado en semifinales':last==4?'Eliminado en cuartos de final':last==8?'Eliminado en octavos de final':last==16?'Eliminado en dieciseisavos de final':last==32?'Eliminado en 32avos de final':'Eliminado en la ronda previa'}
-function recCareer(r){if(r.careered)return;r.careered=1;if(!CFG.onCareer)return;
+function recCareer(r){if(r.careered)return;r.careered=1;if(CFG.onEnd)try{CFG.onEnd(r)}catch(e){}if(!CFG.onCareer)return;
  const cup=r.cfg.cup?CUPS.find(x=>'cup:'+x.id==r.cfg.div):null,dv=cup?null:DIVS.find(d=>d.id==r.cfg.div),copa=r.cfg.fmt=='copa',rk=copa?null:rankOf(r),
   origen=r.offline?'offline':r.pub?'publica':r.rand?'aleatoria':'privada',recs=[];
  r.order.forEach(p=>{const P=r.pl[p];if(!P||P.bot||!P.team||!TM[P.team])return;if(!r.offline&&!P.uid)return;

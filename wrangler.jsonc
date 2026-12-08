@@ -5,6 +5,9 @@
   "compatibility_date": "2026-11-19",
   "workers_dev": false,
   "preview_urls": false,
+  // Workers Logs: guarda los console.error del Worker y de los Durable Objects (plan gratis: 200.000 registros por día, 3 días).
+  // Se ven en el panel de Cloudflare: Workers → clash-futbol-edge → Logs. Nunca loguear datos personales ni CHAT_OWNER_ID.
+  "observability": { "enabled": true },
   // CHAT_OWNER_ID (id numérico de usuarios.id del propietario del chat) y DATABASE_URL son SECRETOS:
   // se cargan en el panel de Cloudflare o con "wrangler secret put", nunca acá. Sin CHAT_OWNER_ID válido nadie es propietario.
   // SERVER_2D: "1" activa el 2D autoritativo del servidor (unificación online/offline: el online usa el mismo motor que tu partido offline).
