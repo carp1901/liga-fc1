@@ -292,3 +292,23 @@ El dueño no puede pagar hoy el plan pago, así que el 2D del servidor tiene que
 - Con tope 1 hay margen, pero en una sala con dos partidos de personas solo uno usa el 2D.
 - Propuesta: publicar con `SERVER_2D_MAX=1`, mirar en el panel el tiempo de CPU por invocación y los errores `exceededCpu`, y subir a 2 si sobra margen.
 - **04/12/2026:** se sube a `SERVER_2D_MAX=2` a pedido del dueño, para probar online con unos 6 amigos (3 partidos por sala: 2 con 2D y 1 minuto a minuto). Si aparecen errores `exceededCpu` o partidos trabados, se vuelve a 1.
+
+## 12. Fase 3: atributos en la cancha (09/12/2026)
+
+En el modelo B el motor decide el resultado de cada jugada (`hostAttack`, `hostShot`) con los jugadores y la táctica. En las pelotas paradas ya usa cabezazo, centros, potencia y reflejos. El 2D decide cómo se mueven los jugadores, y hasta ahora no usaba velocidad, aceleración, resistencia, cabezazo, fuerza ni salidas del arquero.
+
+**Cambios en `public/sim2d.js`:** todos dependen de `setSk`; sin atributos, el 2D se comporta igual que antes.
+- **Velocidad (`vel`):** el tope de carrera de cada jugador de campo va de −12% a +12% respecto de la media de Primera (76). Dentro de una misma línea, la carrera rápida (p95) de los de velocidad 80 o más es ~10% mayor que la de los de 74 o menos. Antes era igual para todos.
+- **Resistencia (`res`):** escala el cansancio de los últimos 35 minutos de 0,5× (resistencia alta) a 1,5× (baja).
+- **Aceleración (`ace`):** cambia la inercia de ±10%, o sea qué tan rápido cambia de ritmo y de dirección.
+- **Cabezazo y fuerza (`cab`, `fue`):** en el córner, el centro va al mejor cabeceador entre los que llegan a la zona. En el primer palo pesa menos que en el segundo.
+- **Salidas del arquero (`sal`):** el que sale bien se adelanta más para achicar, entre 0,8× y 1,25×. Se probó también que saliera antes a cortar pelotas sueltas, pero bajaba los goles ~5% (0,15 por partido, en 8 semillas) y se descartó para no tocar la calibración.
+
+**Medición del modelo B** (8 semillas × 120 partidos):
+
+| Semillas | Goles antes → después | Local / empate / visitante |
+|---|---|---|
+| 1 a 4 | 2,23 → 2,23 | 33,5 / 32,9 / 33,5 → 33,5 / 33,1 / 33,3 |
+| 5 a 8 | 2,31 → 2,24 | dentro del ruido |
+
+Darle a un equipo +10 de velocidad, resistencia y aceleración no cambia sus resultados. Es lo esperable: el resultado lo pondera el motor con la media de cada jugador, y el 2D lo hace visible. Remates, córners y faltas no cambian.
