@@ -185,7 +185,7 @@ Cada ficha media o baja se volvió a comprobar contra el código actual (Worker 
 
 | Ficha | Estado hoy | Próximo paso |
 |---|---|---|
-| PLA-10 | Defensa y Justicia no tiene ningún lateral (0 LI y 0 LD). Tigre, Banfield y Ferro no tienen LD. En el ascenso hay muchos casos más, por la falta de puestos (PLA-05). | Primera y Primera Nacional: puestos desde TM, con el mismo criterio (principal de TM dentro de la línea del CSV). |
+| PLA-10 | **Primera resuelta el 09/12** (ver abajo). En la Primera Nacional, Ferro no tiene LI, Ciudad de Bolívar no tiene LD y Patronato no tiene LD: TM no permite resolverlo sin pisar un puesto ya cargado. En el ascenso hay muchos casos más, por la falta de puestos (PLA-05). | Los 16 puestos que TM contradice necesitan una segunda fuente. |
 | PLA-11 | Ituzaingó sigue con un solo arquero. | Buscar el plantel en TM. |
 | PLA-07 | 178 casos: 144 extremos con línea MED y 34 MO con línea DEL. | Revisar contra TM, como los choques. |
 | PLA-02, PLA-08 | Cruces de línea dudosos y jugadores sin verificación individual. | Mismo método TM. |
@@ -196,6 +196,24 @@ Cada ficha media o baja se volvió a comprobar contra el código actual (Worker 
 | REN-05 | `index.html` lleva 394 KB de JS en línea, que se bajan en cada visita (comprimidos por Cloudflare). `squads.json` no lo baja el navegador. | Pasar el JS a un archivo con hash. Es un cambio grande: después de la beta. |
 | REA-01 | La auditoría de 60 temporadas sigue sin pasar por `developRound`. Las carreras con desarrollo sí tienen tests. | Agregar el desarrollo a la auditoría larga. |
 | TOR-02 | Falta un recorrido funcional completo del modo personalizado. | Recorrido con Playwright. |
+
+**PLA-10, laterales (09/12).** Los 6 clubes de Primera y Primera Nacional sin LI o sin LD tenían a sus jugadores aplanados en el puesto por defecto de su línea: DFC, MC o DC. Se corrió `tools/puestos-fuente.js --fuente transfermarkt --solo-aplanados`:
+- **Criterio:** solo se completa un puesto aplanado, y solo si el principal de TM cae dentro de la línea que el CSV ya tiene de otra fuente (TyC o la web del club).
+- **No se tocaron:**
+  - 16 jugadores que ya tenían otro puesto específico cargado.
+  - 13 choques de línea.
+
+  Todos quedan en el reporte.
+- **32 puestos completados:**
+  - Defensa y Justicia: 13. Ahora tiene 2 LI y 2 LD (Domínguez, Rodríguez, Portillo, Souto).
+  - Tigre: 7.
+  - Banfield: 8.
+  - Ferro: 1.
+  - Ciudad de Bolívar: 1.
+  - Patronato: 2.
+- **Enlaces de TM equivocados en el CSV.** El `fuente_rol` de Defensa citaba el club 1244 de TM, que es otro equipo (el plantel de Luca Zidane). El de Tigre citaba el 1188, que tampoco es Tigre. Los correctos son el 2402 y el 11831. Los jugadores sin cambio conservan esa cita vieja.
+- **Reporte:** `planteles/fuentes/reporte-laterales-2026-12-09.md`.
+- **Efecto secundario:** con los planteles nuevos, `test-banco-partidos` mostró un caso borde del motor que ya existía. En el modo con 2D, si el 2D cobraba un córner en el mismo tick en que se cumplía el tope de descuento, el partido terminaba con el córner colgado. Ahora `hostedAdvance` no cierra el tiempo mientras haya una pelota parada pendiente. Esa espera ya tiene su propio plazo en `advanceMatch`. En 60 partidos con 10 semillas no quedó ninguna sin resolver.
 
 ---
 

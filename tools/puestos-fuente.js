@@ -7,7 +7,7 @@
 // Uso:
 //   node tools/puestos-fuente.js --fuente promiedos|transfermarkt --csv A.csv[,B.csv]
 //        (--clubes club_id=/ruta,... | --mapa planteles/fuentes/transfermarkt-clubes.json)
-//        [--aplicar] [--reporte archivo.md] [--fecha AAAA-MM-DD]
+//        [--aplicar] [--solo-aplanados] [--reporte archivo.md] [--fecha AAAA-MM-DD]
 // Sin --aplicar solo muestra lo que cambiaría.
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
@@ -27,6 +27,7 @@ async function bajar(url) {
     const out = require('child_process').execFileSync('curl', ['-sS', '--max-time', '40', '-A', UA, '-H', 'Accept-Language: es-AR,es;q=0.9', '-w', '\n%{http_code}', url], { encoding: 'utf8', maxBuffer: 64 << 20 });
     const i = out.lastIndexOf('\n'), code = out.slice(i + 1);
     if (code === '200') return out.slice(0, i);
+    if (code === '404') return '';   // temporada sin página (p. ej. saison_id 2026 de un club argentino): se prueba la siguiente
     if (!['403', '405', '429'].includes(code) || intento >= 4) throw new Error(`${url}: HTTP ${code}`);
     await dormir(30000 * (intento + 1));
   }
@@ -112,7 +113,8 @@ async function main() {
   const GEN = new Set(F.genericos);
   const archivos = csvs.map(f => { const abs = path.resolve(ROOT, f), rows = parseCSV(fs.readFileSync(abs, 'utf8')); return { f, abs, rows, head: rows[0], cambios: 0 }; });
   for (const a of archivos) for (const k of ['club_id', 'nombre', 'posicion', 'fuente']) if (a.head.indexOf(k) < 0) throw new Error(`${a.f}: falta la columna ${k}`);
-  const rep = { cambios: [], confirmados: 0, choques: [], genericos: [], noEncontrados: [], sinPlantel: [], porClub: [] };
+  const soloAplanados = process.argv.includes('--solo-aplanados');
+  const rep = { cambios: [], confirmados: 0, discrepancias: [], choques: [], genericos: [], noEncontrados: [], sinPlantel: [], porClub: [] };
   const presentes = new Set(archivos.flatMap(a => a.rows.slice(1).map(r => r[a.head.indexOf('club_id')])));
   for (const [club, ruta] of Object.entries(clubes)) {
     if (!presentes.has(club) || !ruta) continue;
@@ -134,6 +136,9 @@ async function main() {
         const m = F.mapa[p.puesto];
         if (!m || !m[1].includes(linea)) { rep.choques.push(`${club} · ${r[c('nombre')]}: línea ${linea}, ${nombreFuente} «${p.puesto}»`); continue; }
         if (m[0] === actual) { rep.confirmados++; continue; }
+        // --solo-aplanados: en divisiones con puestos ya cargados con fuente, solo se completan los aplanados
+        // (vacío o el puesto por defecto de la línea: DFC, MC, DC); un puesto específico distinto va al reporte.
+        if (soloAplanados && actual && actual !== ({ POR: 'POR', DEF: 'DFC', MED: 'MC', DEL: 'DC' })[linea]) { rep.discrepancias.push(`${club} · ${r[c('nombre')]}: cargado ${actual}, ${nombreFuente} «${p.puesto}» (${m[0]})`); continue; }
         rep.cambios.push(`${club} · ${r[c('nombre')]}: ${actual || '—'} → ${m[0]} («${p.puesto}»)`);
         cuenta.cambios++; a.cambios++;
         for (const k of ['rol_especifico', 'fuente_rol']) if (c(k) < 0) { a.head.push(k); a.rows.slice(1).forEach(x => { if (x.some(y => y.trim())) while (x.length < a.head.length) x.push('') }); }
@@ -147,7 +152,7 @@ async function main() {
   if (aplicar) for (const a of archivos) if (a.cambios) fs.writeFileSync(a.abs, a.rows.filter(r => r.some(x => x.trim())).map(r => r.map(q).join(',')).join('\n') + '\n');
   const sec = (t, l) => `\n### ${t} (${l.length})\n` + (l.length ? l.map(x => '- ' + x).join('\n') : '- —') + '\n';
   const tabla = '\n| Club | En la fuente | Nuestros | Encontrados | Cambios |\n|---|---|---|---|---|\n' + rep.porClub.map(x => `| ${x.club} | ${x.fuente} | ${x.nuestros} | ${x.encontrados} | ${x.cambios} |`).join('\n') + '\n';
-  const md = `## Puestos desde ${nombreFuente} · ${csvs.join(', ')}\n\nConfirmados sin cambio: ${rep.confirmados}\n` + tabla + sec('Cambios', rep.cambios) + sec('Choque de línea (no se tocan)', rep.choques)
+  const md = `## Puestos desde ${nombreFuente} · ${csvs.join(', ')}\n\nConfirmados sin cambio: ${rep.confirmados}\n` + tabla + sec('Cambios', rep.cambios) + (soloAplanados ? sec('Puesto específico distinto ya cargado (no se toca)', rep.discrepancias) : '') + sec('Choque de línea (no se tocan)', rep.choques)
     + sec('Puesto genérico en la fuente (sin evidencia)', rep.genericos) + sec('No encontrados en la fuente', rep.noEncontrados) + sec('Clubes sin plantel en la fuente', rep.sinPlantel);
   if (arg('--reporte')) fs.writeFileSync(path.resolve(arg('--reporte')), md);
   console.log(md);

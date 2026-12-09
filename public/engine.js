@@ -95,7 +95,7 @@ function hostedAdvance(r,m,half,force){const S=m.sim,base=half==2?45:0;hostFlush
  if(m.hh!==half){m.hh=half;S.clk=Math.max(0,(m.clock||0)-base)*CFG.spm;S.mn=Math.floor(S.clk/CFG.spm)}   // el reloj del 2D arranca de nuevo en cada tiempo
  if(m.limit){S.clkMax=(m.limit-base)*CFG.spm}else S.clkMax=null;
  if(m.headless){hostSyncSrv(r,m);for(let i=0;i<CFG.spm;i++)m.sim.step()}   // sin pantalla: el motor avanza el 2D un minuto por tick
- if(m.limit&&m.clock>=m.limit){const idle=!S.sc&&!S.q.length&&!S.pre&&!S.rp;m.finishWait=(m.finishWait||0)+1;if(idle||m.finishWait>Math.max(3,(CFG.waitMaxS||5)*(Number(r.spd)||1))){if(half==1)m.halfDone=true;else m.finished=true;hostDetach(m)}return}
+ if(m.limit&&m.clock>=m.limit){const idle=!S.sc&&!S.q.length&&!S.pre&&!S.rp;m.finishWait=(m.finishWait||0)+1;if(!m.pend&&(idle||m.finishWait>Math.max(3,(CFG.waitMaxS||5)*(Number(r.spd)||1)))){if(half==1)m.halfDone=true;else m.finished=true;hostDetach(m)}return}   // con una pelota parada recién cobrada (m.pend) no se cierra: se resuelve primero en advanceMatch, que tiene su propio plazo
  const tgt=base+S.mn;let n=0;
  while(m.clock<tgt&&n++<3){m.clock++;const min=m.clock;
   {const pa=simMin(r,m,min,-1);if(typeof pa=='number'){const a0=m.simHome?pa:1-pa;S.atkMul=[2*a0,2*(1-a0)]}if(S.poss===0||S.poss===1)m.st[(S.poss==0)==m.simHome?0:1][0]++}   // el 2D decide cuándo hay jugada de ataque; acá solo se le informa la fuerza relativa de cada equipo y se cuenta la posesión

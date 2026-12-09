@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-09T20:43:23.000Z",
+  "updatedAt": "2026-12-09T22:02:39.000Z",
   "source": "Planteles recopilados y verificados manualmente",
   "ratings": "1611 medias con fuente individual + 3937 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
@@ -1010,7 +1010,17 @@
         "https://careers.ea.com/es/games/ea-sports-fc/ratings/player-ratings/juan-pablo-moreno/83312",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/tomas-perez/276605"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-defensa-y-justicia/kader/verein/1244",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-defensa-y-justicia/kader/verein/1244",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEF según https://www.tycsports.com/defensa-y-justicia.html",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEF según https://www.tycsports.com/defensa-y-justicia.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/defensa-y-justicia.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/defensa-y-justicia.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/defensa-y-justicia.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://www.tycsports.com/defensa-y-justicia.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://www.tycsports.com/defensa-y-justicia.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/defensa-y-justicia/kader/verein/2402/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://www.tycsports.com/defensa-y-justicia.html"
+      ],
       "natSource": [
         "https://goalsignal.com/es/teams/defensa-y-justicia?tab=squad",
         "https://www.tycsports.com/defensa-y-justicia.html"
@@ -1047,7 +1057,14 @@
         "https://www.ea.com/es/games/ea-sports-fc/ratings/teams-ratings/tigre/111715",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/ignacio-peluffo/81912"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-tigre/kader/verein/1188",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-tigre/kader/verein/1188",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-tigre/kader/verein/11831/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEF según https://www.tycsports.com/tigre.html",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-tigre/kader/verein/11831/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEF según https://www.tycsports.com/tigre.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-tigre/kader/verein/11831/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/tigre.html",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-atletico-tigre/kader/verein/11831/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/tigre.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-tigre/kader/verein/11831/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://www.tycsports.com/tigre.html"
+      ],
       "natSource": [
         "https://www.golmates.com/es/argentina/equipo/tigre/plantilla",
         "https://www.365scores.com/es/football/team/tigre-883/squad",
@@ -1068,7 +1085,16 @@
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/matias-hernandez/269500"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-banfield/kader/verein/1120",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-banfield/kader/verein/1120",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-banfield/kader/verein/830/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEF según https://www.tycsports.com/banfield.html",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-banfield/kader/verein/830/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEF según https://www.tycsports.com/banfield.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-banfield/kader/verein/830/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/banfield.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-banfield/kader/verein/830/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/banfield.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-banfield/kader/verein/830/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/banfield.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-banfield/kader/verein/830/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.tycsports.com/banfield.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-banfield/kader/verein/830/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://www.tycsports.com/banfield.html"
+      ],
       "natSource": [
         "https://www.365scores.com/es/football/team/banfield-878/squad",
         "https://www.tycsports.com/banfield.html"
@@ -1190,6 +1216,7 @@
         "https://pelotita.com.ar/equipos/9743?comp=todas&from=liga-profesional",
         "https://pelotita.com.ar/equipos/9743",
         "https://www.fotmob.com/es/players/1666808/matias-zubowicz",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-ferro-carril-oeste/kader/verein/4557/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://canchallena.lanacion.com.ar/equipo/ferro-f0mi7s4wpiax72ai8thd7bfws/",
         "https://www.365scores.com/es/football/team/ferro-carril-oeste-7218/squad",
         "https://www.transfermarkt.com.ar/tiago-esidin/profil/spieler/1277812",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
@@ -1863,7 +1890,7 @@
         "https://www.transfermarkt.com.ar/gonzalo-valderrama/profil/spieler/1292328",
         "https://www.transfermarkt.com.ar/joel-ledesma/profil/spieler/1319982",
         "Estimación orientativa: interior izquierdo (MI), inferido desde posición general MED; pendiente de ficha individual.",
-        "Mediocampista: https://www.soloascenso.com.ar/perfil/mateo-gridel/22381",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-ciudad-de-bolivar/kader/verein/91422/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://canchallena.lanacion.com.ar/equipo/ciudad-bolivar-bo2ln6ox4tggdpf5nj4brhmcq/",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://www.fotmob.com/es/players/1134033/brian-duarte",
         "https://www.transfermarkt.es/camilo-garcia/profil/spieler/1425338",
@@ -1978,10 +2005,11 @@
         "https://canchallena.lanacion.com.ar/equipo/patronato-6dxnbgs53o32c955668uki7cr/",
         "https://pelotita.com.ar/equipos/10374",
         "https://www.transfermarkt.com.ar/bartolome-velasquez/profil/spieler/1192635",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-patronato/kader/verein/19806/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://canchallena.lanacion.com.ar/equipo/patronato-6dxnbgs53o32c955668uki7cr/",
         "https://sortitoutsi.net/football-manager-data-update/team/3101457",
         "https://canchallena.lanacion.com.ar/jugador/facundo-heredia-b63ojekhiod69slyg0laqc844/",
         "https://www.unoentrerios.com.ar/ovacion/patronato-aseguro-una-sus-promesas-n10238838.html",
-        "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual."
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-patronato/kader/verein/19806/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://canchallena.lanacion.com.ar/equipo/patronato-6dxnbgs53o32c955668uki7cr/"
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/patronato-6dxnbgs53o32c955668uki7cr/"
     },
