@@ -37,9 +37,9 @@ Se volvió a comprobar cada hallazgo crítico o alto contra el código de produc
   - Jara: LD (El Gráfico).
   - Motroni: LD (Promiedos).
   - Martín González: LD (Promiedos).
-- Quedan 2 pendientes:
-  - Dinocco: Promiedos dice LI, pero el CSV lo da diestro.
-  - Rubén Villarreal: las fuentes solo dicen mediocampista.
+- Resueltos el 09/12 (segunda pasada):
+  - Dinocco: ED → LI. Promiedos dice «Defensa Lateral Izquierdo» y la línea DEF viene de Goal y ESPN. Que sea diestro no lo contradice (lateral cambiado).
+  - Rubén Villarreal: LI → MI. Promiedos dice «Volante Izquierdo» y la línea MED viene de Cancha Llena.
 
 **PLA-03 (21 nombres):**
 - 18 ya no están en esos clubes o ya fueron corregidos.
@@ -48,7 +48,27 @@ Se volvió a comprobar cada hallazgo crítico o alto contra el código de produc
   - «Joaquín Zárate» pasa a Jonathan Zárate (La Capital MdP, ESPN y Cancha Llena).
 - Queda 1 sin evidencia: Thiago Díaz (Villa Mitre).
 
-**Siguen abiertos (datos, dependen de una fuente):** PLA-05 y PLA-06, que son puestos específicos de Primera C, Promocional y la tanda 4 del Federal A.
+**PLA-06 (Federal A, tanda 4): parcialmente resuelto el 09/12.**
+- Script: `tools/puestos-promiedos.js`. Lee el plantel de Promiedos (`formation_position`) y solo asigna el puesto si cae dentro de la línea que el CSV ya tenía de Mundoascenso o FM27. Son dos fuentes coincidentes.
+- «Mediocampista Central» no cuenta como evidencia, porque Promiedos también se lo pone a defensores y delanteros.
+- Resultado sobre 199 jugadores:
+  - **28 puestos nuevos**: 6 laterales, 6 MCD, 7 MO, 3 MD/MI y 6 extremos.
+  - 37 confirmados sin cambio.
+  - 24 sin evidencia.
+  - 83 no figuran en Promiedos.
+  - Defensores de Vilelas (25) no tiene plantel en Promiedos.
+- 2 choques de línea, que no se tocaron:
+  - Nicolás Germanier (Gimnasia CdU): MED para nosotros, «Delantero Izquierdo» en Promiedos.
+  - Ivo Di Buo (Sarmiento R): MED, «Delantero Derecho».
+- Fuera de la tanda, un choque más que tampoco se tocó: Ivo Cháves (Gimnasia y Tiro, Primera Nacional), MED para nosotros y «Defensa Lateral Derecho» en Promiedos.
+
+**PLA-05 (Primera C y Promocional): sigue abierto por falta de fuente.** El 09/12 se probó:
+- Promiedos tiene 4 de 28 equipos de Primera C, casi todos con puesto genérico, y ningún equipo de Promocional.
+- Soloascenso tiene fichas por jugador, pero el campo «Puesto:» viene vacío.
+- Mundoascenso bloquea con desafío de Cloudflare.
+- FotMob no responde a pedidos automáticos.
+
+Opciones: un export de FM27 del dueño o las fichas oficiales de los clubes.
 
 ---
 
