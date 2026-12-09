@@ -15,6 +15,7 @@ class MemoryStorage {
   async put(key, value) { this.data.set(key, structuredClone(value)); }
   async delete(key) { return this.data.delete(key); }
   async list(options = {}) { return new Map([...this.data.entries()].filter(([key]) => !options.prefix || key.startsWith(options.prefix))); }
+  async getAlarm() { return this.alarm; }
   async setAlarm(value) { this.alarm = value; }
   async deleteAlarm() { this.alarm = null; }
 }
@@ -79,6 +80,21 @@ test("Worker health endpoint reports the integrated room runtime", async () => {
   assert.deepEqual(await response.json(), {
     ok: true, platform: "cloudflare-workers", phase: "single-room-runtime", engine: "integrated"
   });
+});
+
+test("player actions do not postpone the room clock alarm", async () => {
+  // With several players sending board updates every ~1.5 s, an action that moved the alarm forward starved the clock.
+  const { env, storages } = mockEnv();
+  await worker.fetch(post("https://game.test/act", { a: "create", room: "alarmroom", pid: "p1", name: "DT", cfg: { div: "ar1", fmt: "liga1", n: 2 } }), env);
+  const st = storages.get("alarmroom"), first = st.alarm;
+  assert.ok(first);
+  st.alarm = Date.now() - 10;   // overdue alarm: it must stay as it is
+  await worker.fetch(post("https://game.test/act", { a: "join", room: "alarmroom", pid: "p2", name: "B", cfg: {} }), env);
+  await worker.fetch(post("https://game.test/act", { a: "busy", room: "alarmroom", pid: "p1", v: 2, d: 1 }), env);
+  assert.ok(st.alarm <= Date.now(), "an action must not move a pending alarm later");
+  st.alarm = null;   // no alarm (consumed): an action schedules one
+  await worker.fetch(post("https://game.test/act", { a: "busy", room: "alarmroom", pid: "p2", v: 2, d: 1 }), env);
+  assert.ok(st.alarm > Date.now());
 });
 
 test("online engine creates a room inside its Durable Object and persists it", async () => {
