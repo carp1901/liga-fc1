@@ -7,6 +7,49 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 09/12/2026: estado de los críticos y altos
+
+Se volvió a comprobar cada hallazgo crítico o alto contra el código de producción, que ahora es el Worker de Cloudflare (`src/`) más `public/`. `server.js` queda solo para desarrollo local.
+
+**Resueltos en código:**
+- **SEG-01 y SEG-02:** el dueño se identifica por `CHAT_OWNER_ID`, con jerarquía de sanciones (`shared/chat-owner.js`).
+- **SEG-03:** se usa `cf-connecting-ip`, que pone Cloudflare y no se puede falsificar.
+- **SEG-04:** el ranking separa lo verificado online de lo informado offline (`shared/ranking.js`).
+- **SEG-05:** los títulos offline exigen cuenta y tienen tope por cuenta y por IP.
+- **SEG-06:** se cuentan cuentas distintas (`cuentasDe`).
+- **SRV-01:** hay límite de creación de salas por IP.
+- **SRV-02:** `body()` acumula Buffers y responde una sola vez.
+- **GUA-01:** se guarda en IndexedDB, con compresión y una ranura por clave.
+- **REN-01:** se mandan deltas: 1,7 KB por envío contra 39,7 KB (`tools/medir-sse.mjs`).
+- **REN-02:** Cloudflare comprime.
+- **REN-03:** el cierre de temporada corre en un Web Worker (`cierre-worker.js`).
+- **UI-01:** confirmación propia, sin `confirm()`.
+- **UI-02:** versiones de caché por hash (`tools/versionar-estaticos.js` y `test-versiones`).
+- **IMP-01:** las secundarias son puestos específicos.
+- **IMP-03:** las nacionalidades del CSV llegan al juego. Primera C tiene 537 de 839 y Promocional 354 de 518; las que faltan tampoco están en la fuente.
+- **TST-01 y TST-06:** `npm test` corre 61 tests y el Worker tiene 73.
+
+**PLA-01 (39 puestos):**
+- 29 ya estaban corregidos en los CSV.
+- 4 jugadores ya no están en el plantel: Bouhier, Marcos Ortiz, Matías Núñez y Miró.
+- El 09/12 se corrigieron 4 con fuente:
+  - Villoldo: LI (Promiedos).
+  - Jara: LD (El Gráfico).
+  - Motroni: LD (Promiedos).
+  - Martín González: LD (Promiedos).
+- Quedan 2 pendientes:
+  - Dinocco: Promiedos dice LI, pero el CSV lo da diestro.
+  - Rubén Villarreal: las fuentes solo dicen mediocampista.
+
+**PLA-03 (21 nombres):**
+- 18 ya no están en esos clubes o ya fueron corregidos.
+- El 09/12 se corrigieron 2:
+  - «Facundo Fagúndez» pasa a Franco Fagúndez (ESPN y FotMob, goleador de Morón).
+  - «Joaquín Zárate» pasa a Jonathan Zárate (La Capital MdP, ESPN y Cancha Llena).
+- Queda 1 sin evidencia: Thiago Díaz (Villa Mitre).
+
+**Siguen abiertos (datos, dependen de una fuente):** PLA-05 y PLA-06, que son puestos específicos de Primera C, Promocional y la tanda 4 del Federal A.
+
 ---
 
 ## 1. Resumen general del estado del juego
