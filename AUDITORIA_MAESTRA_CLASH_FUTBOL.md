@@ -95,6 +95,24 @@ Segunda búsqueda (09/12, con permiso del dueño, que no tiene FM27). Cada sitio
 - Sin plantel en TM: SAT, Juventud de Bernal, Las Mandarinas, Belgrano (Zárate) y U. D. Provincial.
 - El reporte completo está en `planteles/fuentes/reporte-transfermarkt-2026-12-09.md`.
 
+**Nacionalidades (09/12).**
+- **Problema de formato.** El juego guardaba la nacionalidad de dos maneras:
+  - con código de 3 letras («ARG», «URU», «PAR»…): unos 4.250 jugadores;
+  - con el nombre del país («Argentina», «Uruguay»).
+
+  La ficha busca la bandera por nombre, así que los jugadores con código mostraban 🏳️ y la sigla. Ahora la ficha (`natNombre` en `public/index.html`) convierte el código o la minúscula al nombre del país, y se agregaron las banderas que faltaban. Las 37 nacionalidades presentes tienen bandera.
+- **Faltantes.** Había 696 jugadores sin nacionalidad:
+  - Primera C y Promocional: 453;
+  - Segunda uruguaya: 242;
+  - Cipolletti: 1.
+
+  `tools/nacionalidades-tm.js` completó **187** con la bandera del plantel del club en Transfermarkt: 127 de Uruguay y 60 de Argentina. Solo asigna cuando el nombre coincide y no pisa datos ya cargados. Reporte: `planteles/fuentes/reporte-nacionalidades-2026-12-09.md`.
+- **Quedan 509 sin dato**, que la ficha muestra como «Nacionalidad sin confirmar»:
+  - 58 «Juvenil» de relleno de los planteles uruguayos: no son jugadores reales.
+  - 31 jugadores uruguayos que TM no lista.
+  - Unos 420 del ascenso argentino, sobre todo de la Promocional: TM no los lista, y las fichas de Soloascenso no traen la nacionalidad. Belgrano (Zárate), SAT y U. D. Provincial no tienen página en TM.
+- **Ojo con la Segunda uruguaya:** si se vuelve a generar el CSV con `tools/uruguay-planteles.js`, hay que volver a correr `tools/nacionalidades-tm.js`.
+
 **Revisión de choques de línea (09/12).** Se revisaron 44 casos: los 41 de TM más los 3 de Promiedos (Germanier, Di Buo e Ivo Cháves). El script `tools/revisar-choques.js` lee la ficha de cada jugador en TM, con su puesto principal y los secundarios, y decide en este orden:
 1. Si el principal de TM cae en la línea del CSV, se asigna ese puesto.
 2. Si el principal de TM y Promiedos coinciden en otra línea, son dos fuentes contra una y se cambia la línea.

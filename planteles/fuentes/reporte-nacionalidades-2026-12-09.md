@@ -1,0 +1,737 @@
+## Nacionalidades desde Transfermarkt · 2026-12-09
+
+| Club | Sin nacionalidad | Asignadas |
+|---|---|---|
+| cipolletti | 1 | 0 |
+| juventudunida | 9 | 0 |
+| estrelladelsur | 10 | 0 |
+| argentinorosario | 9 | 0 |
+| victorianoarenas | 3 | 0 |
+| sacachispas | 8 | 1 |
+| alem | 9 | 0 |
+| mercedes | 13 | 1 |
+| berazategui | 5 | 1 |
+| paraguayo | 11 | 1 |
+| cambaceres | 21 | 4 |
+| puertonuevo | 8 | 1 |
+| centroespanol | 9 | 1 |
+| jjurquiza | 15 | 2 |
+| lugano | 15 | 2 |
+| atlas | 10 | 1 |
+| canuelas | 15 | 2 |
+| centralballester | 17 | 5 |
+| centralcordobarosario | 14 | 4 |
+| claypole | 6 | 1 |
+| espanol | 11 | 1 |
+| muniz | 10 | 0 |
+| porvenir | 16 | 2 |
+| fenix | 9 | 4 |
+| lamadrid | 6 | 0 |
+| leones | 10 | 3 |
+| lujan | 7 | 0 |
+| sportivobarracas | 14 | 6 |
+| yupanqui | 12 | 3 |
+| defglew | 5 | 0 |
+| metalurgico | 6 | 0 |
+| hacoaj | 15 | 1 |
+| fcezeiza | 3 | 0 |
+| belgranozarate | 5 | 0 |
+| uribelarrea | 5 | 0 |
+| atpilar | 16 | 0 |
+| bacity | 4 | 0 |
+| controlorientado | 5 | 0 |
+| alumni | 4 | 0 |
+| barrancas | 19 | 0 |
+| estrellaberisso | 22 | 0 |
+| everton | 5 | 0 |
+| juventudbernal | 19 | 0 |
+| mandarinas | 4 | 0 |
+| sat | 17 | 0 |
+| udprovincial | 10 | 0 |
+| uy_plaza | 9 | 6 |
+| uy_rentistas | 3 | 2 |
+| uy_cerrito | 21 | 14 |
+| uy_atenas | 23 | 17 |
+| uy_fenix | 3 | 1 |
+| uy_riverplate | 1 | 0 |
+| uy_colon | 23 | 13 |
+| uy_miramar | 22 | 10 |
+| uy_laluz | 20 | 11 |
+| uy_tacuarembo | 23 | 17 |
+| uy_oriental | 22 | 9 |
+| uy_huracan | 22 | 12 |
+| uy_uruguaymvd | 22 | 15 |
+| uy_paysandu | 15 | 13 |
+
+### Asignadas (187)
+- sacachispas · Gonzalo Rocaniere: ARG
+- mercedes · Iván Casco: ARG
+- berazategui · Pedro Bormida: ARG
+- paraguayo · Tobías Cubilla: ARG
+- cambaceres · Santiago Calvo: ARG
+- cambaceres · Enzo Avalos: ARG
+- cambaceres · Ignacio Lachalde: ARG
+- cambaceres · Rodolfo Fernández Gerzel: ARG
+- puertonuevo · Juan Pablo López: ARG
+- centroespanol · Juan Cruz Severini: ARG
+- jjurquiza · Tomás Mendoza: ARG
+- jjurquiza · Adrián Campos: ARG
+- lugano · Máximo Colla: ARG
+- lugano · Juan Cristaldo: ARG
+- atlas · Rodrigo Alarcón: ARG
+- canuelas · Juan Pablo Campos: ARG
+- canuelas · Alexis Quagliano: ARG
+- centralballester · Nicolás Suaya: ARG
+- centralballester · Pablo Balbuena: ARG
+- centralballester · Kevin Gribas: ARG
+- centralballester · Guido López León: ARG
+- centralballester · Nicolás Caceres: ARG
+- centralcordobarosario · Valentino Rossi: ARG (también Italia)
+- centralcordobarosario · Tomás D'Amico: ARG
+- centralcordobarosario · Mirko Pfarherr: ARG
+- centralcordobarosario · Emanuel Rodríguez: ARG
+- claypole · Ramiro Gómez: ARG (también Paraguay)
+- espanol · Franco Lopresti: ARG
+- porvenir · Leonel Bolig: ARG
+- porvenir · Lautaro Miguens: ARG
+- fenix · Camilo Cournou Heredia: ARG (también Italia)
+- fenix · Maximiliano María: ARG
+- fenix · Facundo Curuchet: ARG
+- fenix · Sebastián Montero: ARG
+- leones · Lautaro Giménez: ARG
+- leones · Kevin Collera: ARG
+- leones · Juan Vieyra: ARG
+- sportivobarracas · Lautaro Flores: ARG
+- sportivobarracas · Federico Gile: ARG
+- sportivobarracas · Tobías Mas: ARG
+- sportivobarracas · Ernesto Pontoriero: ARG
+- sportivobarracas · Tadeo Romano: ARG
+- sportivobarracas · Nicolás Jorquera: ARG
+- yupanqui · Luciano Gallo: ARG
+- yupanqui · Vito Jaime: ARG
+- yupanqui · Santiago Brotzman: ARG
+- hacoaj · Ariel Brunfman: ARG
+- uy_plaza · Kevin Morgan: Uruguay
+- uy_plaza · Pablo Adorno: Paraguay
+- uy_plaza · Facundo Kidd: Uruguay
+- uy_plaza · Joao Maleck: México (también Francia)
+- uy_plaza · Michael López: Argentina
+- uy_plaza · Nahuel Bargas: Uruguay
+- uy_rentistas · Joel Poiso: Uruguay
+- uy_rentistas · Douglas Bittencourt: Brasil (también Uruguay)
+- uy_cerrito · Franko Ramos: Uruguay
+- uy_cerrito · Santiago Ruiz: Uruguay (también España)
+- uy_cerrito · Tiago Simoni: Argentina
+- uy_cerrito · Rodrigo Viera: Uruguay
+- uy_cerrito · Mateo Ayres: Uruguay
+- uy_cerrito · Ignacio Lemmo: Uruguay (también Italia)
+- uy_cerrito · Owen Falconis: Uruguay
+- uy_cerrito · Ignacio Yépez: Colombia (también Uruguay)
+- uy_cerrito · Axel Pérez: Uruguay
+- uy_cerrito · Luis Machado: Uruguay
+- uy_cerrito · Diego Rolán: Uruguay
+- uy_cerrito · Simón Meza: Argentina
+- uy_cerrito · Ezequiel Silveira: Uruguay
+- uy_cerrito · Francisco Casanova: Uruguay (también Italia)
+- uy_atenas · Marcos Donato: Uruguay
+- uy_atenas · Nahuel Sosa: Uruguay
+- uy_atenas · Francisco Coirolo: Uruguay
+- uy_atenas · Geovani Prado: Brasil
+- uy_atenas · Emilio Crespo: Uruguay
+- uy_atenas · Maicol Borba: Uruguay
+- uy_atenas · Lucas Medina: Argentina
+- uy_atenas · Pablo Fagúndez: Uruguay
+- uy_atenas · Lucas Arzamendia: Argentina
+- uy_atenas · Lucas Bassadone: Uruguay
+- uy_atenas · Guido Sosa: Uruguay
+- uy_atenas · Facundo Vigo: Uruguay
+- uy_atenas · Valentín Jara: Argentina (también Croacia)
+- uy_atenas · Facundo Milán: Uruguay
+- uy_atenas · Matías Núñez: Uruguay
+- uy_atenas · Thiago Rucci: Argentina
+- uy_atenas · Guillermo Oroño: Uruguay
+- uy_fenix · Luca Babino: Argentina
+- uy_colon · Pablo López: Uruguay
+- uy_colon · Jairo Guerra: Uruguay
+- uy_colon · Diego Núñez: Uruguay
+- uy_colon · Tomás Lerman: Argentina
+- uy_colon · Bryan Paz: Uruguay
+- uy_colon · Kevin Rivero: Uruguay
+- uy_colon · Juan Rivero: Uruguay
+- uy_colon · Lucas Zelaya: Argentina
+- uy_colon · Juan Palacio: Colombia
+- uy_colon · Bruno Airaldi: Uruguay
+- uy_colon · Lucas Suárez: Uruguay
+- uy_colon · Luca Bastilla: Argentina
+- uy_colon · Ramiro Quintana: Uruguay
+- uy_miramar · Enzo Siri: Uruguay
+- uy_miramar · Rodrigo Pons: Uruguay
+- uy_miramar · Juan Bado: Uruguay (también Italia)
+- uy_miramar · Matías Funes: Argentina
+- uy_miramar · Oscar Díaz: Uruguay
+- uy_miramar · Lucas Peña: Uruguay
+- uy_miramar · Paul Ortiz: Uruguay
+- uy_miramar · Denis Olivera: Uruguay
+- uy_miramar · Bruno Abbate: Uruguay (también Italia)
+- uy_miramar · Álex de Freitas: Uruguay
+- uy_laluz · Juan Moreno: Colombia
+- uy_laluz · Tadeo Aguiar: Uruguay
+- uy_laluz · Juan Pérez: Argentina (también Italia)
+- uy_laluz · Diego Vicente: Uruguay
+- uy_laluz · Luca Barreto: Uruguay
+- uy_laluz · Lucas Suárez: Uruguay
+- uy_laluz · Gonzalo Vega: Uruguay
+- uy_laluz · Facundo Sosa: Uruguay
+- uy_laluz · Nahuel Albano: Uruguay
+- uy_laluz · Lucas Pias: Uruguay
+- uy_laluz · Carlos Torres: Colombia
+- uy_tacuarembo · Martín Marta: Uruguay
+- uy_tacuarembo · Lucas López: Uruguay
+- uy_tacuarembo · Ayrton Castro: Uruguay
+- uy_tacuarembo · Enzo Acosta: Uruguay
+- uy_tacuarembo · Mateo Pereyra: Uruguay
+- uy_tacuarembo · Luciano Píriz: Uruguay
+- uy_tacuarembo · Anderson Brum: Uruguay
+- uy_tacuarembo · Ian López: Italia (también Uruguay)
+- uy_tacuarembo · José Duarte: Uruguay
+- uy_tacuarembo · Mauro Estol: Uruguay (también Italia)
+- uy_tacuarembo · Diego Méndez: Uruguay
+- uy_tacuarembo · Geremy Mesa: Colombia
+- uy_tacuarembo · Dilan Ilarraz: Uruguay
+- uy_tacuarembo · Pablo López: Uruguay
+- uy_tacuarembo · Lucão: Brasil
+- uy_tacuarembo · Manuel Núñez: Uruguay
+- uy_tacuarembo · Tizian Varela: Uruguay
+- uy_oriental · Brian Lapaz: Uruguay
+- uy_oriental · Kauê Marques: Brasil
+- uy_oriental · Joaquín Viera: Uruguay
+- uy_oriental · Nahuel Gómez: Uruguay
+- uy_oriental · Franco Tejera: Uruguay
+- uy_oriental · Braian Galván: Argentina
+- uy_oriental · Nahuel Soria: Uruguay
+- uy_oriental · Bruno Motta: Uruguay
+- uy_oriental · Matías Rigoleto: Uruguay
+- uy_huracan · Aarón Soria: Uruguay
+- uy_huracan · Felipe Celli: Uruguay
+- uy_huracan · Axel Müller: Uruguay (también Alemania)
+- uy_huracan · Jairo Coronel: Uruguay
+- uy_huracan · Facundo Greno: Uruguay
+- uy_huracan · Iván Salazar: Argentina (también Uruguay)
+- uy_huracan · Keiner Pérez: Colombia
+- uy_huracan · Anthony Cutti: Uruguay
+- uy_huracan · Adriano: Brasil
+- uy_huracan · David Juárez: Argentina
+- uy_huracan · Rodrigo Rey: Uruguay
+- uy_huracan · Franco Mederos: Uruguay
+- uy_uruguaymvd · Mateo Pisso: Uruguay
+- uy_uruguaymvd · Matías Ramos: Uruguay (también Italia)
+- uy_uruguaymvd · Kevin Sotto: Uruguay
+- uy_uruguaymvd · Agustín Peña: Uruguay
+- uy_uruguaymvd · Juan Madrid: Colombia
+- uy_uruguaymvd · Mathías Abero: Uruguay (también Italia)
+- uy_uruguaymvd · Tobías Correa: Uruguay
+- uy_uruguaymvd · David Alfaro: Uruguay
+- uy_uruguaymvd · Richard Núñez: Uruguay
+- uy_uruguaymvd · Agustín Pons: Uruguay
+- uy_uruguaymvd · Manuel Páez: Venezuela
+- uy_uruguaymvd · Rodrigo Marín: Uruguay
+- uy_uruguaymvd · Lucas Ortíz: Uruguay
+- uy_uruguaymvd · Rodrigo Muniz: Uruguay (también Italia)
+- uy_uruguaymvd · Luis Rojas: Venezuela
+- uy_paysandu · Nicolás Bicca: Uruguay
+- uy_paysandu · Andrew Teuten: Uruguay (también Inglaterra)
+- uy_paysandu · Michel Acosta: Uruguay (también Canadá)
+- uy_paysandu · Pablo Furtado: Uruguay
+- uy_paysandu · Axel Méndez: Uruguay
+- uy_paysandu · Camilo Lozano: Colombia
+- uy_paysandu · Luca Guichón: Uruguay
+- uy_paysandu · Ezequiel Amaro: Uruguay
+- uy_paysandu · Franco López: Uruguay
+- uy_paysandu · Gabriel López: Uruguay
+- uy_paysandu · Delis Vargas: Uruguay
+- uy_paysandu · Luis López: Argentina
+- uy_paysandu · Vicente Pesce: Uruguay
+
+### No encontrados en TM (477)
+- cipolletti · Franco Papazian
+- juventudunida · Ezequiel Figueroa
+- juventudunida · Felipe Ameijeiras
+- juventudunida · Santino Barletta
+- juventudunida · Kevin Barrionuevo
+- juventudunida · Diego López
+- juventudunida · Lautaro Montes
+- juventudunida · Alexis Albistur
+- juventudunida · Lautaro Candia
+- juventudunida · Daniel Mafrici
+- estrelladelsur · Santiago Delabarba
+- estrelladelsur · Tomás Lingua Bender
+- estrelladelsur · Lucas Cabrera
+- estrelladelsur · Tomás Eguia
+- estrelladelsur · Kevin Escobar
+- estrelladelsur · Marcos Del Río
+- estrelladelsur · Joshua Gómez
+- estrelladelsur · Dylan Garzón
+- estrelladelsur · Nicolás Maldonado
+- estrelladelsur · Geremías Martínez
+- argentinorosario · Manuel Baez
+- argentinorosario · Juan Ignacio Braña
+- argentinorosario · Brandon Fontana
+- argentinorosario · Ciro Aiello
+- argentinorosario · Julián Andrada
+- argentinorosario · Manuel Correa Medina
+- argentinorosario · Lautaro Torrez
+- argentinorosario · Facundo Franceschini
+- argentinorosario · Lucas Molina
+- victorianoarenas · Santiago Benvenutti
+- victorianoarenas · Juan Cruz López
+- victorianoarenas · Ivo Patiño
+- sacachispas · Benjamín Arias
+- sacachispas · Santiago Arrieta
+- sacachispas · Bautista Brange
+- sacachispas · Santiago Ciotta
+- sacachispas · Ernesto Gallardo
+- sacachispas · Sebastián Martínez
+- sacachispas · Matías Arias
+- alem · Jeremías Armua
+- alem · Diego Altamirano
+- alem · Thiago Arrieta
+- alem · Santiago Castellis
+- alem · Iván Colman
+- alem · Pedro Cristaldo
+- alem · Alan Falkiewicz
+- alem · Ciro Farias
+- alem · Rodrigo Onofrio
+- mercedes · Román Cruz
+- mercedes · Román López
+- mercedes · Lucas Calderón
+- mercedes · Franco Cruz
+- mercedes · Juan Culio
+- mercedes · Ulises Antonio Dematei
+- mercedes · Santiago Romagnoli
+- mercedes · Tomás Ángel Acosta
+- mercedes · Leandro Amado
+- mercedes · Mateo Blanco
+- mercedes · Lautaro Lagos
+- mercedes · Lisandro Sánchez Olmos
+- berazategui · Santiago Escudero
+- berazategui · Joaquín Asselborn
+- berazategui · Thiago Benítez
+- berazategui · Thiago Ferreyra
+- paraguayo · Ignacio Alvite
+- paraguayo · Joaquín Flores
+- paraguayo · Tobías Chávez
+- paraguayo · Carlos Esparragoza
+- paraguayo · Ezequiel García
+- paraguayo · José Luis Gómez
+- paraguayo · Maximiliano Leal
+- paraguayo · Leandro Fernández
+- paraguayo · Rodrigo Ávalos
+- paraguayo · Juan Mendoza
+- cambaceres · Pablo Fernández
+- cambaceres · Tiziano García
+- cambaceres · Dylan Godoy
+- cambaceres · Benjamín González
+- cambaceres · Matías Arbizu
+- cambaceres · Santiago Argüello
+- cambaceres · Patricio Contana
+- cambaceres · Alessandro Duarte
+- cambaceres · Federico Giménez
+- cambaceres · Nicolas Le Bellot
+- cambaceres · Carlos Raga Córdoba
+- cambaceres · Dago Sanchez Palencia
+- cambaceres · Facundo Aronna
+- cambaceres · Damián Martínez
+- cambaceres · Bautista Odo Medina
+- cambaceres · Matías Rebagliati
+- cambaceres · Juan Segundo Vera
+- puertonuevo · Federico Aciar
+- puertonuevo · Benjamín Ferreyra
+- puertonuevo · Ulises Mangiantini
+- puertonuevo · Maximiliano Monzón Dylan
+- puertonuevo · Carlos Ortiz
+- puertonuevo · Tomás Schefer
+- puertonuevo · Nicolás Pena
+- centroespanol · Ian Cetrángolo
+- centroespanol · Uriel Heras
+- centroespanol · Santino Capurro
+- centroespanol · Emanuel Castañeda
+- centroespanol · Lisandro Llarin
+- centroespanol · Mateo Raimondi
+- centroespanol · Elian Robledo
+- centroespanol · Alessandro Quezada Encalada
+- jjurquiza · Maximiliano Hernán Colman
+- jjurquiza · Mateo Figueroa
+- jjurquiza · Martín Busto
+- jjurquiza · Luca Fusca
+- jjurquiza · Leonardo Luna
+- jjurquiza · Elías Quiroga
+- jjurquiza · Nahuel Barrionuevo
+- jjurquiza · Issa Jean Sane
+- jjurquiza · Thiago Urquiza
+- jjurquiza · Thiago Ventura
+- jjurquiza · Lionel Benítez
+- jjurquiza · Lautaro Ferro
+- jjurquiza · David Giménez
+- lugano · Gonzalo Berozuk
+- lugano · Bautista Aguirre
+- lugano · Braian Curbelo
+- lugano · Ignacio Gallo
+- lugano · Nicolás Blanco
+- lugano · Pedro Chozas Alzaga
+- lugano · Dylan Galarza
+- lugano · Pablo Herrera
+- lugano · Lucas Esquivel
+- lugano · Denzel Giménez
+- lugano · Nicolás Insaurralde
+- lugano · Joaquín López
+- lugano · Leonel Ovejero
+- atlas · Valentino Destéfano
+- atlas · Khalid Ceballos
+- atlas · Leandro Díaz
+- atlas · Jonas Palavecino
+- atlas · Gabriel Barrionuevo
+- atlas · Joaquín Blanco
+- atlas · Juan Pablo González
+- atlas · Axel Orué
+- atlas · Fernando Rodríguez
+- canuelas · Uriel Rivero
+- canuelas · Santino Cari
+- canuelas · Agustín Rojas
+- canuelas · Santino Sapio
+- canuelas · Enzo Ibáñez
+- canuelas · Francisco Johnston Follis
+- canuelas · Dylan Sandoval
+- canuelas · Leonel Scelzi
+- canuelas · Rodrigo Acuña
+- canuelas · Emiliano Brignani
+- canuelas · Federico Gueler Laje
+- canuelas · Valentino Lazarte
+- canuelas · Francisco Riscino
+- centralballester · Santiago Garro
+- centralballester · Santino Gutiérrez
+- centralballester · Axel Arredondo
+- centralballester · Alejo Camejo
+- centralballester · Agustín Corbalán
+- centralballester · Enzo D'Angelis
+- centralballester · Lucas Der Meguerditchian
+- centralballester · Jesús Monzón
+- centralballester · Lautaro Fernández
+- centralballester · Ramiro Franco
+- centralballester · Donato Lanzillotta
+- centralballester · Santiago Peredo
+- centralcordobarosario · Fausto Moresco
+- centralcordobarosario · Agustín Chaui
+- centralcordobarosario · Jeremías Blanco
+- centralcordobarosario · Franco Fagúndez
+- centralcordobarosario · Franco Fernández
+- centralcordobarosario · Agustín Moyano
+- centralcordobarosario · Martín Porta
+- centralcordobarosario · Aaron Quijano
+- centralcordobarosario · Mateo Spelzini
+- centralcordobarosario · Santiago Arduino
+- claypole · Juan Ignacio Barretta
+- claypole · Axel Copa
+- claypole · Matías Correa
+- claypole · Julián Genez
+- claypole · Axel Aguirre
+- espanol · Juan Torre
+- espanol · Santiago Caldas
+- espanol · Luca Morales
+- espanol · Tomás Di Gregorio
+- espanol · Santino Felizzola
+- espanol · Jonathan Giménez
+- espanol · Fabián Leguizamón
+- espanol · Gonzalo Monzón
+- espanol · Lucas De Bony
+- espanol · Jonathan Papillú
+- muniz · Gonzalo Soplan
+- muniz · Ignacio Colman
+- muniz · David De La Rosa
+- muniz · Franco Saavedra
+- muniz · Franco Baigorria
+- muniz · Murilo Arrais
+- muniz · Maximiliano López
+- muniz · Ezequiel Ponce
+- muniz · Ignacio Corbo
+- muniz · Gonzalo Maguna
+- porvenir · Luis Andrade
+- porvenir · Diego Freire
+- porvenir · Sergio Juárez
+- porvenir · Franco Avalos
+- porvenir · Esteban Ayala
+- porvenir · Kevin Delgado
+- porvenir · Joaquín Caballero
+- porvenir · Iván Espinosa
+- porvenir · Uriel Gamarra
+- porvenir · Lucca Gianella
+- porvenir · Agustín Ignacio Invernizzi
+- porvenir · Hernán Rodríguez
+- porvenir · Luca Tadeo Lagiglia
+- porvenir · Luis Pérez Díaz
+- fenix · Nahuel Ortigoza
+- fenix · Jeremías Alcalde
+- fenix · Ciro Florentin
+- fenix · Joaquín Juárez
+- fenix · Santiago Liva
+- lamadrid · Tiziano Colla
+- lamadrid · Valentino Colla
+- lamadrid · Lucas Nuesch
+- lamadrid · Thiago Pittella
+- lamadrid · Thiago Gaeto
+- lamadrid · Valentino Lozano
+- leones · Mateo Gallego
+- leones · Valentino Stizza
+- leones · Guido Vergini
+- leones · Francisco Bravo Ocampo
+- leones · Federico Chapartegui
+- leones · Javier Falcón
+- leones · Cristian Ortigoza
+- lujan · Juan Moreno
+- lujan · Maximiliano Piñeiro
+- lujan · Román Busto
+- lujan · Santiago Díaz
+- lujan · Martín Duna
+- lujan · Tobías Ferrari
+- lujan · Aaron Villecco
+- sportivobarracas · Brandon Costilla
+- sportivobarracas · Facundo Morán
+- sportivobarracas · Thiago Rodríguez
+- sportivobarracas · Nicolás Boynarian
+- sportivobarracas · José Lazarte
+- sportivobarracas · Enzo Rodrigues
+- sportivobarracas · Thiago Dini
+- sportivobarracas · Luca López
+- yupanqui · Nahuel Castro López
+- yupanqui · Valentín Rodríguez
+- yupanqui · Tobías Coria
+- yupanqui · Roberto Gómez
+- yupanqui · Mauro Álvarez
+- yupanqui · Alexis González Portillo
+- yupanqui · Juan Cruz La Scaleia
+- yupanqui · Matías Cáceres
+- yupanqui · Máximo Magallanes
+- defglew · Gustavo Romero
+- defglew · Román Capalbo
+- defglew · Kevin Luque
+- defglew · Alex Pérez Caballero
+- defglew · Facundo Brites
+- metalurgico · Jonathan Salvatierra
+- metalurgico · Juan Cruz Vaja
+- metalurgico · Luciano Quiroz
+- metalurgico · Martín Valdez
+- metalurgico · Rodrigo Acosta Barrios
+- metalurgico · Franco Morales
+- hacoaj · Santiago Andjell Tobal
+- hacoaj · Julián Bespresvany
+- hacoaj · Dylan Giercowski
+- hacoaj · Dan Abramovich
+- hacoaj · Joaquín Filarent
+- hacoaj · Emanuel Friedman
+- hacoaj · Tomás Gauna
+- hacoaj · Federico Cabelli
+- hacoaj · Tiago Capeluto
+- hacoaj · Lucas Gorenstein
+- hacoaj · Nicolás Leonson
+- hacoaj · Thiago Rosental
+- hacoaj · Teo Abramovich
+- hacoaj · Matías Baldoma
+- fcezeiza · Valentín Gambarte
+- fcezeiza · Santino China
+- fcezeiza · Ramiro Rojas
+- uribelarrea · Tomás Lovizio
+- uribelarrea · Ezequiel Barreiro
+- uribelarrea · Francisco Blasco
+- uribelarrea · Héctor Fernández Chacón
+- uribelarrea · Ramiro Villalba Bernal
+- atpilar · José Padilla
+- atpilar · Luciano Formento
+- atpilar · Thomas Alu Rodriguez
+- atpilar · Lucas Romero
+- atpilar · Pablo Arredondo
+- atpilar · Ulices Muchewicz
+- atpilar · Joaquín Borelli
+- atpilar · Franco Romano
+- atpilar · Federico Cattaneo
+- atpilar · Jorge Sosa
+- atpilar · Ulises Cantero Herrera
+- atpilar · Nicolás Santiago Maldonado
+- atpilar · Gerardo Sotelo
+- atpilar · Lucas Vallejos
+- atpilar · Osmar Negri Fernandez
+- atpilar · Julián Olivera
+- bacity · Lucca Di Biase
+- bacity · Lautaro González
+- bacity · Tobías Sosa
+- bacity · Cristian Giménez Sotelo
+- controlorientado · Javier Leoni
+- controlorientado · Jonás Aguirre Cabreros
+- controlorientado · Jerónimo Roldán
+- controlorientado · Balthazar Estevanez
+- controlorientado · Maximiliano Valles
+- alumni · Santiago Alfonsín
+- alumni · Joan Duarte
+- alumni · Gabriel Barcos
+- alumni · Thiago Sánchez
+- barrancas · Juan David Garay
+- barrancas · Joaquín López
+- barrancas · Matías Martínez
+- barrancas · Sahir Ali-Tas
+- barrancas · Martín Dasso
+- barrancas · Lautaro Di Diego
+- barrancas · Esteban Dilge
+- barrancas · Joaquín Garrido
+- barrancas · Facundo Holz
+- barrancas · Tomás Chaiman
+- barrancas · Bautista Díaz
+- barrancas · Enzo Gallo
+- barrancas · Franco González
+- barrancas · Luca Luna
+- barrancas · Matías Machado
+- barrancas · Cristian Moreira
+- barrancas · Lautaro Burgueño
+- barrancas · Luca Ferrucci
+- barrancas · Marcos Figueredo
+- estrellaberisso · Lucas Benítez
+- estrellaberisso · Juan Ignacio Gerardi
+- estrellaberisso · Valentino Mena Di Luca
+- estrellaberisso · Nicolás Prychodko
+- estrellaberisso · Rafael Arboleda Chila
+- estrellaberisso · Enzo Grasso
+- estrellaberisso · Rocco Nuccetelli
+- estrellaberisso · Tiziano Arias González
+- estrellaberisso · Alexander Arias
+- estrellaberisso · Federico Díaz
+- estrellaberisso · Juanse Fidel
+- estrellaberisso · Bruno Fogolini
+- estrellaberisso · Santiago Gallardo
+- estrellaberisso · Brandon Gauto
+- estrellaberisso · Brian Gómez
+- estrellaberisso · Luciano Dedomingo
+- estrellaberisso · Julián Pérez
+- estrellaberisso · Tomás Rastelli
+- estrellaberisso · Ulises Romo
+- estrellaberisso · Samir Torres
+- estrellaberisso · Martín Videla
+- estrellaberisso · Thiago Villoldo
+- everton · Joaquín Arraras
+- everton · León Bruzzoni
+- everton · Santino De Luca
+- everton · Michael Aguilera
+- everton · Tomás Paez
+- juventudbernal · Nicolás Barrios
+- juventudbernal · Fabrizio García
+- juventudbernal · Mateo Giménez
+- juventudbernal · Juan Salinas
+- juventudbernal · Abimelec Santiago Vera Núñez
+- juventudbernal · Lautaro Carlucci
+- juventudbernal · Juan Pérez Tello
+- juventudbernal · Agustín Díaz
+- juventudbernal · Gonzalo Acosta
+- juventudbernal · Alexis Alegre
+- juventudbernal · Quimey Arrigo
+- juventudbernal · Diego Armando Baldo
+- juventudbernal · Kevin Cano
+- juventudbernal · Ulises Velázquez
+- juventudbernal · Brayan Durán Díaz
+- juventudbernal · Mauro Naselli
+- juventudbernal · Dylan Núñez
+- juventudbernal · José Martínez
+- juventudbernal · Tomás Ventresca
+- mandarinas · Bautista Disalvo
+- mandarinas · Facundo Berretta
+- mandarinas · Franco Escalona
+- mandarinas · Alex Ferrari
+- uy_plaza · Tomás Escalante
+- uy_plaza · Lucas Morgan
+- uy_plaza · Hebert Vergara
+- uy_rentistas · Hugo Sequeira
+- uy_cerrito · Luis Barbat
+- uy_cerrito · Rodrigo Viega
+- uy_cerrito · Juvenil (ARQ) 1
+- uy_cerrito · Juvenil (DEF) 1
+- uy_cerrito · Juvenil (DEF) 2
+- uy_cerrito · Juvenil (MED) 1
+- uy_cerrito · Juvenil (MED) 2
+- uy_atenas · Fernando Chávez
+- uy_atenas · Vito Magno
+- uy_atenas · Agustín da Rocha
+- uy_atenas · Maximiliano Rodríguez
+- uy_atenas · Agustín Navarro
+- uy_atenas · Juvenil (MED) 1
+- uy_fenix · Bryan Fernández
+- uy_fenix · Heber Colman
+- uy_riverplate · Raúl Burruzo
+- uy_colon · Martín González
+- uy_colon · Ignacio Milans
+- uy_colon · Facundo Barreto
+- uy_colon · Juvenil (ARQ) 1
+- uy_colon · Juvenil (ARQ) 2
+- uy_colon · Juvenil (ARQ) 3
+- uy_colon · Juvenil (DEF) 1
+- uy_colon · Juvenil (DEF) 2
+- uy_colon · Juvenil (DEF) 3
+- uy_colon · Juvenil (MED) 1
+- uy_miramar · Bruno Serrón
+- uy_miramar · Diego Mercapide
+- uy_miramar · Juvenil (ARQ) 1
+- uy_miramar · Juvenil (ARQ) 2
+- uy_miramar · Juvenil (ARQ) 3
+- uy_miramar · Juvenil (MED) 1
+- uy_miramar · Juvenil (MED) 2
+- uy_miramar · Juvenil (MED) 3
+- uy_miramar · Juvenil (MED) 4
+- uy_miramar · Juvenil (MED) 5
+- uy_miramar · Juvenil (DEF) 1
+- uy_miramar · Juvenil (MED) 6
+- uy_laluz · Matías Silva
+- uy_laluz · Jhonathan Ramis
+- uy_laluz · Juvenil (ARQ) 1
+- uy_laluz · Juvenil (DEF) 1
+- uy_laluz · Juvenil (DEF) 2
+- uy_laluz · Juvenil (DEF) 3
+- uy_laluz · Juvenil (DEF) 4
+- uy_laluz · Juvenil (DEF) 5
+- uy_laluz · Juvenil (DEF) 6
+- uy_tacuarembo · Leonardo Olavarría
+- uy_tacuarembo · Joaquín Moreira
+- uy_tacuarembo · Agustín Coitto
+- uy_tacuarembo · Juvenil (ARQ) 1
+- uy_tacuarembo · Juvenil (ARQ) 2
+- uy_tacuarembo · Juvenil (ARQ) 3
+- uy_oriental · Claudio Innella
+- uy_oriental · Julio Caballero
+- uy_oriental · Benjamín Núñez
+- uy_oriental · Juvenil (ARQ) 1
+- uy_oriental · Juvenil (ARQ) 2
+- uy_oriental · Juvenil (DEF) 1
+- uy_oriental · Juvenil (DEF) 2
+- uy_oriental · Juvenil (DEF) 3
+- uy_oriental · Juvenil (DEF) 4
+- uy_oriental · Juvenil (MED) 1
+- uy_oriental · Juvenil (MED) 2
+- uy_oriental · Juvenil (MED) 3
+- uy_oriental · Juvenil (DEF) 5
+- uy_huracan · Dilan Flores
+- uy_huracan · Sergio Cortelezzi
+- uy_huracan · Juvenil (ARQ) 1
+- uy_huracan · Juvenil (ARQ) 2
+- uy_huracan · Juvenil (DEF) 1
+- uy_huracan · Juvenil (DEF) 2
+- uy_huracan · Juvenil (DEF) 3
+- uy_huracan · Juvenil (DEF) 4
+- uy_huracan · Juvenil (MED) 1
+- uy_huracan · Juvenil (DEF) 5
+- uy_uruguaymvd · Juvenil (ARQ) 1
+- uy_uruguaymvd · Juvenil (DEF) 1
+- uy_uruguaymvd · Juvenil (DEF) 2
+- uy_uruguaymvd · Juvenil (MED) 1
+- uy_uruguaymvd · Juvenil (DEF) 3
+- uy_uruguaymvd · Juvenil (MED) 2
+- uy_uruguaymvd · Juvenil (DEL) 1
+- uy_paysandu · Jhon Guzmán
+- uy_paysandu · Miguel Samudio
+
+### Clubes sin página en TM (3)
+- belgranozarate (5 sin nacionalidad)
+- sat (17 sin nacionalidad)
+- udprovincial (10 sin nacionalidad)

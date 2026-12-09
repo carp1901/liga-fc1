@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-09T20:09:22.000Z",
+  "updatedAt": "2026-12-09T20:43:23.000Z",
   "source": "Planteles recopilados y verificados manualmente",
   "ratings": "1611 medias con fuente individual + 3937 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
@@ -3962,6 +3962,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=13",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=6",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
         "Cancha Llena, plantel de Sacachispas: Valentín Mancuso aparece con país ARG. https://canchallena.lanacion.com.ar/equipo/sacachispas-90mt9cra390ajdlq5vu8db0bi/",
@@ -4020,6 +4021,7 @@
         "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/mercedes/438"
       ],
       "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=19",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=6",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=14",
@@ -4060,6 +4062,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=6",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
         "BeSoccer: Luca Bergliavaz, argentino, mediocampista de Berazategui, nacido el 04/09/2005; temporada 2025/26. https://es.besoccer.com/jugador/luca-bergliavaz-3813923",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/ad-berazategui/kader/verein/22134/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=22",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=1",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=21",
@@ -4094,6 +4097,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=24",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=4",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=8",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-atletico-deportivo-paraguayo/kader/verein/18678/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=23",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10"
       ]
@@ -4110,6 +4114,7 @@
         "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/defensores-de-cambaceres/kader/verein/14676/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/defensores-de-cambaceres/265"
       ],
       "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/defensores-de-cambaceres/kader/verein/14676/saison_id/2026/plus/1, consultado 2026-12-09)",
         "BeSoccer identifica a Emanuel Duba como argentino y arquero de Defensores de Cambaceres; Solo Ascenso confirma nombre completo Duba Campagnaro, Emanuel Leandro, club y temporada 2026. https://es.besoccer.com/jugador/emanuel-duba-3272985 | https://www.soloascenso.com.ar/perfil/emanuel-duba/26707",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=14",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
@@ -4142,6 +4147,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=6",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=15",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=14",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=9",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
@@ -4185,6 +4191,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=24",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=8",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=9",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=11"
       ]
@@ -4210,6 +4217,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=11",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=23",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=17",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/asd-justo-jose-de-urquiza/kader/verein/18676/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=15",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=3",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=19",
@@ -4235,6 +4243,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=8",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=19",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-atletico-lugano/kader/verein/78186/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=26",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=7",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
@@ -4265,6 +4274,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=25",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=24",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-atletico-atlas-general-rodriguez/kader/verein/25673/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=26",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=9",
@@ -4299,6 +4309,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=1",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=3",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=13",
         "Cancha Llena, plantel de Cañuelas: G. Laurito, mediocampista, figura con país ARG; coincide inicial, apellido y club. https://canchallena.lanacion.com.ar/equipo/canuelas-d6y75tdk531f1fktjgqgbx2fa/",
@@ -4321,6 +4332,7 @@
         "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/csd-central-ballester/kader/verein/54651/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club.php?eq=261"
       ],
       "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/csd-central-ballester/kader/verein/54651/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=18",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=16",
@@ -4348,6 +4360,8 @@
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=21",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/central-cordoba-cba-/kader/verein/14523/saison_id/2026/plus/1, consultado 2026-12-09); también figura Italia",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/central-cordoba-cba-/kader/verein/14523/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=11",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=3",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=13",
@@ -4381,6 +4395,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=23",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=8",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09); también figura Paraguay",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=17",
         "Cancha Llena, plantel de Claypole: T. Ramos, 17 años, nacido el 22/12/2008, figura con país ARG; coincide inicial y apellido con Tiziano Ramos. https://canchallena.lanacion.com.ar/equipo/claypole-dh1ou0wo17vm12s2ypkb5w7mq/",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
@@ -4408,6 +4423,7 @@
       ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=4",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-deportivo-espanol/kader/verein/14546/saison_id/2025/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=17",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=11",
@@ -4470,6 +4486,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=13",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/el-porvenir/kader/verein/12362/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=7",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=15"
@@ -4502,11 +4519,14 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=4",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=24",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09); también figura Italia",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=23",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=17",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=3",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2025/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=9"
       ]
     },
@@ -4586,6 +4606,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=18",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=16",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=22",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=1"
       ]
@@ -4652,6 +4673,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=17",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=16",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=22",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=3",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=9",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=18"
@@ -4681,6 +4703,7 @@
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=25",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=22",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=8",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/csd-yupanqui/kader/verein/27960/saison_id/2026/plus/1, consultado 2026-12-09)",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=17"
       ]
@@ -4747,6 +4770,7 @@
         "BDFA ficha individual: Federico Goldstein, argentino, volante; registra Náutico Hacoaj. https://www.bdfa.com.ar/jugadores-FEDERICO-GOLDSTEIN-55523.html",
         "BDFA, ficha individual del jugador: nacionalidad Argentina y registro en Náutico Hacoaj en la temporada actual. https://www.bdfa.com.ar/jugadores-JACK-LEON-GUELMAN-98526.html",
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=3",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-nautico-hacoaj/kader/verein/128790/saison_id/2026/plus/1, consultado 2026-12-09)",
         "BDFA ficha individual: Manuel Isersky, argentino, delantero de Náutico Hacoaj en 2026. https://www.bdfa.com.ar/jugadores-MANUEL-ISERSKY-65027.html",
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=2",
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=7"
@@ -5502,7 +5526,11 @@
         "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
         "Lista provista por el dueño (03/12/2026)"
       ],
-      "natSource": "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes"
+      "natSource": [
+        "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-09); también figura Francia"
+      ]
     },
     "uy_rentistas": {
       "source": [
@@ -5660,7 +5688,9 @@
         "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
         "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
-        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/"
+        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-09); también figura Uruguay"
       ]
     },
     "uy_cerrito": {
@@ -5681,7 +5711,13 @@
         "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
         "Relleno del juego"
       ],
-      "natSource": "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito"
+      "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-09); también figura España",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-09); también figura Italia",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-09); también figura Uruguay"
+      ]
     },
     "uy_atenas": {
       "source": [
@@ -5699,7 +5735,10 @@
         "Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
-      "natSource": []
+      "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-09); también figura Croacia"
+      ]
     },
     "uy_fenix": {
       "source": [
@@ -5720,7 +5759,10 @@
         "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
         "Lista provista por el dueño (03/12/2026)"
       ],
-      "natSource": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix"
+      "natSource": [
+        "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-09)"
+      ]
     },
     "uy_riverplate": {
       "source": [
@@ -5759,7 +5801,7 @@
         "Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
-      "natSource": []
+      "natSource": "Transfermarkt (plantel https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-09)"
     },
     "uy_miramar": {
       "source": [
@@ -5777,7 +5819,10 @@
         "Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
-      "natSource": []
+      "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/miramar-misiones/kader/verein/7477/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/miramar-misiones/kader/verein/7477/saison_id/2025/plus/1, consultado 2026-12-09); también figura Italia"
+      ]
     },
     "uy_laluz": {
       "source": [
@@ -5797,7 +5842,11 @@
         "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
         "Relleno del juego"
       ],
-      "natSource": "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club"
+      "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-09); también figura Italia"
+      ]
     },
     "uy_tacuarembo": {
       "source": [
@@ -5815,7 +5864,11 @@
         "Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
-      "natSource": []
+      "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-09); también figura Uruguay",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-09); también figura Italia"
+      ]
     },
     "uy_oriental": {
       "source": [
@@ -5833,7 +5886,7 @@
         "Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
-      "natSource": []
+      "natSource": "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-09)"
     },
     "uy_huracan": {
       "source": [
@@ -5851,7 +5904,11 @@
         "Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
-      "natSource": []
+      "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-09); también figura Alemania",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-09); también figura Uruguay"
+      ]
     },
     "uy_uruguaymvd": {
       "source": [
@@ -5869,7 +5926,10 @@
         "Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
-      "natSource": []
+      "natSource": [
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-09); también figura Italia"
+      ]
     },
     "uy_paysandu": {
       "source": [
@@ -5887,7 +5947,12 @@
         "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
         "Lista provista por el dueño (03/12/2026)"
       ],
-      "natSource": "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club"
+      "natSource": [
+        "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-09)",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-09); también figura Inglaterra",
+        "Transfermarkt (plantel https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-09); también figura Canadá"
+      ]
     }
   },
   "completePrimera": true,
@@ -7911,8 +7976,8 @@
     }
   },
   "nationalityCoverage": {
-    "assigned": 4852,
-    "missing": 696,
+    "assigned": 5039,
+    "missing": 509,
     "total": 5548,
     "byClub": {
       "sanlorenzo": {
@@ -8433,7 +8498,7 @@
       },
       "sacachispas": {
         "total": 30,
-        "assigned": 22
+        "assigned": 23
       },
       "alem": {
         "total": 30,
@@ -8441,59 +8506,59 @@
       },
       "mercedes": {
         "total": 30,
-        "assigned": 17
+        "assigned": 18
       },
       "berazategui": {
         "total": 30,
-        "assigned": 25
+        "assigned": 26
       },
       "paraguayo": {
         "total": 30,
-        "assigned": 19
+        "assigned": 20
       },
       "cambaceres": {
         "total": 30,
-        "assigned": 9
+        "assigned": 13
       },
       "puertonuevo": {
         "total": 30,
-        "assigned": 22
+        "assigned": 23
       },
       "centroespanol": {
         "total": 29,
-        "assigned": 20
+        "assigned": 21
       },
       "jjurquiza": {
         "total": 30,
-        "assigned": 15
+        "assigned": 17
       },
       "lugano": {
         "total": 30,
-        "assigned": 15
+        "assigned": 17
       },
       "atlas": {
         "total": 30,
-        "assigned": 20
+        "assigned": 21
       },
       "canuelas": {
         "total": 30,
-        "assigned": 15
+        "assigned": 17
       },
       "centralballester": {
         "total": 30,
-        "assigned": 13
+        "assigned": 18
       },
       "centralcordobarosario": {
         "total": 30,
-        "assigned": 16
+        "assigned": 20
       },
       "claypole": {
         "total": 30,
-        "assigned": 24
+        "assigned": 25
       },
       "espanol": {
         "total": 30,
-        "assigned": 19
+        "assigned": 20
       },
       "muniz": {
         "total": 30,
@@ -8501,11 +8566,11 @@
       },
       "porvenir": {
         "total": 30,
-        "assigned": 14
+        "assigned": 16
       },
       "fenix": {
         "total": 30,
-        "assigned": 21
+        "assigned": 25
       },
       "lamadrid": {
         "total": 30,
@@ -8513,7 +8578,7 @@
       },
       "leones": {
         "total": 30,
-        "assigned": 20
+        "assigned": 23
       },
       "lujan": {
         "total": 30,
@@ -8521,11 +8586,11 @@
       },
       "sportivobarracas": {
         "total": 30,
-        "assigned": 16
+        "assigned": 22
       },
       "yupanqui": {
         "total": 30,
-        "assigned": 18
+        "assigned": 21
       },
       "defglew": {
         "total": 30,
@@ -8537,7 +8602,7 @@
       },
       "hacoaj": {
         "total": 30,
-        "assigned": 15
+        "assigned": 16
       },
       "fcezeiza": {
         "total": 30,
@@ -8661,23 +8726,23 @@
       },
       "uy_plaza": {
         "total": 22,
-        "assigned": 13
+        "assigned": 19
       },
       "uy_rentistas": {
         "total": 32,
-        "assigned": 29
+        "assigned": 31
       },
       "uy_cerrito": {
         "total": 22,
-        "assigned": 1
+        "assigned": 15
       },
       "uy_atenas": {
         "total": 23,
-        "assigned": 0
+        "assigned": 17
       },
       "uy_fenix": {
         "total": 32,
-        "assigned": 29
+        "assigned": 30
       },
       "uy_riverplate": {
         "total": 32,
@@ -8685,35 +8750,35 @@
       },
       "uy_colon": {
         "total": 23,
-        "assigned": 0
+        "assigned": 13
       },
       "uy_miramar": {
         "total": 22,
-        "assigned": 0
+        "assigned": 10
       },
       "uy_laluz": {
         "total": 22,
-        "assigned": 2
+        "assigned": 13
       },
       "uy_tacuarembo": {
         "total": 23,
-        "assigned": 0
+        "assigned": 17
       },
       "uy_oriental": {
         "total": 22,
-        "assigned": 0
+        "assigned": 9
       },
       "uy_huracan": {
         "total": 22,
-        "assigned": 0
+        "assigned": 12
       },
       "uy_uruguaymvd": {
         "total": 22,
-        "assigned": 0
+        "assigned": 15
       },
       "uy_paysandu": {
         "total": 27,
-        "assigned": 12
+        "assigned": 25
       }
     }
   },
@@ -10749,7 +10814,7 @@
     "verifiedRatings": 1611,
     "estimatedRatings": 3937,
     "provisionalRatings": 0,
-    "playersMissingNationality": 696,
+    "playersMissingNationality": 509,
     "playersMissingFoot": 3566,
     "playersMissingSpecificRole": 1819,
     "playersWithoutManualAttributes": 4426
