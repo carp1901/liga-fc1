@@ -49,7 +49,7 @@ Se volvió a comprobar cada hallazgo crítico o alto contra el código de produc
 - Queda 1 sin evidencia: Thiago Díaz (Villa Mitre).
 
 **PLA-06 (Federal A, tanda 4): parcialmente resuelto el 09/12.**
-- Script: `tools/puestos-promiedos.js`. Lee el plantel de Promiedos (`formation_position`) y solo asigna el puesto si cae dentro de la línea que el CSV ya tenía de Mundoascenso o FM27. Son dos fuentes coincidentes.
+- Script: `tools/puestos-fuente.js` (antes `puestos-promiedos.js`). Lee el plantel de Promiedos (`formation_position`) y solo asigna el puesto si cae dentro de la línea que el CSV ya tenía de Mundoascenso o FM27. Son dos fuentes coincidentes.
 - «Mediocampista Central» no cuenta como evidencia, porque Promiedos también se lo pone a defensores y delanteros.
 - Resultado sobre 199 jugadores:
   - **28 puestos nuevos**: 6 laterales, 6 MCD, 7 MO, 3 MD/MI y 6 extremos.
@@ -75,14 +75,29 @@ Segunda búsqueda (09/12, con permiso del dueño, que no tiene FM27). Cada sitio
 | Sofascore (API) | 403 en todo, también desde un navegador headless |
 | Ceroacero | Desafío anti-robots de Cloudflare, también con navegador |
 | BeSoccer | 403/406 de su CDN, también con navegador |
-| Transfermarkt | El servicio de entornos rechazó agregarlo |
+| Transfermarkt | Al principio el servicio de entornos rechazó agregarlo. Después **lo agregó el dueño a mano y responde** (ver abajo) |
 | ESPN | Responde, pero solo da la línea (A/D/M) |
 
-Sin fuente accesible con puesto exacto, y por la regla de no inventar datos, **no se asignan puestos** a Primera C ni a la Promocional.
+**PLA-05: resuelto en gran parte con Transfermarkt (09/12).**
+- Se usó `tools/puestos-fuente.js --fuente transfermarkt`, con la tabla de clubes en `planteles/fuentes/transfermarkt-clubes.json`. Cada club se revisó a mano con el buscador de TM y las coincidencias de plantel.
+- Se toma el plantel de la temporada más reciente con datos.
+- Criterio igual al #150:
+  - el puesto de TM solo se asigna si cae dentro de la línea que el CSV ya tenía de otra fuente (Soloascenso, Soccerway, etc.);
+  - «Defensa», «Centrocampista» y «Delantero» no cuentan como evidencia;
+  - «Mediapunta» se carga como MO (D-4).
+- Resultado:
+  - **263 puestos nuevos.** Primera C: 249 en los 28 clubes. Federal A: 4 en Defensores de Vilelas. Promocional: 10, ya que TM casi no la cubre (1 a 5 jugadores por club).
+  - Por puesto: 30 POR, 38 DFC, 20 LD, 16 LI, 13 MCD, 31 MC, 5 MD, 7 MI, 32 MO, 12 ED, 10 EI y 49 DC.
+  - 12 confirmados sin cambio.
+  - 46 jugadores con puesto genérico en TM.
+  - 41 choques de línea que no se tocaron (por ejemplo, volantes que TM da como lateral o delantero centro). Merecen revisión individual.
+  - 867 jugadores no figuran en TM.
+- Sin plantel en TM: SAT, Juventud de Bernal, Las Mandarinas, Belgrano (Zárate) y U. D. Provincial.
+- El reporte completo está en `planteles/fuentes/reporte-transfermarkt-2026-12-09.md`.
 
-Vías que quedan:
-1. El dueño agrega a mano `www.transfermarkt.com.ar` en la red del entorno «liga-fc1». Si responde, se usa con el criterio del #150 (`tools/puestos-promiedos.js`).
-2. Planteles con puestos pasados por los clubes, o un export de FM27 de un tercero.
+Sigue pendiente:
+- los jugadores sin dato en TM, sobre todo de la Promocional;
+- los 41 choques de línea.
 
 ---
 
