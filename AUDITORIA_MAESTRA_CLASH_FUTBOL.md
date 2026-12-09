@@ -111,6 +111,12 @@ Segunda búsqueda (09/12, con permiso del dueño, que no tiene FM27). Cada sitio
   - 58 «Juvenil» de relleno de los planteles uruguayos: no son jugadores reales.
   - 31 jugadores uruguayos que TM no lista.
   - Unos 420 del ascenso argentino, sobre todo de la Promocional: TM no los lista, y las fichas de Soloascenso no traen la nacionalidad. Belgrano (Zárate), SAT y U. D. Provincial no tienen página en TM.
+- **Otras fuentes probadas después del #153 (09/12), sin resultado:**
+  - Promiedos: no tiene los planteles de la C. En el único plantel revisado (Almirante Brown), todos figuran como Argentina, así que no está claro que sea un dato real.
+  - Búsqueda global en TM: en una muestra de 8, ninguno apareció en nuestro club; solo homónimos.
+  - FotMob: no tiene planteles de la C ni de la Segunda uruguaya.
+  - Mundoascenso: pide la verificación anti-bots de Cloudflare.
+- **Decisión del dueño (09/12):** los 451 que quedan sin dato (sin contar los «Juvenil» de relleno) se dejan como «Nacionalidad sin confirmar» hasta que aparezca una fuente firme, por ejemplo la lista de buena fe de un club. No se asume «Argentina» por defecto.
 - **Ojo con la Segunda uruguaya:** si se vuelve a generar el CSV con `tools/uruguay-planteles.js`, hay que volver a correr `tools/nacionalidades-tm.js`.
 
 **Revisión de choques de línea (09/12).** Se revisaron 44 casos: los 41 de TM más los 3 de Promiedos (Germanier, Di Buo e Ivo Cháves). El script `tools/revisar-choques.js` lee la ficha de cada jugador en TM, con su puesto principal y los secundarios, y decide en este orden:
