@@ -1,4 +1,4 @@
-// Tope de espera por tiempo (CFG.waitMaxS): un jugador con el 2D lento (avisa «busy» todo el tiempo) y que no decide las pelotas paradas
+// Tope de espera por tiempo (CFG.waitMaxS, 5 s): un jugador con el 2D lento (avisa «busy» todo el tiempo) y que no decide las pelotas paradas
 // no puede estirar un tiempo más allá de lo normal + el tope. Sala online de 8 personas, motor minuto a minuto, reloj simulado
 // (Date.now avanza 1000/spd ms por tick, como la alarma del Worker). node test-espera-lento.js
 'use strict';
@@ -30,13 +30,13 @@ function primerTiempo(nombre, { lento, decide, waitMaxS }) {
   return { ticks: t - (t0 || 0), spd };
 }
 
-const normal = primerTiempo('esp1', { lento: false, decide: true, waitMaxS: 45 });
-const conTope = primerTiempo('esp2', { lento: true, decide: false, waitMaxS: 45 });
+const normal = primerTiempo('esp1', { lento: false, decide: true, waitMaxS: 5 });
+const conTope = primerTiempo('esp2', { lento: true, decide: false, waitMaxS: 5 });
 const sinTope = primerTiempo('esp3', { lento: true, decide: false, waitMaxS: 1e9 });
-const tope = 45 * Math.max(.5, Math.min(5, normal.spd));
+const tope = 5 * Math.max(.5, Math.min(5, normal.spd));
 console.log('ticks del 1.er tiempo', JSON.stringify({ normal: normal.ticks, lentoConTope: conTope.ticks, lentoSinTope: sinTope.ticks, topeTicks: tope, spd: normal.spd }));
 ok(normal.ticks > 0 && conTope.ticks > 0 && sinTope.ticks > 0, 'los tres escenarios llegan al entretiempo');
-ok(conTope.ticks <= normal.ticks + tope + 30, 'con jugadores lentos y ausentes, el tiempo dura como mucho lo normal + el tope (' + conTope.ticks + ' ≤ ' + (normal.ticks + tope + 30) + ')');
+ok(conTope.ticks <= normal.ticks + tope + 6, 'con jugadores lentos y ausentes, el tiempo dura como mucho lo normal + el tope (' + conTope.ticks + ' ≤ ' + (normal.ticks + tope + 6) + ')');
 ok(sinTope.ticks > conTope.ticks, 'sin tope, los mismos jugadores lentos estiran más el tiempo (' + sinTope.ticks + ' > ' + conTope.ticks + '): el tope es el que lo corta');
 Date.now = realNow;
 console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);
