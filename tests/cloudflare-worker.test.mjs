@@ -1334,7 +1334,7 @@ test("online 8-player room starts its original match clock and streams phase cha
   // Each ready action broadcasts a state update to the connected SSE client.
   for (let i = 0; i < players.length; i++) await reader.read();
 
-  Engine.rooms[room].t = 1;
+  Engine.rooms[room].t = 0.5; // one alarm tick removes 1/spd s (online spd 1.5)
   await env.ROOMS.get(room).instance.persist(room);
   // A Durable Object restart closes its old SSE stream; the browser reconnects.
   await reader.cancel();

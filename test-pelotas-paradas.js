@@ -48,13 +48,14 @@ ck((await P('cor','1','2','lirica'))<=ru&&(await P('fkd','L','R','rustica'))<of,
 E.CFG.tick=4;const st={pend:{},res:{},dup:0,bad:0},rooms=[];
  for(let k=0;k<10;k++){const room='pp'+k;E.act({a:'create',pid:'a'+k,name:'A',room,uid:'ua'+k,cfg:{div:'ar1',fmt:'liga1',n:4}});['b','c','d'].forEach(x=>E.act({a:'join',pid:x+k,name:x,room,uid:'u'+x+k}));['a','b','c','d'].forEach((x,i)=>{E.listen(room,x+k,()=>{});E.act({a:'pick',pid:x+k,room,team:teams[(k*4+i)%teams.length]})});rooms.push(room)}
  const t0=Date.now(),seen=new Set(),got=new Set(),OPA={fkd:'LR',fkl:'CP',cor:'S12'},OPD={fkd:'LR',cor:'12P'};
- while(Date.now()-t0<45000){for(const room of rooms){const r=E.rooms[room];if(r.phase=='pre')r.t=0;(r.ms||[]).forEach(m=>{const p=m.pend;if(p&&p.kind&&!seen.has(p.id)){seen.add(p.id);st.pend[p.kind]=(st.pend[p.kind]||0)+1;const A=p.o?m.b:m.a,Dd=p.o?m.a:m.b,n=seen.size%3;
+ while(Date.now()-t0<45000){for(const room of rooms){const r=E.rooms[room];if(r.phase=='pre')r.t=0;(r.ms||[]).forEach(m=>{const p=m.pend;if(p&&p.kind&&!seen.has(room+':'+p.id)){seen.add(room+':'+p.id);st.pend[p.kind]=(st.pend[p.kind]||0)+1;const A=p.o?m.b:m.a,Dd=p.o?m.a:m.b,n=seen.size%3;
    E.act({a:'pdec',pid:A,room,id:p.id,d:'Z'});E.act({a:'pdec',pid:A,room,id:p.id,d:p.kind=='cor'?'P':'S'});   // opciones que no corresponden: se ignoran
    if(p.sh!=null)st.bad++;
    if(n!=1){const d=OPA[p.kind][seen.size%OPA[p.kind].length];E.act({a:'pdec',pid:A,room,id:p.id,d});E.act({a:'pdec',pid:A,room,id:p.id,d:OPA[p.kind][(seen.size+1)%OPA[p.kind].length]});if(p.kind!='fkl'&&p.sh!=d)st.bad++}   // la segunda elección (repetida) no cambia nada
    if(OPD[p.kind]&&n!=2)E.act({a:'pdec',pid:Dd,room,id:p.id,d:OPD[p.kind][0]});
    E.act({a:'pdec',pid:'espectador',room,id:p.id,d:'L'})}   // quien no juega no decide
-  (m.pv||[]).forEach(e=>{if(e.ak!=null&&!got.has(e.id)&&seen.has(e.ak)){got.add(e.id);st.res[e.k]=(st.res[e.k]||0)+1;if(!'gcsowl'.includes(e.x)||!e.cc||e.dc==null)st.bad++}else if(e.ak!=null&&got.has(e.id)&&0)st.dup++})})}await sleep(20)}
+  (m.pv||[]).forEach(e=>{if(e.k=='pen')return;   // los penales tienen su propio flujo (test-penales); sus ids pueden coincidir con los de otra sala
+  if(e.ak!=null&&!got.has(room+':'+e.id)&&seen.has(room+':'+e.ak)){got.add(room+':'+e.id);st.res[e.k]=(st.res[e.k]||0)+1;if(!'gcsowl'.includes(e.x)||!e.cc||e.dc==null)st.bad++}else if(e.ak!=null&&got.has(room+':'+e.id)&&0)st.dup++})})}await sleep(20)}
  console.log(JSON.stringify(st),'pedidos',seen.size,'resueltos',got.size);
  ck(seen.size>5,'se generaron pedidos de pelota parada en partidos reales');const enCurso=rooms.reduce((n,room)=>n+(E.rooms[room].ms||[]).reduce((k,m)=>k+(m.pend?1:0)+(m.pq||[]).length,0),0);ck(got.size>=seen.size-enCurso-rooms.length,'cada pedido se resolvió una sola vez (sin bloqueos)');ck(!st.bad,'decisiones inválidas ignoradas / eventos válidos');
  console.log(fail?'FALLA ('+fail+')':'Todo OK');process.exit(fail?1:0)})();
