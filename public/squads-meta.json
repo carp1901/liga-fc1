@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-07T13:15:14.000Z",
+  "updatedAt": "2026-12-09T08:21:02.000Z",
   "source": "Planteles recopilados y verificados manualmente",
   "ratings": "1611 medias con fuente individual + 3937 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
@@ -2071,6 +2071,7 @@
         "https://pelotita.com.ar/equipos/10743",
         "https://contragolpe.com.ar/nota/gimnasia-y-tiro-salta-vs-quilmes-en-vivo-el-minuto-a-minuto-los-goles-y-el-resultado",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
+        "Promiedos (puesto «Volante Izquierdo», https://www.promiedos.com.ar/team/gimnasia-y-tiro/jchi, consultado 2026-12-09) + línea MED según https://canchallena.lanacion.com.ar/equipo/gimnasia-y-tiro-1ms8tznb9y9j6li5migxmipp2/",
         "https://www.soloascenso.com.ar/club/gimnasia-y-tiro-salta/201",
         "https://www.transfermarkt.com.ar/juan-turletti/profil/spieler/1293758",
         "https://www.soloascenso.com.ar/notas/gimnasia-y-tiro-salta/el-millonario-retorno-al-trabajo-con-una-baja-en-el-ataque/223524",
@@ -2301,6 +2302,7 @@
       "roleSource": [
         "https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
         "https://www.promiedos.com.ar/team/san-telmo/hbbb (lateral derecho); ESPN: defensor",
+        "Promiedos (puesto «Defensa Lateral Izquierdo», https://www.promiedos.com.ar/team/san-telmo/hbbb, consultado 2026-12-09) + línea DEF según https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
         "https://www.fotmob.com/es-419/players/1373702",
         "Posición primaria contrastada como extremo izquierdo; normalizada a EI. Fuente: https://www.fotmob.com/es/players/1437341/inaki-larthirigoyen",
         "https://www.soloascenso.com.ar/notas/atletico-rafaela/un-delantero-se-convirtio-en-nuevo-refuerzo-de-san-telmo/229726",
@@ -3682,7 +3684,14 @@
       "ageSource": "https://sortitoutsi.net/football-manager-2027/team/108567/club-gimnasia-y-esgrima-de-concepcion-del-uruguay",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "Estimación propia / FM27 CA individual cuando disponible; comparativa por rol en resto",
-      "roleSource": "https://sortitoutsi.net/football-manager-2027/team/108567/club-gimnasia-y-esgrima-de-concepcion-del-uruguay",
+      "roleSource": [
+        "https://sortitoutsi.net/football-manager-2027/team/108567/club-gimnasia-y-esgrima-de-concepcion-del-uruguay",
+        "Promiedos (puesto «Defensa Lateral Derecho», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
+        "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
+        "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
+        "Promiedos (puesto «Volante Derecho», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
+        "Promiedos (puesto «Delantero Izquierdo», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion"
+      ],
       "natSource": "https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion"
     },
     "lasparejas": {
@@ -3696,7 +3705,9 @@
       "ratingSource": "Estimación propia / FM27 referencia de escala y comparativa por rol; CA individual no disponible",
       "roleSource": [
         "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
-        "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas; secundarias: https://en.soccerwiki.org/player.php?pid=87258"
+        "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas; secundarias: https://en.soccerwiki.org/player.php?pid=87258",
+        "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
+        "Promiedos (puesto «Delantero Derecho», https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas"
       ],
       "natSource": "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas"
     },
@@ -3715,7 +3726,13 @@
       "ageSource": "https://sortitoutsi.net/football-manager-2027/team/14064652/club-deportivo-argentino-de-monte-maiz",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "Estimación propia / FM27 CA individual cuando disponible; comparativa por rol en resto",
-      "roleSource": "https://sortitoutsi.net/football-manager-2027/team/14064652/club-deportivo-argentino-de-monte-maiz",
+      "roleSource": [
+        "https://sortitoutsi.net/football-manager-2027/team/14064652/club-deportivo-argentino-de-monte-maiz",
+        "Promiedos (puesto «Defensa Lateral Izquierdo», https://www.promiedos.com.ar/team/argentino-mm/gjfcc, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/306-argentino-de-monte-maiz",
+        "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/argentino-mm/gjfcc, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/306-argentino-de-monte-maiz",
+        "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/argentino-mm/gjfcc, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/306-argentino-de-monte-maiz",
+        "Promiedos (puesto «Delantero Derecho», https://www.promiedos.com.ar/team/argentino-mm/gjfcc, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/306-argentino-de-monte-maiz"
+      ],
       "natSource": "https://www.mundoascenso.com.ar/plantel/306-argentino-de-monte-maiz"
     },
     "kimberley": {
@@ -3724,7 +3741,12 @@
       "ageSource": "https://sortitoutsi.net/football-manager-2027/team/14037344/club-atletico-kimberley",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "Estimación propia / FM27 CA individual cuando disponible; comparativa por rol en resto",
-      "roleSource": "https://sortitoutsi.net/football-manager-2027/team/14037344/club-atletico-kimberley",
+      "roleSource": [
+        "https://sortitoutsi.net/football-manager-2027/team/14037344/club-atletico-kimberley",
+        "Promiedos (puesto «Defensa Lateral Derecho», https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp",
+        "Promiedos (puesto «Defensa Lateral Izquierdo», https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp",
+        "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp"
+      ],
       "natSource": "https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp"
     },
     "villamitre": {
@@ -3733,7 +3755,14 @@
       "ageSource": "https://sortitoutsi.net/football-manager-2027/team/108569/club-villa-mitre-de-bahia-blanca",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "Estimación propia / FM27 CA individual cuando disponible; comparativa por rol en resto",
-      "roleSource": "https://sortitoutsi.net/football-manager-2027/team/108569/club-villa-mitre-de-bahia-blanca",
+      "roleSource": [
+        "https://sortitoutsi.net/football-manager-2027/team/108569/club-villa-mitre-de-bahia-blanca",
+        "Promiedos (puesto «Defensa Lateral Izquierdo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
+        "Promiedos (puesto «Defensa Lateral Derecho», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
+        "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
+        "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
+        "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/134-villa-mitre"
+      ],
       "natSource": "https://sortitoutsi.net/football-manager-2027/team/108569/club-villa-mitre-de-bahia-blanca"
     },
     "sarmientores": {
@@ -3742,7 +3771,13 @@
       "ageSource": "https://tacazo.com.ar/equipo.html?id=club-1953",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "Estimación propia / FM27 CA individual cuando disponible; comparativa por rol en resto",
-      "roleSource": "https://sortitoutsi.net/football-manager-2027/team/14043913/club-atletico-sarmiento-de-resistencia",
+      "roleSource": [
+        "https://sortitoutsi.net/football-manager-2027/team/14043913/club-atletico-sarmiento-de-resistencia",
+        "Promiedos (puesto «Volante Izquierdo», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
+        "Promiedos (puesto «Volante Derecho», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
+        "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
+        "Promiedos (puesto «Delantero Derecho», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea DEL según https://tacazo.com.ar/equipo.html?id=club-1953"
+      ],
       "natSource": "https://tacazo.com.ar/equipo.html?id=club-1953"
     },
     "juventudunida": {
