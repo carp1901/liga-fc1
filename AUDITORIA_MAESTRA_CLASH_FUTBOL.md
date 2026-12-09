@@ -68,7 +68,21 @@ Se volvió a comprobar cada hallazgo crítico o alto contra el código de produc
 - Mundoascenso bloquea con desafío de Cloudflare.
 - FotMob no responde a pedidos automáticos.
 
-Opciones: un export de FM27 del dueño o las fichas oficiales de los clubes.
+Segunda búsqueda (09/12, con permiso del dueño, que no tiene FM27). Cada sitio se habilitó de a uno y se quitó si no servía:
+
+| Fuente | Resultado |
+|---|---|
+| Sofascore (API) | 403 en todo, también desde un navegador headless |
+| Ceroacero | Desafío anti-robots de Cloudflare, también con navegador |
+| BeSoccer | 403/406 de su CDN, también con navegador |
+| Transfermarkt | El servicio de entornos rechazó agregarlo |
+| ESPN | Responde, pero solo da la línea (A/D/M) |
+
+Sin fuente accesible con puesto exacto, y por la regla de no inventar datos, **no se asignan puestos** a Primera C ni a la Promocional.
+
+Vías que quedan:
+1. El dueño agrega a mano `www.transfermarkt.com.ar` en la red del entorno «liga-fc1». Si responde, se usa con el criterio del #150 (`tools/puestos-promiedos.js`).
+2. Planteles con puestos pasados por los clubes, o un export de FM27 de un tercero.
 
 ---
 
