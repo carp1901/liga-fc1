@@ -826,6 +826,15 @@ export class LobbyCoordinator {
 
 const SAVE_EVERY_MS = 5000;
 const alarmDelay = room => Math.max(250, Math.round(1000 / Math.max(0.5, Math.min(5, Number(room && room.spd) || 1))));
+// Programa la próxima alarma del reloj. Desde el tick siempre (la alarma ya se consumió). Desde una acción de un jugador solo si no hay
+// una alarma antes: si cada acción la corriera hacia adelante, con varios jugadores mandando avisos (la pizarra avisa cada ~1,5 s) el reloj
+// casi no avanzaba (prueba con 8 jugadores en producción: ~2 s por minuto de partido en vez de 0,67 s). Además ahorra filas escritas.
+async function armAlarm(storage, delay, fromTick) {
+  if (!storage.setAlarm) return;
+  const want = Date.now() + delay;
+  if (!fromTick && storage.getAlarm) { const cur = await storage.getAlarm(); if (cur != null && cur <= want) return; }
+  await storage.setAlarm(want);
+}
 
 export class RoomCoordinator {
   constructor(state, env) {
@@ -879,7 +888,7 @@ export class RoomCoordinator {
     const room = Engine.rooms[code];
     const mark = room ? [room.phase, room.round, room.closed ? 1 : 0, (room.ms || []).filter(m => m.finished).length].join("|") : "";
     if (fromTick && room && this.savedMark === mark && Date.now() - (this.savedAt || 0) < SAVE_EVERY_MS) {
-      if (this.state.storage.setAlarm) await this.state.storage.setAlarm(Date.now() + alarmDelay(room));
+      await armAlarm(this.state.storage, alarmDelay(room), fromTick);
       return;
     }
     const snapshot = Engine.saveRoom(code);
@@ -887,9 +896,7 @@ export class RoomCoordinator {
       await this.state.storage.put("game-room", snapshot);
       if (this.savedCode !== code) { await this.state.storage.put("room-code", code); this.savedCode = code; }
       this.savedMark = mark; this.savedAt = Date.now();
-      if (this.state.storage.setAlarm) {
-        await this.state.storage.setAlarm(Date.now() + alarmDelay(Engine.rooms[code]));
-      }
+      await armAlarm(this.state.storage, alarmDelay(Engine.rooms[code]), fromTick);
     } else {
       await this.state.storage.delete("game-room");
       await this.state.storage.delete("room-code");
@@ -1125,7 +1132,7 @@ export class RandomCoordinator {
     }
     const qc = Engine.randomQueueCode();
     if (!fromTick || qc !== this.savedQueue) { await this.state.storage.put("random-queue-code", qc); this.savedQueue = qc; }
-    if (this.state.storage.setAlarm && codes.length) await this.state.storage.setAlarm(Date.now() + 1000);
+    if (codes.length) await armAlarm(this.state.storage, 1000, fromTick);
     else if (!codes.length && this.state.storage.deleteAlarm) await this.state.storage.deleteAlarm();
   }
 

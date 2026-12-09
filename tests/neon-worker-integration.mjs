@@ -12,6 +12,7 @@ class MemoryStorage {
   async list(options = {}) {
     return new Map([...this.data.entries()].filter(([key]) => !options.prefix || key.startsWith(options.prefix)));
   }
+  async getAlarm() { return this.alarm; }
   async setAlarm(value) { this.alarm = value; }
   async deleteAlarm() { this.alarm = null; }
 }
