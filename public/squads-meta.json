@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-09T08:21:02.000Z",
+  "updatedAt": "2026-12-09T17:02:43.000Z",
   "source": "Planteles recopilados y verificados manualmente",
   "ratings": "1611 medias con fuente individual + 3937 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
@@ -3717,7 +3717,13 @@
       "ageSource": "https://www.soccerway.com/equipo/defensores-de-puerto-vilelas/zirJ44ye/",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "Estimación propia / FM27 CA individual cuando disponible; comparativa por rol en resto",
-      "roleSource": "https://sortitoutsi.net/football-manager-data-update/team/14064734",
+      "roleSource": [
+        "https://sortitoutsi.net/football-manager-data-update/team/14064734",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/defensores-de-vilelas/kader/verein/107445/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEF según https://www.soccerway.com/equipo/defensores-de-puerto-vilelas/zirJ44ye/",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/defensores-de-vilelas/kader/verein/107445/saison_id/2025/plus/1, consultado 2026-12-09) + línea MED según https://www.soccerway.com/equipo/defensores-de-puerto-vilelas/zirJ44ye/",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/defensores-de-vilelas/kader/verein/107445/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://www.soccerway.com/equipo/defensores-de-puerto-vilelas/zirJ44ye/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/defensores-de-vilelas/kader/verein/107445/saison_id/2025/plus/1, consultado 2026-12-09) + línea DEL según https://www.soccerway.com/equipo/defensores-de-puerto-vilelas/zirJ44ye/"
+      ],
       "natSource": "https://www.soccerway.com/equipo/defensores-de-puerto-vilelas/zirJ44ye/"
     },
     "argmontemaiz": {
@@ -3786,7 +3792,18 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/juventud-unida/284",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/kader/verein/31553/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/juventud-unida/284"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=11",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=12",
@@ -3813,7 +3830,16 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-estrella-del-sur-ak-/kader/verein/123820/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/estrella-del-sur-alejandro-korn/900"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=15",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
@@ -3837,7 +3863,11 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-atletico-argentino-de-rosario/kader/verein/14552/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/argentino-de-rosario/243",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-atletico-argentino-de-rosario/kader/verein/14552/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/argentino-de-rosario/243",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-atletico-argentino-de-rosario/kader/verein/14552/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/argentino-de-rosario/243"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=23",
@@ -3863,7 +3893,16 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/victoriano-arenas/314",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/victoriano-arenas/314",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/victoriano-arenas/314",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/victoriano-arenas/314",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/victoriano-arenas/314",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/victoriano-arenas/314",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/victoriano-arenas/314",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/ca-victoriano-arenas/kader/verein/75690/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/victoriano-arenas/314"
+      ],
       "natSource": [
         "ZeroZero: Nicolás Baus, argentino, arquero de Victoriano Arenas, temporada 2026. https://www.zerozero.com.ve/jugador/nicolas-baus/3522639?epoca_id=155",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=3",
@@ -3898,7 +3937,16 @@
         "Dorsal estimado inicial; no confirmado oficialmente."
       ],
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": "https://www.zerozero.pt/jogador/matias-arias/1235568?edicao_id=212447",
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/sacachispas-fc/300",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/sacachispas-fc/300",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/sacachispas-fc/300",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/sacachispas-fc/300",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/sacachispas-fc/300",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/sacachispas-fc/300",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/sacachispas-futbol-club/kader/verein/25374/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/sacachispas-fc/300",
+        "https://www.zerozero.pt/jogador/matias-arias/1235568?edicao_id=212447"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=7",
         "Cancha Llena, plantel de Sacachispas: Ezequiel Barreiro aparece con país ARG. https://canchallena.lanacion.com.ar/equipo/sacachispas-90mt9cra390ajdlq5vu8db0bi/",
@@ -3926,7 +3974,13 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-leandro-niceforo-alem/kader/verein/12180/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club.php?_pagi_pg=12&eq=285",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-leandro-niceforo-alem/kader/verein/12180/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club.php?_pagi_pg=12&eq=285",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-leandro-niceforo-alem/kader/verein/12180/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club.php?_pagi_pg=12&eq=285",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/club-leandro-niceforo-alem/kader/verein/12180/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club.php?_pagi_pg=12&eq=285",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-leandro-niceforo-alem/kader/verein/12180/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club.php?_pagi_pg=12&eq=285"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=25",
@@ -3951,7 +4005,14 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/mercedes/438",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/mercedes/438",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/mercedes/438",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/mercedes/438",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/mercedes/438",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-mercedes/kader/verein/119449/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/mercedes/438"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=19",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=6",
@@ -3974,7 +4035,14 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/ad-berazategui/kader/verein/22134/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/berazategui/253",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ad-berazategui/kader/verein/22134/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/berazategui/253",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ad-berazategui/kader/verein/22134/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/berazategui/253",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/ad-berazategui/kader/verein/22134/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/berazategui/253",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/ad-berazategui/kader/verein/22134/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/berazategui/253",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/ad-berazategui/kader/verein/22134/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/berazategui/253"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=19",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=7",
@@ -4002,7 +4070,11 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-atletico-deportivo-paraguayo/kader/verein/18678/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/deportivo-paraguayo/268",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/club-atletico-deportivo-paraguayo/kader/verein/18678/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/deportivo-paraguayo/268",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-atletico-deportivo-paraguayo/kader/verein/18678/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/deportivo-paraguayo/268"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=14",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=16",
@@ -4026,7 +4098,11 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/defensores-de-cambaceres/kader/verein/14676/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/defensores-de-cambaceres/265",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/defensores-de-cambaceres/kader/verein/14676/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/defensores-de-cambaceres/265",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/defensores-de-cambaceres/kader/verein/14676/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/defensores-de-cambaceres/265"
+      ],
       "natSource": [
         "BeSoccer identifica a Emanuel Duba como argentino y arquero de Defensores de Cambaceres; Solo Ascenso confirma nombre completo Duba Campagnaro, Emanuel Leandro, club y temporada 2026. https://es.besoccer.com/jugador/emanuel-duba-3272985 | https://www.soloascenso.com.ar/perfil/emanuel-duba/26707",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=14",
@@ -4043,7 +4119,15 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/puerto-nuevo/297",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/puerto-nuevo/297",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/puerto-nuevo/297",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/puerto-nuevo/297",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/puerto-nuevo/297",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/puerto-nuevo/297",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-puerto-nuevo/kader/verein/78188/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/puerto-nuevo/297"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=23",
         "ZeroZero: Thiago Ricalde, argentino, arquero de Puerto Nuevo en 2026, nacido el 05/09/2006. https://www.zerozero.pt/jogador/thiago-ricalde/3614956",
@@ -4069,7 +4153,16 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/centro-espanol/257",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/centro-espanol/257",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/centro-espanol/257",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/centro-espanol/257",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/centro-espanol/257",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/centro-espanol/257",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/centro-espanol/257",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-social-y-recreativo-centro-espanol/kader/verein/78190/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/centro-espanol/257"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=13",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
@@ -4093,7 +4186,11 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/asd-justo-jose-de-urquiza/kader/verein/18676/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/jj-urquiza/283",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/asd-justo-jose-de-urquiza/kader/verein/18676/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/jj-urquiza/283",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/asd-justo-jose-de-urquiza/kader/verein/18676/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/jj-urquiza/283"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=18",
@@ -4114,7 +4211,14 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-atletico-lugano/kader/verein/78186/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/lugano/289",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-atletico-lugano/kader/verein/78186/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/lugano/289",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-lugano/kader/verein/78186/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lugano/289",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/club-atletico-lugano/kader/verein/78186/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lugano/289",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-atletico-lugano/kader/verein/78186/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lugano/289",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-atletico-lugano/kader/verein/78186/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/lugano/289"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=15",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=8",
@@ -4135,7 +4239,13 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-atletico-atlas-general-rodriguez/kader/verein/25673/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/atlas/247",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-atlas-general-rodriguez/kader/verein/25673/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/atlas/247",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-atlas-general-rodriguez/kader/verein/25673/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/atlas/247",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-atlas-general-rodriguez/kader/verein/25673/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/atlas/247",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/club-atletico-atlas-general-rodriguez/kader/verein/25673/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/atlas/247"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=17",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=3",
@@ -4161,7 +4271,15 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/canuelas-fc/256",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/canuelas-fc/256",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/canuelas-fc/256",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/canuelas-fc/256",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/canuelas-fc/256",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/canuelas-fc/256",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/canuelas-futbol-club/kader/verein/14391/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/canuelas-fc/256"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=4",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=24",
@@ -4183,7 +4301,13 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/csd-central-ballester/kader/verein/54651/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club.php?eq=261",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/csd-central-ballester/kader/verein/54651/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club.php?eq=261",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/csd-central-ballester/kader/verein/54651/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club.php?eq=261",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/csd-central-ballester/kader/verein/54651/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club.php?eq=261",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/csd-central-ballester/kader/verein/54651/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club.php?eq=261"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=18",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
@@ -4201,7 +4325,13 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/central-cordoba-cba-/kader/verein/14523/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/central-cordoba-rosario/262",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/central-cordoba-cba-/kader/verein/14523/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/central-cordoba-rosario/262",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/central-cordoba-cba-/kader/verein/14523/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/central-cordoba-rosario/262",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/central-cordoba-cba-/kader/verein/14523/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/central-cordoba-rosario/262",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/central-cordoba-cba-/kader/verein/14523/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/central-cordoba-rosario/262"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=21",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
@@ -4222,7 +4352,15 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/claypole/258",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/claypole/258",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/claypole/258",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/claypole/258",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/claypole/258",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/claypole/258",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-atletico-claypole/kader/verein/78158/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/claypole/258"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=9",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
@@ -4247,7 +4385,13 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-deportivo-espanol/kader/verein/14546/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/deportivo-espanol/307",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-deportivo-espanol/kader/verein/14546/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/deportivo-espanol/307",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-deportivo-espanol/kader/verein/14546/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/deportivo-espanol/307",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-deportivo-espanol/kader/verein/14546/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/deportivo-espanol/307",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-deportivo-espanol/kader/verein/14546/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/deportivo-espanol/307"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=4",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
@@ -4272,7 +4416,11 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-social-cultural-y-deportivo-muniz/kader/verein/95540/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/muniz/346",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-social-cultural-y-deportivo-muniz/kader/verein/95540/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/muniz/346",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-social-cultural-y-deportivo-muniz/kader/verein/95540/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/muniz/346"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=15",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
@@ -4294,7 +4442,13 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/el-porvenir/kader/verein/12362/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/el-porvenir/270",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/el-porvenir/kader/verein/12362/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/el-porvenir/270",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/el-porvenir/kader/verein/12362/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/el-porvenir/270",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/el-porvenir/kader/verein/12362/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/el-porvenir/270",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/el-porvenir/kader/verein/12362/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/el-porvenir/270"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=18",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=16",
@@ -4313,7 +4467,17 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/fenix/274",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-fenix-de-pilar/kader/verein/18087/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/fenix/274"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=1",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=25",
@@ -4344,7 +4508,16 @@
         "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente."
       ],
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": "https://www.soloascenso.com.ar/perfil/nestor-acosta/12874",
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/perfil/nestor-acosta/12874",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/gral-lamadrid/278",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/gral-lamadrid/278",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/gral-lamadrid/278",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/gral-lamadrid/278",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/gral-lamadrid/278",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/gral-lamadrid/278",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-atletico-general-lamadrid/kader/verein/19633/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/gral-lamadrid/278"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=2",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=25",
@@ -4372,7 +4545,17 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/leones-de-rosario-fc/kader/verein/136678/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/leones-fc-rosario/1228"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=19",
@@ -4397,7 +4580,18 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/lujan/290",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-lujan/kader/verein/41636/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/lujan/290"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=23",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
@@ -4420,7 +4614,16 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/sportivo-barracas/249",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/sportivo-barracas/249",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/sportivo-barracas/249",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/sportivo-barracas/249",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/sportivo-barracas/249",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/sportivo-barracas/249",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/sportivo-barracas/249",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-sportivo-barracas-bolivar/kader/verein/20696/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/sportivo-barracas/249"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=8",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=4",
@@ -4442,7 +4645,14 @@
       "ageSource": [],
       "numberSource": "Dorsal estimado inicial por posición y orden de nómina; no confirmado oficialmente.",
       "ratingSource": "Estimación propia inicial v1; media provisional por nivel de club y puesto, pendiente de auditoría individual. No es OVR oficial.",
-      "roleSource": [],
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/csd-yupanqui/kader/verein/27960/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.soloascenso.com.ar/club/yupanqui/317",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/csd-yupanqui/kader/verein/27960/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/yupanqui/317",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/csd-yupanqui/kader/verein/27960/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/yupanqui/317",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/csd-yupanqui/kader/verein/27960/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/yupanqui/317",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/csd-yupanqui/kader/verein/27960/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/yupanqui/317",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/csd-yupanqui/kader/verein/27960/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/yupanqui/317"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=18",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=10",
@@ -4466,6 +4676,7 @@
       "roleSource": [
         "Posición general tomada de la nómina publicada; rol específico pendiente de verificación.",
         "Solo Ascenso 2026 lo clasifica como delantero en la plantilla de Defensores de Glew.",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/ca-defensores-de-glew/kader/verein/127563/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/defensores-de-glew/859",
         "https://www.soloascenso.com.ar/club/defensores-de-glew/859"
       ],
       "natSource": [
@@ -4486,7 +4697,10 @@
       "ageSource": [],
       "numberSource": "Pendiente de verificar en planilla oficial 2026; no se asigna dorsal estimado.",
       "ratingSource": "Estimación propia inicial v1; media provisional por categoría y puesto, no es OVR oficial.",
-      "roleSource": "https://www.soloascenso.com.ar/club/deportivo-metalurgico/1073",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/club/deportivo-metalurgico/1073",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/deportivo-metalurgico/kader/verein/141208/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/deportivo-metalurgico/1073"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=3",
         "BDFA, plantel 2026 de metalurgico: nacionalidad individual publicada en la ficha del jugador. https://www.bdfa.com.ar/plantel-Deportivo-Metalurgico-6960.html",
@@ -4501,7 +4715,10 @@
       "ageSource": [],
       "numberSource": "Pendiente de verificar en planilla oficial 2026; no se asigna dorsal estimado.",
       "ratingSource": "Estimación propia inicial v1; media provisional por categoría y puesto, no es OVR oficial.",
-      "roleSource": "Posición general tomada de la nómina publicada; rol específico pendiente de verificación.",
+      "roleSource": [
+        "Posición general tomada de la nómina publicada; rol específico pendiente de verificación.",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-nautico-hacoaj/kader/verein/128790/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/nautico-hacoaj/501"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=4",
         "BDFA, ficha individual del jugador: nacionalidad Argentina y registro en Náutico Hacoaj en la temporada actual. https://www.bdfa.com.ar/jugadores-ENRIQUE-NICOLAS-COHEN-65048.html",
@@ -4585,6 +4802,7 @@
       ],
       "roleSource": [
         "Posición general tomada de la nómina publicada; rol específico pendiente de verificación.",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/uribelarrea-fc/kader/verein/141161/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/uribelarrea-futbol-club/1243",
         "Plantel 2026: MED; máximo goleador del equipo con 4 tantos.",
         "Plantel 2026: MED; goleador del equipo con 2 tantos."
       ],
@@ -4632,7 +4850,10 @@
       "ageSource": [],
       "numberSource": "Pendiente de verificar en planilla oficial 2026; no se asigna dorsal estimado.",
       "ratingSource": "Estimación propia inicial v1; media provisional por categoría y puesto, no es OVR oficial.",
-      "roleSource": "Posición general según nómina de plantel 2026 en Sofascore; rol específico pendiente de verificación.",
+      "roleSource": [
+        "Posición general según nómina de plantel 2026 en Sofascore; rol específico pendiente de verificación.",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/buenos-aires-city-fc/kader/verein/142637/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.sofascore.com/es-la/football/team/buenos-aires-city/1217896"
+      ],
       "natSource": [
         "BDFA, plantel 2026 de bacity: nacionalidad individual publicada en la ficha del jugador. https://www.bdfa.com.ar/plantel-Buenos-Aires-City-8548.html",
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=4",
@@ -4649,7 +4870,10 @@
       "ageSource": [],
       "numberSource": "Pendiente de verificar en planilla oficial 2026; no se asigna dorsal estimado.",
       "ratingSource": "Estimación propia inicial v1; media provisional por categoría y puesto, no es OVR oficial.",
-      "roleSource": "Posición general según nómina de plantel 2026 en Sofascore; rol específico pendiente de verificación.",
+      "roleSource": [
+        "Posición general según nómina de plantel 2026 en Sofascore; rol específico pendiente de verificación.",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/academia-control-orientado/kader/verein/142638/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.sofascore.com/es-la/football/team/control-orientado/1217894"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=11",
         "BDFA ficha individual: nacionalidad argentina y registro en Control Orientado (Benavídez) en 2026. https://www.bdfa.com.ar/jugadores-THYAGO-ADRIAN-NICOLAS-BARCOS-150193.html",
@@ -4680,7 +4904,10 @@
       "ageSource": [],
       "numberSource": "Pendiente de verificar en planilla oficial 2026; no se asigna dorsal estimado.",
       "ratingSource": "Estimación propia inicial v1; media provisional por categoría y puesto, no es OVR oficial.",
-      "roleSource": "Posición general tomada de la nómina o ficha de partido 2026; rol específico pendiente de verificación.",
+      "roleSource": [
+        "Transfermarkt (puesto «Portero», https://www.transfermarkt.com.ar/alumni-de-los-hornos/kader/verein/128742/saison_id/2026/plus/1, consultado 2026-12-09) + línea POR según https://www.sofascore.com/es/football/team/alumni-los-hornos/401405",
+        "Posición general tomada de la nómina o ficha de partido 2026; rol específico pendiente de verificación."
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=9",
         "BDFA ficha individual: Lionel Díaz Gómez, argentino, arquero de Alumni (Los Hornos), 2026. https://www.bdfa.com.ar/jugadores-LIONEL-DIAZ-GOMEZ-77579.html",
@@ -4720,6 +4947,7 @@
       ],
       "roleSource": [
         "Posición general tomada de la nómina o ficha de partido 2026; rol específico pendiente de verificación.",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/barrancas-umet-fc/kader/verein/121897/saison_id/2026/plus/1, consultado 2026-12-09) + línea MED según https://www.soloascenso.com.ar/club/barrancas-fc/1075",
         "Plantel 2026: DEF; uno de los máximos goleadores del equipo con 3 tantos."
       ],
       "natSource": [
@@ -4747,6 +4975,7 @@
       ],
       "roleSource": [
         "Posición general tomada de la nómina o ficha de partido 2026; rol específico pendiente de verificación.",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/estrella-de-berisso/kader/verein/129690/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEF según https://www.soloascenso.com.ar/club/estrella-de-berisso/738",
         "Plantel 2026: MED; máximo goleador del equipo con 5 tantos.",
         "Plantel 2026: MED; goleador del equipo con 4 tantos."
       ],
@@ -4765,7 +4994,10 @@
       "ageSource": [],
       "numberSource": "Pendiente de verificar en planilla oficial 2026; no se asigna dorsal estimado.",
       "ratingSource": "Estimación propia inicial v1; media provisional por categoría y puesto, no es OVR oficial.",
-      "roleSource": "Posición general tomada de la nómina o ficha de partido 2026; rol específico pendiente de verificación.",
+      "roleSource": [
+        "Posición general tomada de la nómina o ficha de partido 2026; rol específico pendiente de verificación.",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-everton-la-plata-/kader/verein/117803/saison_id/2026/plus/1, consultado 2026-12-09) + línea DEL según https://www.soloascenso.com.ar/club/everton-la-plata/476"
+      ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=2",
         "https://www.footballmanagerblog.org/database/fm27/competitions/2000446424-argentine-torneo-promocional-amateur?playerPage=6",
@@ -8468,8 +8700,8 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 3456,
-    "missing": 2092,
+    "assigned": 3715,
+    "missing": 1833,
     "total": 5548,
     "byClub": {
       "sanlorenzo": {
@@ -8974,127 +9206,127 @@
       },
       "juventudunida": {
         "total": 30,
-        "specific": 0
+        "specific": 12
       },
       "estrelladelsur": {
         "total": 30,
-        "specific": 0
+        "specific": 9
       },
       "argentinorosario": {
         "total": 30,
-        "specific": 0
+        "specific": 3
       },
       "victorianoarenas": {
         "total": 30,
-        "specific": 0
+        "specific": 10
       },
       "sacachispas": {
         "total": 30,
-        "specific": 0
+        "specific": 12
       },
       "alem": {
         "total": 30,
-        "specific": 0
+        "specific": 6
       },
       "mercedes": {
         "total": 30,
-        "specific": 0
+        "specific": 7
       },
       "berazategui": {
         "total": 30,
-        "specific": 0
+        "specific": 11
       },
       "paraguayo": {
         "total": 30,
-        "specific": 0
+        "specific": 3
       },
       "cambaceres": {
         "total": 30,
-        "specific": 0
+        "specific": 5
       },
       "puertonuevo": {
         "total": 30,
-        "specific": 0
+        "specific": 7
       },
       "centroespanol": {
         "total": 29,
-        "specific": 0
+        "specific": 11
       },
       "jjurquiza": {
         "total": 30,
-        "specific": 0
+        "specific": 4
       },
       "lugano": {
         "total": 30,
-        "specific": 0
+        "specific": 8
       },
       "atlas": {
         "total": 30,
-        "specific": 0
+        "specific": 8
       },
       "canuelas": {
         "total": 30,
-        "specific": 0
+        "specific": 8
       },
       "centralballester": {
         "total": 30,
-        "specific": 0
+        "specific": 7
       },
       "centralcordobarosario": {
         "total": 30,
-        "specific": 0
+        "specific": 10
       },
       "claypole": {
         "total": 30,
-        "specific": 0
+        "specific": 11
       },
       "espanol": {
         "total": 30,
-        "specific": 0
+        "specific": 8
       },
       "muniz": {
         "total": 30,
-        "specific": 0
+        "specific": 5
       },
       "porvenir": {
         "total": 30,
-        "specific": 0
+        "specific": 7
       },
       "fenix": {
         "total": 30,
-        "specific": 0
+        "specific": 16
       },
       "lamadrid": {
         "total": 30,
-        "specific": 0
+        "specific": 12
       },
       "leones": {
         "total": 30,
-        "specific": 0
+        "specific": 14
       },
       "lujan": {
         "total": 30,
-        "specific": 0
+        "specific": 14
       },
       "sportivobarracas": {
         "total": 30,
-        "specific": 0
+        "specific": 12
       },
       "yupanqui": {
         "total": 30,
-        "specific": 0
+        "specific": 9
       },
       "defglew": {
         "total": 30,
-        "specific": 0
+        "specific": 1
       },
       "metalurgico": {
         "total": 32,
-        "specific": 0
+        "specific": 1
       },
       "hacoaj": {
         "total": 30,
-        "specific": 0
+        "specific": 1
       },
       "fcezeiza": {
         "total": 30,
@@ -9106,7 +9338,7 @@
       },
       "uribelarrea": {
         "total": 32,
-        "specific": 0
+        "specific": 1
       },
       "atpilar": {
         "total": 30,
@@ -9114,27 +9346,27 @@
       },
       "bacity": {
         "total": 30,
-        "specific": 0
+        "specific": 1
       },
       "controlorientado": {
         "total": 30,
-        "specific": 0
+        "specific": 1
       },
       "alumni": {
         "total": 30,
-        "specific": 0
+        "specific": 1
       },
       "barrancas": {
         "total": 31,
-        "specific": 0
+        "specific": 1
       },
       "estrellaberisso": {
         "total": 32,
-        "specific": 0
+        "specific": 1
       },
       "everton": {
         "total": 28,
-        "specific": 0
+        "specific": 1
       },
       "juventudbernal": {
         "total": 29,
@@ -10501,7 +10733,7 @@
     "provisionalRatings": 0,
     "playersMissingNationality": 696,
     "playersMissingFoot": 3566,
-    "playersMissingSpecificRole": 2092,
+    "playersMissingSpecificRole": 1833,
     "playersWithoutManualAttributes": 4426
   }
 }
