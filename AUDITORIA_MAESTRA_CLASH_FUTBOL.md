@@ -95,9 +95,21 @@ Segunda búsqueda (09/12, con permiso del dueño, que no tiene FM27). Cada sitio
 - Sin plantel en TM: SAT, Juventud de Bernal, Las Mandarinas, Belgrano (Zárate) y U. D. Provincial.
 - El reporte completo está en `planteles/fuentes/reporte-transfermarkt-2026-12-09.md`.
 
+**Revisión de choques de línea (09/12).** Se revisaron 44 casos: los 41 de TM más los 3 de Promiedos (Germanier, Di Buo e Ivo Cháves). El script `tools/revisar-choques.js` lee la ficha de cada jugador en TM, con su puesto principal y los secundarios, y decide en este orden:
+1. Si el principal de TM cae en la línea del CSV, se asigna ese puesto.
+2. Si el principal de TM y Promiedos coinciden en otra línea, son dos fuentes contra una y se cambia la línea.
+3. Si algún secundario de TM cae en la línea del CSV, se asigna ese puesto.
+
+Resultado:
+- **17 asignados sin cambiar la línea.** Ejemplos: Acevedo (Leones) pasa a MD, Germanier a MI, Di Buo a MD y Campuzano a EI.
+- **1 cambio de línea:** Ivo Cháves (Gimnasia y Tiro) pasa de MED a DEF, como LD. TM y Promiedos lo dan como lateral derecho.
+- **26 pendientes.** TM los ubica en otra línea, pero no hay una segunda fuente que lo confirme; dos de ellos ni siquiera tienen ficha en TM.
+
+Reporte: `planteles/fuentes/reporte-choques-2026-12-09.md`.
+
 Sigue pendiente:
 - los jugadores sin dato en TM, sobre todo de la Promocional;
-- los 41 choques de línea.
+- los 26 choques sin segunda fuente.
 
 ---
 

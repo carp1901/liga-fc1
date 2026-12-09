@@ -152,4 +152,5 @@ async function main() {
   if (arg('--reporte')) fs.writeFileSync(path.resolve(arg('--reporte')), md);
   console.log(md);
 }
-main().catch(e => { console.error(e.message); process.exit(1); });
+module.exports = { bajar, dormir, norm, parseCSV, q, buscar, FUENTES };
+if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
