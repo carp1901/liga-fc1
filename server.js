@@ -28,7 +28,7 @@ function offlineRec(b){
  if(!(n>=4&&n<=clubs.length))return'Cantidad de equipos inválida';if(pers&&!((real||custom?n<=40:n<=20&&n%2==0)&&fmt!='copa'))return'Cantidad de equipos inválida';if(arg&&!(fmt=='copa'&&n==64))return'Cantidad de equipos inválida';
  return{tid,club,clubNombre:TM[club].name,dt:String(b.dt||'').replace(/[<>&"]/g,'').slice(0,16)||null,mod:'offline',comp:cup?cup.id:comp,compNombre:cup?cup.title:dv?dv.name:arg?'Copa Argentina':real?'Clásico realista':custom?(String(b.compNombre||'').trim()&&String(b.compNombre).trim()!='custom'?String(b.compNombre).replace(/[<>&"]/g,'').slice(0,60):'Carrera personalizada'):pers?'Clásico personalizado':'Todas las divisiones',fmt,n,competitivo:n>=MIN_EQUIPOS,at:Date.now(),ver:'offline-informado'};
 }
-const MIME={'.html':'text/html;charset=utf-8','.xml':'application/xml;charset=utf-8','.txt':'text/plain;charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.js':'text/javascript','.css':'text/css'};
+const MIME={'.html':'text/html;charset=utf-8','.xml':'application/xml;charset=utf-8','.txt':'text/plain;charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.webp':'image/webp','.js':'text/javascript','.css':'text/css','.json':'application/json;charset=utf-8'};
 // Lee el cuerpo JSON una sola vez: acumula Buffer y decodifica UTF-8 al final (un acento partido entre fragmentos no se rompe).
 // El callback se llama UNA vez: con el objeto, o con null si el JSON es inválido o el pedido supera BODY_MAX bytes.
 // Los errores que lance el propio callback no se tragan ni provocan una segunda respuesta.
@@ -130,8 +130,9 @@ http.createServer((req,res)=>{try{const u=new URL(req.url,'http://x');
   return store.club(id).then(d=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({id,nombre:TM[id].name,...d}))},e=>{res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Base de datos no disponible'}))})}
  if(u.pathname=='/api/titulos'){return store.list(+u.searchParams.get('limit')||100).then(d=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(d))},e=>{res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Base de datos no disponible'}))})}
  if(u.pathname=='/health'){res.writeHead(200);return res.end('ok '+Object.keys(rooms).length+' db='+store.status())}
- let f=path.normalize(path.join(PUB,u.pathname=='/'?'index.html':decodeURIComponent(u.pathname)));
- if(!f.startsWith(PUB)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end('404')}
+ let ruta;try{ruta=decodeURIComponent(u.pathname)}catch(_){res.writeHead(400);return res.end('400')}   // SRV-07: URI mal formada → 400, no 500
+ let f=path.normalize(path.join(PUB,u.pathname=='/'?'index.html':ruta));
+ if(!(f+path.sep).startsWith(PUB.replace(/[\\/]+$/,'')+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end('404')}
  const entry=u.pathname=='/'||u.pathname=='/index.html';res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream','Cache-Control':entry?'no-store, no-cache, must-revalidate':'public,max-age=300'});fs.createReadStream(f).pipe(res)}catch(e){try{res.writeHead(500);res.end()}catch(_){}}}).listen(PORT,()=>console.log('Liga FC en http://localhost:'+PORT));
 function sweep(now){for(const c of CHAT_CLIENTS)try{c.write(':ping\n\n')}catch(e){CHAT_CLIENTS.delete(c)}for(const k in rooms){const r=rooms[k];r.order.forEach(p=>{const c=r.pl[p].res;if(c)try{c.write(':ping\n\n')}catch(e){}});Object.values(r.spec||{}).forEach(c=>{if(c.res)try{c.res.write(':ping\n\n')}catch(e){}});const nadie=!r.order.some(p=>r.pl[p].res);if(nadie&&(now-r.touched>36e5||r.broken||(r.phase=='pick'&&!r.offline&&now-r.touched>ROOM_IDLE_PICK_MS)||(r.phase=='end'&&now-r.touched>ROOM_IDLE_END_MS))){clearInterval(r.timer);delete rooms[k]}}}
 setInterval(()=>sweep(Date.now()),15000).unref();

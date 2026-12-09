@@ -135,6 +135,68 @@ Sigue pendiente:
 - los jugadores sin dato en TM, sobre todo de la Promocional;
 - los 26 choques sin segunda fuente.
 
+## Actualización 09/12/2026: revisión de los 53 medios y bajos
+
+Cada ficha media o baja se volvió a comprobar contra el código actual (Worker en `src/`, `public/`, tests y workflows) y contra los planteles publicados (`public/squads.json`).
+
+| Estado | Cantidad | Fichas |
+|---|---:|---|
+| **Resuelto** | 36 | REN-06, REN-07, SRV-03, SRV-04, SRV-05, SRV-06, SRV-07, SRV-08, SRV-09, SEG-07, IMP-02, IMP-04, IMP-05, MOT-03, MOT-04, MOT-07, REA-03, TOR-01, SOC-01, UI-03, UI-04, GUA-02, GUA-03, TST-02, TST-03, TST-04, TST-05, TST-07, TST-08, TST-09, PLA-04, PLA-09, PLA-12, PLA-17, PLA-18, PLA-20 |
+| **Aceptado / decisión tomada** | 5 | PLA-14, PLA-15, MOT-05, MOT-06, REA-02 |
+| **Abierto** | 12 | REN-04, REN-05, REA-01, TOR-02, PLA-02, PLA-07, PLA-08, PLA-10, PLA-11, PLA-13, PLA-16, PLA-19 |
+
+**Resueltos (evidencia):**
+- REN-06: caché corto del ranking y del perfil (`src/careers.mjs`, `shared/ranking.js`, `test-ranking`).
+- REN-07: el caché de sesiones del Worker (`src/auth.mjs`) purga las vencidas y tiene tope de 5.000 (test en `tests/cloudflare-worker.test.mjs`). Corregido el 09/12.
+- SRV-03, SRV-05, SRV-06: espectadores sin conectar vencen (`SPEC_TTL`), las salas terminadas se liberan y un reloj que falla se aísla (`test-servidor`). En producción, además, cada sala es su propio Durable Object.
+- SRV-04: tope de 1.000 conexiones al chat (`src/chat-hub.mjs`) y `onerror` en el cliente con aviso y vuelta al menú.
+- SRV-07: URI mal formada da 400, no se sirven directorios hermanos de `public` y `.json` tiene su tipo MIME (`server.js`, solo desarrollo local; en producción sirve Pages). Corregido el 09/12, con test.
+- SRV-08: cada punto de entrada restaura la mezcla (`test-mezcla`).
+- SRV-09: la migración a Cloudflare + Neon está hecha y en producción. Los PR #89–#91 se cerraron.
+- SEG-07: el límite de login es por IP real + usuario.
+- IMP-02 e IMP-04: `tools/regenerar-planteles.js` regenera todo desde los CSV y `test-planteles-sync` falla si el juego no coincide con los CSV.
+- IMP-05: el importador valida el vocabulario (`test-importador`). El CSV de Primera C sigue usando ARQ, pero el importador lo normaliza.
+- MOT-03: no queda ningún jugador MP ni LIB en el juego (decisión D-4: MP → MO).
+- MOT-04: el SD tiene su propio perfil de valoración (`SD_W` en `public/data.js`).
+- MOT-07: el árbitro busca un lugar despejado en los córners (`public/sim2d.js`, `test-corner-2d`).
+- REA-03: la Copa Argentina solo acepta clubes argentinos (test en el Worker).
+- TOR-01: `test-custom-tournaments` pasa y está en `npm test`.
+- SOC-01: la descripción del perfil se edita (`src/social.mjs`).
+- UI-03: el cierre de temporada corre en un Web Worker (REN-03, `test-cierre-worker`). No se probó en un Android real.
+- UI-04: se guarda al ocultar la página (`test-ui-movil`).
+- GUA-02: los abandonos se guardan en el almacenamiento del Durable Object del lobby.
+- GUA-03: producción es Cloudflare Pages + Worker + Neon, y el dueño se identifica por `CHAT_OWNER_ID`.
+- TST-02 a TST-05: todos los tests corren y pasan (`npm test` 61, `test:completo` 78). No queda ninguno en «pendientes».
+- TST-07: ningún workflow hace commit ni push.
+- TST-08: `ci.yml` corre en cada PR.
+- TST-09: ESLint con `no-undef` (`tools/lint.js`).
+- PLA-04: Santiago Villalba ya está solo en Chaco For Ever. El de Defensores de Glew es otro jugador, arquero.
+- PLA-09: las 9 secundarias con fuente están cargadas (`test-importador`).
+- PLA-12: `test-federal-a-tanda3` y `test-federal-a-runtime` pasan.
+- PLA-17: ningún plantel pasa de 32 (`test-tope-planteles`).
+- PLA-18: Juan Pablo López queda solo en Puerto Nuevo y Simón Martínez aparece una sola vez. El PR #79 se cerró y el trabajo se hizo por otra vía.
+- PLA-20: Lozada Echenique está en el juego y `test-plantel-calibration` pasa.
+
+**Aceptados:**
+- PLA-14 y PLA-15: dorsales y medias estimados. Están documentados como tales y se reemplazan solo con fuente oficial.
+- MOT-05, MOT-06 y REA-02: comportamiento del motor que se dejó como está. Las auditorías de equilibrio no muestran anomalías.
+
+**Abiertos:**
+
+| Ficha | Estado hoy | Próximo paso |
+|---|---|---|
+| PLA-10 | Defensa y Justicia no tiene ningún lateral (0 LI y 0 LD). Tigre, Banfield y Ferro no tienen LD. En el ascenso hay muchos casos más, por la falta de puestos (PLA-05). | Primera y Primera Nacional: puestos desde TM, con el mismo criterio (principal de TM dentro de la línea del CSV). |
+| PLA-11 | Ituzaingó sigue con un solo arquero. | Buscar el plantel en TM. |
+| PLA-07 | 178 casos: 144 extremos con línea MED y 34 MO con línea DEL. | Revisar contra TM, como los choques. |
+| PLA-02, PLA-08 | Cruces de línea dudosos y jugadores sin verificación individual. | Mismo método TM. |
+| PLA-13 | Vigencia de Primera Nacional: altas y bajas del 08/11 sin contrastar. | Contrastar con TM (planteles 2026). |
+| PLA-19 | Homónimos de la Promocional: «Franco González» en Barrancas y en Everton, «Franco Barraza» en Juventud de Bernal y en U. D. Provincial. | Confirmar con fuente si son personas distintas. |
+| PLA-16 | 3.566 de 5.548 jugadores sin pie hábil. | Solo con fuente. No impide simular. |
+| REN-04 | `view()` se calcula por jugador en cada tick. Con una sala por Durable Object, el riesgo es menor. | Medirlo en la prueba real con 10–20 personas (12 y 13/12). |
+| REN-05 | `index.html` lleva 394 KB de JS en línea, que se bajan en cada visita (comprimidos por Cloudflare). `squads.json` no lo baja el navegador. | Pasar el JS a un archivo con hash. Es un cambio grande: después de la beta. |
+| REA-01 | La auditoría de 60 temporadas sigue sin pasar por `developRound`. Las carreras con desarrollo sí tienen tests. | Agregar el desarrollo a la auditoría larga. |
+| TOR-02 | Falta un recorrido funcional completo del modo personalizado. | Recorrido con Playwright. |
+
 ---
 
 ## 1. Resumen general del estado del juego
@@ -164,6 +226,8 @@ Sigue pendiente:
 7. **Trabajo divergente.** 7 PR abiertos sin integrar tocan estos mismos problemas: tráfico SSE, migración a Cloudflare/Neon, Primera C y Promocional. Las 2 correcciones verificadas de esta rama tampoco están en `main`.
 
 ### Problemas abiertos por área y gravedad
+
+> **Foto del 26/11.** El estado al 09/12 está en las dos secciones «Actualización 09/12/2026» al principio del documento. De los 75: los críticos y altos están resueltos, salvo datos de planteles sin fuente (PLA-03, PLA-05 y PLA-06, parciales). De los 53 medios y bajos, 36 están resueltos, 5 aceptados y 12 abiertos.
 
 | # | Área | Crítica | Alta | Media | Baja | Total |
 |---|---|---:|---:|---:|---:|---:|

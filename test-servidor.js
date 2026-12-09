@@ -107,6 +107,11 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
   ok((await post('/api/titulo-offline', tit(31), { Authorization: 'Bearer owner' })).status === 429, 'el 31.º de la misma cuenta en una hora: 429');
   ok((await post('/api/titulo-offline', tit(32), { Authorization: 'Bearer mod' })).status === 200, 'otra cuenta no queda afectada');
 
+  console.log('\n== SRV-07: archivos estáticos');
+  ok((await raw('GET', '/%E0%A4%A', [])).status === 400, 'URI mal formada: 400 (antes 500)');
+  ok((await raw('GET', '/..%2Fpublic-otro%2Fx.js', [])).status === 404, 'un directorio hermano de public no se sirve');
+  { const r = await raw('GET', '/squads-meta.json', []); ok(r.status === 200 && /content-type: application\/json/i.test(r.out), '.json con su tipo MIME'); }
+
   console.log('\n== SRV-03, SRV-05 y SRV-06');
   const E2 = require('./public/engine'), code = 'fan' + Date.now().toString(36).slice(-4);
   E2.act({ a: 'create', pid: 'f0', name: 'F', room: code, cfg: { div: 'ar1', fmt: 'liga1', n: 4 } });

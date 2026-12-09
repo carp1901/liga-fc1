@@ -6,6 +6,7 @@ const SESSION_DAYS = 90;
 const PBKDF2_ITERATIONS = 100000;
 const encoder = new TextEncoder();
 const USER_CACHE = new Map();
+export const USER_CACHE_MAX = 5000;
 
 function bytesToHex(bytes) {
   return Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
@@ -110,6 +111,12 @@ export async function userByToken(env, token) {
   if (!user) {
     USER_CACHE.delete(hash);
     return null;
+  }
+  // REN-07: el caché de sesiones se purga (vencidas) y tiene tope, para que no crezca sin límite en una instancia larga.
+  if (USER_CACHE.size >= USER_CACHE_MAX) {
+    const now = Date.now();
+    for (const [key, entry] of USER_CACHE) if (entry.expires <= now) USER_CACHE.delete(key);
+    while (USER_CACHE.size >= USER_CACHE_MAX) USER_CACHE.delete(USER_CACHE.keys().next().value);
   }
   USER_CACHE.set(hash, { id: user.id, usuario: user.usuario, expires: Date.now() + 30000 });
   return { id: user.id, usuario: user.usuario };
