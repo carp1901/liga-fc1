@@ -1,8 +1,8 @@
 // Tiros libres en campo rival (pruebas del dueño): barrera armada, sin superposiciones y nadie se mueve antes del saque. node test-tiro-libre-2d.js
 'use strict';
-const { Sim } = require('./public/sim2d');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
-let seed = 13; Math.random = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+let seed = 13; Math.random = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };   // antes de cargar el 2D: deepFk se llama acá directo y usa el azar global del módulo, que se toma al cargarlo
+const { Sim } = require('./public/sim2d');
 let n = 0, conBarrera = 0, pegados = 0, quietos = 0, medidos = 0;
 for (let g = 0; g < 16; g++) {
   const S = new Sim(); S.mseed = g + 1; S.setup(g % 4, (g + 1) % 4, 'tl' + g); S.frozen = false; S.kickoff(0); for (let i = 0; i < 30; i++) S.step();

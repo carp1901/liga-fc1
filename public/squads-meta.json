@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-02T18:03:34.000Z",
+  "updatedAt": "2026-12-07T13:15:14.000Z",
   "source": "Planteles recopilados y verificados manualmente",
   "ratings": "1611 medias con fuente individual + 3937 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
@@ -2022,6 +2022,8 @@
       ],
       "roleSource": [
         "https://pelotita.com.ar/equipos/9740",
+        "https://www.promiedos.com.ar/team/almirante-brown/hbbc (lateral izquierdo); ESPN y La Nación: defensor",
+        "https://elgrafico.com.ar/articulo/futbol-de-ascenso/98279/de-jugar-la-final-en-madrid-al-barro-de-la-primera-nacional (lateral derecho); ESPN y Fichajes: defensor",
         "https://www.fotmob.com/players/1045074/ramiro-fernandez",
         "https://www.transfermarkt.com.ar/facundo-quignon/profil/spieler/131218",
         "https://www.soloascenso.com.ar/perfil/gonzalo-flores/22978",
@@ -2298,6 +2300,7 @@
       ],
       "roleSource": [
         "https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
+        "https://www.promiedos.com.ar/team/san-telmo/hbbb (lateral derecho); ESPN: defensor",
         "https://www.fotmob.com/es-419/players/1373702",
         "Posición primaria contrastada como extremo izquierdo; normalizada a EI. Fuente: https://www.fotmob.com/es/players/1437341/inaki-larthirigoyen",
         "https://www.soloascenso.com.ar/notas/atletico-rafaela/un-delantero-se-convirtio-en-nuevo-refuerzo-de-san-telmo/229726",
