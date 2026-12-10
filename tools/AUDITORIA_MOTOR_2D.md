@@ -426,3 +426,24 @@ Con el 2D alojado (offline, la página: `hostAttach`; online con `SERVER_2D=1`: 
   - Las estadísticas salen de la cancha y el marcador queda estable.
   - El panel de decisión se abre en córners y tiros libres.
   - Sin errores de JavaScript.
+
+## 15. Remates fantasmas en las estadísticas y fase B (primera parte: sin «guante»)
+
+### Remates fantasmas
+Se midió en Chromium un partido offline real: cada vez que subían los remates en la estadística, qué estaba mostrando el 2D. Había tres fuentes de remates que no se veían:
+
+1. **Jugadas de ataque con dados (versión anterior al modo libre).** El motor sumaba el remate al tirar el dado y el 2D lo actuaba después, o no lo actuaba si la escena se perdía. Con el modo libre (sección 14) eso ya no existe: el remate de jugada lo cuenta el 2D cuando patea.
+2. **Pelotas paradas (tiro libre, centro de tiro libre, córner y penal).** El motor sumaba el remate (y el remate al arco) al resolverlas, antes de que el 2D mostrara la jugada. Si la escena no llegaba a verse, el remate quedaba igual. Ahora, con el 2D en modo libre, el remate atajado o afuera queda pendiente (`spShot`) y se suma cuando el 2D lo patea en pantalla (`markShot` → `onSpShot` → `hostSpShot`). Los goles y los remates a la barrera siguen sumándose al resolverse.
+3. **Remates después del pitazo.** El partido se cerraba (`m.finished`) pero el 2D seguía en juego hasta terminar la escena y podía rematar: se veía un remate que no contaba. Ahora el 2D no inicia remates nuevos con el tiempo cumplido (`isOver`).
+
+El test `test-libre-2d.js` ahora exige que cada remate del motor sea un remate del 2D: los de jugada, más los de pelota parada pateados en pantalla, más goles y barreras. Pasó 8 corridas de 8.
+
+### Fase B, primera parte: la pelota no se pega a distancia
+Se midió cada vez que la pelota pasaba al pie de un jugador que estaba lejos («guante»):
+- **Antes:** 5 por partido en juego (hasta 48 px) y unas 6 por partido en pelotas paradas (hasta 79 px).
+- **Ahora:** 3 por partido en juego, todas dentro del alcance normal (28 px), y casi ninguna en pelotas paradas.
+
+Cambios:
+- **Quite (`won`):** si el que roba no está pegado a la pelota, la toca y la deja dividida hacia él (sale rodando y la va a buscar). La entrada de frente, pegada a la pelota, se la queda.
+- **Jugadas armadas** (centro de córner, lateral, saque y destrabe): el receptor va a buscar la pelota. La entrega por tiempo quedó como último recurso, a los 200 pasos.
+- **Primer control:** la pelota que llega fuerte ya no se clava en el pie: sigue un poco y se amortigua en 2 o 3 pasos, menos cuanto mejor el control (`ctl`).
