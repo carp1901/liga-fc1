@@ -45,4 +45,10 @@ I.icoCanvas(cx, 'choque', 10, 10, 15); // sin Path2D no hace nada
 assert(/<script src="iconos\.js\?v=[a-f0-9]+"><\/script><script>/.test(html), 'iconos.js se carga antes del script principal');
 vm.runInNewContext(fs.readFileSync('public/iconos.js', 'utf8'), { window: {} });
 
+// Los íconos escritos fijos en el HTML (fuera de los scripts) son copias: tienen que coincidir con el dibujo actual
+// de iconos.js (al cambiar la pelota, el menú de abajo seguía con la vieja)
+const actuales = new Set(I.nombres.map(n => I.ico(n)));
+const viejos = (html.match(/<svg class="ic"[\s\S]*?<\/svg>/g) || []).filter(s => !actuales.has(s));
+assert.deepStrictEqual(viejos.map(s => s.slice(0, 120)), [], 'hay íconos fijos en index.html que no coinciden con iconos.js');
+
 console.log(`OK: íconos por código — ${usados.size} íconos en uso, ${I.paises.length} banderas, sin emojis en la interfaz`);
