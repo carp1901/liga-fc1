@@ -67,7 +67,7 @@ for(let y=0;y<seasons;y++){
   });
  });
  const next=closed.car;
- const oldLog=car.regenLog||[],newLog=(next.regenLog||[]).slice(oldLog.length);
+ const oldLog=car.regenLog||[],newLog=(next.regenLog||[]).slice(oldLog.length).filter(e=>e.retired!==undefined);/* 10/12/2026: el registro también trae altas juveniles, liberados y laterales por regla */
  totalRegens+=newLog.length;
  const byClub={};
  newLog.forEach(e=>{byClub[e.club]=(byClub[e.club]||0)+1;regenByClub[e.club]=(regenByClub[e.club]||0)+1;
