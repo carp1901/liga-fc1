@@ -24,6 +24,11 @@
   - La bienvenida son 3 tarjetas que aparecen la primera vez.
   - Las marcas guía aparecen una sola vez cada una: menú de abajo, pausa, decisión de penal e «Ir a mi cruce».
   - En Ajustes, «Ver de nuevo» reabre la bienvenida.
+- **Planteles parejos:**
+  - El desafío se juega con el mismo equilibrio que el online: cada once queda cerca de 78, con rango de 70 a 85. Gana la táctica, no el plantel.
+  - Los rivales salen al azar, sin pantalla para elegirlos.
+  - El servidor solo lo cuenta como desafío si la carrera llega con `mix = 1`.
+  - En offline, el encabezado de la elección ya no muestra la lista del lobby online.
 - **Datos:**
   - La Copa de Cuyo incluye `estudiantessl`, que no tiene ficha en `TM`. Elegir ese club en esa copa rompería la grilla, así que la copa queda afuera del desafío hasta cargarlo con fuentes.
   - Córdoba no ofrece mata-mata, así que en el desafío va en liga.

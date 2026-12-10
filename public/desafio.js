@@ -54,12 +54,13 @@
     return { fecha, ...L[i] };
   }
   // ¿la carrera informada es el desafío de esa fecha? (hoy o ayer en Argentina: se puede terminar pasada la medianoche)
+  // Se juega con planteles parejos (mix = 1, como el online): un torneo suelto sin equilibrar no cuenta.
   function coincide(rec, fecha, D, ahora = Date.now()) {
     if (!valida(fecha)) return false;
     const hoy = hoyAR(ahora);
     if (fecha !== hoy && fecha !== sumar(hoy, -1)) return false;
     const d = desafioDe(fecha, D);
-    return !!d && !!rec && String(rec.comp) === d.comp && String(rec.fmt) === d.fmt && Number(rec.n) === d.n;
+    return !!d && !!rec && String(rec.comp) === d.comp && String(rec.fmt) === d.fmt && Number(rec.n) === d.n && Number(rec.mix) === 1;
   }
   // racha: días seguidos cumplidos que terminan hoy o ayer (si hoy todavía no lo jugaste, la racha sigue viva)
   function racha(fechas, ahora = Date.now()) {

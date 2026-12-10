@@ -347,7 +347,7 @@ async function routeRequest(request, env) {
         if (pos != null && !(pos >= 1 && pos <= record.n)) return json({ error: "Posición inválida" }, 400);
         const num = value => value == null ? null : Math.max(0, Math.min(999, Math.floor(Number(value) || 0)));
         await Careers.addCareers(env, [{
-          ...record, uid: user.id, origen: Desafio.coincide(record, body.desafio, Data) ? "desafio:" + body.desafio : "offline", pos,   // desafío del día: misma competición, formato y tamaño que el de esa fecha (hoy o ayer)
+          ...record, uid: user.id, origen: Desafio.coincide({ ...record, mix: body.mix }, body.desafio, Data) ? "desafio:" + body.desafio : "offline", pos,   // desafío del día: misma competición, formato y tamaño que el de esa fecha (hoy o ayer)
           resultado: String(body.resultado || "").replace(/[<>&"]/g, "").slice(0, 40) || null,
           campeon: !!body.campeon, pj: num(body.pj), g: num(body.g), e: num(body.e),
           p: num(body.p), gf: num(body.gf), gc: num(body.gc), pts: num(body.pts)

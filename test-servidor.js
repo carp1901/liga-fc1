@@ -110,12 +110,14 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
 
   console.log('\n== Desafío del día: la carrera se guarda como desafío solo si coincide con el de hoy (o ayer)');
   const X = require('./public/desafio'), hoy = X.hoyAR(), dd = X.desafioDe(hoy, D), cl = (D.CUPS.find(c => c.id === dd.comp) || {}).clubs || D.DIVS.find(d => d.id === dd.comp).teams.map(t => t.id);
-  const car = o => post('/api/auth/carrera', { tid: 'desafio' + Math.random().toString(36).slice(2, 10), comp: dd.comp, club: cl[0], fmt: dd.fmt, n: dd.n, pos: 1, resultado: 'Campeón', campeon: true, ...o }, { Authorization: 'Bearer owner' });
+  const car = o => post('/api/auth/carrera', { tid: 'desafio' + Math.random().toString(36).slice(2, 10), comp: dd.comp, club: cl[0], fmt: dd.fmt, n: dd.n, mix: 1, pos: 1, resultado: 'Campeón', campeon: true, ...o }, { Authorization: 'Bearer owner' });
   ok((await car({ desafio: hoy })).status === 200 && careers.at(-1).origen === 'desafio:' + hoy, 'el desafío de hoy se guarda con origen desafio:' + hoy);
   await car({ desafio: X.sumar(hoy, -3) });
   ok(careers.at(-1).origen === 'offline', 'una fecha vieja se guarda como offline común');
   await car({ desafio: hoy, n: dd.n === 8 ? 16 : 8 });
   ok(careers.at(-1).origen === 'offline', 'otra cantidad de equipos se guarda como offline común');
+  await car({ desafio: hoy, mix: 0 });
+  ok(careers.at(-1).origen === 'offline', 'sin planteles parejos se guarda como offline común');
   await car({});
   ok(careers.at(-1).origen === 'offline', 'sin desafío: offline común');
 
