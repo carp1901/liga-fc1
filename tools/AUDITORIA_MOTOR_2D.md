@@ -447,3 +447,45 @@ Cambios:
 - **Quite (`won`):** si el que roba no está pegado a la pelota, la toca y la deja dividida hacia él (sale rodando y la va a buscar). La entrada de frente, pegada a la pelota, se la queda.
 - **Jugadas armadas** (centro de córner, lateral, saque y destrabe): el receptor va a buscar la pelota. La entrega por tiempo quedó como último recurso, a los 200 pasos.
 - **Primer control:** la pelota que llega fuerte ya no se clava en el pie: sigue un poco y se amortigua en 2 o 3 pasos, menos cuanto mejor el control (`ctl`).
+
+## 16. Fase D: movimientos con propósito
+
+### Qué se midió
+- **Partido offline en Chromium:** fichas a menos de 30 px de la banda con la pelota lejos (a más de 170 px) y fichas lejos de su ancla.
+- **Partidos sin pantalla:** largo del bloque, jugadores descolgados, vaivenes (cambios bruscos de dirección sin pelota), situaciones sin pase y offsides.
+
+### Hallazgos y cambios
+1. **Banda pegada a la raya.**
+   - Con su equipo atacando, el ancla del lateral y del volante o extremo de banda podía quedar a 24 px de la línea, aunque la pelota estuviera del otro lado. El lateral que pasa al ataque subía a 28 px y la contra abría a los extremos a 40 px.
+   - Ahora depende del lado de la pelota. Si está de su lado, da amplitud a ~36-40 px de la raya. Si está del otro lado, se cierra a ~64-80 px.
+   - En la página, los extremos quedan a 30-36 px de la raya con la pelota de su lado. Los casos «en el borde» del segundo tiempo eran jugadores volviendo a entrar a la cancha.
+2. **Conducir al banderín.** El que iba ganando lo hacía desde el 70' cada vez que pasaba la mitad de cancha. Ahora solo desde el 85', ganando, en campo rival y sin un rival a menos de 70 px.
+3. **Offside real** (antes, en modo libre, no existía: salía del dado de `simMin`).
+   - Al patear se registra quién está adelantado (`offMark`): en campo rival, delante de la pelota y del penúltimo rival (el arquero cuenta), con 4 px de tolerancia.
+   - Si el primero de ese equipo que toca la pelota estaba adelantado, se cobra (`offCall`). También se cobra si el pase iba dirigido a él y disputa la pelota que corta un defensor (participa en la jugada).
+   - Se cobra con tiro libre en el lugar, el cartel «FUERA DE JUEGO» y `onFact({k:'off'})`, que suma `m.of` y el relato.
+   - El pasador ve o no al adelantado según su `pas`.
+4. **El 9 fija a la defensa.** En ataque, los delanteros quedaban 50-200 px detrás del último defensor, en su ancla de formación. Ahora el 9 vive en la línea (sin despegarse más de 260 px de la pelota). A veces queda pasado unos píxeles, según su `ant`. El desmarque usa la línea real (antes se frenaba 8 px antes del penúltimo defensor de campo).
+5. **Sin pase bajo presión.**
+   - El portador presionado descartaba opciones con puntaje menor a 30 y retenía hasta 7 veces. Ahora, presionado, acepta una opción aceptable, y el pase atrás seguro a un compañero libre vale.
+   - Las situaciones «sin pase» bajaron de ~345 a ~150 por partido y los pases subieron de 95 a 103.
+
+### Lo que ya estaba bien (medido)
+- **Bloque defensivo:** 256 px de largo en la mediana (~39 m) y 361 px en el 10% más estirado.
+- **Vaivenes:** 0,03 por jugador y por minuto.
+- **Portador pegado a la raya:** 0,1-0,5% del tiempo.
+
+### Banco (modelo B, 120 partidos, semilla 2)
+
+| métrica | valor |
+|---|---|
+| goles | 1,28-1,33 |
+| remates | 7,7-7,9 (al arco 4,1-4,2) |
+| córners | ~0,46 |
+| faltas | ~7 |
+| offsides | 0,1-0,2 |
+| pases | ~103 |
+
+- **Remates:** bajaron respecto de la sección 14 (8,8) porque los remates de pelota parada que el 2D no muestra ya no se cuentan (sección 15).
+- **Offsides:** el número es proporcional al volumen comprimido del 2D (~100 pases por partido, contra ~900 en un partido real). Forzar más offsides apagaba los ataques: el pasador evita al adelantado y la jugada muere.
+- **Test:** `test-libre-2d.js` también exige que cada offside del motor lo haya cobrado el 2D.

@@ -71,6 +71,7 @@ function hostFlush(m){const q=m.hq;if(!q||!q.length||!m.sim)return;while(q.lengt
 function hostFact(r,m,f,ev){if(!m.hosted||m.finished)return;const tOf=sd=>(sd==0)==m.simHome?0:1,min=m.clock||0,n0=(m.evs||(m.evs=[])).length;hostFactIn(r,m,f,ev,tOf,min);m.late=(m.late||[]).concat(m.evs.slice(n0))}
 function hostFactIn(r,m,f,ev,tOf,min){
  if(f.k=='foul'){const s=tOf(f.fs);m.st[s][4]++;foul(r,m,s,min,{fo:f.fo,z:f.z,e:ev})}
+ else if(f.k=='off'){const t=tOf(f.t),P=r.pl[t?m.b:m.a],si=P.tac.xi[f.p];(m.of||(m.of=[0,0]))[t]++;if(si!=null){rate(m,t,si,-.08);m.evs.push({id:eid(r),k:'att',m:Math.max(1,min),t,x:'f',ch:[f.p],n:nm(r,m,t,si),si,ai:-1,fr:1})}}   // fase D: offside real del 2D (antes salía del dado de simMin)
  else if(f.k=='cor'){const t=tOf(f.t),dfc=r.pl[t?m.a:m.b].tac;m.st[t][3]++;m.xg[t]+=.06;spStart(r,m,'cor',t,pickTaker(r,m,t),dfc.xi[0],Object.assign(ev,{id:eid(r),k:'cor',m:min,t,ts:tSlot(r,m,t),ask:1}))}}
 // El 2D llega al remate (o al centro) y entrega el contexto real: distancia, marca, bloqueos y posición del arquero. El motor pondera su probabilidad base (jugadores y táctica) con eso y define gol/atajada/afuera.
 function hostShot(r,m,es,c){const h=m.hp&&m.hp[es.id];if(!h||!m.hosted||m.finished)return false;delete m.hp[es.id];const{ev,fin}=h;if(ev.m!=null&&(m.clock||0)>ev.m){ev.m=m.clock;es.m=m.clock}/* pruebas del dueño: el remate se anota en el minuto en que ocurre en la cancha, no en el que el 2D pidió el ataque (a veces 5 minutos antes) */const dm=clamp(c.dm,3,45),pr=Math.min(c.pr,6),
