@@ -3,7 +3,7 @@
 import globals from 'globals';
 
 // Globales que comparten los scripts de la página: los define cada archivo (window.X o const de nivel superior de un script clásico)
-const juego = { DATA: 'readonly', ENG: 'readonly', PLAYERDEV: 'readonly', PLAYERREG: 'readonly', SQUADS: 'readonly', Sim: 'readonly', SIM2D: 'readonly', CLASH_API: 'readonly', apiUrl: 'readonly', apiFetch: 'readonly', ES: 'writable' };
+const juego = { DATA: 'readonly', ENG: 'readonly', PLAYERDEV: 'readonly', PLAYERREG: 'readonly', SQUADS: 'readonly', Sim: 'readonly', SIM2D: 'readonly', CLASH_API: 'readonly', apiUrl: 'readonly', apiFetch: 'readonly', ES: 'writable', ICO: 'readonly', ico: 'readonly', icoCanvas: 'readonly', bandera: 'readonly' };
 const reglas = { 'no-undef': 'error' };
 
 export default [
