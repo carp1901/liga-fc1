@@ -11,7 +11,7 @@ E.CFG.abBlock=uid=>{const a=uid&&AB.get(uid);return a&&a.until>Date.now()?a.unti
 E.CFG.abWarn=uid=>{const a=uid&&AB.has(uid)&&abOf(uid);return a&&a.t.length==2?'Aviso: ya abandonaste 2 partidas en las últimas 24 h. Al tercer abandono no vas a poder entrar a salas públicas ni a partida aleatoria durante 30 minutos.':null}; // palmarés permanente (PostgreSQL)
 E.CFG.onCareer=recs=>store.addCareers(recs); // historial de carreras de los jugadores con cuenta
 // ---- Títulos offline: los informa el navegador. El servidor valida lo que SÍ puede comprobar (formato, club dentro de la competición, tamaño, límites de uso) y los guarda aparte, marcados como no verificables.
-const {CUPS,TM}=require('./public/data'),RL=new Map(),rlOk=(k,max)=>{const n=Date.now(),a=(RL.get(k)||[]).filter(t=>n-t<36e5);if(a.length>=max){RL.set(k,a);return false}a.push(n);RL.set(k,a);return true};
+const {CUPS,TM}=require('./public/data'),Desafio=require('./public/desafio'),RL=new Map(),rlOk=(k,max)=>{const n=Date.now(),a=(RL.get(k)||[]).filter(t=>n-t<36e5);if(a.length>=max){RL.set(k,a);return false}a.push(n);RL.set(k,a);return true};
 setInterval(()=>{const n=Date.now();for(const[k,a]of RL){const b=a.filter(t=>n-t<36e5);b.length?RL.set(k,b):RL.delete(k)}},6e5).unref();
 // IP real para los límites: la del socket. X-Forwarded-For solo se usa con TRUST_PROXY=1 (detrás de un proxy propio) y se toma
 // el ÚLTIMO salto, el que agrega ese proxy; el primero lo puede escribir cualquiera.
@@ -89,7 +89,7 @@ http.createServer((req,res)=>{try{const u=new URL(req.url,'http://x');
      if(!rlOk('car:'+ipOf(req),120)||!rlOk('caru:'+us.id,120))return jn(429,{error:'Demasiados registros; probá más tarde'});
      const pos=b.pos==null?null:Math.floor(+b.pos),num=x=>x==null?null:Math.max(0,Math.min(999,Math.floor(+x)||0));
      if(pos!=null&&!(pos>=1&&pos<=rec.n))return jn(400,{error:'Posición inválida'});
-     return store.addCareers([{...rec,uid:us.id,origen:'offline',pos,resultado:String(b.resultado||'').replace(/[<>&"]/g,'').slice(0,40)||null,campeon:!!b.campeon,pj:num(b.pj),g:num(b.g),e:num(b.e),p:num(b.p),gf:num(b.gf),gc:num(b.gc),pts:num(b.pts)}]).then(()=>jn(200,{ok:1}))}).catch(dbErr)});
+     return store.addCareers([{...rec,uid:us.id,origen:Desafio.coincide(rec,b.desafio,require('./public/data'))?'desafio:'+b.desafio:'offline',pos,resultado:String(b.resultado||'').replace(/[<>&"]/g,'').slice(0,40)||null,campeon:!!b.campeon,pj:num(b.pj),g:num(b.g),e:num(b.e),p:num(b.p),gf:num(b.gf),gc:num(b.gc),pts:num(b.pts)}]).then(()=>jn(200,{ok:1}))}).catch(dbErr)});
    return jn(404,{error:'No existe'})}
  if(u.pathname=='/api/tecnico'&&req.method=='GET'){const usuario=u.searchParams.get('usuario')||'';return store.perfilPublico(usuario).then(d=>{const code=d.error?404:200;res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(d))},e=>{console.error('[api/tecnico]',e&&e.stack||e);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Perfil no disponible'}))})}
  if(u.pathname=='/api/ranking-hinchas'&&req.method=='GET')return store.rankingHinchas().then(d=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(d))},e=>{console.error('[api/ranking-hinchas]',e&&e.stack||e);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Ranking de hinchas no disponible'}))});

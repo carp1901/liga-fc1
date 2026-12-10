@@ -8,7 +8,7 @@ const C = o => ({ club: 'boca', modalidad: 'clasico', competicion: 'ar1', format
 const camp = o => C({ campeon: true, posicion: 1, resultado: 'Campeón', ...o });
 
 const vacio = calc([]);
-ok(Object.keys(vacio).length === 25, '25 logros');
+ok(Object.keys(vacio).length === 28, '28 logros');
 ok(Object.values(vacio).every(x => !x.ok && x.prog === 0 && x.meta > 0 && x.nombre && x.desc && ['bronce', 'plata', 'oro'].includes(x.rango) && x.icono), 'sin carreras: todos bloqueados, con nombre, descripción, rango e ícono');
 
 ok(calc([camp()]).primera.ok, 'Primera vuelta olímpica: un título');
@@ -47,4 +47,15 @@ ok(calc([camp({ formato: 'copa', participantes: 2, pj: null })]).manoamano.ok &&
 for (const f of ['rustica', 'lirica', 'ofensiva']) ok(calc([camp({ filosofia: f })])[f].ok && !calc([camp({ filosofia: f, modalidad: 'offline' })])[f].ok && !calc([C({ filosofia: f })])[f].ok, 'Filosofía ' + f + ': campeón online con esa filosofía');
 ok(!calc([camp()]).rustica.ok, 'Carreras viejas sin filosofía guardada no desbloquean');
 ok(L.filosofiaValida({ mod: 'clasico', fil: 'lirica' }) === 'lirica' && L.filosofiaValida({ mod: 'offline', fil: 'lirica' }) === null && L.filosofiaValida({ mod: 'clasico', fil: 'equilibrada' }) === null && L.filosofiaValida({ mod: 'clasico', fil: "x'; DROP" }) === null, 'Solo se guarda una filosofía válida y online');
+// Desafío del día (origen 'desafio:AAAA-MM-DD', lo pone el servidor solo si coincide con el desafío de esa fecha)
+const des = (f, o) => camp({ modalidad: 'offline', origen: 'desafio:' + f, formato: 'copa', participantes: 16, ...o });
+const dia = i => new Date(Date.UTC(2026, 11, 1) + i * 864e5).toISOString().slice(0, 10);
+ok(calc([des(dia(0))]).desafio.ok && !calc([des(dia(0), { campeon: false })]).desafio.ok && !calc([camp({ modalidad: 'offline', origen: 'offline' })]).desafio.ok, 'Desafío cumplido: campeón de un desafío del día (perderlo o un offline común no cuenta)');
+ok(calc([0, 1, 2, 3, 4, 5, 6].map(i => des(dia(i)))).semana.ok, 'Semana perfecta: 7 desafíos en días seguidos');
+const cortada = calc([0, 1, 2, 4, 5, 6, 7].map(i => des(dia(i))));
+ok(!cortada.semana.ok && cortada.semana.prog === 4, 'Semana perfecta: un día salteado corta la racha');
+ok(!calc([0, 1, 2, 3, 4, 5].map(i => des(dia(i))).concat([des(dia(5))])).semana.ok, 'Semana perfecta: el mismo día dos veces cuenta una sola vez');
+const col = calc(Array.from({ length: 30 }, (_, i) => des(dia(i * 2))));
+ok(col.coleccionista.ok && !calc(Array.from({ length: 29 }, (_, i) => des(dia(i * 2)))).coleccionista.ok, 'Coleccionista: 30 desafíos cumplidos');
+ok(L.COLUMNAS.split(',').includes('origen'), 'COLUMNAS trae origen para los logros del desafío');
 console.log(fails ? 'FALLAS: ' + fails : 'Todo OK'); process.exit(fails ? 1 : 0);

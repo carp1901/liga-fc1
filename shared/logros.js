@@ -1,9 +1,10 @@
 // Logros del técnico: UNA sola definición para el servidor Node (store.js) y el Worker (src/social.mjs).
 // Se calculan desde TODAS las filas de `carreras` de la cuenta (no hace falta guardar nada nuevo).
-// calcular(rows, { favorito, tier }) → 25 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
+// calcular(rows, { favorito, tier }) → 28 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
 //   tier(club, competicion): 0 = tercio más fuerte de su división, 2 = tercio más débil (Data.teamTier).
 'use strict';
 const Ranking = require('./ranking.js');
+const Desafio = require('../public/desafio.js');
 
 const num = v => Number(v) || 0;
 const esLiga = c => c.formato === 'liga1' || c.formato === 'liga2';
@@ -35,6 +36,8 @@ function calcular(rows, opts) {
   const conFav = fav ? R.filter(c => c.club === fav).length : 0;
   const batacazo = tit.some(c => { try { return tier(c.club, c.competicion) === 2; } catch (e) { return false; } });
   const si = b => (b ? 1 : 0);
+  // Desafío del día: carreras guardadas con origen 'desafio:AAAA-MM-DD' (el servidor valida que coincidan con el desafío de esa fecha)
+  const desafios = [...new Set(tit.map(c => /^desafio:(\d{4}-\d{2}-\d{2})$/.exec(String(c.origen || ''))).filter(Boolean).map(m => m[1]))];
   const L = [
     // Títulos
     ['primera', 'Primera vuelta olímpica', 'Ganá tu primer título.', 'bronce', 'trofeo', Math.min(tit.length, 1), 1],
@@ -64,13 +67,17 @@ function calcular(rows, opts) {
     ['podio', 'Habitué del podio', 'Llegá 5 veces al podio en torneos online competitivos.', 'plata', 'podio', Math.min(podios, 5), 5],
     ['trotamundos', 'Trotamundos', 'Dirigí 10 clubes distintos.', 'bronce', 'valija', Math.min(clubes, 10), 10],
     ['fiel', 'Hincha fiel', 'Jugá 10 carreras con tu club favorito.', 'bronce', 'bandera', Math.min(conFav, 10), 10],
-    ['maraton', 'Maratón', 'Dirigí 250 partidos.', 'oro', 'reloj', Math.min(pj, 250), 250]
+    ['maraton', 'Maratón', 'Dirigí 250 partidos.', 'oro', 'reloj', Math.min(pj, 250), 250],
+    // Desafío del día
+    ['desafio', 'Desafío cumplido', 'Salí campeón del desafío del día.', 'bronce', 'calendario', Math.min(desafios.length, 1), 1],
+    ['semana', 'Semana perfecta', 'Cumplí el desafío del día 7 días seguidos.', 'oro', 'fuego', Math.min(Desafio.rachaMax(desafios), 7), 7],
+    ['coleccionista', 'Coleccionista', 'Cumplí 30 desafíos del día.', 'plata', 'album', Math.min(desafios.length, 30), 30]
   ];
   return L.map(([id, nombre, desc, rango, icono, prog, meta]) => ({ id, nombre, desc, rango, icono, ok: prog >= meta, prog, meta }));
 }
 // tier del club en su división real: si la competición no es una división (copa barrial, 'all', 'custom'), se usa la división del club.
 const tierDesde = Data => (club, comp) => (Data && Data.DIVS && Data.DIVS.some(t => t.teams.some(x => x.id === club))
   ? Data.teamTier(club, Data.DIVS.some(d => d.id === comp && d.teams.some(x => x.id === club)) ? comp : undefined) : 0);
-const COLUMNAS = 'club,modalidad,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia';
+const COLUMNAS = 'club,modalidad,origen,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia';
 
 module.exports = { calcular, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL };
