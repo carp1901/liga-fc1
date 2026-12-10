@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-10T03:06:21.000Z",
+  "updatedAt": "2026-12-10T04:24:10.000Z",
   "source": "Planteles recopilados y verificados manualmente",
   "ratings": "1545 medias con fuente individual + 4094 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
@@ -11866,8 +11866,8 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 4513,
-    "missing": 1126,
+    "assigned": 4577,
+    "missing": 1062,
     "total": 5639,
     "byClub": {
       "sanlorenzo": {
@@ -12376,11 +12376,11 @@
       },
       "estrelladelsur": {
         "total": 30,
-        "specific": 10
+        "specific": 11
       },
       "argentinorosario": {
         "total": 30,
-        "specific": 5
+        "specific": 8
       },
       "victorianoarenas": {
         "total": 30,
@@ -12400,15 +12400,15 @@
       },
       "berazategui": {
         "total": 30,
-        "specific": 12
+        "specific": 13
       },
       "paraguayo": {
         "total": 30,
-        "specific": 3
+        "specific": 6
       },
       "cambaceres": {
         "total": 30,
-        "specific": 5
+        "specific": 7
       },
       "puertonuevo": {
         "total": 30,
@@ -12424,19 +12424,19 @@
       },
       "lugano": {
         "total": 30,
-        "specific": 9
+        "specific": 10
       },
       "atlas": {
         "total": 30,
-        "specific": 8
+        "specific": 9
       },
       "canuelas": {
         "total": 30,
-        "specific": 8
+        "specific": 9
       },
       "centralballester": {
         "total": 30,
-        "specific": 8
+        "specific": 9
       },
       "centralcordobarosario": {
         "total": 30,
@@ -12444,7 +12444,7 @@
       },
       "claypole": {
         "total": 25,
-        "specific": 16
+        "specific": 17
       },
       "espanol": {
         "total": 30,
@@ -12452,11 +12452,11 @@
       },
       "muniz": {
         "total": 30,
-        "specific": 5
+        "specific": 7
       },
       "porvenir": {
         "total": 30,
-        "specific": 7
+        "specific": 8
       },
       "fenix": {
         "total": 25,
@@ -12484,71 +12484,71 @@
       },
       "defglew": {
         "total": 30,
-        "specific": 1
+        "specific": 4
       },
       "metalurgico": {
         "total": 32,
-        "specific": 1
+        "specific": 4
       },
       "hacoaj": {
         "total": 30,
-        "specific": 1
+        "specific": 4
       },
       "fcezeiza": {
         "total": 30,
-        "specific": 0
+        "specific": 3
       },
       "belgranozarate": {
         "total": 30,
-        "specific": 0
+        "specific": 3
       },
       "uribelarrea": {
         "total": 32,
-        "specific": 1
+        "specific": 3
       },
       "atpilar": {
         "total": 30,
-        "specific": 0
+        "specific": 3
       },
       "bacity": {
         "total": 30,
-        "specific": 1
+        "specific": 3
       },
       "controlorientado": {
         "total": 30,
-        "specific": 3
+        "specific": 4
       },
       "alumni": {
         "total": 30,
-        "specific": 1
+        "specific": 4
       },
       "barrancas": {
         "total": 31,
-        "specific": 1
+        "specific": 4
       },
       "estrellaberisso": {
         "total": 32,
-        "specific": 1
+        "specific": 3
       },
       "everton": {
         "total": 28,
-        "specific": 1
+        "specific": 4
       },
       "juventudbernal": {
         "total": 29,
-        "specific": 0
+        "specific": 3
       },
       "mandarinas": {
         "total": 30,
-        "specific": 0
+        "specific": 3
       },
       "sat": {
         "total": 32,
-        "specific": 0
+        "specific": 3
       },
       "udprovincial": {
         "total": 32,
-        "specific": 0
+        "specific": 3
       },
       "uy_nacional": {
         "total": 29,
@@ -13898,8 +13898,8 @@
     "estimatedRatings": 4094,
     "provisionalRatings": 0,
     "playersMissingNationality": 486,
-    "playersMissingFoot": 1410,
-    "playersMissingSpecificRole": 1126,
+    "playersMissingFoot": 1404,
+    "playersMissingSpecificRole": 1062,
     "playersWithoutManualAttributes": 4579
   }
 }

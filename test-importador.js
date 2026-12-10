@@ -39,7 +39,7 @@ const d = importar([{ n: 'Alias', p: 'DEL', rol: 'EXD' }]);
 ok(d.status === 0, 'los alias de rol_especifico (EXD) se aceptan');
 // D-4 (E5): MP = MO y LIB = DFC; el puesto se guarda normalizado.
 const e = importar([{ n: 'Medi', rol: 'MP' }, { n: 'Libe', p: 'DEF', rol: 'lib' }, { n: 'Ext', p: 'DEL', rol: 'EXD' }]);
-const rol = n => e.squads && (e.squads.boca.find(p => p.n === n) || {}).specificRole;
+const rol = n => { const p = e.squads && (e.squads.boca.find(x => x.n === n) || {}); return p && (p.roleRule ? p.roleOrig : p.specificRole); };   // la regla de laterales puede mover a alguien: se compara el puesto normalizado de origen
 ok(e.status === 0 && rol('Medi') === 'MO' && rol('Libe') === 'DFC' && rol('Ext') === 'ED', 'D-4: MP → MO, LIB → DFC y EXD → ED quedan normalizados en specificRole');
 
 console.log('\n== los casos reales en el juego (public/squads.json)');

@@ -66,10 +66,55 @@ function ajustarTamano(rosters,season){
     sq.push(p);events.push({club:id,youth:n,position:pos,season});
    }
   }
-  out[id]=sq;
+  // Regla de laterales: se sostiene después de retiros, liberados y juveniles.
+  const lat=asegurarLaterales(sq);lat.eventos.forEach(e=>events.push({club:id,lateral:e.jugador,from:e.de,role:e.a,season}));
+  out[id]=lat.plantel;
  });
  return{rosters:out,events};
 }
-const API={init,next,ajustarTamano,TAM};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
+// Regla del juego (decisión del dueño, 10/12/2026): ningún plantel se queda sin laterales. Mínimo 1 LD, 1 LI y 3 en total;
+// al completar no se pasa de 2 por lado, y a los clubes que ya tienen más según las fuentes no se les quita nada.
+// Orden para elegir: 1) secundaria LD/LI; 2) central (o defensor sin puesto) con el pie de ese lado; 3) volante o extremo
+// de esa banda; 4) central de menor media. Nunca arqueros. Dentro de cada paso, menor media primero (determinista).
+// El jugador queda rotulado como regla del juego (roleRule, roleOrig), nunca como dato de fuente.
+const LAT={min:3,porLado:2,minCentrales:3},BANDA={LD:['MD','ED'],LI:['MI','EI']},PIE={LD:'Derecho',LI:'Izquierdo'};
+const LINEA_PAL={MED:['MED','Mediocampista'],DEL:['DEL','Delantero']};
+const rolDe=p=>String(p.specificRole||'').toUpperCase();
+function asegurarLaterales(sq){
+ const out=(sq||[]).slice(),eventos=[];
+ const cuenta=l=>out.filter(p=>rolDe(p)===l).length;
+ const centrales=()=>out.filter(p=>p.p==='DEF'&&(rolDe(p)==='DFC'||!rolDe(p))).length;
+ const orden=(a,b)=>(Number(a.p.r)||0)-(Number(b.p.r)||0)||String(a.p.uid||a.p.n).localeCompare(String(b.p.uid||b.p.n));
+ const candidato=lado=>{
+  const libres=out.map((p,i)=>({p,i})).filter(o=>!isKeeper(o.p.p)&&!['LD','LI'].includes(rolDe(o.p)));
+  const esCentral=o=>o.p.p==='DEF'&&(rolDe(o.p)==='DFC'||!rolDe(o.p)),hayCentrales=centrales()>LAT.minCentrales;
+  const pasos=[
+   o=>Array.isArray(o.p.alt)&&o.p.alt.includes(lado),
+   o=>esCentral(o)&&hayCentrales&&(o.p.foot===PIE[lado]||o.p.foot==='Ambidiestro'),
+   o=>BANDA[lado].includes(rolDe(o.p)),
+   o=>esCentral(o)&&hayCentrales,
+   o=>esCentral(o),   // último recurso: aunque queden menos de 3 centrales
+  ];
+  for(let k=0;k<pasos.length;k++){const c=libres.filter(pasos[k]).sort(orden)[0];if(c)return{...c,paso:k+1}}
+  return null;
+ };
+ const asignar=lado=>{
+  const c=candidato(lado);if(!c)return false;
+  const p={...c.p},antes=rolDe(p)||p.p,lineaAntes=p.p;
+  if(p.role!=null&&String(p.role).toUpperCase()===rolDe(c.p))p.role=lado;
+  else if(lineaAntes!=='DEF'&&p.role!=null){const pal=LINEA_PAL[lineaAntes]||[];if(pal[0]===p.role)p.role='DEF';else if(pal[1]===p.role)p.role='Defensor'}
+  p.roleOrig=antes;p.roleRule=true;p.specificRole=lado;p.p='DEF';
+  p.roleSource='Regla del juego: lateral por defecto (el plantel no tenía laterales suficientes en las fuentes); puesto anterior '+antes;
+  out[c.i]=p;eventos.push({jugador:p.n,de:antes,a:lado,paso:c.paso});return true;
+ };
+ for(const lado of ['LD','LI'])if(cuenta(lado)<1)asignar(lado);
+ while(cuenta('LD')+cuenta('LI')<LAT.min){
+  const lados=['LD','LI'].filter(l=>cuenta(l)<LAT.porLado);if(!lados.length)break;
+  lados.sort((a,b)=>cuenta(a)-cuenta(b)||((candidato(a)||{paso:9}).paso-(candidato(b)||{paso:9}).paso));
+  if(!asignar(lados[0])&&!(lados[1]&&asignar(lados[1])))break;
+ }
+ return{plantel:out,eventos};
+}
+const API={init,next,ajustarTamano,asegurarLaterales,TAM,LAT};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
 
 })();
