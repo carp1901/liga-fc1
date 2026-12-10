@@ -80,4 +80,11 @@ const tierDesde = Data => (club, comp) => (Data && Data.DIVS && Data.DIVS.some(t
   ? Data.teamTier(club, Data.DIVS.some(d => d.id === comp && d.teams.some(x => x.id === club)) ? comp : undefined) : 0);
 const COLUMNAS = 'club,modalidad,origen,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia';
 
-module.exports = { calcular, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL };
+// Desafíos cumplidos de una cuenta, para la racha en cualquier dispositivo: { 'AAAA-MM-DD': club } (solo campeón y origen válido)
+const DESAFIOS_SQL = "SELECT origen, club FROM carreras WHERE usuario_id=$1 AND campeon AND origen LIKE 'desafio:%' ORDER BY finalizado DESC LIMIT 400";
+function desafiosDe(rows) {
+  const out = {};
+  for (const r of rows || []) { const m = /^desafio:(\d{4}-\d{2}-\d{2})$/.exec(String(r.origen || '')); if (m && r.campeon !== false && Desafio.valida(m[1]) && !out[m[1]]) out[m[1]] = String(r.club || ''); }
+  return out;
+}
+module.exports = { calcular, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL, DESAFIOS_SQL, desafiosDe };

@@ -1080,6 +1080,24 @@ test("desafío del día: el Worker guarda origen desafio: solo si coincide con e
   assert.equal(inserts.at(-1)[5], "offline", "fecha basura: offline común");
 });
 
+test("desafíos de la cuenta: GET /api/auth/desafios para la racha entre dispositivos", async () => {
+  const token = "desafios-token-test";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  const tokenHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  const consultas = [];
+  const env = { __DB_QUERY__: async (sql, params) => {
+    if (sql.startsWith("SELECT u.id, u.usuario FROM sesiones")) return { rows: params[0] === tokenHash ? [{ id: 9, usuario: "Racha" }] : [], rowCount: 1 };
+    if (sql.startsWith("SELECT origen, club FROM carreras")) { consultas.push({ sql, params }); return { rows: [{ origen: "desafio:2026-12-10", club: "boca", campeon: true }, { origen: "desafio:2026-12-09", club: "river", campeon: true }], rowCount: 2 }; }
+    throw new Error("SQL inesperado: " + sql);
+  } };
+  assert.equal((await worker.fetch(new Request("https://game.test/api/auth/desafios"), env)).status, 401);
+  const r = await worker.fetch(new Request("https://game.test/api/auth/desafios", { headers: { authorization: "Bearer " + token } }), env);
+  assert.equal(r.status, 200);
+  assert.deepEqual((await r.json()).desafios, { "2026-12-10": "boca", "2026-12-09": "river" });
+  assert.equal(consultas[0].params[0], 9);
+  assert.match(consultas[0].sql, /campeon AND origen LIKE 'desafio:%'/);
+});
+
 test("public lobby creates, lists, joins and closes rooms through Durable Objects", async () => {
   const { env } = mockEnv();
   const entry = Data.catalog().find(item => item.clubs >= 10 && item.sizes.liga1.includes(10));

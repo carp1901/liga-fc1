@@ -30,7 +30,11 @@
   - El servidor solo lo cuenta como desafío si la carrera llega con `mix = 1`.
   - En offline, el encabezado de la elección ya no muestra la lista del lobby online.
 - **Datos:**
-  - La Copa de Cuyo incluye `estudiantessl`, que no tiene ficha en `TM`. Elegir ese club en esa copa rompería la grilla, así que la copa queda afuera del desafío hasta cargarlo con fuentes.
+  - El dueño decidió sacar a `estudiantessl` (sin ficha en `TM`) de la Copa de Cuyo, que queda con 9 clubes.
+  - Cuyo entra al desafío desde el 13/12. El ciclo tiene fecha de inicio, así que los desafíos ya anunciados no cambian.
+- **Racha por cuenta:**
+  - `GET /api/auth/desafios` devuelve los desafíos cumplidos y validados de la cuenta.
+  - El inicio los une con los del dispositivo, guardados aparte por cuenta (`desafios:<usuario>`), así que la racha se suma entre celulares.
   - Córdoba no ofrece mata-mata, así que en el desafío va en liga.
 - **Tests nuevos:** `test-desafio.js` (rápido) y `test-ui-desafio.js` (largo). También se sumaron casos a `test-logros.js`, `test-servidor.js` y `tests/cloudflare-worker.test.mjs`.
 - **Fallas que ya estaban en main:**

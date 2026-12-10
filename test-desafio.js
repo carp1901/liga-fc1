@@ -4,14 +4,19 @@ const X = require('./public/desafio'), D = require('./public/data');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
 const MIN = D.MIN_EQUIPOS || 8, club = id => { const c = D.CUPS.find(x => x.id === id); if (c) return c.clubs.length; const d = D.DIVS.find(x => x.id === id && x.ok); return d ? d.teams.length : 0; };
 
+ok(D.CUPS.every(c => c.clubs.every(id => D.TM[id])), 'todos los clubes de las copas barriales tienen ficha (Cuyo sin Estudiantes de San Luis)');
+const muestra = [['2026-12-10', 'ar6', 'liga1', 10], ['2026-12-11', 'ar2', 'liga1', 10], ['2026-12-12', 'cordoba', 'liga1', 8]];
+ok(muestra.every(([f, c, fm, n]) => { const d = X.desafioDe(f, D); return d.comp === c && d.fmt === fm && d.n === n; }), 'los desafíos ya anunciados no cambian (10, 11 y 12/12)');
+let antes = 0, despues = 0; for (let i = 0; i < 400; i++) { const f0 = X.sumar('2026-01-01', i); if (f0 < '2026-12-13' && X.desafioDe(f0, D).comp === 'cuyo') antes++; if (X.desafioDe(X.sumar('2026-12-13', i), D).comp === 'cuyo') despues++; }
+ok(antes === 0 && despues > 0, 'la Copa de Cuyo entra al desafío desde el 13/12 (' + despues + ' días en 400) y no antes');
 const L = X.grupo(D);
-ok(L.length >= 20, 'grupo con ' + L.length + ' variantes');
+ok(L.length >= 20 && L.some(x => x.comp === 'cuyo'), 'grupo con ' + L.length + ' variantes (con Cuyo)');
 ok(!L.some(x => x.comp === 'patagonia'), 'Patagonia (7 clubes) queda afuera');
 ok(L.filter(x => x.copa).every(x => { const c = D.CUPS.find(y => y.id === x.comp); return c.clubs.every(id => D.TM[id]) && (D.CUP_META[c.id].fmts || []).includes(x.fmt); }), 'copas: todos sus clubes con ficha y solo formatos que la copa ofrece');
 ok(L.filter(x => !x.copa).every(x => { const d = D.DIVS.find(y => y.id === x.comp); return d.ok && d.teams.every(t => D.TM[t.id]); }), 'divisiones: habilitadas y con todos sus clubes');
 let malos = [], repes = 0, comps = new Set();
 for (let i = 0; i < 730; i++) {
-  const f = X.sumar('2026-12-01', i), d = X.desafioDe(f, D), e = X.desafioDe(X.sumar(f, 1), D);
+  const f = X.sumar('2026-11-01', i), d = X.desafioDe(f, D), e = X.desafioDe(X.sumar(f, 1), D);
   comps.add(d.comp);
   const n = club(d.comp);
   if (!(n && d.n >= MIN && d.n <= n && (d.fmt === 'liga1' || [8, 16, 32].includes(d.n)) && ['copa', 'liga1'].includes(d.fmt) && d.nombre && d.fecha === f)) malos.push(f);

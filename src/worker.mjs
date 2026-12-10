@@ -1,6 +1,7 @@
 import Engine from "../public/engine.js";
 import Data from "../public/data.js";
 import Desafio from "../public/desafio.js";
+import Logros from "../shared/logros.js";
 import Sim2D from "../public/sim2d.js";
 import * as Auth from "./auth.mjs";
 import { dbQuery } from "./db.mjs";
@@ -329,6 +330,19 @@ async function routeRequest(request, env) {
       } catch (error) {
         console.error("Public profile lookup failed:", error?.message || error);
         return json({ error: "Perfil no disponible" }, 503);
+      }
+    }
+
+    // desafíos del día cumplidos por la cuenta: la racha se suma entre los dispositivos de la misma cuenta
+    if (request.method === "GET" && url.pathname === "/api/auth/desafios") {
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request));
+        if (!user) return json({ error: "Sesión inválida o vencida" }, 401);
+        const result = await dbQuery(env, Logros.DESAFIOS_SQL, [user.id]);
+        return json({ desafios: Logros.desafiosDe(result.rows) });
+      } catch (error) {
+        console.error("Challenge lookup failed:", error?.message || error);
+        return json({ error: "No disponible" }, 503);
       }
     }
 
