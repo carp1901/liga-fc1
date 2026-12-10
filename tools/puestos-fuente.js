@@ -18,7 +18,6 @@ const dormir = ms => new Promise(r => setTimeout(r, ms));
 function parseCSV(s) { const rows = []; let row = [], v = '', q = false; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c == '"' && s[i + 1] == '"') { v += '"'; i++ } else if (c == '"') q = false; else v += c } else if (c == '"') q = true; else if (c == ',') { row.push(v); v = '' } else if (c == '\n') { row.push(v.replace(/\r$/, '')); rows.push(row); row = []; v = '' } else v += c } if (v || row.length) { row.push(v.replace(/\r$/, '')); rows.push(row) } return rows; }
 const q = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
-const ent = s => s.replace(/&amp;/g, '&').replace(/&#039;|&apos;/g, "'").replace(/&quot;/g, '"');
 
 // Se baja con curl: Transfermarkt rechaza (403) el fetch de Node aunque lleve el mismo User-Agent.
 // Si la fuente limita la frecuencia (403/405/429), espera y reintenta hasta 4 veces.
@@ -43,7 +42,7 @@ const FUENTES = {
       const d = m && JSON.parse(m[1]).props.pageProps.data;
       if (!d || !d.squad) return null;
       const out = [];
-      for (const g of d.squad.groups) for (const row of g.rows) { const o = row.entity.object; if (!o.is_staff) out.push({ nombre: o.name, puesto: o.formation_position || '' }); }
+      for (const g of d.squad.groups) for (const row of g.rows) { const o = row.entity.object; if (!o.is_staff) out.push({ nombre: o.name, puesto: o.formation_position || '', grupo: o.position || g.name || '', fecha: o.birthdate || '', dorsal: o.num || '' }); }
       return { url: this.base + ruta, lista: out };
     },
     mapa: {
@@ -70,7 +69,7 @@ const FUENTES = {
       for (const sid of [2026, 2025]) {
         const url = `${this.base}${ruta.replace('/startseite/', '/kader/')}/saison_id/${sid}/plus/1`;
         const h = await bajar(url); await dormir(this.pausa);
-        const lista = [...h.matchAll(/<td class="hauptlink">\s*<a[^>]*href="\/[^/"]+\/profil\/spieler\/\d+"[^>]*>\s*([^<]+?)\s*<\/a>[\s\S]*?<tr>\s*<td>\s*([^<]+?)\s*<\/td>/g)].map(m => ({ nombre: ent(m[1]), puesto: ent(m[2]) }));
+        const lista = require('./tm-plantel.js').filasTM(h).map(({ nombre, puesto }) => ({ nombre, puesto }));
         if (lista.length) return { url, lista };
       }
       return null;
@@ -97,8 +96,18 @@ const FUENTES = {
 function buscar(lista, nombre) {
   const n = norm(nombre), exacto = lista.filter(p => norm(p.nombre) === n);
   if (exacto.length === 1) return exacto[0];
-  const t = n.split(' '), cand = lista.filter(p => { const u = norm(p.nombre).split(' '); return u[0] === t[0] && u[u.length - 1] === t[t.length - 1]; });
-  return cand.length === 1 ? cand[0] : null;
+  const t = n.split(' ').filter(Boolean), unico = f => { const c = lista.filter(p => f(norm(p.nombre).split(' ').filter(Boolean))); return c.length === 1 ? c[0] : null; };
+  if (!t.length) return null;
+  const ult = t[t.length - 1];
+  // 1) primer nombre + último apellido; 2) un nombre contiene al otro como secuencia (nombres o apellidos de más/de menos);
+  // 3) mismo nombre y uno usa solo el apellido paterno; misma inicial y mismo último apellido; 4) dos palabras en común que no son conectores. Siempre candidato único.
+  const debiles = new Set(['de', 'del', 'la', 'los', 'da', 'dos', 'y', 'junior', 'jr']);
+  const sub = (a, b) => a.length < b.length && a[a.length - 1] === b[b.length - 1] && a.every(w => b.includes(w)) && a.filter(w => !debiles.has(w)).length >= 2;
+  return unico(u => u[0] === t[0] && u[u.length - 1] === ult)
+    || unico(u => sub(u, t) || sub(t, u))
+    || unico(u => u[0] === t[0] && u.length > 1 && t.length > 1 && (u[u.length - 2] === ult || t[t.length - 2] === u[u.length - 1]))
+    || unico(u => u[0][0] === t[0][0] && u.length > 1 && u[u.length - 1] === ult)
+    || unico(u => u.includes(ult) && t.includes(u[u.length - 1]) && u.filter(w => !debiles.has(w) && w.length > 2 && t.includes(w)).length >= 2);
 }
 
 async function main() {

@@ -32,6 +32,6 @@ const closed = ENG.careerClose(car, table);
 assert(!closed.error && closed.car, 'cierra la temporada');
 const fuera = Object.entries(closed.car.rosters).filter(([, sq]) => sq.length < 20 || sq.length > 32).map(([id, sq]) => id + ':' + sq.length);
 assert.deepStrictEqual(fuera, [], 'todos los clubes de la carrera quedan entre 20 y 32');
-assert.equal(closed.car.rosters.tigre.length, 32, 'Tigre queda en 32');
+assert.equal(closed.car.rosters.sanlorenzo.length, 32, 'San Lorenzo queda en 32');   // 10/12/2026: Tigre bajó a 30 con la vigencia de planteles
 assert.equal(closed.car.rosters.ciudadbolivar.length, 32, 'Bolívar queda en 32');
 console.log('Tamaño de plantel OK: regla 20/30/32, arqueros, juveniles, determinismo y carrera real (' + Object.keys(closed.car.rosters).length + ' clubes).');

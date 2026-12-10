@@ -14,8 +14,8 @@ const CODIGO = { Argentina: 'ARG', Uruguay: 'URU', Paraguay: 'PAR', Colombia: 'C
 
 function plantelConNacionalidad(h) {
   const out = [];
-  for (const fila of h.split(/<tr class="(?:odd|even)">/).slice(1)) {
-    const n = fila.match(/<td class="hauptlink">\s*<a[^>]*href="\/[^/"]+\/profil\/spieler\/\d+"[^>]*>\s*([^<]+?)\s*<\/a>/);
+  for (const fila of h.split(/<tr class="(?:odd|even)[^"]*">/).slice(1)) {
+    const n = fila.match(/<td class="hauptlink">\s*<a[^>]*href="\/[^/"]+\/profil\/spieler\/\d+"[^>]*>\s*([^<]+?)\s*(?:<span[^>]*>[^<]*<\/span>\s*)*<\/a>/);
     const banderas = [...fila.matchAll(/<img[^>]*title="([^"]+)"[^>]*class="flaggenrahmen"/g)].map(m => m[1]);
     if (n && banderas.length) out.push({ nombre: n[1].replace(/&#039;/g, "'").replace(/&amp;/g, '&'), nat: banderas[0], todas: banderas });
   }
