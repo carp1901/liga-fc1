@@ -26,8 +26,10 @@ const { Sim, X0, Y0, FW, FH } = require(path.join(PUB, 'sim2d'));
 
 // Subclase del 2D que solo observa: registra cada instancia y muestrea cada 10 pasos (no cambia ninguna decisión).
 const SIMS = [];
+// Calibración: BANCO_2D='{"shK":.4}' fija perillas del 2D (propiedades del Sim) para probar sin tocar el código.
+const KNOBS = process.env.BANCO_2D ? JSON.parse(process.env.BANCO_2D) : null;
 class SimMedida extends Sim {
-  setup(a, b, k) { this._k = k; this._m = { pasos: 0, ns: 0, muestras: 0, tercio: [0, 0, 0], fuera: 0, nan: 0, conPelota: 0 }; SIMS.push(this); return super.setup(a, b, k); }
+  setup(a, b, k) { if (KNOBS) Object.assign(this, KNOBS); this._k = k; this._m = { pasos: 0, ns: 0, muestras: 0, tercio: [0, 0, 0], fuera: 0, nan: 0, conPelota: 0 }; SIMS.push(this); return super.setup(a, b, k); }
   step() {
     const t0 = process.hrtime.bigint(); const r = super.step(); const M = this._m;
     if (M) {

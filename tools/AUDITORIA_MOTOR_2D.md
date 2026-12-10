@@ -489,3 +489,26 @@ Cambios:
 - **Remates:** bajaron respecto de la sección 14 (8,8) porque los remates de pelota parada que el 2D no muestra ya no se cuentan (sección 15).
 - **Offsides:** el número es proporcional al volumen comprimido del 2D (~100 pases por partido, contra ~900 en un partido real). Forzar más offsides apagaba los ataques: el pasador evita al adelantado y la jugada muere.
 - **Test:** `test-libre-2d.js` también exige que cada offside del motor lo haya cobrado el 2D.
+
+## 17. Más volumen de remates y goles (modo libre)
+
+Cambios en `public/sim2d.js` (solo con `S.free`, salvo la curva de xG):
+- Pases más rápidos (`psK` 1,25): menos intercepciones en el medio (21 → 14 por partido).
+- Umbral de remate más bajo (`shK` 0,25).
+- Curva de xG más generosa a media distancia: `.85/(1+q²·√q)` con `q=dm/8`.
+- El equipo que recupera arranca antes: espera de 12-22 pasos (antes 30-44) y 16-28 tras un quite (antes 36-58).
+- Faltas en el área más probables (`pbK` 3): penales ≈ 0,2 por partido.
+- Perillas probadas y apagadas porque empeoraban: re-espera tras pase fallido (`npH`), premio al pase al vacío (`thB`), conducción más rápida (`cvV`/`cvD`).
+- `tools/banco-partidos.js` acepta `BANCO_2D='{"perilla":valor}'` para probar perillas sin tocar el código.
+
+Banco modelo B, 120 partidos:
+
+| | antes | semilla 1 | semilla 2 |
+|---|---|---|---|
+| goles | 1,28-1,33 | 1,62 | 1,53 |
+| remates | ~7,7 | 10,2 | 9,8 |
+| al arco | ~4,2 | 5,3 | 4,9 |
+| córners | ~0,46 | 0,98 | 0,91 |
+| penales (goles) | 0,03 | 0,22 | 0,19 |
+
+Límite honesto: el volumen lo frena el ritmo comprimido del partido (≈100 pases y ~14 llegadas al último tercio por partido; 38% termina en remate). Para llegar a 20+ remates hay que acelerar el tiempo de juego (menos escenas y esperas), no solo bajar umbrales.
