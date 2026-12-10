@@ -1067,13 +1067,15 @@ test("desafío del día: el Worker guarda origen desafio: solo si coincide con e
   } };
   const hoy = Desafio.hoyAR(), d = Desafio.desafioDe(hoy, Data);
   const clubs = (Data.CUPS.find(c => c.id === d.comp) || {}).clubs || Data.DIVS.find(x => x.id === d.comp).teams.map(t => t.id);
-  const enviar = async (o, i) => (await worker.fetch(post("https://game.test/api/auth/carrera", { tok: token, tid: "desafio00" + i, comp: d.comp, club: clubs[0], fmt: d.fmt, n: d.n, pos: 1, resultado: "Campeón", campeon: true, ...o }), env)).status;
+  const enviar = async (o, i) => (await worker.fetch(post("https://game.test/api/auth/carrera", { tok: token, tid: "desafio00" + i, comp: d.comp, club: clubs[0], fmt: d.fmt, n: d.n, mix: 1, pos: 1, resultado: "Campeón", campeon: true, ...o }), env)).status;
   assert.equal(await enviar({ desafio: hoy }, 1), 200);
   assert.equal(inserts.at(-1)[5], "desafio:" + hoy);
   await enviar({ desafio: Desafio.sumar(hoy, -3) }, 2);
   assert.equal(inserts.at(-1)[5], "offline", "fecha vieja: offline común");
   await enviar({ desafio: hoy, n: d.n === 8 ? 16 : 8 }, 3);
   assert.equal(inserts.at(-1)[5], "offline", "otro tamaño: offline común");
+  await enviar({ desafio: hoy, mix: 0 }, 5);
+  assert.equal(inserts.at(-1)[5], "offline", "sin planteles parejos: offline común");
   await enviar({ desafio: "2026-99-99" }, 4);
   assert.equal(inserts.at(-1)[5], "offline", "fecha basura: offline común");
 });

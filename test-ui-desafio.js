@@ -30,17 +30,21 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
     const cfg = await p.evaluate(() => ({ div: S.cfg.div, fmt: S.cfg.fmt, n: S.cfg.n }));
     ok(cfg.div === (hoy.copa ? 'cup:' : '') + hoy.comp && cfg.fmt === hoy.fmt && Number(cfg.n) === hoy.n, '«Jugar el de hoy» arranca ' + hoy.nombre + ' (' + hoy.fmt + ', ' + hoy.n + ') con la elección de club');
     ok(await p.evaluate(() => localStorage.intro === '1'), 'la bienvenida queda vista');
+    await p.waitForSelector('#pk [data-p]', { timeout: 10000 }); await sleep(300);
+    const hd = await p.evaluate(() => ({ t: document.querySelector('#hd').textContent, h2: document.querySelector('#hd h2').textContent, mix: S.cfg.mix }));
+    ok(!/esperando jugador|La pretemporada empieza sola/.test(hd.t) && hd.h2 === hoy.nombre && !/Paso/.test(hd.t) && /planteles parejos: gana la táctica/.test(hd.t), 'encabezado offline: «' + hd.h2 + '» y chip del desafío, sin la lista del lobby');
+    ok(hd.mix === 1, 'el desafío se juega con planteles parejos (mix = 1)');
     await foto(p, 'eleccion');
     await p.evaluate(() => { const b = document.querySelector('#pk [data-p]'); if (b) b.click(); });
-    await p.waitForSelector('#pk [data-rvr]', { timeout: 10000 }).then(() => p.click('#pk [data-rvr]')).catch(() => {});
     await p.waitForFunction(() => S && S.phase !== 'pick', null, { timeout: 15000 });
+    ok(true, 'después de elegir el club arranca solo: los rivales salen al azar');
     await p.waitForSelector('.guia', { timeout: 6000 }).catch(() => {});
     const g = await p.evaluate(() => { const x = document.querySelector('.guia'); return x ? x.textContent : ''; });
     ok(!!g, 'en el partido aparece una marca guía: «' + g.replace('Entendido', '').trim() + '»');
     await foto(p, 'guia');
     if (g) { await p.click('.guia button'); await sleep(200); }
     ok(await p.evaluate(() => !document.querySelector('.guia')), '«Entendido» la cierra');
-    ok(await p.evaluate(() => { const d = DESAFIO.desafioDe(DESAFIO.hoyAR(), DATA); return dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n }) === d.fecha && !dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n + 1 }); }), 'la carrera informada lleva la fecha del desafío solo si coincide');
+    ok(await p.evaluate(() => { const d = DESAFIO.desafioDe(DESAFIO.hoyAR(), DATA); return dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n, mix: 1 }) === d.fecha && !dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n + 1, mix: 1 }) && !dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n }); }), 'la carrera informada lleva la fecha del desafío solo si coincide');
     // termina el torneo con mi club campeón (el motor está probado aparte)
     await p.evaluate(() => { const r = ENG.rooms[room]; r.phase = 'end'; r.ms = []; r.champ = S.me.team; r.tid = 'prueba-desafio'; return post({ a: 'pause', v: 1 }); });
     await p.waitForFunction(() => !document.querySelector('#chm').hidden, null, { timeout: 6000 }).catch(() => {});
@@ -54,6 +58,13 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
     ok(await p.evaluate(() => { const i = document.querySelector('#shi img'); return !!i && i.naturalWidth === 1080; }), 'la tarjeta para compartir se genera');
     if (SHOTS) { const b = await p.evaluate(() => document.querySelector('#shi img').src); require('fs').writeFileSync(path.join(SHOTS, 'desafio-tarjeta.png'), Buffer.from(b.split(',')[1], 'base64')); }
     await p.click('#shx'); await p.click('#chok').catch(() => {});
+    // un torneo suelto común: encabezado con los 2 pasos, sin la lista del lobby
+    { const q = await ctx.newPage(); q.on('pageerror', e => errs.push(String(e))); await q.goto(URL0); await q.evaluate(() => CSTORE.whenReady);
+      await q.evaluate(async () => { OFF = true; room = 'cpu' + Math.random().toString(36).slice(2, 7); await post({ a: 'create', off: 1, speed: 1, cfg: { div: 'ar1', fmt: 'liga1', n: 10 } }); start(); });
+      await q.waitForSelector('#pk [data-p]', { timeout: 10000 }); await sleep(300);
+      const t = await q.evaluate(() => document.querySelector('#hd').textContent);
+      ok(/Paso 1 de 2 · Elegí tu club/.test(t) && !/esperando jugador|Desafío del día/.test(t) && /Primera División/.test(t), 'torneo suelto: «Paso 1 de 2 · Elegí tu club», sin lista del lobby ni chip del desafío');
+      if (SHOTS) await q.screenshot({ path: path.join(SHOTS, 'desafio-eleccion-comun.png') }); await q.close(); }
     // vuelta al inicio (otra pestaña del mismo dispositivo)
     await p.close(); p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await sleep(600);
