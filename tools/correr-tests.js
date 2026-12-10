@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..');
 
 const RAPIDOS = [
   'test-sustituciones', 'test-auto-xi', 'test-sim2d-orientation', 'test-minimos', 'test-random', 'test-abandonos', 'test-lobby',
-  'test-player-development', 'test-player-regens', 'test-career', 'test-career-development', 'test-career-regens', 'test-sim', 'test-2d-nan', 'test-minuto-gol-2d', 'test-espera-decision',
+  'test-player-development', 'test-player-regens', 'test-career', 'test-career-development', 'test-career-regens', 'test-sim', 'test-2d-nan', 'test-minuto-gol-2d', 'test-espera-decision', 'test-libre-2d', 'test-arquero-2d',
   'test-servidor', 'test-versiones', 'test-cache-fuerza', 'test-ranking', 'test-logros','test-importador',
   'test-plantel-calibration', 'test-squads', 'test-planteles-sync', 'test-bmetro-draft', 'test-bmetro-runtime',
   'test-federal-a-draft', 'test-federal-a-tanda2', 'test-federal-a-tanda3', 'test-federal-a-tanda4', 'test-federal-a-runtime',

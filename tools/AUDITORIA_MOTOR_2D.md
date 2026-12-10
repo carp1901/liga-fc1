@@ -375,3 +375,54 @@ Cambia el núcleo del 2D y la regla «nada de reescrituras» de la sección 1.
    - **(b) Instantáneas:** el servidor manda posiciones unas 10 veces por segundo y la página interpola.
 2. **El 2D decide los desenlaces:** offside por la línea real, pérdidas por quites reales y remates con física más atributos. Esto quita el dado de `simMin` del modo alojado y **cambia la calibración** (`CFG.shotN`, `atkK`, `atkP`, `atkCd`, hoy protegidos), así que se mide con el banco contra la línea de base.
 3. **Posesión física** (13.5).
+
+## 14. Fase C1: el 2D decide remates, atajadas, goles y córners (modo libre)
+
+Con el 2D alojado (offline, la página: `hostAttach`; online con `SERVER_2D=1`: `hostHeadless`), el 2D pasa a jugar el partido de verdad, detrás de `CFG.free2d`. Viene encendido por defecto; en la página se apaga con `?free2d=0`, que vuelve a las jugadas armadas.
+
+### Qué cambia
+- **Sin dados de ataque.** `attackCheck` ya no le pide la jugada al motor (`onAttack`/`simMin`). Solo marca una «fase de ataque» del equipo que llega, que acelera el juego (pases verticales, desmarques, menos pausa).
+- **Remate físico** (`shotQ`, `shootNow`, `shoot` en `sim2d.js`):
+  - **Calidad:** distancia, ángulo entre palos, rivales en la línea, presión y arquero adelantado.
+  - **Ejecución:** apunta al palo con más espacio, con error según `rem`, presión y distancia, y a veces va por arriba del travesaño.
+  - **Primera:** cabezazos y voleas en el área tras un centro o un pase (`firstT`).
+  - **Media distancia:** el que se queda sin pase con espacio también puede probar.
+- **Arquero físico** (`gkRead`, `gkSave`): lee el remate tras su reacción (`ref`) y se estira. Al contacto la retiene o da rebote; parte de los rebotes sale al córner.
+- **Bloqueos:** el defensor en la línea desvía la pelota o la devuelve.
+- **Centro tapado:** el marcador puede tapar el centro y mandarla al córner.
+- **Despeje de cabeza:** el central despeja de cabeza el centro que llega al área, a veces al córner.
+- **Gol real:** la pelota que cruza la boca del arco es gol (antes el arco era una pared en juego libre). El gol con desvío es del que remató; el gol en contra sale del último toque.
+- **Córner real:** pelota que sale por el fondo con último toque del defensor → `onFact({k:'cor'})`. Cuenta en las estadísticas y abre el panel de decisión. Se quitó el córner por dado de `endSc`.
+- **Motor** (`engine.js`): `hostShotFree` suma remates, remates al arco, xG, puntajes y goles (con el minuto del 2D) a partir de lo que avisa el 2D (`onShot2`).
+- **Correcciones encontradas al probar:**
+  - **Gol doble en el marcador de la página (0-1 → 0-2 → 0-1).** El gol del 2D y el del motor tenían distinto id, y la página lo sumaba dos veces. Ahora comparten el id.
+  - **Minuto 1 con dados en el servidor.** El 2D del servidor se enganchaba recién con `clock>=1`, así que el minuto 1 lo jugaba `simMin` con dados (córners y remates inventados). Ahora se engancha desde el minuto 0.
+  - **Exceso de faltas.** Las faltas por forcejeo en modo libre bajaron (`foulBase` .0045): el marcador presiona pegado todo el tiempo y la probabilidad por paso las multiplicaba.
+
+### Medición (banco, modelo B, 120 partidos, semilla 2)
+
+| métrica | antes (dados) | modo libre |
+|---|---|---|
+| goles | 1,92 | 1,37–1,5 |
+| remates | 9,4 | 8,9–9,3 |
+| al arco | — | 5,1–5,3 |
+| atajadas | — | 72% |
+| córners | 1,25 (dado) | 0,4–0,5 (reales) |
+| faltas | 6,4 | 7,5–7,9 |
+
+- Goles por tipo: de jugada ~1,1, de tiro libre ~0,25, de córner y penal ~0,05 cada uno.
+- La conversión es realista (~12%), pero el volumen es bajo: un partido son ~7.600 pasos, ~93 pases por partido. El límite es el ritmo del 2D (90 minutos comprimidos), no el remate.
+- Subir el volumen (más goles y córners) va junto con la fase B (posesión física y recepciones más rápidas) y la fase D (movimientos con propósito, más apoyos para el portador: hoy se queda sin pase ~450 veces por partido).
+
+### Tests nuevos
+- `test-libre-2d.js`:
+  - todo 2D alojado está en modo libre y nunca llama a `onAttack`;
+  - los remates de jugada del motor son los del 2D;
+  - cada gol de jugada es una pelota que entró en el 2D;
+  - cada córner del motor salió por el fondo en el 2D.
+- `test-arquero-2d.js`: un remate al cuerpo se ataja (20/20); uno fuerte al ángulo lejano con el arquero en el otro palo es gol (20/20).
+- **Prueba en Chromium:** partido offline real en la página.
+  - Se ven «¡ATAJÓ!» y «¡GOOOL!» con autor y minuto correctos.
+  - Las estadísticas salen de la cancha y el marcador queda estable.
+  - El panel de decisión se abre en córners y tiros libres.
+  - Sin errores de JavaScript.
