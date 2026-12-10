@@ -11,13 +11,13 @@ const ROOT = path.join(__dirname, '..');
 const RAPIDOS = [
   'test-sustituciones', 'test-auto-xi', 'test-sim2d-orientation', 'test-minimos', 'test-random', 'test-abandonos', 'test-lobby',
   'test-player-development', 'test-player-regens', 'test-career', 'test-career-development', 'test-career-regens', 'test-sim', 'test-2d-nan',
-  'test-servidor', 'test-versiones', 'test-cache-fuerza', 'test-ranking', 'test-logros','test-importador',
+  'test-servidor', 'test-versiones', 'test-cache-fuerza', 'test-ranking', 'test-logros', 'test-desafio', 'test-importador',
   'test-plantel-calibration', 'test-squads', 'test-planteles-sync', 'test-bmetro-draft', 'test-bmetro-runtime',
   'test-federal-a-draft', 'test-federal-a-tanda2', 'test-federal-a-tanda3', 'test-federal-a-tanda4', 'test-federal-a-runtime',
   'test-primera-c-draft', 'test-promocional-amateur-draft',
   'test-custom-tournaments', 'test-copa', 'test-offline', 'test-pre', 'test-espera-lento', 'test-duracion-liga', 'test-pelotas-paradas-2d', 'test-otras-divisiones', 'test-perfiles', 'test-tamano-plantel', 'test-mezcla', 'test-banco-partidos', 'test-determinismo-2d', 'test-atributos-2d', 'test-lado-2d', 'test-reinicio-2d', 'test-2d-servidor', 'test-formas-2d', 'test-tope-2d', 'test-corner-2d', 'test-offside-2d', 'test-tiro-libre-2d', 'test-estadios', 'test-clima', 'test-sedes', 'test-campeon', 'test-uruguay', 'test-uruguay-reglas', 'test-tope-planteles', 'test-desarrollo-multitemporada', 'test-buscar-nombres', 'test-laterales', 'test-iconos',
 ];
-const LARGOS = ['test-ui-personalizado', 'test-clasico', 'test-copa-real', 'test-penales', 'test-pelotas-paradas', 'test-cliente-sse', 'test-guardados', 'test-ui-movil', 'test-ui-paginas', 'test-ui-campeon', 'test-ui-sorteo', 'test-ui-uruguay-finales', 'test-ui-ajustes', 'test-filosofias', 'test-formatos', 'test-cierre-worker', 'test-ui', 'test-realista'];
+const LARGOS = ['test-ui-personalizado', 'test-ui-desafio', 'test-clasico', 'test-copa-real', 'test-penales', 'test-pelotas-paradas', 'test-cliente-sse', 'test-guardados', 'test-ui-movil', 'test-ui-paginas', 'test-ui-campeon', 'test-ui-sorteo', 'test-ui-uruguay-finales', 'test-ui-ajustes', 'test-filosofias', 'test-formatos', 'test-cierre-worker', 'test-ui', 'test-realista'];
 // Fallos conocidos y su motivo (auditoría maestra). No se ocultan: se corren con «pendientes».
 // E6: los 7 que había (TST-02/TST-04) se arreglaron y pasaron a RAPIDOS o LARGOS. Si aparece uno nuevo, va acá con su motivo.
 const PENDIENTES = {};

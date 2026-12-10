@@ -1,0 +1,81 @@
+// Desafío del día (10/12/2026): un torneo con nombre propio por día, el mismo para todos.
+// Lo usan el navegador (tarjeta del inicio y arranque) y los dos servidores (server.js y el Worker), que validan que
+// la carrera informada coincida con el desafío de esa fecha antes de guardarla como 'desafio:AAAA-MM-DD'.
+// Reglas: copas regionales en mata-mata de 8 o 16 (o liga a 1 rueda si la copa no se juega en mata-mata); divisiones reales habilitadas en mata-mata de 16 o 32 o en liga a 1
+// rueda de 10 o 12. Siempre 8 equipos o más (MIN_EQUIPOS, para que cuente como carrera) y nunca la misma competición
+// dos días seguidos. La fecha es la de Argentina (UTC−3).
+(function (root) {
+  'use strict';
+  const DIA = 86400000, BASE = Date.UTC(2026, 0, 1);
+  const hoyAR = (ahora = Date.now()) => new Date(ahora - 3 * 3600000).toISOString().slice(0, 10);
+  const valida = f => typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f) && !isNaN(Date.parse(f + 'T00:00:00Z'));
+  const diaN = f => Math.round((Date.parse(f + 'T00:00:00Z') - BASE) / DIA);
+  const sumar = (f, d) => new Date(Date.parse(f + 'T00:00:00Z') + d * DIA).toISOString().slice(0, 10);
+  // generador pseudoaleatorio con semilla (mulberry32): el orden es el mismo en el navegador y en el servidor
+  const rnd = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  function grupo(D) {
+    const min = Number(D.MIN_EQUIPOS) || 8, L = [];
+    // copas: solo si todos sus clubes tienen ficha (TM) y con los formatos que la copa ofrece en su pantalla (CUP_META.fmts)
+    (D.CUPS || []).forEach(c => {
+      if (D.TM && !c.clubs.every(id => D.TM[id])) return;
+      const t = c.clubs.length, fm = (D.CUP_META && D.CUP_META[c.id] && D.CUP_META[c.id].fmts) || ['liga1', 'liga2', 'copa'];
+      if (fm.includes('copa')) [8, 16].forEach(n => { if (n >= min && n <= t) L.push({ comp: c.id, nombre: c.name, fmt: 'copa', n, copa: true }); });
+      else if (fm.includes('liga1') && t >= min) L.push({ comp: c.id, nombre: c.name, fmt: 'liga1', n: Math.min(t, 10), copa: true });
+    });
+    (D.DIVS || []).filter(d => d.ok).forEach(d => {
+      const t = d.teams.length;
+      [16, 32].forEach(n => { if (n >= min && n <= t) L.push({ comp: d.id, nombre: d.name, fmt: 'copa', n, copa: false }); });
+      [10, 12].forEach(n => { if (n >= min && n <= t) L.push({ comp: d.id, nombre: d.name, fmt: 'liga1', n, copa: false }); });
+    });
+    return L;
+  }
+  // orden fijo del ciclo: mezclado con semilla y corregido para que dos días seguidos (también al dar la vuelta) no repitan competición
+  const CACHE = new WeakMap();
+  function ciclo(D) {
+    if (CACHE.has(D)) return CACHE.get(D);
+    const L = grupo(D), r = rnd(20261210);
+    for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
+    for (let pasada = 0; pasada < 4; pasada++) for (let i = 0; i < L.length; i++) {
+      const sig = (i + 1) % L.length;
+      if (L[i].comp !== L[sig].comp) continue;
+      const k = L.findIndex((x, j) => j !== i && j !== sig && x.comp !== L[i].comp && L[(j + L.length - 1) % L.length].comp !== L[sig].comp && L[(j + 1) % L.length].comp !== L[sig].comp);
+      if (k >= 0) [L[sig], L[k]] = [L[k], L[sig]];
+    }
+    CACHE.set(D, L);
+    return L;
+  }
+  // desafioDe('2026-12-10', DATA) → { fecha, comp, nombre, fmt, n, copa }
+  function desafioDe(fecha, D) {
+    if (!valida(fecha)) return null;
+    const L = ciclo(D);
+    if (!L.length) return null;
+    const i = ((diaN(fecha) % L.length) + L.length) % L.length;
+    return { fecha, ...L[i] };
+  }
+  // ¿la carrera informada es el desafío de esa fecha? (hoy o ayer en Argentina: se puede terminar pasada la medianoche)
+  function coincide(rec, fecha, D, ahora = Date.now()) {
+    if (!valida(fecha)) return false;
+    const hoy = hoyAR(ahora);
+    if (fecha !== hoy && fecha !== sumar(hoy, -1)) return false;
+    const d = desafioDe(fecha, D);
+    return !!d && !!rec && String(rec.comp) === d.comp && String(rec.fmt) === d.fmt && Number(rec.n) === d.n;
+  }
+  // racha: días seguidos cumplidos que terminan hoy o ayer (si hoy todavía no lo jugaste, la racha sigue viva)
+  function racha(fechas, ahora = Date.now()) {
+    const S = new Set((fechas || []).filter(valida)), hoy = hoyAR(ahora);
+    let f = S.has(hoy) ? hoy : sumar(hoy, -1), n = 0;
+    while (S.has(f)) { n++; f = sumar(f, -1); }
+    return n;
+  }
+  // racha más larga de toda la historia (para el logro «Semana perfecta»)
+  function rachaMax(fechas) {
+    const L = [...new Set((fechas || []).filter(valida))].sort();
+    let best = 0, cur = 0, prev = null;
+    L.forEach(f => { cur = prev && sumar(prev, 1) === f ? cur + 1 : 1; best = Math.max(best, cur); prev = f; });
+    return best;
+  }
+  const API = { hoyAR, desafioDe, coincide, racha, rachaMax, sumar, grupo, valida };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  else root.DESAFIO = API;
+})(typeof window !== 'undefined' ? window : globalThis);

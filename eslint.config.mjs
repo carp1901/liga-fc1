@@ -3,7 +3,7 @@
 import globals from 'globals';
 
 // Globales que comparten los scripts de la página: los define cada archivo (window.X o const de nivel superior de un script clásico)
-const juego = { DATA: 'readonly', ENG: 'readonly', PLAYERDEV: 'readonly', PLAYERREG: 'readonly', SQUADS: 'readonly', Sim: 'readonly', SIM2D: 'readonly', CLASH_API: 'readonly', apiUrl: 'readonly', apiFetch: 'readonly', ES: 'writable', ICO: 'readonly', ico: 'readonly', icoCanvas: 'readonly', bandera: 'readonly' };
+const juego = { DATA: 'readonly', DESAFIO: 'readonly', ENG: 'readonly', PLAYERDEV: 'readonly', PLAYERREG: 'readonly', SQUADS: 'readonly', Sim: 'readonly', SIM2D: 'readonly', CLASH_API: 'readonly', apiUrl: 'readonly', apiFetch: 'readonly', ES: 'writable', ICO: 'readonly', ico: 'readonly', icoCanvas: 'readonly', bandera: 'readonly' };
 const reglas = { 'no-undef': 'error' };
 
 export default [
@@ -33,7 +33,7 @@ export default [
   },
   // Tests con Playwright: las funciones de page.evaluate() corren dentro de la página, con sus globales; ahí no-undef no aplica
   {
-    files: ['test-ui-movil.js', 'test-ui-paginas.js', 'test-ui-campeon.js', 'test-ui-sorteo.js', 'test-ui-uruguay-finales.js', 'test-ui-ajustes.js', 'test-cliente-sse.js', 'test-guardados.js', 'test-cierre-worker.js', 'test-ui-personalizado.js'],
+    files: ['test-ui-movil.js', 'test-ui-paginas.js', 'test-ui-campeon.js', 'test-ui-sorteo.js', 'test-ui-uruguay-finales.js', 'test-ui-ajustes.js', 'test-cliente-sse.js', 'test-guardados.js', 'test-cierre-worker.js', 'test-ui-personalizado.js', 'test-ui-desafio.js'],
     rules: { 'no-undef': 'off' },
   },
   {

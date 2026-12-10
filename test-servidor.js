@@ -13,11 +13,12 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- store simulado para el servidor (el real se prueba más abajo con un pool simulado)
 const USERS = { owner: { id: 1000, usuario: 'Dueno' }, impostor: { id: 2, usuario: 'Burzaco' }, mod: { id: 3, usuario: 'Mod' } };
-const sent = [];
+const sent = [], careers = [];
 const stub = new Proxy({}, { get: (t, k) => ({
   init: () => Promise.resolve(false),
   userByToken: tok => Promise.resolve(USERS[tok] || null),
   chatEsModerador: id => Promise.resolve(id === 3),
+  addCareers: recs => { careers.push(...recs); return Promise.resolve(); },
   chatEnviar: (uid, msg) => { sent.push(msg); return Promise.resolve({ ok: 1, mensaje: { id: sent.length, mensaje: msg } }); },
 }[k] || (() => Promise.resolve({}))) });
 const storePath = require.resolve('./store');
@@ -106,6 +107,17 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
   ok(tst.every(s => s === 200), 'con sesión: se registran (30 de 30)');
   ok((await post('/api/titulo-offline', tit(31), { Authorization: 'Bearer owner' })).status === 429, 'el 31.º de la misma cuenta en una hora: 429');
   ok((await post('/api/titulo-offline', tit(32), { Authorization: 'Bearer mod' })).status === 200, 'otra cuenta no queda afectada');
+
+  console.log('\n== Desafío del día: la carrera se guarda como desafío solo si coincide con el de hoy (o ayer)');
+  const X = require('./public/desafio'), hoy = X.hoyAR(), dd = X.desafioDe(hoy, D), cl = (D.CUPS.find(c => c.id === dd.comp) || {}).clubs || D.DIVS.find(d => d.id === dd.comp).teams.map(t => t.id);
+  const car = o => post('/api/auth/carrera', { tid: 'desafio' + Math.random().toString(36).slice(2, 10), comp: dd.comp, club: cl[0], fmt: dd.fmt, n: dd.n, pos: 1, resultado: 'Campeón', campeon: true, ...o }, { Authorization: 'Bearer owner' });
+  ok((await car({ desafio: hoy })).status === 200 && careers.at(-1).origen === 'desafio:' + hoy, 'el desafío de hoy se guarda con origen desafio:' + hoy);
+  await car({ desafio: X.sumar(hoy, -3) });
+  ok(careers.at(-1).origen === 'offline', 'una fecha vieja se guarda como offline común');
+  await car({ desafio: hoy, n: dd.n === 8 ? 16 : 8 });
+  ok(careers.at(-1).origen === 'offline', 'otra cantidad de equipos se guarda como offline común');
+  await car({});
+  ok(careers.at(-1).origen === 'offline', 'sin desafío: offline común');
 
   console.log('\n== SRV-07: archivos estáticos');
   ok((await raw('GET', '/%E0%A4%A', [])).status === 400, 'URI mal formada: 400 (antes 500)');

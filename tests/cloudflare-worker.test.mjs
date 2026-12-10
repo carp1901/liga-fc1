@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { RoomCoordinator, ChatHub, LobbyCoordinator, RandomCoordinator } from "../src/worker.mjs";
 import Data from "../public/data.js";
+import Desafio from "../public/desafio.js";
 import Engine from "../public/engine.js";
 import { addCareers, addTitle, offlineTitleRecord, rankRows, pointsForCareer, rankingCoaches, rankingFans, MIN_EQUIPOS as CAREERS_MIN_EQUIPOS } from "../src/careers.mjs";
 import * as Chat from "../src/chat.mjs";
@@ -468,7 +469,7 @@ function mockSocialDatabase() {
       }
       if (sql.startsWith("SELECT torneo_id,club,club_nombre")) return { rows: [], rowCount: 0 };
       if (sql.startsWith("SELECT club, max(club_nombre)")) return { rows: [], rowCount: 0 };
-      if (sql.startsWith("SELECT club,modalidad,competicion,formato")) {
+      if (sql.startsWith("SELECT club,modalidad,origen,competicion,formato")) {
         const rows = carreras.get(Number(params[0])) || [];
         return { rows, rowCount: rows.length };
       }
@@ -629,7 +630,7 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
 });
 
-test("logros: el perfil propio y el público traen los 25 logros calculadas desde todas las carreras", async () => {
+test("logros: el perfil propio y el público traen los 28 logros calculadas desde todas las carreras", async () => {
   const { env, carreras } = mockSocialDatabase();
   const account = await createAccount(env, "Medallas");
   const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
@@ -638,7 +639,7 @@ test("logros: el perfil propio y el público traen los 25 logros calculadas desd
   carreras.set(1, [fila({ filosofia: "lirica" }), fila({ campeon: false, posicion: 4, resultado: "4.º", p: 5, pts: 30 })]);
 
   const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
-  assert.equal(own.logros.length, 25);
+  assert.equal(own.logros.length, 28);
   const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
   for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "puntaje", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
   for (const id of ["copero", "rustica", "ofensiva", "bicampeon", "dinastia", "verificado", "maraton"]) assert.ok(!ok.has(id), "bloqueado: " + id);
@@ -1053,6 +1054,29 @@ test("authenticated career endpoint accepts only validated offline career record
   assert.match(inserts[0].sql, /finalizado,filosofia\)/);
 });
 
+
+test("desafío del día: el Worker guarda origen desafio: solo si coincide con el desafío de hoy o ayer", async () => {
+  const token = "desafio-token-test-unico";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  const tokenHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  const inserts = [];
+  const env = { __DB_QUERY__: async (sql, params) => {
+    if (sql.startsWith("SELECT u.id, u.usuario FROM sesiones")) return { rows: params[0] === tokenHash ? [{ id: 7, usuario: "Desafio" }] : [], rowCount: 1 };
+    if (sql.startsWith("INSERT INTO carreras")) { inserts.push(params); return { rows: [], rowCount: 1 }; }
+    throw new Error("SQL inesperado: " + sql);
+  } };
+  const hoy = Desafio.hoyAR(), d = Desafio.desafioDe(hoy, Data);
+  const clubs = (Data.CUPS.find(c => c.id === d.comp) || {}).clubs || Data.DIVS.find(x => x.id === d.comp).teams.map(t => t.id);
+  const enviar = async (o, i) => (await worker.fetch(post("https://game.test/api/auth/carrera", { tok: token, tid: "desafio00" + i, comp: d.comp, club: clubs[0], fmt: d.fmt, n: d.n, pos: 1, resultado: "Campeón", campeon: true, ...o }), env)).status;
+  assert.equal(await enviar({ desafio: hoy }, 1), 200);
+  assert.equal(inserts.at(-1)[5], "desafio:" + hoy);
+  await enviar({ desafio: Desafio.sumar(hoy, -3) }, 2);
+  assert.equal(inserts.at(-1)[5], "offline", "fecha vieja: offline común");
+  await enviar({ desafio: hoy, n: d.n === 8 ? 16 : 8 }, 3);
+  assert.equal(inserts.at(-1)[5], "offline", "otro tamaño: offline común");
+  await enviar({ desafio: "2026-99-99" }, 4);
+  assert.equal(inserts.at(-1)[5], "offline", "fecha basura: offline común");
+});
 
 test("public lobby creates, lists, joins and closes rooms through Durable Objects", async () => {
   const { env } = mockEnv();
