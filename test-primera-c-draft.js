@@ -76,7 +76,7 @@ if(process.argv.includes('--runtime')){
   assert(data.includes(id+'|'),'Club inexistente en public/data.js: '+id);assert(Array.isArray(runtime[id]),'Falta club en runtime: '+id);assert.equal(runtime[id].length,count,'Cantidad incorrecta en runtime: '+id);
   const actual=new Map(runtime[id].map(p=>[p.n,p]));
   for(const row of rows){const get=k=>row[col[k]]||'';if(get('club_id')!==id)continue;const p=actual.get(get('nombre'));assert(p,'No importado: '+id+'/'+get('nombre'));
-   assert.equal(p.p,get('posicion')==='ARQ'?'POR':get('posicion'),'Posición runtime incorrecta: '+p.n);assert.equal(p.r,Number(get('rating')),'Media runtime incorrecta: '+p.n);assert.equal(p.role,get('rol'),'Rol runtime incorrecto: '+p.n);
+   /* 10/12/2026: regla de laterales: quien pasó a LD/LI por regla se compara por su puesto anterior */if(p.roleRule){assert.equal(p.p,'DEF','Lateral por regla fuera de DEF: '+p.n);assert(['LD','LI'].includes(p.specificRole),'Lateral por regla sin LD/LI: '+p.n);assert(p.roleSource.startsWith('Regla del juego'),'Lateral por regla sin rótulo: '+p.n)}else{assert.equal(p.p,get('posicion')==='ARQ'?'POR':get('posicion'),'Posición runtime incorrecta: '+p.n);assert.equal(p.role,get('rol'),'Rol runtime incorrecto: '+p.n)}assert.equal(p.r,Number(get('rating')),'Media runtime incorrecta: '+p.n);
    assert.equal(p.number,Number(get('dorsal')),'Dorsal runtime incorrecto: '+p.n);assert.equal(p.numberSource,get('dorsal_source'),'Fuente dorsal runtime incorrecta: '+p.n);assert(p.ratingSource.startsWith('Estimación propia inicial v1'),'Media sin etiqueta de estimación: '+p.n);
   }
   assert.equal(meta.counts[id],count,'Metadata incorrecta: '+id);
