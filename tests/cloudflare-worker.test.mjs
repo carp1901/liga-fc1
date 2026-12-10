@@ -2140,3 +2140,16 @@ test("mano a mano: la métrica diaria lo cuenta aparte de los torneos", async ()
   await Promise.all(jobs);
   assert.deepEqual(writes[0].slice(1), ["manoamano", 1, "torneos", 1]);
 });
+
+test("REN-07: el caché de sesiones del Worker tiene tope y no crece sin límite", async () => {
+  const Auth = await import("../src/auth.mjs");
+  const env = { __DB_QUERY__: async (sql, params) => ({ rows: [{ id: 7, usuario: "Tope" }], rowCount: 1 }) };
+  for (let i = 0; i < Auth.USER_CACHE_MAX + 50; i++) await Auth.userByToken(env, "tok-" + i);
+  let consultas = 0;
+  const env2 = { __DB_QUERY__: async () => { consultas++; return { rows: [{ id: 7, usuario: "Tope" }], rowCount: 1 }; } };
+  // El último token sigue en caché (no consulta); el primero fue desalojado (consulta de nuevo).
+  await Auth.userByToken(env2, "tok-" + (Auth.USER_CACHE_MAX + 49));
+  assert.equal(consultas, 0);
+  await Auth.userByToken(env2, "tok-0");
+  assert.equal(consultas, 1);
+});
