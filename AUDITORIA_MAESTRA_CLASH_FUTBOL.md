@@ -7,6 +7,26 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 10/12/2026 (2): lo que quedaba abierto, con dos fuentes
+
+Criterio del dueño: **baja** si el jugador no figura ni en Transfermarkt (TM) ni en Promiedos; **alta** si figura en los dos y las dos fuentes coinciden en la línea. La **media de cada alta es una estimación propia**: mediana de su línea en el club, o percentil 25 si tiene 20 años o menos, rotulada así en `rating_source`. Uruguay entra con el mismo método.
+
+| Hallazgo | Estado | Qué se hizo |
+|---|---|---|
+| PLA-13 | **Resuelto donde hay dos fuentes** | `tools/vigencia-planteles.js`: **454 bajas y 544 altas** en los clubes con plantel en TM y en Promiedos. Límites: mínimo 20 por club, 2 arqueros y máximo 32. Primera queda con 893 jugadores (antes 933), la Nacional con 1.032 (antes 1.026) y B Metro con 631 (antes 534). Quedan en el reporte: 59 posibles «mismo jugador con otro nombre» (apodos como «Chimy» Ávila o «Nacho» Fernández, misma fecha de nacimiento; no se tocan), 35 bajas que no se aplicaron por los mínimos y 246 altas que no se aplicaron (solo en TM, sin acuerdo de línea o plantel completo). 60 clubes no tienen plantel en las dos fuentes, sobre todo Primera C, la Promocional y la Segunda de Uruguay, y no se tocan. Reporte: `planteles/fuentes/vigencia-2026-12-10.md`. |
+| PLA-02, PLA-07, PLA-08 | **Resuelto donde hay dos fuentes** | `tools/segunda-fuente.js`: si TM y Promiedos coinciden contra el CSV, se cambian **493 puestos específicos y 110 líneas**. Los cambios a arquero o desde arquero nunca se hacen solos. No se pisan los 117 puestos que vinieron del dueño, de una planilla oficial o de la web de un club. Quedan 6 choques sin acuerdo entre fuentes. Después, `--solo-aplanados` corrige 95 puestos aplanados más, incluido Uruguay. Reporte: `planteles/fuentes/reporte-segunda-fuente-2026-12-10.md`. |
+| PLA-10 | **Avanzado** | 55 clubes sin LI o LD, antes 74. Ferro sigue sin LI: Sebastián Corda no figura en el plantel de Promiedos, así que no hay segunda fuente. El resto son sobre todo clubes de Primera C y de la Promocional, sin puestos en ninguna fuente. |
+| PLA-16 | **Avanzado** | Sin pie quedan 1.410 de 5.639 jugadores, antes 2.052 de 5.549. |
+| REN-05 | Aceptado: después de la beta | Sin cambios. |
+
+**Error encontrado y corregido:** el lector del plantel de TM descartaba a los jugadores con un ícono junto al nombre (lesionado, capitán). Por eso Marchesín, Paredes y Alarcón aparecían como «no figuran» en Boca. El lector pasó a `tools/tm-plantel.js`, compartido por `plantel-tm.js`, `puestos-fuente.js` y `nacionalidades-tm.js`, y saca también el dorsal, la fecha de nacimiento y la nacionalidad.
+
+**Otros cambios:**
+- La comparación de nombres (`buscar` en `tools/puestos-fuente.js`) acepta apellido paterno solo, nombres de más o de menos y tildes. Siempre exige un candidato único y no confunde «Juan Pablo López» con «Juan Pablo Pérez» (`test-buscar-nombres.js`).
+- Mapa de clubes de Promiedos: `planteles/fuentes/promiedos-clubes.json` (186 clubes, `tools/mapa-promiedos.js`).
+- Mapa de TM: 197 clubes, con la Segunda de Uruguay.
+- Tests ajustados a las cantidades nuevas: calibración, `test-squads`, B Metro y Primera C. Los tests de B Metro y Primera C aceptan dorsales publicados en TM o Promiedos. En B Metro, si el grupo de dorsales de una línea ya está completo en el club, se acepta otro número libre. `test-tamano-plantel` usa San Lorenzo en lugar de Tigre (que bajó a 30).
+
 ## Actualización 10/12/2026: los 12 abiertos de los medios y bajos
 
 | Hallazgo | Estado al 10/12 | Qué se hizo |

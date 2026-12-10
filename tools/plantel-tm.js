@@ -11,24 +11,12 @@
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const { bajar, dormir, parseCSV, q, buscar, norm, FUENTES } = require('./puestos-fuente.js');
 const { CSV_FILES } = require('./regenerar-planteles.js');
+const { filasTM } = require('./tm-plantel.js');
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const TM = 'https://www.transfermarkt.com.ar', PAUSA = FUENTES.transfermarkt.pausa;
-const ent = s => s.replace(/&amp;/g, '&').replace(/&#039;|&apos;/g, "'").replace(/&quot;/g, '"');
-const PIES = { derecho: 'Derecho', izquierdo: 'Izquierdo', ambidiestro: 'Ambidiestro' };
 
-// Filas del plantel: nombre, puesto, pie (si TM lo publica).
-function plantel(h) {
-  const out = [];
-  for (const fila of h.split(/<tr class="(?:odd|even)">/).slice(1)) {
-    const n = fila.match(/<td class="hauptlink">\s*<a[^>]*href="\/[^/"]+\/profil\/spieler\/\d+"[^>]*>\s*([^<]+?)\s*<\/a>/);
-    if (!n) continue;
-    const puesto = (fila.match(/<tr>\s*<td>\s*([^<]+?)\s*<\/td>/) || [])[1] || '';
-    const celdas = [...fila.matchAll(/<td class="zentriert">\s*([^<]*?)\s*<\/td>/g)].map(m => m[1].trim().toLowerCase());
-    const pie = PIES[celdas.find(x => PIES[x])] || '';
-    out.push({ nombre: ent(n[1]), puesto: ent(puesto), pie });
-  }
-  return out;
-}
+// Filas del plantel (nombre, puesto, pie, dorsal, nacimiento, nacionalidad): tools/tm-plantel.js.
+const plantel = filasTM;
 
 async function main() {
   const aplicar = process.argv.includes('--aplicar'), hoy = arg('--fecha') || new Date().toISOString().slice(0, 10);

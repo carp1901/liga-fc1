@@ -33,7 +33,7 @@ const files = [
 // Cantidades de los CSV (fuente de verdad, decisión del 27/11/2026). Bloque 1: 156 con Cristo Lozada Echenique (All Boys, D-7).
 // Los bloques 2, 4, 5 y 6 ya tenían más filas que las fijadas antes (171/194/164/160); no se veía porque el test fallaba primero en el bloque 1.
 // Primera Nacional suma 1038 (E5: −1 por Villalba duplicado), igual que el juego regenerado (test-squads, test-planteles-sync).
-const expected = [933, 156, 172, 180, 188, 170, 160]; // 03/12/2026: tope de 32 por plantel (tools/recortar-planteles.js; recortados en planteles/recortados-2026.csv). Antes: 1012, 156, 173, 182, 194, 172, 161 // E5: bloque4 −1 (Villalba estaba duplicado en Almirante Brown y Chaco For Ever)
+const expected = [893, 177, 166, 173, 178, 171, 167]; // 10/12/2026: altas y bajas con Transfermarkt + Promiedos (tools/vigencia-planteles.js, planteles/fuentes/vigencia-2026-12-10.md). Antes: 933, 156, 172, 180, 188, 170, 160 // 03/12/2026: tope de 32 por plantel (tools/recortar-planteles.js; recortados en planteles/recortados-2026.csv). Antes: 1012, 156, 173, 182, 194, 172, 161 // E5: bloque4 −1 (Villalba estaba duplicado en Almirante Brown y Chaco For Ever)
 let total = 0;
 for (let i = 0; i < files.length; i++) {
   const rows = parseCSV(fs.readFileSync(files[i], 'utf8'));

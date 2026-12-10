@@ -17,7 +17,7 @@ const expected={
  estrelladelsur:30,
  argentinorosario:30,
  victorianoarenas:30,
- sacachispas:30,
+ sacachispas:24,
  alem:30,
  mercedes:30,
  berazategui:30,
@@ -31,15 +31,15 @@ const expected={
  canuelas:30,
  centralballester:30,
  centralcordobarosario:30,
- claypole:30,
+ claypole:25,
  espanol:30,
  muniz:30,
  porvenir:30,
- fenix:30,
+ fenix:25,
  lamadrid:30,
  leones:30,
  lujan:30,
- sportivobarracas:30,
+ sportivobarracas:26,
  yupanqui:30
 };
 const allowed=new Set(Object.keys(expected)),names=new Set(),numbers=new Set(),totalByClub={};let total=0;
@@ -53,14 +53,14 @@ for(const [i,row] of rows.entries()){
  assert(Number.isInteger(rating)&&rating>=38&&rating<=53,'Media provisional fuera de rango: '+name);
  assert(get('rating_source').startsWith('Estimación propia inicial v1'),'La media debe quedar marcada como estimación: '+name);
  assert(Number.isInteger(dorsal)&&dorsal>=1&&dorsal<=99,'Dorsal estimado inválido: '+name);
- assert(get('dorsal_source').includes('estimado'),'Fuente del dorsal no identificada como estimada: '+name);
+ assert(/estimad|Estimación propia/.test(get('dorsal_source'))||/^(Transfermarkt|Promiedos) \(https:\/\/www\./.test(get('dorsal_source')),'Fuente del dorsal no identificada como estimada: '+name)   // 10/12/2026: las altas pueden traer el dorsal publicado en TM o Promiedos;
  assert(get('fuente')&&get('consultado'),'Falta procedencia nominal: '+name);
  const key=club+'|'+normalizedName(name);assert(!names.has(key),'Jugador duplicado dentro del club: '+key);names.add(key);
  totalByClub[club]=(totalByClub[club]||0)+1;const nk=club+'|'+dorsal;assert(!numbers.has(nk),'Dorsal duplicado: '+nk);numbers.add(nk);total++;
  if(!crossNames.has(normalizedName(name)))crossNames.set(normalizedName(name),[]);
  crossNames.get(normalizedName(name)).push({club,pos,name});
 }
-assert.deepEqual(totalByClub,expected,'Cambió la cantidad nominal de las cuatro tandas');assert.equal(total,839,'Total nominal inesperado');
+assert.deepEqual(totalByClub,expected,'Cambió la cantidad nominal de las cuatro tandas');assert.equal(total,819,'Total nominal inesperado')   // 10/12/2026: vigencia TM + Promiedos (antes 839);
 const collisions=[...crossNames.entries()].filter(([,v])=>v.length>1).map(([n])=>n).sort();
 assert.deepEqual(collisions,["lautaro torres","rodrigo ortiz","santiago diaz"],'Cambió el conjunto de homónimos entre clubes');
 const sapio=rows.filter(row=>row[col.nombre]==='Santino Sapio');assert.equal(sapio.length,1);assert.equal(sapio[0][col.posiciones_secundarias],'MED');
@@ -84,4 +84,4 @@ if(process.argv.includes('--runtime')){
  const baselinePath=process.env.SQUADS_BASELINE_PATH;const baseline=JSON.parse(baselinePath?fs.readFileSync(baselinePath,'utf8'):require('node:child_process').execFileSync('git',['show','origin/main:public/squads.json'],{encoding:'utf8',maxBuffer:20*1024*1024}));
  for(const [id,players] of Object.entries(baseline))if(!allowed.has(id))assert.deepEqual(runtime[id],players,'Se alteró accidentalmente otro plantel: '+id);
 }
-console.log(process.argv.includes('--runtime')?'OK: 839 jugadores cargados en 28 clubes; homónimos identificados y los demás planteles intactos.':'OK: CSV de Primera C — 28 clubes, 839 jugadores, sin duplicados internos ni dorsales repetidos.');
+console.log(process.argv.includes('--runtime')?'OK: 839 jugadores cargados en 28 clubes; homónimos identificados y los demás planteles intactos.':'OK: CSV de Primera C — 28 clubes, 819 jugadores, sin duplicados internos ni dorsales repetidos.');
