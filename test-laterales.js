@@ -57,4 +57,23 @@ const table = car.cats[car.me.cat].teams.map((id, i, a) => ({ id, pts: a.length 
 const closed = ENG.careerClose(car, table);
 const fueraCarrera = Object.entries(closed.car.rosters).filter(([, sq]) => !cumple(sq)).map(([id]) => id);
 assert.deepStrictEqual(fueraCarrera, [], 'la regla se sostiene en la carrera');
-console.log(`OK: regla de laterales — ${Object.keys(S).length} clubes cumplen, ${Object.values(S).flat().filter(x => x.roleRule).length} laterales por regla, y se sostiene al cerrar temporada`);
+// Regla del pie: quien no tiene pie en las fuentes recibe uno, determinista; los que tienen fuente no cambian
+{
+  const base = [{ n: 'A', p: 'DEF', specificRole: 'LI', r: 60 }, { n: 'B', p: 'MED', specificRole: 'MC', r: 60, foot: 'Izquierdo' }];
+  const a = REG.asegurarPies(base, 'x'), b = REG.asegurarPies(base, 'x');
+  assert.deepStrictEqual(a, b, 'pie determinista');
+  assert.strictEqual(a.asignados, 1); assert.strictEqual(base[0].foot, undefined, 'no muta la entrada');
+  assert.strictEqual(a.plantel[1].foot, 'Izquierdo'); assert(!a.plantel[1].footRule, 'el pie con fuente no se toca');
+  assert(a.plantel[0].footRule && /^Regla del juego/.test(a.plantel[0].footSource), 'pie por regla rotulado');
+  // Muchos casos: por la banda izquierda la mayoría es zurda; en el resto, la mayoría es diestra
+  const muchos = rol => REG.asegurarPies(Array.from({ length: 400 }, (_, i) => ({ n: 'J' + i, p: 'MED', specificRole: rol })), 'z').plantel;
+  const prop = (xs, f) => xs.filter(x => x.foot === f).length / xs.length;
+  for (const rol of ['LI', 'MI', 'EI']) assert(prop(muchos(rol), 'Izquierdo') > 0.65, rol + ': mayoría zurda');
+  for (const rol of ['LD', 'MD', 'ED', 'MC', 'DC', 'DFC']) assert(prop(muchos(rol), 'Derecho') > 0.65, rol + ': mayoría diestra');
+}
+const sinPie = Object.values(S).flat().filter(x => !x.foot).length;
+assert.strictEqual(sinPie, 0, 'todos los jugadores publicados tienen pie');
+const izq = Object.values(S).flat().filter(x => x.footRule && ['LI', 'MI', 'EI'].includes(x.specificRole));
+assert(izq.length === 0 || izq.filter(x => x.foot === 'Izquierdo').length / izq.length > 0.6, 'pie por regla: la banda izquierda es mayormente zurda');
+assert(Object.values(closed.car.rosters).flat().every(x => x.foot), 'en la carrera nadie queda sin pie (juveniles y regens incluidos)');
+console.log(`OK: regla de laterales — ${Object.keys(S).length} clubes cumplen, ${Object.values(S).flat().filter(x => x.roleRule).length} laterales por regla, y se sostiene al cerrar temporada; pie al azar para ${Object.values(S).flat().filter(x => x.footRule).length} sin dato`);

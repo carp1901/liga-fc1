@@ -7,6 +7,15 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 10/12/2026 (5): pie al azar para quien no tiene dato
+
+Decisión del dueño: el pie pesa poco en el juego, así que quien no tiene pie en las fuentes recibe uno al azar, con mayoría diestra, salvo por la banda izquierda, donde la mayoría es zurda. Es una regla del juego, `asegurarPies` en `public/player-regens.js`, y se aplica en los mismos lugares que la de laterales: al importar y en cada cierre de temporada (juveniles y regens incluidos). Los CSV no se tocan.
+- **Proporciones:** LI, MI y EI son 80% zurdos, 17% diestros y 3% ambidiestros. LD, MD y ED son 92% diestros. El resto, 78% diestros, 19% zurdos y 3% ambidiestros.
+- **Orden:** va después de la regla de laterales, así quien pasó a un lateral recibe el pie de esa banda.
+- **Determinismo:** depende del club y el nombre, así que el mismo jugador recibe siempre el mismo pie.
+- **Rótulo:** `footRule` y `footSource` «Regla del juego: pie al azar (sin dato en las fuentes)».
+- **Resultado:** 1.382 jugadores reciben pie y ninguno queda sin dato. Esto cierra PLA-16 en el juego; el dato real sigue pendiente donde no hay fuente.
+
 ## Actualización 10/12/2026 (4): pares «mismo apellido», choques y lo que sigue bloqueado
 
 - **Pares «mismo apellido» (23), con el criterio del dueño.** Si se conocen las dos fechas de nacimiento, mandan. Sin fecha nuestra, es la misma persona si la edad coincide con la de TM (±1 año) y la línea de TM cae en la nuestra. Sin edad, si la línea coincide y el nombre es compatible. Herramienta: `tools/vigencia-planteles.js --resolver-apellido`.
