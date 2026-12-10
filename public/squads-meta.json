@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-09T22:02:39.000Z",
+  "updatedAt": "2026-12-10T01:49:50.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "1611 medias con fuente individual + 3937 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "1611 medias con fuente individual + 3938 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 32,
     "boca": 31,
@@ -83,7 +83,7 @@
     "deportivomerlo": 27,
     "excursionistas": 27,
     "flandria": 26,
-    "ituzaingo": 21,
+    "ituzaingo": 22,
     "liniers": 25,
     "realpilar": 27,
     "sanmartinburzaco": 22,
@@ -228,6 +228,8 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.es/ca-san-lorenzo-de-almagro/kader/verein/1775",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-san-lorenzo-de-almagro/kader/verein/1775/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://sanlorenzo.com.ar/futbol-profesional/plantel",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-san-lorenzo-de-almagro/kader/verein/1775/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://sanlorenzo.com.ar/futbol-profesional/plantel",
         "https://www.transfermarkt.com.ar/ca-independiente-rivadavia/kader/verein/1236"
       ],
       "natSource": [
@@ -256,6 +258,7 @@
       "roleSource": [
         "https://www.transfermarkt.com.ar/club-atletico-boca-juniors/kader/verein/189",
         "posicion habitual",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-boca-juniors/kader/verein/189/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.bocajuniors.com.ar/futbol-masculino",
         "https://en.wikipedia.org/wiki/Malcom_Braida"
       ],
       "natSource": "https://www.bocajuniors.com.ar/futbol-masculino"
@@ -277,6 +280,9 @@
       "roleSource": [
         "https://www.transfermarkt.com.ar/club-atletico-river-plate/kader/verein/209",
         "posicion habitual",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-river-plate/kader/verein/209/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.riverplate.com/football/professional-football/men/squad",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-river-plate/kader/verein/209/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.riverplate.com/football/professional-football/men/squad",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-river-plate/kader/verein/209/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.riverplate.com/football/professional-football/men/squad",
         "https://es.besoccer.com/jugador/Tobias-Andrada-3668014",
         "https://www.tycsports.com/river-plate/lautaro-pereyra-primer-juvenil-debut-coudet-river-id722721.html"
       ],
@@ -308,7 +314,11 @@
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/jonathan-de-irastorza/74818",
         "https://www.ea.com/en/games/ea-sports-fc/ratings/teams-ratings/independiente/110093"
       ],
-      "roleSource": "https://www.transfermarkt.es/ca-independiente/kader/verein/1234",
+      "roleSource": [
+        "https://www.transfermarkt.es/ca-independiente/kader/verein/1234",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-independiente/kader/verein/1234/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.clubaindependiente.com.ar/futbol/plantel",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-independiente/kader/verein/1234/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.clubaindependiente.com.ar/futbol/plantel"
+      ],
       "natSource": "https://www.clubaindependiente.com.ar/futbol/plantel"
     },
     "estudiantes": {
@@ -369,9 +379,11 @@
       "roleSource": [
         "https://www.transfermarkt.com.ar/estudiantes-de-la-plata/kader/verein/288",
         "https://test-prf27k.estudiantesdelaplata.com/cuatro-juveniles-firmaron-su-contrato/",
-        "https://www.sofascore.com/es/football/player/pereyra-joaquin/1818780",
-        "https://estudiantesdelaplata.com/jugador/joaquin-tobio-burgos/",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-estudiantes-de-la-plata/kader/verein/288/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://estudiantesdelaplata.com/futbol/futbol-profesional/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-estudiantes-de-la-plata/kader/verein/288/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://estudiantesdelaplata.com/futbol/futbol-profesional/",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-estudiantes-de-la-plata/kader/verein/288/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://estudiantesdelaplata.com/futbol/futbol-profesional/",
         "https://www.transfermarkt.es/edwuin-cetre/profil/spieler/470390",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-estudiantes-de-la-plata/kader/verein/288/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://estudiantesdelaplata.com/futbol/futbol-profesional/",
         "https://estudiantesdelaplata.com/jugador/marcos-rojo/"
       ],
       "natSource": [
@@ -402,7 +414,12 @@
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/rodrigo-aliendro/233029",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/matias-pellegrini/244884"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-velez-sarsfield/kader/verein/1029",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-velez-sarsfield/kader/verein/1029",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.velezsarsfield.com.ar/futbol/plantel",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.velezsarsfield.com.ar/futbol/plantel",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.velezsarsfield.com.ar/futbol/plantel"
+      ],
       "natSource": "https://www.velezsarsfield.com.ar/futbol/plantel"
     },
     "racing": {
@@ -429,7 +446,10 @@
         "https://sportlumy.com/leagues/argentina/liga-profesional-argentina/players?sort=rating",
         "https://www.sofascore.com/es/football/player/adrian-fernandez/1121463"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/racing-club/kader/verein/1444",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/racing-club/kader/verein/1444",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/racing-club/kader/verein/1444/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.racingclub.com.ar/futbol/primer-equipo/plantel"
+      ],
       "natSource": "https://www.racingclub.com.ar/futbol/primer-equipo/plantel"
     },
     "union": {
@@ -460,7 +480,9 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/ca-union-de-santa-fe/kader/verein/709",
-        "https://www.transfermarkt.com.ar/racing-club/kader/verein/1444"
+        "https://www.transfermarkt.com.ar/racing-club/kader/verein/1444",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-union/kader/verein/7097/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/union.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-union/kader/verein/7097/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/union.html"
       ],
       "natSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Uni%C3%B3n_(Santa_Fe)",
@@ -496,8 +518,11 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/ca-newells-old-boys/kader/verein/1034",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-newells-old-boys/kader/verein/1286/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.newellsoldboys.com.ar/plantel",
         "https://www.transfermarkt.com.ar/mateo-garcia/rueckennummern/spieler/441287",
-        "https://www.transfermarkt.com.ar/racing-club/kader/verein/1444"
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-newells-old-boys/kader/verein/1286/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.newellsoldboys.com.ar/plantel",
+        "https://www.transfermarkt.com.ar/racing-club/kader/verein/1444",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-newells-old-boys/kader/verein/1286/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.newellsoldboys.com.ar/plantel"
       ],
       "natSource": [
         "https://www.newellsoldboys.com.ar/plantel",
@@ -529,6 +554,10 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.es/ca-lanus/kader/verein/333",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/club-atletico-lanus/kader/verein/333/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/lanus.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-lanus/kader/verein/333/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/lanus.html",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-atletico-lanus/kader/verein/333/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/lanus.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-lanus/kader/verein/333/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/lanus.html",
         "https://en.wikipedia.org/wiki/Marcelino_Moreno; secundarias: https://www.fotmob.com/es/players/561737"
       ],
       "natSource": [
@@ -561,7 +590,15 @@
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://fifaindex.com/es/jugadores/74849-jeremias-gallard/fc26"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-talleres-cordoba/kader/verein/393",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-talleres-cordoba/kader/verein/393",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-talleres/kader/verein/3938/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/talleres-de-cordoba.html",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-talleres/kader/verein/3938/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/talleres-de-cordoba.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-talleres/kader/verein/3938/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/talleres-de-cordoba.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-talleres/kader/verein/3938/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/talleres-de-cordoba.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-talleres/kader/verein/3938/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/talleres-de-cordoba.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-talleres/kader/verein/3938/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/talleres-de-cordoba.html"
+      ],
       "natSource": "https://www.tycsports.com/talleres-de-cordoba.html"
     },
     "rosario": {
@@ -596,7 +633,11 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/ca-rosario-central/kader/verein/1417",
-        "https://www.cadena3.com/noticia/futbol/alan-rodriguez-ya-es-refuerzo-de-rosario-central-el-volante-uruguayo-fue-presentado-oficialmente_580086"
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-rosario-central/kader/verein/1418/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://rosariocentral.com/plantel-masculino/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-rosario-central/kader/verein/1418/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://rosariocentral.com/plantel-masculino/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-rosario-central/kader/verein/1418/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://rosariocentral.com/plantel-masculino/",
+        "https://www.cadena3.com/noticia/futbol/alan-rodriguez-ya-es-refuerzo-de-rosario-central-el-volante-uruguayo-fue-presentado-oficialmente_580086",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-rosario-central/kader/verein/1418/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://rosariocentral.com/plantel-masculino/"
       ],
       "natSource": "https://rosariocentral.com/plantel-masculino/"
     },
@@ -625,7 +666,9 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/ca-huracan/kader/verein/2063",
-        "https://www.fotmob.com/es/players/1914685/thiago-perez"
+        "https://www.fotmob.com/es/players/1914685/thiago-perez",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/club-atletico-huracan/kader/verein/2063/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/huracan.html",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-atletico-huracan/kader/verein/2063/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/huracan.html"
       ],
       "natSource": "https://www.tycsports.com/huracan.html"
     },
@@ -659,8 +702,12 @@
       "roleSource": [
         "https://www.transfermarkt.com.ar/ca-gimnasia-y-esgrima-la-plata/kader/verein/1104",
         "https://www.gimnasia.org.ar/alejo-gelsomio-es-nuevo-jugador-profesional/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-de-gimnasia-y-esgrima-la-plata/kader/verein/1106/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/gimnasia-de-la-plata.html",
         "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Barros_Schelotto",
-        "https://www.espn.com/soccer/player/_/id/397601/facundo-di-biasi"
+        "https://www.espn.com/soccer/player/_/id/397601/facundo-di-biasi",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-de-gimnasia-y-esgrima-la-plata/kader/verein/1106/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/gimnasia-de-la-plata.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-de-gimnasia-y-esgrima-la-plata/kader/verein/1106/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/gimnasia-de-la-plata.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-de-gimnasia-y-esgrima-la-plata/kader/verein/1106/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/gimnasia-de-la-plata.html"
       ],
       "natSource": "https://www.tycsports.com/gimnasia-de-la-plata.html"
     },
@@ -717,7 +764,12 @@
         "https://www.ea.com/games/ea-sports-fc/ratings/teams-ratings/belgrano/111022",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/franco-vazquez/207471"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-belgrano-de-cordoba/kader/verein/1290",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-belgrano-de-cordoba/kader/verein/1290",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/ca-belgrano/kader/verein/2417/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/belgrano-de-cordoba.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-belgrano/kader/verein/2417/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/belgrano-de-cordoba.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/ca-belgrano/kader/verein/2417/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/belgrano-de-cordoba.html"
+      ],
       "natSource": "https://www.tycsports.com/belgrano-de-cordoba.html"
     },
     "centralcba": {
@@ -743,7 +795,14 @@
         "https://fcscoutdb.com/clubs/central-cordoba",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/michael-santos/230964"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-central-cordoba-sde/kader/verein/14761",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-central-cordoba-sde/kader/verein/14761",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-central-cordoba-sde-/kader/verein/31284/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/central-cordoba-de-santiago-del-estero.html",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-central-cordoba-sde-/kader/verein/31284/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/central-cordoba-de-santiago-del-estero.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-central-cordoba-sde-/kader/verein/31284/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/central-cordoba-de-santiago-del-estero.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-central-cordoba-sde-/kader/verein/31284/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/central-cordoba-de-santiago-del-estero.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-central-cordoba-sde-/kader/verein/31284/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/central-cordoba-de-santiago-del-estero.html"
+      ],
       "natSource": "https://www.tycsports.com/central-cordoba-de-santiago-del-estero.html"
     },
     "atletico": {
@@ -776,7 +835,11 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/ca-atletico-tucuman/kader/verein/1090",
-        "https://www.fotmob.com/pt-BR/players/754685"
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-tucuman/kader/verein/14554/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/atletico-tucuman.html",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-tucuman/kader/verein/14554/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/atletico-tucuman.html",
+        "https://www.fotmob.com/pt-BR/players/754685",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-tucuman/kader/verein/14554/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/atletico-tucuman.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-tucuman/kader/verein/14554/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/atletico-tucuman.html"
       ],
       "natSource": "https://www.tycsports.com/atletico-tucuman.html"
     },
@@ -803,7 +866,11 @@
         "https://www.ea.com/games/ea-sports-fc/ratings/player-ratings/alex-juarez/271277",
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-barracas-central/kader/verein/6212",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-barracas-central/kader/verein/6212",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-barracas-central/kader/verein/25184/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.barracascentral.com/plantel/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-barracas-central/kader/verein/25184/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.barracascentral.com/plantel/"
+      ],
       "natSource": "https://www.barracascentral.com/plantel/"
     },
     "riestra": {
@@ -821,7 +888,15 @@
         "https://fcscoutdb.com/clubs/deportivo-riestra",
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/deportivo-riestra/kader/verein/18591",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/deportivo-riestra/kader/verein/18591",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/cd-riestra/kader/verein/19775/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://deportivoriestra.com.ar/equipo",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/cd-riestra/kader/verein/19775/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://deportivoriestra.com.ar/equipo",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/cd-riestra/kader/verein/19775/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://deportivoriestra.com.ar/equipo",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/cd-riestra/kader/verein/19775/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://deportivoriestra.com.ar/equipo",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/cd-riestra/kader/verein/19775/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://deportivoriestra.com.ar/equipo",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/cd-riestra/kader/verein/19775/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://deportivoriestra.com.ar/equipo"
+      ],
       "natSource": "https://deportivoriestra.com.ar/equipo"
     },
     "instituto": {
@@ -853,7 +928,13 @@
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/diego-sosa/236432",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/manuel-romero/275257"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/instituto-atletico-central-cordoba/kader/verein/11510",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/instituto-atletico-central-cordoba/kader/verein/11510",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/instituto-ac-cordoba/kader/verein/1829/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/instituto.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/instituto-ac-cordoba/kader/verein/1829/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/instituto.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/instituto-ac-cordoba/kader/verein/1829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/instituto.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/instituto-ac-cordoba/kader/verein/1829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/instituto.html"
+      ],
       "natSource": [
         "https://radiofonica.com/html/v3/htmlCenter/data/deportes/futbol/primeraa/pages/es/planteles.html",
         "https://truehighlights.com/liga-profesional-2026/team/instituto-cordoba",
@@ -881,7 +962,15 @@
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/mauricio-martinez/226798"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-sarmiento-de-junin/kader/verein/1073",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-sarmiento-de-junin/kader/verein/1073",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-sarmiento-junin-/kader/verein/12454/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/sarmiento-junin.html",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-sarmiento-junin-/kader/verein/12454/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/sarmiento-junin.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-sarmiento-junin-/kader/verein/12454/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/sarmiento-junin.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-sarmiento-junin-/kader/verein/12454/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/sarmiento-junin.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-sarmiento-junin-/kader/verein/12454/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/sarmiento-junin.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-sarmiento-junin-/kader/verein/12454/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/sarmiento-junin.html"
+      ],
       "natSource": [
         "https://www.tycsports.com/sarmiento-junin.html",
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Sarmiento_(Jun%C3%ADn)",
@@ -918,7 +1007,12 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/1006",
-        "https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/1099"
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/12301/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/aldosivi.html",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/12301/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/aldosivi.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/12301/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/aldosivi.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/12301/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://fcscoutdb.com/clubs/aldosivi",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/12301/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/aldosivi.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-aldosivi/kader/verein/12301/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/aldosivi.html"
       ],
       "natSource": [
         "https://www.ligaprofesional.ar/clubes/aldosivi",
@@ -968,7 +1062,15 @@
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/santiago-dalmasso/74776"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-platense/kader/verein/1109",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-platense/kader/verein/1109",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-platense/kader/verein/928/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/platense.html",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-platense/kader/verein/928/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/platense.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-platense/kader/verein/928/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/platense.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-platense/kader/verein/928/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.ligaprofesional.ar/clubes/platense/",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-platense/kader/verein/928/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.tycsports.com/platense.html",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-platense/kader/verein/928/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.ligaprofesional.ar/clubes/platense/"
+      ],
       "natSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Platense",
         "https://www.ligaprofesional.ar/clubes/platense",
@@ -1119,7 +1221,13 @@
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/jose-florentin/253249",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/luciano-sabato/83450"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/ca-independiente-rivadavia/kader/verein/1236",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/ca-independiente-rivadavia/kader/verein/1236",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/independiente-rivadavia/kader/verein/12179/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.tycsports.com/independiente-rivadavia.html",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/independiente-rivadavia/kader/verein/12179/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/independiente-rivadavia.html",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/independiente-rivadavia/kader/verein/12179/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/independiente-rivadavia.html",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/independiente-rivadavia/kader/verein/12179/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.tycsports.com/independiente-rivadavia.html"
+      ],
       "natSource": [
         "https://csir.com.ar/plantel/nicolas-bolcato",
         "https://champsheep.com/es/teams/independiente-rivadavia-252",
@@ -1157,7 +1265,13 @@
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/1099",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/14687/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/1066-gimnasia-y-esgrima-mza",
         "https://www.mundoascenso.com.ar/plantel/1066-gimnasia-y-esgrima-mza",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/14687/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/1066-gimnasia-y-esgrima-mza",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/14687/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/1066-gimnasia-y-esgrima-mza",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/14687/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/1066-gimnasia-y-esgrima-mza",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/14687/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/1066-gimnasia-y-esgrima-mza",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/kader/verein/14687/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/1066-gimnasia-y-esgrima-mza",
         "https://www.fotmob.com/es/players/618779/brian-andrada"
       ],
       "natSource": [
@@ -1183,7 +1297,16 @@
         "https://fcscoutdb.com/clubs/estudiantes-de-rio-cuarto",
         "Estimación propia v1 (edad, dorsal, posición y evidencia juvenil disponible); sin OVR oficial"
       ],
-      "roleSource": "https://www.transfermarkt.com.ar/estudiantes-de-rio-cuarto/kader/verein/11015",
+      "roleSource": [
+        "https://www.transfermarkt.com.ar/estudiantes-de-rio-cuarto/kader/verein/11015",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/kader/verein/14602/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.aaestudiantesriocuarto.com/",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/kader/verein/14602/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.aaestudiantesriocuarto.com/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/kader/verein/14602/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.aaestudiantesriocuarto.com/",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/kader/verein/14602/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.aaestudiantesriocuarto.com/",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/kader/verein/14602/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.aaestudiantesriocuarto.com/",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/kader/verein/14602/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.aaestudiantesriocuarto.com/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/kader/verein/14602/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.aaestudiantesriocuarto.com/"
+      ],
       "natSource": [
         "https://goalsignal.com/es/teams/estudiantes-de-rio-cuarto?tab=squad",
         "https://www.aaestudiantesriocuarto.com/"
@@ -1270,7 +1393,9 @@
       "roleSource": [
         "https://nuevachicago.com.ar/futbol/",
         "https://pelotita.com.ar/equipos/236",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/nueva-chicago/kader/verein/10534/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://nuevachicago.com.ar/futbol/",
         "https://www.transfermarkt.com.ar/rodrigo-ramirez/profil/spieler/838388",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/nueva-chicago/kader/verein/10534/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://nuevachicago.com.ar/futbol/",
         "https://www.365scores.com/es/football/player/alejo-gonzalez-223452",
         "https://www.fotmob.com/es/players/263707/alan-ruiz",
         "https://www.transfermarkt.com.ar/thiago-ocampo/profil/spieler/1447123",
@@ -1331,6 +1456,7 @@
         "https://pelotita.com.ar/equipos/19014029",
         "https://www.transfermarkt.com.ar/claudio-corvalan/profil/spieler/125108",
         "https://www.transfermarkt.com.ar/fernando-bersano/profil/spieler/533569",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/csd-madryn/kader/verein/14318/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/19014029",
         "https://es.besoccer.com/jugador/l-marinucci-234364"
       ],
       "natSource": [
@@ -1355,6 +1481,7 @@
         "https://pelotita.com.ar/equipos/6?comp=todas&from=primera-nacional",
         "Posición primaria contrastada como extremo izquierdo; normalizada a EI. Fuente: https://www.fotmob.com/es-419/players/1435010/mario-sanabria",
         "https://www.transfermarkt.es/miguel-mellado/profil/spieler/440163",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-chacarita-juniors/kader/verein/2154/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/6",
         "https://us.soccerway.com/player/cristaldo-francisco/n5K9shy0"
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/chacarita-chgvt8f42t2hfrazb1sjxkutq/"
@@ -1389,7 +1516,10 @@
         "https://caallboys.com/plantel",
         "https://pelotita.com.ar/equipos/9786",
         "https://www.fotmob.com/es/players/1343196/yago-de-vito",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-all-boys-buenos-aires/kader/verein/12100/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/9786",
         "https://www.transfermarkt.es/gabriel-ramirez/profil/spieler/459243",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-all-boys-buenos-aires/kader/verein/12100/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/9786",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/ca-all-boys-buenos-aires/kader/verein/12100/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://pelotita.com.ar/equipos/9786",
         "https://www.flashscore.com.br/jogador/lozada-echenique-cristo/nBoZ5E1B/"
       ],
       "natSource": [
@@ -1428,6 +1558,7 @@
       ],
       "roleSource": [
         "https://caatlanta.com.ar/list/plantel-2026/",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/club-atletico-atlanta/kader/verein/8057/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://caatlanta.com.ar/list/plantel-2026/",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://caatlanta.com.ar/elplantel/",
         "https://www.footystats.org/players/argentina/francisco-romero",
@@ -1487,12 +1618,13 @@
         "Mediocampista/interior derecho: https://www.transfermarkt.com.ar/andres-lioi/profil/spieler/563336",
         "https://www.airedesantafe.com.ar/deportes/debuto-colon-no-se-asento-y-es-nuevo-refuerzo-un-rival-directo-la-primera-nacional-n640981",
         "https://www.transfermarkt.es/brian-guerra/profil/spieler/538619",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/chaco-for-ever/kader/verein/12681/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/chaco-693gcfr20m03571ihcw6vy2i1/",
         "https://www.365scores.com/es/football/team/chaco-for-ever-13870/squad",
         "https://us.soccerway.com/player/villalba-santiago/Kx3Dkw4r",
         "https://www.transfermarkt.com.ar/tiago-chamorro/profil/spieler/1272688",
         "https://www.transfermarkt.com.ar/agustin-zabaleta/profil/spieler/1307570",
         "Extremo izquierdo: https://www.transfermarkt.com.ar/leandro-fernandez/profil/spieler/355904",
-        "https://www.aiscore.com/player-mauricio-tevez/ezk96iynpysekn5"
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/chaco-for-ever/kader/verein/12681/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/equipo/chaco-693gcfr20m03571ihcw6vy2i1/"
       ],
       "natSource": [
         "https://canchallena.lanacion.com.ar/equipo/chaco-693gcfr20m03571ihcw6vy2i1/",
@@ -1538,6 +1670,7 @@
         "https://www.sofascore.com/es/football/player/emanuel-iniguez/900191",
         "https://en.wikipedia.org/wiki/Mariano_B%C3%ADttolo",
         "https://www.transfermarkt.com.ar/emiliano-franco/profil/spieler/422402",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/cd-moron/kader/verein/12458/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/moron-4ueeedc7h89wsxxbzkx94rbuy/",
         "https://www.transfermarkt.com.ar/tomas-ramirez/profil/spieler/1240512",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://www.transfermarkt.co/joaquin-zappacosta/profil/spieler/1216125",
@@ -1561,7 +1694,7 @@
         "https://pelotita.com.ar/equipos/17352",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://www.soloascenso.com.ar/notas/estudiantes/el-pincha-de-caseros-sumo-un-joven-marcado-de-punta/224793",
-        "Estimación orientativa: mediocampista central (MC), inferido desde posición general MED; pendiente de ficha individual.",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/ca-estudiantes-buenos-aires-/kader/verein/14312/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/estudiantes-ba-2lhnnnznvg2eqxnsxjw5zk9m7/",
         "https://www.transfermarkt.com.ar/teo-cohen/profil/spieler/1407838"
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/estudiantes-ba-2lhnnnznvg2eqxnsxjw5zk9m7/"
@@ -1592,8 +1725,10 @@
         "https://www.mundoascenso.com.ar/plantel/479-gimnasia-jujuy",
         "https://pelotita.com.ar/equipos/5263",
         "https://www.transfermarkt.es/gonzalo-villarreal/profil/spieler/1166508",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-jujuy/kader/verein/10885/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/equipo/ca-gimnasia-y-esgrima-de-jujuy-cfoocd4w2b1dia1gmaelkt13o/",
         "https://www.transfermarkt.com.ar/sebastian-sanchez/profil/spieler/359012",
         "https://www.somosjujuy.com.ar/deportes/gimnasia-jujuy-incorporo-agustin-alonso-como-refuerzo-n120569",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-jujuy/kader/verein/10885/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/ca-gimnasia-y-esgrima-de-jujuy-cfoocd4w2b1dia1gmaelkt13o/",
         "https://pelotita.com.ar/partidos/401843741",
         "https://www.transfermarkt.com.ar/nahuel-zapatiel/profil/spieler/1421611",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
@@ -1639,7 +1774,8 @@
       "roleSource": [
         "https://www.mundoascenso.com.ar/plantel/211-san-martin-tuc",
         "https://pelotita.com.ar/equipos/17814",
-        "https://www.lagaceta.com.ar/nota/1135227/deportes/mientras-intenta-consolidarse-san-martin-encontro-juarez-herramienta-puede-crecer.html",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/ca-san-martin-tucuman-/kader/verein/12709/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/17814",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-san-martin-tucuman-/kader/verein/12709/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/17814",
         "Delantero/extremo derecho: https://www.transfermarkt.com.ar/gonzalo-rodriguez/profil/spieler/140687",
         "https://www.soloascenso.com.ar/sintesis/san-martin-tucuman-colegiales/44474 | https://www.mundodeportivo.com/resultados/futbol/copa-argentina/equipo/san-martin-de-tucuman/plantilla",
         "https://www.soloascenso.com.ar/perfil/alejandro-galvan/26137"
@@ -1684,6 +1820,7 @@
       "roleSource": [
         "https://www.mundoascenso.com.ar/plantel/482-almagro",
         "https://pelotita.com.ar/equipos/2",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-almagro/kader/verein/14977/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/2",
         "https://www.soccerbase.com/players/player.sd?player_id=158093",
         "https://www.transfermarkt.com.ar/claudio-salto/profil/spieler/402732",
         "https://www.fotmob.com/es-419/players/209306/matias-laba"
@@ -1739,7 +1876,8 @@
         "https://www.elliberal.com.ar/nota/66142/2025/12/el-enganche-alan-lopez-acordo-su-arribo-a-mitre-",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://www.transfermarkt.com/matias-ferrari/profil/spieler/999432",
-        "https://www.transfermarkt.com.ar/mateo-montenegro/profil/spieler/728287"
+        "https://www.transfermarkt.com.ar/mateo-montenegro/profil/spieler/728287",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-mitre/kader/verein/30038/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/equipo/mitre-se-8zh96lpf1b10kgg50oqv32tc7/"
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/mitre-se-8zh96lpf1b10kgg50oqv32tc7/"
     },
@@ -1761,7 +1899,9 @@
         "https://www.fotmob.com/es/teams/89395/squad/san-martin-san-juan",
         "https://www.0264noticias.com.ar/noticias/2026/01/26/86773-san-martin-sumo-nuevos-jugadores-a-la-defensa-firmaron-contrato-lucas-veron-y-sebastian-diaz-robles",
         "https://www.soloascenso.com.ar/perfil/nicolas-paz/28648",
-        "https://www.besoccer.com/player/rodrigo-nieva-3667959"
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-san-martin-sj-/kader/verein/10511/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/ca-san-martin-de-san-juan-c4f6hp1oyal1ispkv638ipumk/",
+        "https://www.besoccer.com/player/rodrigo-nieva-3667959",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-san-martin-sj-/kader/verein/10511/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/ca-san-martin-de-san-juan-c4f6hp1oyal1ispkv638ipumk/"
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/ca-san-martin-de-san-juan-c4f6hp1oyal1ispkv638ipumk/"
     },
@@ -1790,6 +1930,7 @@
         "https://diarioconurbano.com.ar/deportes/nuevo-refuerzo-para-temperley-iago-iriarte-firmo-hasta-el-2027/",
         "https://www.transfermarkt.es/rodrigo-mazur/profil/spieler/414669",
         "https://temperley.org.ar/noticias/futbol/mercado-de-pases-para-la-temporada-2026",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-temperley/kader/verein/14542/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/temperley-85t8a6qvge3wyn2n19hsc37h4/",
         "https://launion.com.ar/deportes/temperley-les-hizo-primer-contrato-dos-juveniles-debutantes-esta-temporada-n5446725",
         "https://www.transfermarkt.es/alejandro-melo/profil/spieler/373623",
         "https://www.transfermarkt.co/club-atletico-temperley-ii/kader/verein/77897",
@@ -1863,7 +2004,9 @@
         "https://www.fotmob.com/es/players/1435860/tomas-kummer",
         "https://www.fotmob.com/es/players/1710475/francisco-monticelli",
         "Posición primaria contrastada como lateral izquierdo; normalizada a LI. Fuente: https://www.fotmob.com/es/players/1658889/luciano-viano",
-        "https://global.espn.com/football/player/_/id/411476/lautaro-avila"
+        "https://global.espn.com/football/player/_/id/411476/lautaro-avila",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/atletico-racing-cordoba/kader/verein/10403/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/19145",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/atletico-racing-cordoba/kader/verein/10403/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://pelotita.com.ar/equipos/19145"
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/racing-cordoba-9xktf8lmetaxahzxgafy9yyqk/"
     },
@@ -1920,7 +2063,7 @@
         "https://www.transfermarkt.com.ar/bautista-maillier/profil/spieler/1399730",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "https://espndeportes.espn.com/futbol/jugador/_/id/402917/matias-cordoba",
-        "https://canchallena.lanacion.com.ar/jugador/dario-sarmiento-a1m7f0ewof5suc4pvivuaudm2/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-colon/kader/verein/1070/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/equipo/colon-64a7qygl90q6k3319f29fwduo/",
         "https://www.lt9.com.ar/franco-garcia-es-jugador-de-colon/",
         "https://www.transfermarkt.com.ar/ivan-ojeda/profil/spieler/1413462",
         "https://www.transfermarkt.com.ar/jeronimo-buosi/profil/spieler/1455772"
@@ -1963,8 +2106,9 @@
         "https://www.transfermarkt.com.ar/csd-tristan-suarez/kader/verein/1771",
         "https://www.promiedos.com.ar/team/tristan-suarez/hbbd",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
-        "https://espndeportes.espn.com/futbol/jugador/_/id/388341/kevin-colli",
-        "Extremo derecho: https://www.transfermarkt.com.ar/sebastian-ramirez/profil/spieler/728245"
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/csd-tristan-suarez/kader/verein/1771/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/tristan-suarez-ea6yt0v7esnoevkg8e77vbq2m/",
+        "Extremo derecho: https://www.transfermarkt.com.ar/sebastian-ramirez/profil/spieler/728245",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/csd-tristan-suarez/kader/verein/1771/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/equipo/tristan-suarez-ea6yt0v7esnoevkg8e77vbq2m/ | identidad confirmada: https://www.soloascenso.com.ar/perfil/renzo-conechny/27257"
       ],
       "natSource": [
         "https://canchallena.lanacion.com.ar/equipo/tristan-suarez-ea6yt0v7esnoevkg8e77vbq2m/",
@@ -2050,14 +2194,19 @@
       ],
       "roleSource": [
         "https://pelotita.com.ar/equipos/9740",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-almirante-brown/kader/verein/12672/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://pelotita.com.ar/equipos/9740",
         "https://www.promiedos.com.ar/team/almirante-brown/hbbc (lateral izquierdo); ESPN y La Nación: defensor",
         "https://elgrafico.com.ar/articulo/futbol-de-ascenso/98279/de-jugar-la-final-en-madrid-al-barro-de-la-primera-nacional (lateral derecho); ESPN y Fichajes: defensor",
         "https://www.fotmob.com/players/1045074/ramiro-fernandez",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-almirante-brown/kader/verein/12672/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/9740",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-almirante-brown/kader/verein/12672/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/9740",
         "https://www.transfermarkt.com.ar/facundo-quignon/profil/spieler/131218",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-almirante-brown/kader/verein/12672/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://pelotita.com.ar/equipos/9740",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-almirante-brown/kader/verein/12672/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://pelotita.com.ar/equipos/9740",
         "https://www.soloascenso.com.ar/perfil/gonzalo-flores/22978",
         "https://www.ceroacero.es/jugador/julian-lopez/2507769",
         "https://www.soloascenso.com.ar/notas/temperley/almirante-brown-oficializo-la-llegada-de-su-primer-refuerzo/229698",
-        "https://www.soloascenso.com.ar/perfil/gaston-moreyra/24719"
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-almirante-brown/kader/verein/12672/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.soloascenso.com.ar/perfil/gaston-moreyra/24719"
       ],
       "natSource": [
         "https://canchallena.lanacion.com.ar/equipo/almirante-brown-d5t5fote4vony6b4pnobpnber/",
@@ -2101,6 +2250,7 @@
         "Transfermarkt (principal «Lateral derecho», https://www.transfermarkt.com.ar/ivo-chaves/profil/spieler/439625) + Promiedos («Defensa Lateral Derecho», https://www.promiedos.com.ar/team/gimnasia-y-tiro/jchi), consultados 2026-12-09: dos fuentes coinciden en DEF; la línea MED anterior venía de https://canchallena.lanacion.com.ar/equipo/gimnasia-y-tiro-1ms8tznb9y9j6li5migxmipp2/",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual.",
         "Promiedos (puesto «Volante Izquierdo», https://www.promiedos.com.ar/team/gimnasia-y-tiro/jchi, consultado 2026-12-09) + línea MED según https://canchallena.lanacion.com.ar/equipo/gimnasia-y-tiro-1ms8tznb9y9j6li5migxmipp2/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/gimnasia-y-tiro-salta-/kader/verein/14688/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/gimnasia-y-tiro-1ms8tznb9y9j6li5migxmipp2/",
         "https://www.soloascenso.com.ar/club/gimnasia-y-tiro-salta/201",
         "https://www.transfermarkt.com.ar/juan-turletti/profil/spieler/1293758",
         "https://www.soloascenso.com.ar/notas/gimnasia-y-tiro-salta/el-millonario-retorno-al-trabajo-con-una-baja-en-el-ataque/223524",
@@ -2134,6 +2284,7 @@
         "https://ground.news/article/he-played-in-boca-had-an-important-career-and-will-now-continue-his-career-in-the-first-national",
         "https://www.365scores.com/es/football/player/tiago-marghetich-198540",
         "https://en.wikipedia.org/wiki/Thomas_Ortega",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/quilmes-atletico-club/kader/verein/1826/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/quilmes-3ku2hy21f82s071x3m29hvfb8/",
         "https://www.transfermarkt.com.ar/facundo-yozwiak/profil/spieler/1413766",
         "https://www.transfermarkt.com.ar/maximo-paredes/profil/spieler/1273492",
         "https://www.transfermarkt.es/santino-rodriguez/profil/spieler/1469965",
@@ -2278,8 +2429,10 @@
       "roleSource": [
         "https://pelotita.com.ar/equipos/6756",
         "Defensa central: https://www.transfermarkt.com.ar/diego-viera/profil/spieler/178660",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-deportivo-godoy-cruz-antonio-tomba/kader/verein/12574/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://pelotita.com.ar/equipos/6756 | nómina AFA: https://www.afa.com.ar/es/posts/godoy-cruz-se-consagro-campeon-de-la-primera-nacional",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-deportivo-godoy-cruz-antonio-tomba/kader/verein/12574/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/6756",
         "Mediocentro: https://www.transfermarkt.es/felipe-cairus/profil/spieler/657421",
-        "https://espndeportes.espn.com/futbol/jugador/_/id/392255/santiago-martinez",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-deportivo-godoy-cruz-antonio-tomba/kader/verein/12574/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/6756",
         "Mediocampista defensivo: https://www.fotmob.com/es-419/players/1481125/benjamin-schamine",
         "https://www.transfermarkt.com.ar/agustin-valverde/profil/spieler/1131421",
         "https://www.transfermarkt.com.ar/juan-andrada/profil/spieler/457212",
@@ -2332,10 +2485,12 @@
         "https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
         "https://www.promiedos.com.ar/team/san-telmo/hbbb (lateral derecho); ESPN: defensor",
         "Promiedos (puesto «Defensa Lateral Izquierdo», https://www.promiedos.com.ar/team/san-telmo/hbbb, consultado 2026-12-09) + línea DEF según https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-san-telmo/kader/verein/13651/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
         "https://www.fotmob.com/es-419/players/1373702",
         "Posición primaria contrastada como extremo izquierdo; normalizada a EI. Fuente: https://www.fotmob.com/es/players/1437341/inaki-larthirigoyen",
         "https://www.soloascenso.com.ar/notas/atletico-rafaela/un-delantero-se-convirtio-en-nuevo-refuerzo-de-san-telmo/229726",
-        "https://www.fichajes.com/jugador/joel-gonzalez-3/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/ca-san-telmo/kader/verein/13651/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/ca-san-telmo/kader/verein/13651/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.goal.com/es-ar/equipo/san-telmo/equipo/95crjs2jrtpq2rosrgkizqk3y",
         "Mediocampista: https://www.zerozero.pe/jugador/nicolas-ortiz/1393659"
       ],
       "natSource": [
@@ -2371,6 +2526,9 @@
       ],
       "roleSource": [
         "https://pelotita.com.ar/equipos/11993",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-central-norte/kader/verein/14670/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/11993",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-central-norte/kader/verein/14670/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/11993",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/club-atletico-central-norte/kader/verein/14670/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://pelotita.com.ar/equipos/11993",
         "https://www.transfermarkt.mx/sergio-quiroga/profil/spieler/434715",
         "https://www.transfermarkt.com.ar/erik-bodencer/profil/spieler/911997"
       ],
@@ -2389,7 +2547,9 @@
       "roleSource": [
         "https://canchallena.lanacion.com.ar/equipo/ca-san-miguel-y1ln9hxdbuwu2k8xo4gqw5h7/",
         "https://pelotita.com.ar/equipos/10058",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/ca-san-miguel/kader/verein/19634/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/equipo/ca-san-miguel-y1ln9hxdbuwu2k8xo4gqw5h7/",
         "https://www.transfermarkt.es/david-muller/profil/spieler/668151",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/ca-san-miguel/kader/verein/19634/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/ca-san-miguel-y1ln9hxdbuwu2k8xo4gqw5h7/",
         "Estimación orientativa solicitada por el usuario; inferida desde posición general y perfil básico, pendiente de auditoría individual."
       ],
       "natSource": "https://canchallena.lanacion.com.ar/equipo/ca-san-miguel-y1ln9hxdbuwu2k8xo4gqw5h7/"
@@ -2417,6 +2577,8 @@
         "https://www.transfermarkt.com.ar/joel-canalda/profil/spieler/1295864",
         "https://www.transfermarkt.es/dylan-aguilar/profil/spieler/1301392",
         "https://www.transfermarkt.com/gonzalo-gomez/profil/spieler/1400372",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ferrocarril-midland/kader/verein/14686/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/midland-b5i12he1fdqff4xwd8ugy3oq/",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ferrocarril-midland/kader/verein/14686/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/equipo/midland-b5i12he1fdqff4xwd8ugy3oq/",
         "https://www.transfermarkt.es/mauro-frattini/profil/spieler/119654",
         "https://www.transfermarkt.com.ar/matteo-cucinotta/profil/spieler/1118328",
         "https://www.transfermarkt.es/santino-primante/profil/spieler/1292332",
@@ -2468,6 +2630,8 @@
       "roleSource": [
         "https://www.mundodeportivo.com/resultados/futbol/copa-argentina/equipo/defensores-de-belgrano/plantilla",
         "https://tribuna.com/es/clubs/defensores-de-belgrano/squad/stat/2026/",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/defensores-de-belgrano/kader/verein/6062/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundodeportivo.com/resultados/futbol/copa-argentina/equipo/defensores-de-belgrano/plantilla",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/defensores-de-belgrano/kader/verein/6062/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.soloascenso.com.ar/club.php?eq=264",
         "Estimación orientativa: mediocampista central (MC), inferido desde posición general MED; pendiente de ficha individual.",
         "https://www.fotmob.com/es/players/1340805/nicolas-morro",
         "https://www.fotmob.com/es-419/players/1963591/dilan-acosta"
@@ -2509,6 +2673,8 @@
         "https://canchallena.lanacion.com.ar/equipo/colegiales-983n3ng7mqncrjh0oo8kjccp8/",
         "Rol específico contrastado con FotMob: interior derecho; normalizado a MD dentro de las posiciones disponibles del juego.",
         "https://tribuna.com/es/clubs/colegiales/squad/stat/2026/primera-b-nacional/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-colegiales/kader/verein/13339/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/colegiales-983n3ng7mqncrjh0oo8kjccp8/",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-atletico-colegiales/kader/verein/13339/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/equipo/colegiales-983n3ng7mqncrjh0oo8kjccp8/",
         "Rol específico contrastado con FotMob: mediocentro ofensivo; normalizado a MO.",
         "https://www.transfermarkt.mx/tomas-perri/profil/spieler/1453130"
       ],
@@ -2553,10 +2719,12 @@
       "roleSource": [
         "https://pelotita.com.ar/equipos/10145",
         "https://www.transfermarkt.com.ar/juan-ponce-de-leon/profil/spieler/1087673",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/acassuso-cf/kader/verein/12677/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/10145",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/acassuso-cf/kader/verein/12677/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/10145",
         "https://espndeportes.espn.com/futbol/jugador/_/id/418913/david-de-estefano",
-        "https://canchallena.lanacion.com.ar/jugador/kevin-dubini-f3x0isdvhu7qee9pvnul9w8o9/",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/acassuso-cf/kader/verein/12677/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://pelotita.com.ar/equipos/10145",
         "https://www.fotmob.com/es/players/1586264/valentin-serrano",
-        "https://www.soccerway.com/player/monaco-manuel/EeKccIVR/",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/acassuso-cf/kader/verein/12677/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.soccerway.com/player/monaco-manuel/EeKccIVR/",
         "https://www.sofascore.com/es-la/football/player/juan-ignacio-quattrocchi/1836759"
       ],
       "natSource": [
@@ -2610,6 +2778,7 @@
       "roleSource": [
         "https://pelotita.com.ar/equipos/9747",
         "Asignado internamente; pendiente de contraste con numeración oficial",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/atletico-de-rafaela/kader/verein/10233/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://pelotita.com.ar/equipos/9747",
         "https://espndeportes.espn.com/futbol/jugador/_/id/421300/joel-bonifacio",
         "https://www.radiorafaela.com.ar/deportes/primera-nacional-atletico-de-rafaela-sumo-a-matias-morello",
         "https://www.transfermarkt.es/gabriel-esparza/profil/spieler/322115"
@@ -2638,6 +2807,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/102476-arsenal-de-sarandi",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/arsenal-futbol-club/kader/verein/4673/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/243-arsenal",
         "https://www.transfermarkt.com.ar/alexis-payes/profil/spieler/1207328"
       ],
       "natSource": [
@@ -2669,6 +2839,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/3101502-brown-adrogue",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/brown-de-adrogue/kader/verein/14681/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/468-brown-de-adrogue",
         "https://www.transfermarkt.com.ar/adriel-ortiz/profil/spieler/1424360",
         "https://www.transfermarkt.com.ar/lucas-cesare/profil/spieler/1501676",
         "https://www.soloascenso.com.ar/perfil/dante-cardozo/24324",
@@ -2702,6 +2873,8 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108578-dep-armenio",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/deportivo-armenio/kader/verein/13264/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.copaargentina.org/es/equipos/135_deportivo-armenio.html",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/deportivo-armenio/kader/verein/13264/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.copaargentina.org/es/equipos/135_deportivo-armenio.html",
         "https://www.transfermarkt.com.ar/facundo-tello/profil/spieler/1106698",
         "https://www.transfermarkt.com.ar/gonzalo-figueroa/profil/spieler/1398551"
       ],
@@ -2732,6 +2905,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/952693-argentino-merlo",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-argentino-de-merlo/kader/verein/17486/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/138-argentino-de-merlo",
         "https://www.transfermarkt.com.ar/alejo-tello/profil/spieler/673169",
         "https://www.transfermarkt.com.ar/nahuel-sica/profil/spieler/730380",
         "https://www.ceroacero.es/jugador/bruno-maceri/3520205",
@@ -2764,6 +2938,9 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/3101496-argentino-quilmes",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-argentino-de-quilmes/kader/verein/22603/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/8376-argentino-de-quilmes",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-argentino-de-quilmes/kader/verein/22603/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/8376-argentino-de-quilmes",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/club-atletico-argentino-de-quilmes/kader/verein/22603/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/8376-argentino-de-quilmes",
         "https://www.transfermarkt.co/leonel-escudero/profil/spieler/1415836",
         "https://www.transfermarkt.com.ar/dairo-pena/profil/spieler/1283976",
         "https://www.sofascore.com/es/football/player/santiago-castano/2065615",
@@ -2799,9 +2976,11 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14024658-camioneros",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/deportivo-camioneros/kader/verein/52852/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/3943-camioneros",
         "https://www.clubcamioneros.com.ar/ladeportiva/index.php/2026/07/el-camion-volvio-al-triunfo-frente-a-liniers/",
         "https://www.soloascenso.com.ar/perfil/facundo-moyano/21343",
         "https://www.transfermarkt.es/juan-alvarez/profil/spieler/457537",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/deportivo-camioneros/kader/verein/52852/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/3943-camioneros",
         "https://www.soloascenso.com.ar/perfil/rodrigo-giorno-paredes/9407",
         "https://www.365scores.com/es/football/player/liam-silva-233401"
       ],
@@ -2817,7 +2996,10 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952702-comunicaciones-arg",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952702-comunicaciones-arg",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952702-comunicaciones-arg",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-comunicaciones/kader/verein/15377/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/76-comunicaciones"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952702-comunicaciones-arg"
     },
     "defensoresunidos": {
@@ -2837,6 +3019,8 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/952734-defensores-unidos",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/defensores-unidos-zarate-/kader/verein/24749/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/119-defensores-unidos",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/defensores-unidos-zarate-/kader/verein/24749/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/119-defensores-unidos",
         "https://www.365scores.com/es/football/player/tziano-girard-235954",
         "https://www.soloascenso.com.ar/perfil/santiago-patroni/27599",
         "https://www.365scores.com/es-mx/football/player/stefano-herrera-236430",
@@ -2854,7 +3038,11 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101506-dock-sud",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101506-dock-sud",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/3101506-dock-sud",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-sportivo-dock-sud/kader/verein/14675/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/101-sp-dock-sud",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-sportivo-dock-sud/kader/verein/14675/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/101-sp-dock-sud"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101506-dock-sud"
     },
     "laferrere": {
@@ -2863,7 +3051,11 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952704-dep-laferrere",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952704-dep-laferrere",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952704-dep-laferrere",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/csc-deportivo-laferrere/kader/verein/19636/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/113-deportivo-laferrere",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/csc-deportivo-laferrere/kader/verein/19636/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/113-deportivo-laferrere"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952704-dep-laferrere"
     },
     "deportivomerlo": {
@@ -2881,7 +3073,10 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952708-excursionistas",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952708-excursionistas",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952708-excursionistas",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-excursionistas/kader/verein/19632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/102-excursionistas"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952708-excursionistas"
     },
     "flandria": {
@@ -2890,17 +3085,38 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101508-flandria",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101508-flandria",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/3101508-flandria",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-sd-flandria/kader/verein/13341/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/471-flandria"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101508-flandria"
     },
     "ituzaingo": {
-      "source": "https://www.mundoascenso.com.ar/plantel/8386-ca-ituzaingo",
-      "consulted": "2026-11-11",
-      "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952685-ituzaingo",
+      "source": [
+        "https://www.mundoascenso.com.ar/plantel/8386-ca-ituzaingo",
+        "https://www.transfermarkt.com.ar/club-atletico-ituzaingo/kader/verein/22501/saison_id/2025/plus/1"
+      ],
+      "consulted": [
+        "2026-11-11",
+        "2026-12-10"
+      ],
+      "ageSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952685-ituzaingo",
+        "https://www.promiedos.com.ar/team/ituzaingo/bbjdd (nacimiento 20/06/2005; coincide con https://www.transfermarkt.com.ar/club-atletico-ituzaingo/kader/verein/22501/saison_id/2025/plus/1)"
+      ],
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
-      "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952685-ituzaingo",
-      "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952685-ituzaingo"
+      "ratingSource": [
+        "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
+        "Estimación propia: arquero suplente sin ficha FM27 disponible en este entorno; 3 puntos por debajo del titular (Lautaro Barraza, 47). No es OVR oficial."
+      ],
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952685-ituzaingo",
+        "Transfermarkt «Portero» (https://www.transfermarkt.com.ar/club-atletico-ituzaingo/kader/verein/22501/saison_id/2025/plus/1) + Promiedos «Arquero» (https://www.promiedos.com.ar/team/ituzaingo/bbjdd), consultados 2026-12-10"
+      ],
+      "natSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952685-ituzaingo",
+        "Transfermarkt (https://www.transfermarkt.com.ar/club-atletico-ituzaingo/kader/verein/22501/saison_id/2025/plus/1, consultado 2026-12-10)"
+      ]
     },
     "liniers": {
       "source": "https://www.mundoascenso.com.ar/plantel/8395-liniers",
@@ -2944,7 +3160,10 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101518-talleres-re",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101518-talleres-re",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/3101518-talleres-re",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-talleres-remedios-de-escalada-/kader/verein/14519/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/90-talleres-re"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/3101518-talleres-re"
     },
     "uai": {
@@ -2953,7 +3172,12 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952737-uai-urquiza",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952737-uai-urquiza",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952737-uai-urquiza",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/uai-urquiza/kader/verein/45560/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/122-uai-urquiza",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/uai-urquiza/kader/verein/45560/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/122-uai-urquiza",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/uai-urquiza/kader/verein/45560/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/122-uai-urquiza"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952737-uai-urquiza"
     },
     "villadalmine": {
@@ -2962,7 +3186,12 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952724-villa-dalmine",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952724-villa-dalmine",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952724-villa-dalmine",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/club-villa-dalmine/kader/verein/8356/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/481-villa-dalmine",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-villa-dalmine/kader/verein/8356/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/481-villa-dalmine",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-villa-dalmine/kader/verein/8356/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/481-villa-dalmine"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952724-villa-dalmine"
     },
     "villasancarlos": {
@@ -2971,7 +3200,12 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952755-villa-san-carlos",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952755-villa-san-carlos",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/952755-villa-san-carlos",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-villa-san-carlos/kader/verein/19517/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/8380-villa-san-carlos",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-villa-san-carlos/kader/verein/19517/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/8380-villa-san-carlos",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-villa-san-carlos/kader/verein/19517/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/8380-villa-san-carlos"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/952755-villa-san-carlos"
     },
     "alvarado": {
@@ -2991,6 +3225,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14004603-alvarado",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-alvarado/kader/verein/12563/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/152-alvarado-mdp",
         "https://www.mundoascenso.com.ar/plantel/1962-alvarado"
       ],
       "natSource": [
@@ -3005,7 +3240,10 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/955218-9-de-julio-rafaela",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/955218-9-de-julio-rafaela",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/955218-9-de-julio-rafaela",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/9-de-julio-de-rafaela/kader/verein/12487/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/29-9-de-julio-de-rafaela"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/955218-9-de-julio-rafaela"
     },
     "atenas": {
@@ -3022,6 +3260,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14031218-atenas-rio-cuarto",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/sportivo-y-biblioteca-atenas-de-rio-cuar/kader/verein/30084/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/21043-atenas",
         "https://www.mundoascenso.com.ar/plantel/21043-atenas"
       ],
       "natSource": [
@@ -3049,7 +3288,8 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108545-san-martin-mza",
-        "https://www.mundoascenso.com.ar/plantel/49-san-martin-mza"
+        "https://www.mundoascenso.com.ar/plantel/49-san-martin-mza",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/san-martin-de-mendoza/kader/verein/8413/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/49-san-martin-mza | https://ligatable.com/es/futbol/argentina/torneo-federal-a/2026-09-06/guillermo-brown-vs-san-martin-mendoza-1606486"
       ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108545-san-martin-mza",
@@ -3077,6 +3317,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14046680-bartolome-mitre-posadas",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-bartolome-mitre/kader/verein/117574/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/324-bartolome-mitre",
         "https://fmag.tr/es/kulup/ca-bartolome-mitre-posadas_MTE3NTc0"
       ],
       "natSource": [
@@ -3098,6 +3339,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14006366-boca-unidos",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-boca-unidos/kader/verein/13549/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/467-boca-unidos",
         "https://www.mundoascenso.com.ar/plantel/467-boca-unidos"
       ],
       "natSource": [
@@ -3122,7 +3364,9 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108524-cipolletti",
-        "https://clubcipolletti.com/futbol-profesional/"
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/144-cipolletti",
+        "https://clubcipolletti.com/futbol-profesional/",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://clubcipolletti.com/futbol-profesional/"
       ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108524-cipolletti",
@@ -3142,7 +3386,10 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/14031203-defensores-vr",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/14031203-defensores-vr",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/14031203-defensores-vr",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/defensores-de-belgrano-de-villa-ramallo/kader/verein/25348/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/174-def-de-belgrano-vr"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/14031203-defensores-vr"
     },
     "rincon": {
@@ -3151,7 +3398,10 @@
       "ageSource": "https://www.footballmanagerblog.org/database/fm27/clubs/14158099-dep-rincon",
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": "FM27 / FM Blog ABI 1-99; referencia de capacidad actual, no OVR EA",
-      "roleSource": "https://www.footballmanagerblog.org/database/fm27/clubs/14158099-dep-rincon",
+      "roleSource": [
+        "https://www.footballmanagerblog.org/database/fm27/clubs/14158099-dep-rincon",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/deportivo-rincon/kader/verein/83668/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/301-deportivo-rincon"
+      ],
       "natSource": "https://www.footballmanagerblog.org/database/fm27/clubs/14158099-dep-rincon"
     },
     "soldeamerica": {
@@ -3171,7 +3421,9 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14046674-sol-de-america-formosa",
-        "https://www.transfermarkt.com.ar/sol-de-america-formosa-/kader/verein/23173"
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/sol-de-america-de-formosa/kader/verein/23173/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/195-sol-de-america",
+        "https://www.transfermarkt.com.ar/sol-de-america-formosa-/kader/verein/23173",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/sol-de-america-de-formosa/kader/verein/23173/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.transfermarkt.com.ar/sol-de-america-formosa-/kader/verein/23173"
       ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14046674-sol-de-america-formosa",
@@ -3205,6 +3457,7 @@
       ],
       "roleSource": [
         "https://sortitoutsi.net/football-manager-2027/team/14028729/club-social-y-deportivo-sol-de-mayo-de-viedma",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-sol-de-mayo/kader/verein/63109/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/1941-sol-de-mayo",
         "https://www.transfermarkt.com.ar/claudio-curima/profil/spieler/551142",
         "https://www.transfermarkt.com.ar/gustavo-areco/profil/spieler/880024",
         "https://www.transfermarkt.es/club-sol-de-mayo/kader/verein/63109",
@@ -3250,6 +3503,8 @@
       ],
       "roleSource": [
         "https://sortitoutsi.net/football-manager-2027/team/14089901/club-atletico-costa-brava-de-general-pico",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-costa-brava/kader/verein/79503/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://cacostabrava.com/",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/club-atletico-costa-brava/kader/verein/79503/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://cacostabrava.com/",
         "https://www.transfermarkt.com.ar/club-atletico-costa-brava/kader/verein/79503"
       ],
       "natSource": [
@@ -3274,6 +3529,8 @@
       ],
       "roleSource": [
         "https://sortitoutsi.net/football-manager-data-update/team/14046676",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/circulo-deportivo/kader/verein/78072/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/8399-circulo-deportivo-otamendi",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/circulo-deportivo/kader/verein/78072/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/8399-circulo-deportivo-otamendi",
         "https://www.transfermarkt.co/jano-martinez/profil/spieler/990192",
         "https://sortitoutsi.net/football-manager-data-update/person/2000105019",
         "https://www.soloascenso.com.ar/notas/atenas-de-rio-cuarto/dos-altas-y-tres-bajas-confirmadas-para-circulo-deportivo/229838",
@@ -3311,7 +3568,7 @@
       "roleSource": [
         "https://sortitoutsi.net/football-manager-2027/team/14209375/fundacion-amigos-por-el-deporte",
         "https://www.estacionzafiro.com.ar/deportes/fadep-fortalece-plantel-refuerzo-trayectoria-torneo-federal-a-n150831",
-        "https://www.ceroacero.es/jugador/uriel-gizzi/2347161",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/fadep/kader/verein/92982/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://fundacionamigospd.com/ | https://www.ceroacero.es/jugador/uriel-gizzi/2347161",
         "https://es.besoccer.com/jugador/g-klusener-116091",
         "https://www.transfermarkt.us/fadep-mendoza-/leistungsdaten/verein/92982/reldata/ARG3%262025"
       ],
@@ -3337,7 +3594,10 @@
       ],
       "roleSource": [
         "https://sortitoutsi.net/football-manager-2027/team/14028695/club-atletico-germinal-de-rawson",
-        "https://www.mundoascenso.com.ar/plantel/283-germinal-rawson"
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-germinal-de-rawson-/kader/verein/14316/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/283-germinal-rawson",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-atletico-germinal-de-rawson-/kader/verein/14316/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/283-germinal-rawson",
+        "https://www.mundoascenso.com.ar/plantel/283-germinal-rawson",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-germinal-de-rawson-/kader/verein/14316/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/283-germinal-rawson"
       ],
       "natSource": [
         "https://sortitoutsi.net/football-manager-2027/team/14028695/club-atletico-germinal-de-rawson",
@@ -3363,7 +3623,8 @@
       ],
       "roleSource": [
         "https://sortitoutsi.net/football-manager-2027/team/958199/club-guillermo-brown-de-puerto-madryn",
-        "https://www.mundoascenso.com.ar/plantel/34-guillermo-brown"
+        "https://www.mundoascenso.com.ar/plantel/34-guillermo-brown",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-social-y-atletico-guillermo-brown/kader/verein/14683/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/34-guillermo-brown | https://ligatable.com/es/futbol/argentina/torneo-federal-a/2026-09-06/guillermo-brown-vs-san-martin-mendoza-1606486"
       ],
       "natSource": [
         "https://sortitoutsi.net/football-manager-2027/team/958199/club-guillermo-brown-de-puerto-madryn",
@@ -3410,7 +3671,9 @@
         "Estimación propia / sin CA individual verificable; aproximación por puesto y nivel Federal A 2026"
       ],
       "roleSource": [
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/deportivo-santamarina/kader/verein/9638/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/46-ramon-santamarina",
         "https://sortitoutsi.net/football-manager-2027/team/14002964/club-y-biblioteca-ramon-santamarina",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/deportivo-santamarina/kader/verein/9638/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/46-ramon-santamarina",
         "https://www.mundoascenso.com.ar/plantel/46-ramon-santamarina"
       ],
       "natSource": [
@@ -3516,6 +3779,8 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14031215-sarmiento-la-banda",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-sarmiento-la-banda/kader/verein/30079/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/224-sarmiento-de-la-banda",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-sarmiento-la-banda/kader/verein/30079/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/224-sarmiento-de-la-banda",
         "https://www.mundoascenso.com.ar/plantel/224-sarmiento-de-la-banda"
       ],
       "natSource": [
@@ -3541,6 +3806,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14022190-sportivo-belgrano",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/sportivo-belgrano-san-francisco-/kader/verein/15414/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://sportivobelgrano.com.ar/futbol-profesional/",
         "https://sportivobelgrano.com.ar/futbol-profesional/"
       ],
       "natSource": [
@@ -3569,7 +3835,8 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108576-huracan-las-heras",
-        "https://www.mundoascenso.com.ar/plantel/275-huracan-las-heras"
+        "https://www.mundoascenso.com.ar/plantel/275-huracan-las-heras",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-huracan-las-heras/kader/verein/17591/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/275-huracan-las-heras"
       ],
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108576-huracan-las-heras",
@@ -3643,6 +3910,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14020248-el-linqueno",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-el-linqueno/kader/verein/18534/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/21041-el-linqueno",
         "https://www.mundoascenso.com.ar/plantel/21041-el-linqueno"
       ],
       "natSource": [
@@ -3668,6 +3936,7 @@
       ],
       "roleSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/14046672-independiente-chivilcoy",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-independiente-chivilcoy-/kader/verein/29680/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/270-independiente-de-chivilcoy",
         "https://www.mundoascenso.com.ar/plantel/270-independiente-de-chivilcoy"
       ],
       "natSource": [
@@ -3718,9 +3987,11 @@
         "Promiedos (puesto «Defensa Lateral Derecho», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
         "Transfermarkt (principal «Interior izquierdo», https://www.transfermarkt.com.ar/nicolas-germanier/profil/spieler/1157839, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
         "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/gimnasia-cdu/kader/verein/14561/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
         "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
         "Promiedos (puesto «Volante Derecho», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
-        "Promiedos (puesto «Delantero Izquierdo», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion"
+        "Promiedos (puesto «Delantero Izquierdo», https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/gimnasia-cdu/kader/verein/14561/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion"
       ],
       "natSource": "https://www.mundoascenso.com.ar/plantel/3945-gimnasia-concepcion"
     },
@@ -3735,9 +4006,12 @@
       "ratingSource": "Estimación propia / FM27 referencia de escala y comparativa por rol; CA individual no disponible",
       "roleSource": [
         "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
         "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas; secundarias: https://en.soccerwiki.org/player.php?pid=87258",
         "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
-        "Promiedos (puesto «Delantero Derecho», https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas"
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
+        "Promiedos (puesto «Delantero Derecho», https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas"
       ],
       "natSource": "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas"
     },
@@ -3782,7 +4056,8 @@
         "https://sortitoutsi.net/football-manager-2027/team/14037344/club-atletico-kimberley",
         "Promiedos (puesto «Defensa Lateral Derecho», https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp",
         "Promiedos (puesto «Defensa Lateral Izquierdo», https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp",
-        "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp"
+        "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-kimberley-de-mar-del-plata/kader/verein/28619/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp"
       ],
       "natSource": "https://www.mundoascenso.com.ar/plantel/286-kimberley-mdp"
     },
@@ -3795,10 +4070,13 @@
       "roleSource": [
         "https://sortitoutsi.net/football-manager-2027/team/108569/club-villa-mitre-de-bahia-blanca",
         "Promiedos (puesto «Defensa Lateral Izquierdo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/villa-mitre/kader/verein/12741/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
         "Promiedos (puesto «Defensa Lateral Derecho», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea DEF según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
         "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/villa-mitre/kader/verein/12741/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
         "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea MED según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
-        "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/134-villa-mitre"
+        "Promiedos (puesto «Mediocampista Ofensivo», https://www.promiedos.com.ar/team/villa-mitre/bbjaf, consultado 2026-12-09) + línea DEL según https://www.mundoascenso.com.ar/plantel/134-villa-mitre",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/villa-mitre/kader/verein/12741/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/134-villa-mitre"
       ],
       "natSource": "https://sortitoutsi.net/football-manager-2027/team/108569/club-villa-mitre-de-bahia-blanca"
     },
@@ -3814,6 +4092,7 @@
         "Promiedos (puesto «Volante Derecho», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
         "Transfermarkt (principal «Interior derecho», https://www.transfermarkt.com.ar/ivo-di-buo/profil/spieler/993039, consultado 2026-12-09) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
         "Promiedos (puesto «Centrocampista defensivo», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
         "Promiedos (puesto «Delantero Derecho», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea DEL según https://tacazo.com.ar/equipo.html?id=club-1953"
       ],
       "natSource": "https://tacazo.com.ar/equipo.html?id=club-1953"
@@ -5552,7 +5831,16 @@
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
-        "Lista provista por el dueño (03/12/2026)"
+        "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/club-plaza-colonia/kader/verein/6044/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes"
       ],
       "natSource": [
         "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
@@ -5659,32 +5947,33 @@
         "https://canchallena.lanacion.com.ar/jugador/carlos-techera-5ra1uo04wgwha3dwegj0ggct1/",
         "https://canchallena.lanacion.com.ar/jugador/matias-ruiz-3dfzqsk0b3azxb3dw38tf7qqc/",
         "https://canchallena.lanacion.com.ar/jugador/ramiro-nahuel-mendez-camacho-61yd2iy12rf3n8lc499k8s9as/",
-        "https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
-        "https://canchallena.lanacion.com.ar/jugador/franco-cabrera-32q5vct0m1qm77e0prbfs76s4/",
-        "https://canchallena.lanacion.com.ar/jugador/facundo-manuel-vega-zugarramurdi-862s28sldbe5xh2t9bg1rpkdm/",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/jugador/agustin-garcia-santana-7g20kyluhqgw22yhy82mlabkk/",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/jugador/franco-cabrera-32q5vct0m1qm77e0prbfs76s4/",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/jugador/facundo-manuel-vega-zugarramurdi-862s28sldbe5xh2t9bg1rpkdm/",
         "https://canchallena.lanacion.com.ar/jugador/anthony-posio-71wp4xnlm5n749cjqc0o36c5w/",
-        "https://canchallena.lanacion.com.ar/jugador/lautaro-dufur-2dg1370q09dw4zpvk4j3wvnro/",
-        "https://canchallena.lanacion.com.ar/jugador/pablo-nicolas-pirez-montes-5xx2neomtml914qsi8xrx5b6d/",
-        "https://canchallena.lanacion.com.ar/jugador/simon-bentancur-dluzniewski-30z29e2ftinwnib3c17ja80k/",
-        "https://canchallena.lanacion.com.ar/jugador/sebastian-diana-4ay9u95gq152tha6buxdmxy39/",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/jugador/lautaro-dufur-2dg1370q09dw4zpvk4j3wvnro/",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/jugador/pablo-nicolas-pirez-montes-5xx2neomtml914qsi8xrx5b6d/",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/jugador/simon-bentancur-dluzniewski-30z29e2ftinwnib3c17ja80k/",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://canchallena.lanacion.com.ar/jugador/sebastian-diana-4ay9u95gq152tha6buxdmxy39/",
         "https://canchallena.lanacion.com.ar/jugador/carlos-sanchez-c6auv7bx7m8tpfws9ncfnr4yd/",
-        "https://canchallena.lanacion.com.ar/jugador/facundo-carambula-ponce-de-leon-6z3pqhznta8lp0esd2s9x711w/",
-        "https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/facundo-carambula-ponce-de-leon-6z3pqhznta8lp0esd2s9x711w/",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/franco-martinez-cwmpd1bi0fw0m3zrtl8q4rrop/",
         "https://canchallena.lanacion.com.ar/jugador/facundo-dylan-simoes-leites-8ls3telup9nfmkledykpnrg9g/",
-        "https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
-        "https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
-        "https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
-        "https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
-        "https://canchallena.lanacion.com.ar/jugador/nicolas-sebastian-mallet-konovaluk-ad4lw46c0kch11i9isnenmc5w/",
-        "https://canchallena.lanacion.com.ar/jugador/nicolas-pintado-a4werkii7y3952gcnh8vjzaw9/",
-        "https://canchallena.lanacion.com.ar/jugador/thomas-chacon-hhrqf0zpymjvqwoxitlwp04p/",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/ignacio-pintos-2yazf49fkwo8b37p7va885yj8/",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/jean-franco-martinez-vega-99b30m71d9wtov2z7j7d3llas/",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/juan-plada-3zxbqrr36ka6db70bzdjalu96/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/luciano-inverso-8mr0dwmjjs35374sp4a9sgjdg/",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/nicolas-sebastian-mallet-konovaluk-ad4lw46c0kch11i9isnenmc5w/",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/nicolas-pintado-a4werkii7y3952gcnh8vjzaw9/",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://canchallena.lanacion.com.ar/jugador/thomas-chacon-hhrqf0zpymjvqwoxitlwp04p/",
         "https://canchallena.lanacion.com.ar/jugador/douglas-jardel-bittencourt-correa-c52knwd09o3iwaahzx2ikmrjd/",
-        "https://canchallena.lanacion.com.ar/jugador/fabricio-roldan-32imo8xqrex2xnatvp89ap8no/",
-        "https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
-        "https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
-        "https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/jugador/fabricio-roldan-32imo8xqrex2xnatvp89ap8no/",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/jugador/hugo-horacio-sequeira-soza-324oboma2yr665u5i3v5vpzv9/",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/jugador/juan-ignacio-moreira-5zzh4olq2ewrbhq04uidclc6h/",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/jugador/luis-meneses-51rnuh69fp1r1x29lc63891xw/",
         "https://canchallena.lanacion.com.ar/jugador/stiwar-michel-silveira-alegre-8csi4mfsp4ptlbl0a4atzhcve/",
-        "https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://canchallena.lanacion.com.ar/jugador/pablo-suarez-d14o8fhiom2dnh45ysoszboyc/",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/ca-rentistas/kader/verein/10632/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
         "Lista provista por el dueño (03/12/2026)"
       ],
       "natSource": [
@@ -5736,7 +6025,14 @@
       ],
       "roleSource": [
         "Lista provista por el dueño (03/12/2026)",
-        "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/cs-cerrito/kader/verein/18077/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": [
@@ -5761,6 +6057,13 @@
       ],
       "roleSource": [
         "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-atletico-atenas-de-san-carlos/kader/verein/18122/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": [
@@ -5785,6 +6088,17 @@
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/ca-fenix/kader/verein/3829/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
         "Lista provista por el dueño (03/12/2026)"
       ],
       "natSource": [
@@ -5809,6 +6123,15 @@
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/atletico-river-plate-montevideo/kader/verein/2419/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
         "Lista provista por el dueño (03/12/2026)"
       ],
       "natSource": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)"
@@ -5826,7 +6149,15 @@
         "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
       ],
       "roleSource": [
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
         "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": "Transfermarkt (plantel https://www.transfermarkt.com.ar/colon-fc-de-uruguay/kader/verein/18124/saison_id/2025/plus/1, consultado 2026-12-09)"
@@ -5845,6 +6176,11 @@
       ],
       "roleSource": [
         "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/miramar-misiones/kader/verein/7477/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/miramar-misiones/kader/verein/7477/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/miramar-misiones/kader/verein/7477/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/miramar-misiones/kader/verein/7477/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/miramar-misiones/kader/verein/7477/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": [
@@ -5868,6 +6204,13 @@
       "roleSource": [
         "Lista provista por el dueño (03/12/2026)",
         "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Interior derecho», https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/la-luz-tacuru-futbol-club/kader/verein/20762/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": [
@@ -5889,7 +6232,14 @@
         "Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)"
       ],
       "roleSource": [
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
         "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/tacuarembo-futbol-club/kader/verein/17494/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": [
@@ -5912,6 +6262,12 @@
       ],
       "roleSource": [
         "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Interior izquierdo», https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": "Transfermarkt (plantel https://www.transfermarkt.com.ar/club-oriental/kader/verein/45741/saison_id/2025/plus/1, consultado 2026-12-09)"
@@ -5930,6 +6286,13 @@
       ],
       "roleSource": [
         "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo derecho», https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/huracan-futbol-club/kader/verein/34318/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": [
@@ -5952,6 +6315,14 @@
       ],
       "roleSource": [
         "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediapunta», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/uruguay-montevideo-fc/kader/verein/41308/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
         "Relleno del juego"
       ],
       "natSource": [
@@ -5973,7 +6344,18 @@
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
-        "Lista provista por el dueño (03/12/2026)"
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+        "Transfermarkt (puesto «Defensa central», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral izquierdo», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Lateral derecho», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEF según https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+        "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Mediocentro», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según Lista provista por el dueño (03/12/2026)",
+        "Transfermarkt (puesto «Delantero centro», https://www.transfermarkt.com.ar/paysandu-futbol-club/kader/verein/92668/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club"
       ],
       "natSource": [
         "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
@@ -5988,9 +6370,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 5030,
+    "assigned": 5031,
     "missing": 518,
-    "total": 5548,
+    "total": 5549,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -6388,8 +6770,8 @@
         "missing": 0
       },
       "ituzaingo": {
-        "total": 21,
-        "assigned": 21,
+        "total": 22,
+        "assigned": 22,
         "missing": 0
       },
       "liniers": {
@@ -6996,10 +7378,10 @@
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 3862,
+    "assigned": 3863,
     "missing": 1686,
-    "birthDates": 2582,
-    "total": 5548,
+    "birthDates": 2583,
+    "total": 5549,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -7397,8 +7779,8 @@
         "missing": 0
       },
       "ituzaingo": {
-        "total": 21,
-        "assigned": 21,
+        "total": 22,
+        "assigned": 22,
         "missing": 0
       },
       "liniers": {
@@ -8004,9 +8386,9 @@
     }
   },
   "nationalityCoverage": {
-    "assigned": 5039,
+    "assigned": 5040,
     "missing": 509,
-    "total": 5548,
+    "total": 5549,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -8325,8 +8707,8 @@
         "assigned": 26
       },
       "ituzaingo": {
-        "total": 21,
-        "assigned": 21
+        "total": 22,
+        "assigned": 22
       },
       "liniers": {
         "total": 25,
@@ -8811,9 +9193,9 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 3729,
-    "missing": 1819,
-    "total": 5548,
+    "assigned": 3932,
+    "missing": 1617,
+    "total": 5549,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -9132,8 +9514,8 @@
         "specific": 26
       },
       "ituzaingo": {
-        "total": 21,
-        "specific": 21
+        "total": 22,
+        "specific": 22
       },
       "liniers": {
         "total": 25,
@@ -9561,66 +9943,66 @@
       },
       "uy_plaza": {
         "total": 22,
-        "specific": 3
+        "specific": 15
       },
       "uy_rentistas": {
         "total": 32,
-        "specific": 3
+        "specific": 25
       },
       "uy_cerrito": {
         "total": 22,
-        "specific": 3
+        "specific": 15
       },
       "uy_atenas": {
         "total": 23,
-        "specific": 3
+        "specific": 14
       },
       "uy_fenix": {
         "total": 32,
-        "specific": 3
+        "specific": 25
       },
       "uy_riverplate": {
         "total": 32,
-        "specific": 3
+        "specific": 25
       },
       "uy_colon": {
         "total": 23,
-        "specific": 3
+        "specific": 16
       },
       "uy_miramar": {
         "total": 22,
-        "specific": 3
+        "specific": 12
       },
       "uy_laluz": {
         "total": 22,
-        "specific": 3
+        "specific": 14
       },
       "uy_tacuarembo": {
         "total": 23,
-        "specific": 3
+        "specific": 20
       },
       "uy_oriental": {
         "total": 22,
-        "specific": 3
+        "specific": 11
       },
       "uy_huracan": {
         "total": 22,
-        "specific": 3
+        "specific": 13
       },
       "uy_uruguaymvd": {
         "total": 22,
-        "specific": 3
+        "specific": 16
       },
       "uy_paysandu": {
         "total": 27,
-        "specific": 3
+        "specific": 23
       }
     }
   },
   "ratingCoverage": {
     "rated": 1611,
-    "estimated": 3937,
-    "total": 5548,
+    "estimated": 3938,
+    "total": 5549,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -10098,9 +10480,9 @@
         "provisional": 0
       },
       "ituzaingo": {
-        "total": 21,
+        "total": 22,
         "verified": 21,
-        "estimated": 0,
+        "estimated": 1,
         "provisional": 0
       },
       "liniers": {
@@ -10829,22 +11211,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1122,
-    "derivedPlayers": 4426,
+    "derivedPlayers": 4427,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
     "clubs": 200,
-    "players": 5548,
+    "players": 5549,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1686,
     "playersMissingDorsal": 518,
     "verifiedRatings": 1611,
-    "estimatedRatings": 3937,
+    "estimatedRatings": 3938,
     "provisionalRatings": 0,
     "playersMissingNationality": 509,
-    "playersMissingFoot": 3566,
-    "playersMissingSpecificRole": 1819,
-    "playersWithoutManualAttributes": 4426
+    "playersMissingFoot": 2052,
+    "playersMissingSpecificRole": 1617,
+    "playersWithoutManualAttributes": 4427
   }
 }

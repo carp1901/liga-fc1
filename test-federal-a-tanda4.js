@@ -5,7 +5,7 @@ const rows=parseCSV(fs.readFileSync(file,'utf8')),headers=rows.shift().map(x=>x.
 const expected=['gimcdu','lasparejas','vilelas','argmontemaiz','sarmientores','kimberley','villamitre'];
 const required=['club_id','nombre','posicion','rating','fuente','fuente_rol','nat_source','rating_source','rating_base','ajuste_rating','rol_especifico'];
 const roles=new Set(['POR','DFC','LD','LI','MCD','MC','MI','MD','MO','ED','EI','DC'])/* D-4 (E5): MP pasa a MO */,errors=[],seen=new Set(),counts={};
-if(headers.length!==34)errors.push('Se esperaban 34 columnas, hay '+headers.length);
+if(headers.length!==34&&!(headers.length===35&&headers[34]==='pie_source'))errors.push('Se esperaban 34 columnas (35 con pie_source), hay '+headers.length);
 for(const h of required)if(idx[h]==null)errors.push('Falta columna '+h);
 for(const [i,r] of rows.entries()){
  if(r.length!==headers.length){errors.push('Columnas incorrectas fila '+(i+2));continue;}

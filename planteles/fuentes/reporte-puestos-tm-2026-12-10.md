@@ -1,0 +1,2983 @@
+## Puestos desde Transfermarkt · planteles/primera-2026.csv, planteles/borradores/primera-nacional-2026/bloque1.csv, planteles/borradores/primera-nacional-2026/bloque2.csv, planteles/borradores/primera-nacional-2026/bloque3.csv, planteles/borradores/primera-nacional-2026/bloque4.csv, planteles/borradores/primera-nacional-2026/bloque5.csv, planteles/borradores/primera-nacional-2026/bloque6.csv, planteles/borradores/primera-b-metro-2026/completo.csv, planteles/borradores/federal-a-2026-tanda-1/completo.csv, planteles/borradores/federal-a-2026-tanda-2/completo.csv, planteles/borradores/federal-a-2026-tanda-3/completo.csv, planteles/borradores/federal-a-2026-tanda-4/completo.csv, planteles/borradores/primera-c-2026/tanda1-inicial.csv, planteles/borradores/primera-c-2026/tanda2-inicial.csv, planteles/borradores/primera-c-2026/tanda3-inicial.csv, planteles/borradores/primera-c-2026/tanda4-inicial.csv, planteles/borradores/promocional-amateur-2026/tanda1-inicial.csv, planteles/borradores/promocional-amateur-2026/tanda2-inicial.csv, planteles/borradores/uruguay-primera-2026/completo.csv, planteles/borradores/uruguay-segunda-2026/completo.csv
+
+Confirmados sin cambio: 2142
+
+| Club | En la fuente | Nuestros | Encontrados | Cambios |
+|---|---|---|---|---|
+| acassuso | 34 | 25 | 24 | 5 |
+| agropecuario | 33 | 32 | 14 | 0 |
+| aldosivi | 30 | 32 | 24 | 9 |
+| alem | 24 | 30 | 9 | 0 |
+| allboys | 27 | 26 | 20 | 3 |
+| almagro | 24 | 23 | 12 | 1 |
+| almirantebrown | 32 | 28 | 21 | 6 |
+| alumni | 3 | 30 | 1 | 0 |
+| alvarado | 25 | 22 | 20 | 2 |
+| antoniana | 33 | 22 | 11 | 0 |
+| argentinomerlo | 29 | 21 | 19 | 1 |
+| argentinoquilmes | 35 | 25 | 23 | 3 |
+| argentinorosario | 8 | 30 | 5 | 0 |
+| argentinos | 29 | 32 | 28 | 0 |
+| argmontemaiz | 24 | 26 | 18 | 0 |
+| armenio | 26 | 20 | 18 | 2 |
+| arsenal | 26 | 22 | 20 | 1 |
+| atenas | 28 | 22 | 19 | 1 |
+| atlanta | 30 | 25 | 21 | 1 |
+| atlas | 25 | 30 | 10 | 0 |
+| atletico | 28 | 32 | 25 | 5 |
+| atpilar | 2 | 30 | 0 | 0 |
+| atsanmartinmza | 27 | 22 | 16 | 1 |
+| bacity | 1 | 30 | 1 | 0 |
+| banfield | 30 | 32 | 30 | 0 |
+| barracas | 32 | 32 | 26 | 2 |
+| barrancas | 5 | 31 | 2 | 0 |
+| belgrano | 24 | 32 | 24 | 6 |
+| berazategui | 23 | 30 | 16 | 0 |
+| bmitre | 27 | 27 | 24 | 1 |
+| boca | 29 | 31 | 28 | 3 |
+| bocaunidos | 30 | 22 | 19 | 1 |
+| brownadrogue | 31 | 25 | 24 | 1 |
+| cambaceres | 31 | 30 | 9 | 0 |
+| camioneros | 32 | 25 | 22 | 3 |
+| canuelas | 11 | 30 | 10 | 0 |
+| centralballester | 16 | 30 | 9 | 0 |
+| centralcba | 30 | 32 | 27 | 5 |
+| centralcordobarosario | 25 | 30 | 12 | 0 |
+| centralnorte | 28 | 22 | 8 | 3 |
+| centroespanol | 29 | 29 | 15 | 0 |
+| chacarita | 25 | 25 | 20 | 1 |
+| chaco | 28 | 32 | 21 | 3 |
+| cipolletti | 31 | 26 | 20 | 2 |
+| circulo | 27 | 22 | 15 | 2 |
+| ciudadbolivar | 32 | 32 | 20 | 0 |
+| claypole | 33 | 30 | 20 | 0 |
+| colegiales | 27 | 23 | 21 | 3 |
+| colon | 23 | 32 | 14 | 1 |
+| comunicaciones | 26 | 24 | 21 | 1 |
+| controlorientado | 3 | 30 | 1 | 0 |
+| costabrava | 39 | 22 | 21 | 2 |
+| defbelgranovr | 30 | 22 | 22 | 1 |
+| defensa | 28 | 32 | 24 | 0 |
+| defensoresbelgrano | 22 | 26 | 20 | 2 |
+| defensoresunidos | 28 | 23 | 21 | 2 |
+| defglew | 2 | 30 | 1 | 0 |
+| deportivomerlo | 30 | 27 | 25 | 0 |
+| docksud | 29 | 27 | 23 | 2 |
+| douglashaig | 27 | 22 | 18 | 0 |
+| escobar | 26 | 22 | 15 | 0 |
+| espanol | 21 | 30 | 11 | 0 |
+| estrellaberisso | 1 | 32 | 1 | 0 |
+| estrelladelsur | 20 | 30 | 14 | 0 |
+| estudiantes | 29 | 32 | 27 | 4 |
+| estudiantesba | 28 | 32 | 26 | 2 |
+| estudiantesrc | 29 | 32 | 28 | 9 |
+| everton | 1 | 28 | 1 | 0 |
+| excursionistas | 26 | 27 | 24 | 1 |
+| fadep | 28 | 22 | 19 | 1 |
+| fcezeiza | 2 | 30 | 1 | 0 |
+| fenix | 28 | 30 | 17 | 0 |
+| ferro | 28 | 32 | 20 | 0 |
+| flandria | 26 | 26 | 24 | 1 |
+| gbrown | 29 | 22 | 21 | 1 |
+| germinal | 30 | 22 | 14 | 3 |
+| gimcdu | 26 | 32 | 21 | 2 |
+| gimchivilcoy | 32 | 22 | 18 | 0 |
+| gimnasia | 31 | 32 | 26 | 6 |
+| gimnasiajujuy | 28 | 31 | 23 | 2 |
+| gimnasiamza | 30 | 31 | 28 | 8 |
+| gimnasiatiro | 24 | 32 | 23 | 1 |
+| godoycruz | 28 | 32 | 25 | 3 |
+| guemes | 29 | 32 | 16 | 0 |
+| hacoaj | 2 | 30 | 1 | 0 |
+| huracan | 25 | 31 | 24 | 2 |
+| huracanlh | 30 | 22 | 14 | 1 |
+| indchivilcoy | 32 | 22 | 16 | 1 |
+| independiente | 24 | 32 | 22 | 3 |
+| instituto | 25 | 32 | 22 | 6 |
+| ituzaingo | 28 | 22 | 17 | 0 |
+| jjurquiza | 12 | 30 | 8 | 0 |
+| juventudsl | 29 | 22 | 17 | 0 |
+| juventudunida | 20 | 30 | 12 | 0 |
+| kimberley | 30 | 30 | 8 | 1 |
+| laferrere | 27 | 26 | 21 | 2 |
+| lamadrid | 22 | 30 | 16 | 0 |
+| lanus | 26 | 32 | 23 | 4 |
+| lasparejas | 33 | 30 | 18 | 6 |
+| leones | 20 | 30 | 18 | 0 |
+| liniers | 29 | 25 | 22 | 0 |
+| linqueno | 31 | 22 | 17 | 3 |
+| losandes | 26 | 32 | 11 | 0 |
+| lugano | 16 | 30 | 8 | 0 |
+| lujan | 17 | 30 | 15 | 0 |
+| madryn | 31 | 22 | 21 | 1 |
+| maipu | 25 | 26 | 22 | 0 |
+| mercedes | 14 | 30 | 8 | 0 |
+| metalurgico | 3 | 32 | 1 | 0 |
+| midland | 28 | 32 | 27 | 2 |
+| mitre | 29 | 30 | 25 | 1 |
+| moron | 28 | 29 | 13 | 1 |
+| muniz | 12 | 30 | 7 | 0 |
+| newells | 30 | 31 | 27 | 4 |
+| nuevachicago | 34 | 26 | 24 | 2 |
+| nuevejulio | 31 | 25 | 22 | 1 |
+| olimpo | 27 | 22 | 15 | 0 |
+| paraguayo | 18 | 30 | 3 | 0 |
+| patronato | 28 | 32 | 17 | 0 |
+| platense | 33 | 32 | 27 | 7 |
+| porvenir | 29 | 30 | 9 | 0 |
+| puertonuevo | 22 | 30 | 11 | 0 |
+| quilmes | 23 | 32 | 19 | 1 |
+| racing | 27 | 22 | 15 | 1 |
+| racingcba | 29 | 22 | 17 | 3 |
+| rafaela | 31 | 26 | 22 | 1 |
+| realpilar | 29 | 27 | 24 | 0 |
+| riestra | 31 | 32 | 28 | 7 |
+| rincon | 30 | 22 | 19 | 1 |
+| rivadavia | 29 | 28 | 26 | 5 |
+| river | 23 | 27 | 22 | 4 |
+| rosario | 27 | 32 | 22 | 4 |
+| sacachispas | 26 | 30 | 15 | 0 |
+| sanlorenzo | 31 | 32 | 28 | 2 |
+| sanmartinburzaco | 27 | 22 | 20 | 0 |
+| sanmartinformosa | 31 | 27 | 22 | 0 |
+| sanmartinsj | 31 | 32 | 14 | 3 |
+| sanmartintuc | 28 | 25 | 21 | 3 |
+| sanmiguel | 26 | 28 | 22 | 2 |
+| santamarina | 24 | 22 | 19 | 2 |
+| santelmo | 29 | 26 | 24 | 4 |
+| sarmiento | 30 | 30 | 27 | 6 |
+| sarmientolb | 30 | 22 | 16 | 2 |
+| sarmientores | 24 | 24 | 13 | 1 |
+| soldeamerica | 30 | 27 | 24 | 2 |
+| soldemayo | 31 | 24 | 21 | 1 |
+| sportivobarracas | 33 | 30 | 19 | 0 |
+| sportivobelgrano | 26 | 22 | 15 | 1 |
+| sportivoitaliano | 27 | 21 | 20 | 0 |
+| talleres | 26 | 32 | 23 | 6 |
+| talleresre | 29 | 27 | 24 | 1 |
+| temperley | 24 | 32 | 15 | 1 |
+| tigre | 29 | 32 | 27 | 0 |
+| tristansuarez | 28 | 32 | 24 | 2 |
+| tucumancentral | 38 | 22 | 22 | 0 |
+| uai | 28 | 24 | 23 | 3 |
+| union | 24 | 32 | 22 | 3 |
+| uribelarrea | 5 | 32 | 2 | 0 |
+| uy_atenas | 30 | 23 | 17 | 11 |
+| uy_cerrito | 29 | 22 | 15 | 12 |
+| uy_colon | 32 | 23 | 13 | 13 |
+| uy_fenix | 29 | 32 | 27 | 22 |
+| uy_huracan | 28 | 22 | 12 | 10 |
+| uy_laluz | 30 | 22 | 13 | 11 |
+| uy_miramar | 30 | 22 | 10 | 9 |
+| uy_oriental | 28 | 22 | 9 | 8 |
+| uy_paysandu | 31 | 27 | 22 | 20 |
+| uy_plaza | 26 | 22 | 14 | 12 |
+| uy_rentistas | 26 | 32 | 25 | 22 |
+| uy_riverplate | 27 | 32 | 23 | 22 |
+| uy_tacuarembo | 32 | 23 | 17 | 17 |
+| uy_uruguaymvd | 30 | 22 | 15 | 13 |
+| velez | 23 | 30 | 21 | 3 |
+| victorianoarenas | 19 | 30 | 11 | 0 |
+| vilelas | 31 | 25 | 19 | 0 |
+| villadalmine | 28 | 22 | 19 | 3 |
+| villamitre | 30 | 32 | 27 | 3 |
+| villasancarlos | 28 | 26 | 23 | 3 |
+| yupanqui | 32 | 30 | 13 | 0 |
+
+### Cambios (466)
+- acassuso · Joaquín Postigo: MC → MCD («Pivote»)
+- acassuso · Jonathan Raccio: MC → MO («Mediocentro ofensivo»)
+- acassuso · Nahuel Petillo: MC → MCD («Pivote»)
+- acassuso · Kevin Dubini: DC → MO («Mediocentro ofensivo»)
+- acassuso · Manuel Mónaco: MC → MO («Mediocentro ofensivo»)
+- aldosivi · Rodrigo González: DFC → LD («Lateral derecho»)
+- aldosivi · Elías López: DFC → LD («Lateral derecho»)
+- aldosivi · Mateo Vales: DFC → LI («Lateral izquierdo»)
+- aldosivi · Alan Sosa: MC → EI («Extremo izquierdo»)
+- aldosivi · Nicolás Linares: MC → MCD («Pivote»)
+- aldosivi · Matías Godoy: DC → EI («Extremo izquierdo»)
+- aldosivi · Natanael Guzmán: DC → ED («Extremo derecho»)
+- aldosivi · Tomás Fernández: DC → ED («Extremo derecho»)
+- aldosivi · Agustín Palavecino: DC → EI («Extremo izquierdo»)
+- allboys · Gustavo Turraca: MC → MCD («Pivote»)
+- allboys · Matías Rodríguez: MC → MO («Mediocentro ofensivo»)
+- allboys · Matías Nouet: DC → ED («Extremo derecho»)
+- almagro · Juan Fernandes Pinto: MC → MCD («Pivote»)
+- almirantebrown · Enzo Cardozo: DFC → LD («Lateral derecho»)
+- almirantebrown · Luciano Pascual: MC → MO («Mediocentro ofensivo»)
+- almirantebrown · Gabriel Altamirano: MC → MCD («Pivote»)
+- almirantebrown · Tomás Almada: DC → EI («Extremo izquierdo»)
+- almirantebrown · Tobías Zárate: DC → MO («Mediocentro ofensivo»)
+- almirantebrown · Gastón Moreyra: MC → MO («Mediocentro ofensivo»)
+- alvarado · Matías Mansilla: MC → MCD («Pivote»)
+- alvarado · Tomás Federico: MC → MCD («Pivote»)
+- argentinomerlo · Gastón Scisci: DC → MO («Mediocentro ofensivo»)
+- argentinoquilmes · Miguel Ceccotti: MC → MO («Mediocentro ofensivo»)
+- argentinoquilmes · Juan Cettou: MC → MCD («Pivote»)
+- argentinoquilmes · Elías Torancio: DC → MO («Mediapunta»)
+- armenio · Franco Almanza: MC → MCD («Pivote»)
+- armenio · Santino Lagomarsino: MC → MD («Interior derecho»)
+- arsenal · Matías Lucero: MC → MD («Interior derecho»)
+- atenas · Mauricio Mansilla: DFC → LI («Lateral izquierdo»)
+- atlanta · Tomás Castro Ponce: MC → MD («Interior derecho»)
+- atletico · Ramiro Paunero: DFC → LI («Lateral izquierdo»)
+- atletico · Maximiliano Villa: DFC → LD («Lateral derecho»)
+- atletico · Julián Fernández: MC → MCD («Pivote»)
+- atletico · Facundo Pimienta: MC → ED («Extremo derecho»)
+- atletico · Leonel Vega: MC → MCD («Pivote»)
+- atsanmartinmza · Franco Saucedo: MC → ED («Extremo derecho»)
+- barracas · Tomás Porra: MC → MO («Mediocentro ofensivo»)
+- barracas · Enzo Taborda: MC → ED («Extremo derecho»)
+- belgrano · Alcides Benítez: DFC → LD («Lateral derecho»)
+- belgrano · Agustín Falcón: DFC → LD («Lateral derecho»)
+- belgrano · Francisco González Metilli: MC → MO («Mediocentro ofensivo»)
+- belgrano · Ramiro Hernandes: MC → MO («Mediocentro ofensivo»)
+- belgrano · Ramiro Tulián: MC → MO («Mediocentro ofensivo»)
+- belgrano · Agustín Melano: DC → ED («Extremo derecho»)
+- bmitre · Miguel Méndez: MC → MO («Mediocentro ofensivo»)
+- boca · Tomás Belmonte: MC → MCD («Pivote»)
+- boca · Camilo Rey Domenech: MC → MCD («Pivote»)
+- boca · Santiago Ascacíbar: MC → MCD («Pivote»)
+- bocaunidos · Lautaro Ludueña: MC → MO («Mediocentro ofensivo»)
+- brownadrogue · Juan Ignacio Silva: MC → MCD («Pivote»)
+- camioneros · Lucas Pérez Godoy: MC → MCD («Pivote»)
+- camioneros · Pablo López: MC → MCD («Pivote»)
+- camioneros · Rodrigo Acosta: DC → EI («Extremo izquierdo»)
+- centralcba · Darío Cáceres: DFC → LI («Lateral izquierdo»)
+- centralcba · Fernando Martínez: DFC → LD («Lateral derecho»)
+- centralcba · Tiziano Ramirez: MC → MCD («Pivote»)
+- centralcba · Diego Barrera: DC → ED («Extremo derecho»)
+- centralcba · Joaquín Flores: DC → EI («Extremo izquierdo»)
+- centralnorte · Matías Villarreal: MC → MCD («Pivote»)
+- centralnorte · Gonzalo Álvez: MC → MO («Mediocentro ofensivo»)
+- centralnorte · Joaquín Mateo: DC → MO («Mediapunta»)
+- chacarita · Luciano Perdomo: MC → MCD («Pivote»)
+- chaco · Brian Nievas: MC → MCD («Pivote»)
+- chaco · Juan Carrizo: MC → MCD («Pivote»)
+- chaco · Mauricio Tevez: DC → ED («Extremo derecho»)
+- cipolletti · Brandon Obregón: MC → MO («Mediocentro ofensivo»)
+- cipolletti · Nehuén García: DFC → LI («Lateral izquierdo»)
+- circulo · Ramiro Banchio: MC → MD («Interior derecho»)
+- circulo · Mateo Tonon: MC → MO («Mediocentro ofensivo»)
+- colegiales · Federico Marín: MC → MCD («Pivote»)
+- colegiales · Franco Zicarelli: MC → MI («Interior izquierdo»)
+- colegiales · Enzo Trinidad: MC → MI («Interior izquierdo»)
+- colon · Darío Sarmiento: DC → ED («Extremo derecho»)
+- comunicaciones · Renzo Compagnucci: DFC → LI («Lateral izquierdo»)
+- costabrava · Mariano Rivadeneira: MC → MO («Mediocentro ofensivo»)
+- costabrava · Agustín Alles: MC → MD («Interior derecho»)
+- defbelgranovr · Eloy Roige: DC → MO («Mediocentro ofensivo»)
+- defensoresbelgrano · Enzo González: DC → MO («Mediapunta»)
+- defensoresbelgrano · Luis Jerez Silva: MC → MCD («Pivote»)
+- defensoresunidos · Matías Rapetti: DFC → LI («Lateral izquierdo»)
+- defensoresunidos · Maximiliano Ortigoza: MC → MD («Interior derecho»)
+- docksud · Santiago Villarreal: DFC → LD («Lateral derecho»)
+- docksud · Ramiro Breccia: DC → ED («Extremo derecho»)
+- estudiantes · Joaquín Pereyra: DFC → LI («Lateral izquierdo»)
+- estudiantes · Jalil Elías: MC → MCD («Pivote»)
+- estudiantes · Joaquín Tobio Burgos: DC → EI («Extremo izquierdo»)
+- estudiantes · Fabricio Pérez: DC → ED («Extremo derecho»)
+- estudiantesba · Federico Sena: MC → MD («Interior derecho»)
+- estudiantesba · Román Rodríguez: MC → MD («Interior derecho»)
+- estudiantesrc · Valentín Fenoglio: DFC → LD («Lateral derecho»)
+- estudiantesrc · Gonzalo Joaquín González: DFC → LD («Lateral derecho»)
+- estudiantesrc · Fernando Iván Rodríguez: DFC → LI («Lateral izquierdo»)
+- estudiantesrc · Alejandro Martín Cabrera: MC → MCD («Pivote»)
+- estudiantesrc · Tomás González: MC → MO («Mediocentro ofensivo»)
+- estudiantesrc · Nicolás Talpone: MC → MD («Interior derecho»)
+- estudiantesrc · Mauro Abrahán Valiente: DC → EI («Extremo izquierdo»)
+- estudiantesrc · Ibrahim Hesar: DC → EI («Extremo izquierdo»)
+- estudiantesrc · Juan Chalá: DC → ED («Extremo derecho»)
+- excursionistas · Gian Zoratti: MC → MCD («Pivote»)
+- fadep · Uriel Gizzi: MC → MO («Mediocentro ofensivo»)
+- flandria · Agustín Prokop: MC → MCD («Pivote»)
+- gbrown · Mateo Conde: DFC → LD («Lateral derecho»)
+- germinal · Gabriel Navarro: MC → MO («Mediocentro ofensivo»)
+- germinal · Gerónimo Núñez: DC → EI («Extremo izquierdo»)
+- germinal · Arian Castillo: DFC → LI («Lateral izquierdo»)
+- gimcdu · Enzo Márquez: MC → MO («Mediocentro ofensivo»)
+- gimcdu · Micael Bogado: DC → ED («Extremo derecho»)
+- gimnasia · Pablo Aguiar: MC → MCD («Pivote»)
+- gimnasia · Juan José Pérez: MC → MO («Mediocentro ofensivo»)
+- gimnasia · Mateo Seoane: MC → MCD («Pivote»)
+- gimnasia · Santiago Villarreal: MC → MO («Mediocentro ofensivo»)
+- gimnasia · Jeremías Merlo: DC → EI («Extremo izquierdo»)
+- gimnasia · Franco Torres: DC → ED («Extremo derecho»)
+- gimnasiajujuy · Nicolás Dematei: DFC → LI («Lateral izquierdo»)
+- gimnasiajujuy · Claudio Pombo: MC → MI («Interior izquierdo»)
+- gimnasiamza · Matías Recalde: DFC → LI («Lateral izquierdo»)
+- gimnasiamza · Juan Franco: DFC → LD («Lateral derecho»)
+- gimnasiamza · Luciano Paredes: DFC → LD («Lateral derecho»)
+- gimnasiamza · Ismael Cortez: DFC → LD («Lateral derecho»)
+- gimnasiamza · Ulises Sánchez: MC → ED («Extremo derecho»)
+- gimnasiamza · Esteban Fernández: MC → MO («Mediocentro ofensivo»)
+- gimnasiamza · Nicolás Romano: DC → MO («Mediapunta»)
+- gimnasiamza · Blas Armoa: DC → EI («Extremo izquierdo»)
+- gimnasiatiro · Matías Birge: MC → MCD («Pivote»)
+- godoycruz · Juan Morán: DFC → LI («Lateral izquierdo»)
+- godoycruz · Gastón Gil Romero: MC → MCD («Pivote»)
+- godoycruz · Santiago Martínez: MC → MO («Mediocentro ofensivo»)
+- huracan · Facundo Kalinger: MC → MD («Interior derecho»)
+- huracan · Facundo Waller: MC → MI («Interior izquierdo»)
+- huracanlh · Matías Dieli: MC → MCD («Pivote»)
+- indchivilcoy · Tenca Hernández: MC → MCD («Pivote»)
+- independiente · Lautaro Millán: MC → MO («Mediocentro ofensivo»)
+- independiente · Mateo Pérez Curci: MC → MO («Mediocentro ofensivo»)
+- independiente · Josías Palais: DC → EI («Extremo izquierdo»)
+- instituto · Gustavo Abregú: MC → MCD («Pivote»)
+- instituto · Matías Gallardo: MC → MO («Mediocentro ofensivo»)
+- instituto · Jeremías Lázaro: MC → MO («Mediocentro ofensivo»)
+- instituto · Joaquín Medina: MC → MCD («Pivote»)
+- instituto · Jhon Córdoba: DC → ED («Extremo derecho»)
+- instituto · Luca Rafaelli: DC → EI («Extremo izquierdo»)
+- kimberley · Facundo Russo: DC → ED («Extremo derecho»)
+- laferrere · Alejandro Benítez: MC → MO («Mediocentro ofensivo»)
+- laferrere · Gonzalo Atardo: MC → MCD («Pivote»)
+- lanus · Ramiro Carrera: MC → MD («Interior derecho»)
+- lanus · Agustín Medina: MC → MCD («Pivote»)
+- lanus · Matías Sepúlveda: MC → MI («Interior izquierdo»)
+- lanus · Benjamín Acosta: DC → ED («Extremo derecho»)
+- lasparejas · Julián Taverna: DFC → LD («Lateral derecho»)
+- lasparejas · Lucio Urquía: DFC → LD («Lateral derecho»)
+- lasparejas · Martiniano Irribarría: MC → MCD («Pivote»)
+- lasparejas · Lautaro Laborie: MC → MCD («Pivote»)
+- lasparejas · Alan Maciel: MC → MCD («Pivote»)
+- lasparejas · Gonzalo Schönfeld: DC → EI («Extremo izquierdo»)
+- linqueno · Juan García Pereyra: MC → MCD («Pivote»)
+- linqueno · Joaquín Malinauskas: MC → MCD («Pivote»)
+- linqueno · Julio Luques: MC → MCD («Pivote»)
+- madryn · Federico Recalde: MC → MCD («Pivote»)
+- midland · Jesús Camaño: MC → MCD («Pivote»)
+- midland · Matías Flores: DC → MO («Mediocentro ofensivo»)
+- mitre · Santiago Rosales: DC → EI («Extremo izquierdo»)
+- moron · Juan Olivares: MC → MO («Mediocentro ofensivo»)
+- newells · Jerónimo Russo: DFC → LI («Lateral izquierdo»)
+- newells · Marcelo Esponda: MC → MCD («Pivote»)
+- newells · Walter Núñez: DC → EI («Extremo izquierdo»)
+- newells · Thomas Ríos: DC → EI («Extremo izquierdo»)
+- nuevachicago · Gonzalo Trindade: DFC → LI («Lateral izquierdo»)
+- nuevachicago · Emiliano Méndez: MC → MCD («Pivote»)
+- nuevejulio · Nicolás Del Sole: DC → MO («Mediapunta»)
+- platense · Celias Ingenthron: DFC → LI («Lateral izquierdo»)
+- platense · Agustín Lagos: DFC → LD («Lateral derecho»)
+- platense · Felipe Bussio: MC → MCD («Pivote»)
+- platense · Iván Gómez: MC → MCD («Pivote»)
+- platense · Leonardo Heredia: DC → MO («Mediocentro ofensivo»)
+- platense · Nicolás Retamar: DC → ED («Extremo derecho»)
+- platense · Manuel Tucker: DC → ED («Extremo derecho»)
+- quilmes · Agustín Bolívar: MC → MCD («Pivote»)
+- racing · Ulises Ortegoza: MC → MCD («Pivote»)
+- racingcba · Gaspar Vega: MC → MCD («Pivote»)
+- racingcba · Abel Bustos: MC → MCD («Pivote»)
+- racingcba · Ricardo Centurión: DC → EI («Extremo izquierdo»)
+- rafaela · Marcos Fernández: MC → MI («Interior izquierdo»)
+- riestra · Mariano Bracamonte: DFC → LD («Lateral derecho»)
+- riestra · Braian Sanchez: MC → MO («Mediocentro ofensivo»)
+- riestra · Nicolás Watson: MC → MCD («Pivote»)
+- riestra · Thiago Lauro: MC → MO («Mediocentro ofensivo»)
+- riestra · Ángel Almada: DC → EI («Extremo izquierdo»)
+- riestra · Mauro Smarra: DC → MO («Mediocentro ofensivo»)
+- riestra · Gabriel Obredor: DC → ED («Extremo derecho»)
+- rincon · Juan Ignacio Achetoni: MC → MCD («Pivote»)
+- rivadavia · Matías Salvo: DFC → LI («Lateral izquierdo»)
+- rivadavia · Leonel Bucca: MC → MCD («Pivote»)
+- rivadavia · Diego Crego: MC → EI («Extremo izquierdo»)
+- rivadavia · Matías Fernandez: MC → MO («Mediocentro ofensivo»)
+- rivadavia · Stefano Moreyra: MC → MCD («Pivote»)
+- river · Facundo González: DFC → LI («Lateral izquierdo»)
+- river · Juan Cruz Meza: MC → MO («Mediocentro ofensivo»)
+- river · Tomás Galván: MC → MO («Mediocentro ofensivo»)
+- river · Lucas Silva: MC → MCD («Pivote»)
+- rosario · Elías Verón: DFC → LD («Lateral derecho»)
+- rosario · Julián Fernández: MC → ED («Extremo derecho»)
+- rosario · Vicente Pizarro: MC → MCD («Pivote»)
+- rosario · Gaspar Duarte: DC → ED («Extremo derecho»)
+- sanlorenzo · Ezequiel Herrera: DFC → LD («Lateral derecho»)
+- sanlorenzo · Nicolás Tripichio: MC → MCD («Pivote»)
+- sanmartinsj · Diego Mercado: MC → MCD («Pivote»)
+- sanmartinsj · Ramiro Rúmbolo: MC → MO («Mediocentro ofensivo»)
+- sanmartinsj · Gabriel Hachen: MC → MO («Mediocentro ofensivo»)
+- sanmartintuc · Jorge Juárez: MC → MD («Interior derecho»)
+- sanmartintuc · Laureano Rodríguez: MC → MCD («Pivote»)
+- sanmartintuc · Santiago Briñone: MC → MCD («Pivote»)
+- sanmiguel · Lucio Pérez: DFC → LD («Lateral derecho»)
+- sanmiguel · Jorge Ferrero: MC → MD («Interior derecho»)
+- santamarina · Nicolás Igartúa: MC → MCD («Pivote»)
+- santamarina · Tobías Ferrari: DFC → LI («Lateral izquierdo»)
+- santelmo · Renzo Uriburu: MC → MCD («Pivote»)
+- santelmo · Matías Ledesma: MC → MCD («Pivote»)
+- santelmo · Joel González: DC → ED («Extremo derecho»)
+- santelmo · Matías Salerno: DC → EI («Extremo izquierdo»)
+- sarmiento · Juan Manuel Cabrera: DFC → LD («Lateral derecho»)
+- sarmiento · Joel Godoy: DFC → LI («Lateral izquierdo»)
+- sarmiento · Julián Contrera: MC → ED («Extremo derecho»)
+- sarmiento · Manuel García: MC → MCD («Pivote»)
+- sarmiento · Julián Mavilla: MC → MO («Mediocentro ofensivo»)
+- sarmiento · Jhon Rentería: DC → ED («Extremo derecho»)
+- sarmientolb · Nicolás Juárez: MC → MCD («Pivote»)
+- sarmientolb · Adrián Toloza: DC → MO («Mediocentro ofensivo»)
+- sarmientores · Nelson Acevedo: MC → MCD («Pivote»)
+- soldeamerica · Matías Olmedo: DC → EI («Extremo izquierdo»)
+- soldeamerica · Gabriel Brítez: DFC → LI («Lateral izquierdo»)
+- soldemayo · Lucas Quilén: MC → MO («Mediocentro ofensivo»)
+- sportivobelgrano · Juan María Caviglia: MC → MCD («Pivote»)
+- talleres · Timoteo Chamorro: DFC → LD («Lateral derecho»)
+- talleres · Alexandro Maidana: DFC → LI («Lateral izquierdo»)
+- talleres · Emiliano Chiavassa: MC → ED («Extremo derecho»)
+- talleres · Matías Galarza: MC → MCD («Pivote»)
+- talleres · Lautaro Ortiz: MC → MO («Mediocentro ofensivo»)
+- talleres · Ignacio Alastra: DC → ED («Extremo derecho»)
+- talleresre · Milton Cantero: MC → MO («Mediocentro ofensivo»)
+- temperley · Adrián Arregui: MC → MCD («Pivote»)
+- tristansuarez · Kevin Colli: MC → MO («Mediocentro ofensivo»)
+- tristansuarez · Renzo Conechny: DC → ED («Extremo derecho»)
+- uai · Fernando Prado: DFC → LI («Lateral izquierdo»)
+- uai · Luciano Arcuri: MC → MCD («Pivote»)
+- uai · Santiago Scacchi: MC → MD («Interior derecho»)
+- union · Lucas Ayala: DFC → LI («Lateral izquierdo»)
+- union · Santiago Grella: MC → MO («Mediocentro ofensivo»)
+- union · Julián Palacios: MC → MO («Mediocentro ofensivo»)
+- uy_atenas · Geovani Prado: — → DFC («Defensa central»)
+- uy_atenas · Emilio Crespo: — → DFC («Defensa central»)
+- uy_atenas · Maicol Borba: — → DFC («Defensa central»)
+- uy_atenas · Lucas Medina: — → LI («Lateral izquierdo»)
+- uy_atenas · Pablo Fagúndez: — → LD («Lateral derecho»)
+- uy_atenas · Guido Sosa: — → MI («Interior izquierdo»)
+- uy_atenas · Facundo Vigo: — → MO («Mediocentro ofensivo»)
+- uy_atenas · Valentín Jara: — → ED («Extremo derecho»)
+- uy_atenas · Facundo Milán: — → DC («Delantero centro»)
+- uy_atenas · Matías Núñez: — → DC («Delantero centro»)
+- uy_atenas · Thiago Rucci: — → DC («Delantero centro»)
+- uy_cerrito · Mateo Vista: — → LD («Lateral derecho»)
+- uy_cerrito · Santiago Ruiz: — → LD («Lateral derecho»)
+- uy_cerrito · Tiago Simoni: — → LD («Lateral derecho»)
+- uy_cerrito · Rodrigo Viera: — → MCD («Pivote»)
+- uy_cerrito · Mateo Ayres: — → MC («Mediocentro»)
+- uy_cerrito · Ignacio Lemmo: — → MO («Mediocentro ofensivo»)
+- uy_cerrito · Owen Falconis: — → EI («Extremo izquierdo»)
+- uy_cerrito · Ignacio Yépez: — → ED («Extremo derecho»)
+- uy_cerrito · Axel Pérez: — → ED («Extremo derecho»)
+- uy_cerrito · Luis Machado: — → DC («Delantero centro»)
+- uy_cerrito · Diego Rolán: — → DC («Delantero centro»)
+- uy_cerrito · Simón Meza: — → DC («Delantero centro»)
+- uy_colon · Pablo López: — → DFC («Defensa central»)
+- uy_colon · Jairo Guerra: — → LI («Lateral izquierdo»)
+- uy_colon · Diego Núñez: — → MCD («Pivote»)
+- uy_colon · Tomás Lerman: — → MCD («Pivote»)
+- uy_colon · Bryan Paz: — → MC («Mediocentro»)
+- uy_colon · Kevin Rivero: — → MD («Interior derecho»)
+- uy_colon · Juan Rivero: — → EI («Extremo izquierdo»)
+- uy_colon · Lucas Zelaya: — → EI («Extremo izquierdo»)
+- uy_colon · Juan Palacio: — → ED («Extremo derecho»)
+- uy_colon · Bruno Airaldi: — → DC («Delantero centro»)
+- uy_colon · Lucas Suárez: — → DC («Delantero centro»)
+- uy_colon · Luca Bastilla: — → DC («Delantero centro»)
+- uy_colon · Ramiro Quintana: — → DC («Delantero centro»)
+- uy_fenix · Lautaro Centurión: — → DFC («Defensa central»)
+- uy_fenix · Guillermo Pereira: — → DFC («Defensa central»)
+- uy_fenix · Fabián Píriz: — → LI («Lateral izquierdo»)
+- uy_fenix · Jorge González: — → LI («Lateral izquierdo»)
+- uy_fenix · Alex Silva: — → LD («Lateral derecho»)
+- uy_fenix · Augusto Gallo: — → LI («Lateral izquierdo»)
+- uy_fenix · Alan Acevedo: — → LD («Lateral derecho»)
+- uy_fenix · Guido Segalerba: — → DFC («Defensa central»)
+- uy_fenix · Nicolás Prieto: — → MCD («Pivote»)
+- uy_fenix · Matías Cabrera: — → MC («Mediocentro»)
+- uy_fenix · Bryan Olivera: — → MO («Mediocentro ofensivo»)
+- uy_fenix · Nahuel De Armas: — → ED («Extremo derecho»)
+- uy_fenix · Gonzalo Andrada: — → MC («Mediocentro»)
+- uy_fenix · Enzo Suárez: — → MCD («Pivote»)
+- uy_fenix · Fabricio Fernández: — → MO («Mediocentro ofensivo»)
+- uy_fenix · Diago Fernández: — → DC («Delantero centro»)
+- uy_fenix · Sebastián De Marco: — → EI («Extremo izquierdo»)
+- uy_fenix · Gastón Colmán: — → DC («Delantero centro»)
+- uy_fenix · Sebastián Ribas: — → DC («Delantero centro»)
+- uy_fenix · Valentín Luciani: — → DC («Delantero centro»)
+- uy_fenix · Lucas Goberville: — → MO («Mediocentro ofensivo»)
+- uy_fenix · Luca Babino: — → MO («Mediocentro ofensivo»)
+- uy_huracan · Felipe Celli: — → DFC («Defensa central»)
+- uy_huracan · Axel Müller: — → LI («Lateral izquierdo»)
+- uy_huracan · Jairo Coronel: — → MCD («Pivote»)
+- uy_huracan · Facundo Greno: — → MCD («Pivote»)
+- uy_huracan · Iván Salazar: — → MC («Mediocentro»)
+- uy_huracan · Keiner Pérez: — → MC («Mediocentro»)
+- uy_huracan · Anthony Cutti: — → EI («Extremo izquierdo»)
+- uy_huracan · Adriano: — → EI («Extremo izquierdo»)
+- uy_huracan · David Juárez: — → ED («Extremo derecho»)
+- uy_huracan · Rodrigo Rey: — → DC («Delantero centro»)
+- uy_laluz · Tadeo Aguiar: — → DFC («Defensa central»)
+- uy_laluz · Pablo Porcile: — → MC («Mediocentro»)
+- uy_laluz · Juan Pérez: — → MC («Mediocentro»)
+- uy_laluz · Diego Vicente: — → MC («Mediocentro»)
+- uy_laluz · Luca Barreto: — → MD («Interior derecho»)
+- uy_laluz · Lucas Suárez: — → MO («Mediocentro ofensivo»)
+- uy_laluz · Gonzalo Vega: — → EI («Extremo izquierdo»)
+- uy_laluz · Facundo Sosa: — → ED («Extremo derecho»)
+- uy_laluz · Nahuel Albano: — → ED («Extremo derecho»)
+- uy_laluz · Lucas Pias: — → ED («Extremo derecho»)
+- uy_laluz · Carlos Torres: — → ED («Extremo derecho»)
+- uy_miramar · Enzo Siri: — → DFC («Defensa central»)
+- uy_miramar · Rodrigo Pons: — → DFC («Defensa central»)
+- uy_miramar · Juan Bado: — → DFC («Defensa central»)
+- uy_miramar · Matías Funes: — → DFC («Defensa central»)
+- uy_miramar · Oscar Díaz: — → MCD («Pivote»)
+- uy_miramar · Lucas Peña: — → EI («Extremo izquierdo»)
+- uy_miramar · Paul Ortiz: — → ED («Extremo derecho»)
+- uy_miramar · Denis Olivera: — → DC («Delantero centro»)
+- uy_miramar · Bruno Abbate: — → DC («Delantero centro»)
+- uy_oriental · Kauê Marques: — → DFC («Defensa central»)
+- uy_oriental · Joaquín Viera: — → LI («Lateral izquierdo»)
+- uy_oriental · Nahuel Gómez: — → MI («Interior izquierdo»)
+- uy_oriental · Franco Tejera: — → MO («Mediocentro ofensivo»)
+- uy_oriental · Braian Galván: — → ED («Extremo derecho»)
+- uy_oriental · Nahuel Soria: — → DC («Delantero centro»)
+- uy_oriental · Bruno Motta: — → DC («Delantero centro»)
+- uy_oriental · Matías Rigoleto: — → DC («Delantero centro»)
+- uy_paysandu · Agustín Vique: — → DFC («Defensa central»)
+- uy_paysandu · Nicolás Bicca: — → DFC («Defensa central»)
+- uy_paysandu · Andrew Teuten: — → LI («Lateral izquierdo»)
+- uy_paysandu · Dilan Cardozo: — → LD («Lateral derecho»)
+- uy_paysandu · Ulises Márquez: — → LD («Lateral derecho»)
+- uy_paysandu · Nicolás Morales: — → DFC («Defensa central»)
+- uy_paysandu · Juan Silvera: — → MCD («Pivote»)
+- uy_paysandu · Michel Acosta: — → MCD («Pivote»)
+- uy_paysandu · Pablo Furtado: — → MC («Mediocentro»)
+- uy_paysandu · Axel Méndez: — → EI («Extremo izquierdo»)
+- uy_paysandu · Camilo Lozano: — → EI («Extremo izquierdo»)
+- uy_paysandu · Luca Guichón: — → EI («Extremo izquierdo»)
+- uy_paysandu · Emiliano Arrieta: — → MC («Mediocentro»)
+- uy_paysandu · Ezequiel Amaro: — → MC («Mediocentro»)
+- uy_paysandu · Franco López: — → DC («Delantero centro»)
+- uy_paysandu · Gabriel López: — → DC («Delantero centro»)
+- uy_paysandu · Delis Vargas: — → DC («Delantero centro»)
+- uy_paysandu · Luis López: — → DC («Delantero centro»)
+- uy_paysandu · Carlos Duarte: — → DC («Delantero centro»)
+- uy_paysandu · Vicente Pesce: — → DC («Delantero centro»)
+- uy_plaza · Pablo Adorno: — → DFC («Defensa central»)
+- uy_plaza · Modibo Traoré: — → DFC («Defensa central»)
+- uy_plaza · Facundo Kidd: — → LI («Lateral izquierdo»)
+- uy_plaza · Miqueas Redín: — → LD («Lateral derecho»)
+- uy_plaza · Yacouba Meité: — → MI («Interior izquierdo»)
+- uy_plaza · Pablo García: — → EI («Extremo izquierdo»)
+- uy_plaza · Lucas Carrizo: — → ED («Extremo derecho»)
+- uy_plaza · Joao Maleck: — → DC («Delantero centro»)
+- uy_plaza · Michael López: — → DC («Delantero centro»)
+- uy_plaza · Nahuel Bargas: — → DC («Delantero centro»)
+- uy_plaza · Haibrany Ruíz Díaz: — → DFC («Defensa central»)
+- uy_plaza · Diego Villalba: — → MC («Mediocentro»)
+- uy_rentistas · Agustín García: — → DFC («Defensa central»)
+- uy_rentistas · Franco Cabrera: — → LI («Lateral izquierdo»)
+- uy_rentistas · Facundo Vega: — → LD («Lateral derecho»)
+- uy_rentistas · Lautaro Dufur: — → DFC («Defensa central»)
+- uy_rentistas · Pablo Pírez: — → DFC («Defensa central»)
+- uy_rentistas · Simón Bentancur: — → LI («Lateral izquierdo»)
+- uy_rentistas · Sebastián Diana: — → DFC («Defensa central»)
+- uy_rentistas · Facundo Carámbula: — → MCD («Pivote»)
+- uy_rentistas · Franco Martínez: — → MCD («Pivote»)
+- uy_rentistas · Ignacio Pintos: — → MC («Mediocentro»)
+- uy_rentistas · Jean Martínez: — → MI («Interior izquierdo»)
+- uy_rentistas · Juan Plada: — → MC («Mediocentro»)
+- uy_rentistas · Luciano Inverso: — → ED («Extremo derecho»)
+- uy_rentistas · Nicolás Mallet: — → MC («Mediocentro»)
+- uy_rentistas · Nicolás Pintado: — → MC («Mediocentro»)
+- uy_rentistas · Thomás Chacón: — → MI («Interior izquierdo»)
+- uy_rentistas · Fabricio Roldán: — → EI («Extremo izquierdo»)
+- uy_rentistas · Horacio Sequeira: — → DC («Delantero centro»)
+- uy_rentistas · Juan Moreira: — → EI («Extremo izquierdo»)
+- uy_rentistas · Luis Meneses: — → DC («Delantero centro»)
+- uy_rentistas · Pablo Suárez: — → ED («Extremo derecho»)
+- uy_rentistas · Joel Poiso: — → LD («Lateral derecho»)
+- uy_riverplate · Facundo Pérez: — → DFC («Defensa central»)
+- uy_riverplate · Carlos Rodríguez: — → DFC («Defensa central»)
+- uy_riverplate · Brian Ferrares: — → DFC («Defensa central»)
+- uy_riverplate · Mauricio Gómez: — → LD («Lateral derecho»)
+- uy_riverplate · Mathías Rodríguez: — → LI («Lateral izquierdo»)
+- uy_riverplate · Maximiliano Perg: — → DFC («Defensa central»)
+- uy_riverplate · Lorenzo González: — → DFC («Defensa central»)
+- uy_riverplate · Rodrigo Rodríguez: — → MD («Interior derecho»)
+- uy_riverplate · Matías De Los Santos: — → MCD («Pivote»)
+- uy_riverplate · Alejandro García: — → MC («Mediocentro»)
+- uy_riverplate · Tomás López: — → MCD («Pivote»)
+- uy_riverplate · Santiago Romero: — → MC («Mediocentro»)
+- uy_riverplate · Francisco Triver: — → MCD («Pivote»)
+- uy_riverplate · Felipe Chiappini: — → MC («Mediocentro»)
+- uy_riverplate · Matías Escobar: — → EI («Extremo izquierdo»)
+- uy_riverplate · Inti López: — → DC («Delantero centro»)
+- uy_riverplate · Cristian Techera: — → ED («Extremo derecho»)
+- uy_riverplate · Gabriel Costa: — → ED («Extremo derecho»)
+- uy_riverplate · Maximiliano Burruzo: — → DC («Delantero centro»)
+- uy_riverplate · Rodrigo Hernández: — → DC («Delantero centro»)
+- uy_riverplate · Vitinho: — → DC («Delantero centro»)
+- uy_riverplate · Diego Sánchez: — → EI («Extremo izquierdo»)
+- uy_tacuarembo · Martín Marta: — → DFC («Defensa central»)
+- uy_tacuarembo · Lucas López: — → DFC («Defensa central»)
+- uy_tacuarembo · Ayrton Castro: — → LI («Lateral izquierdo»)
+- uy_tacuarembo · Enzo Acosta: — → LI («Lateral izquierdo»)
+- uy_tacuarembo · Mateo Pereyra: — → LI («Lateral izquierdo»)
+- uy_tacuarembo · Luciano Píriz: — → LD («Lateral derecho»)
+- uy_tacuarembo · Anderson Brum: — → MC («Mediocentro»)
+- uy_tacuarembo · Ian López: — → MC («Mediocentro»)
+- uy_tacuarembo · José Duarte: — → MC («Mediocentro»)
+- uy_tacuarembo · Mauro Estol: — → MC («Mediocentro»)
+- uy_tacuarembo · Diego Méndez: — → ED («Extremo derecho»)
+- uy_tacuarembo · Geremy Mesa: — → ED («Extremo derecho»)
+- uy_tacuarembo · Dilan Ilarraz: — → ED («Extremo derecho»)
+- uy_tacuarembo · Pablo López: — → MO («Mediapunta»)
+- uy_tacuarembo · Lucão: — → DC («Delantero centro»)
+- uy_tacuarembo · Manuel Núñez: — → DC («Delantero centro»)
+- uy_tacuarembo · Tizian Varela: — → DC («Delantero centro»)
+- uy_uruguaymvd · Kevin Sotto: — → DFC («Defensa central»)
+- uy_uruguaymvd · Agustín Peña: — → DFC («Defensa central»)
+- uy_uruguaymvd · Juan Madrid: — → DFC («Defensa central»)
+- uy_uruguaymvd · Mathías Abero: — → LI («Lateral izquierdo»)
+- uy_uruguaymvd · Tobías Correa: — → MCD («Pivote»)
+- uy_uruguaymvd · David Alfaro: — → MCD («Pivote»)
+- uy_uruguaymvd · Richard Núñez: — → MC («Mediocentro»)
+- uy_uruguaymvd · Agustín Pons: — → MC («Mediocentro»)
+- uy_uruguaymvd · Manuel Páez: — → MO («Mediocentro ofensivo»)
+- uy_uruguaymvd · Rodrigo Marín: — → EI («Extremo izquierdo»)
+- uy_uruguaymvd · Lucas Ortíz: — → EI («Extremo izquierdo»)
+- uy_uruguaymvd · Rodrigo Muniz: — → MO («Mediapunta»)
+- uy_uruguaymvd · Luis Rojas: — → DC («Delantero centro»)
+- velez · Jano Gordon: DFC → LD («Lateral derecho»)
+- velez · Luca Feler: MC → MO («Mediocentro ofensivo»)
+- velez · Matías Arias: DC → MO («Mediocentro ofensivo»)
+- villadalmine · Mateo Solís: MC → MD («Interior derecho»)
+- villadalmine · Tomás Ponzo: MC → EI («Extremo izquierdo»)
+- villadalmine · Mauro Morales: DC → ED («Extremo derecho»)
+- villamitre · Marcos Escobar: DFC → LD («Lateral derecho»)
+- villamitre · Leonel Monti: MC → MD («Interior derecho»)
+- villamitre · Víctor Ayala: DC → EI («Extremo izquierdo»)
+- villasancarlos · Francisco Cairo: MC → MO («Mediocentro ofensivo»)
+- villasancarlos · Franco Mussis: MC → MCD («Pivote»)
+- villasancarlos · Juan Villagra: DC → ED («Extremo derecho»)
+
+### Puesto específico distinto ya cargado (no se toca) (339)
+- acassuso · Bruno Dordoni: cargado LI, Transfermarkt «Defensa central» (DFC)
+- acassuso · Santiago Borges: cargado LD, Transfermarkt «Defensa central» (DFC)
+- acassuso · Ramiro Reynoso: cargado MD, Transfermarkt «Mediocentro» (MC)
+- acassuso · Agustín Hermoso: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- agropecuario · Enzo Aguirre: cargado ED, Transfermarkt «Lateral derecho» (LD)
+- agropecuario · Facundo Sánchez: cargado LD, Transfermarkt «Defensa central» (DFC)
+- aldosivi · Federico Gino: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- aldosivi · Francisco Perruzzi: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- allboys · Nicolás Barrientos: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- almagro · Julián Vitale: cargado DFC, Transfermarkt «Mediocentro» (MC)
+- almirantebrown · Gerardo Alegre Rojas: cargado LI, Transfermarkt «Defensa central» (DFC)
+- almirantebrown · Mariano Santiago: cargado MO, Transfermarkt «Mediocentro» (MC)
+- alvarado · Lautaro Fernández: cargado LI, Transfermarkt «Defensa central» (DFC)
+- alvarado · Pablo Hofstetter: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- alvarado · Santiago Gutiérrez: cargado ED, Transfermarkt «Interior izquierdo» (MI)
+- argentinomerlo · Franco Cacace: cargado LD, Transfermarkt «Defensa central» (DFC)
+- argentinomerlo · Cristian Medina: cargado MO, Transfermarkt «Mediocentro» (MC)
+- argentinomerlo · Fernando Maldonado: cargado ED, Transfermarkt «Delantero centro» (DC)
+- argentinomerlo · Joel Ortiz: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- argentinomerlo · Alan Salvador: cargado EI, Transfermarkt «Delantero centro» (DC)
+- argentinoquilmes · Román Barreto: cargado LI, Transfermarkt «Defensa central» (DFC)
+- argentinoquilmes · Nicolás Sánchez: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- argentinoquilmes · Lautaro Filosa: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- argentinoquilmes · Marcelo Vega: cargado MD, Transfermarkt «Mediocentro» (MC)
+- argentinos · Gino Infantino: cargado MO, Transfermarkt «Mediocentro» (MC)
+- argentinos · Emiliano Viveros: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- armenio · Diego Barrionuevo: cargado MO, Transfermarkt «Mediocentro» (MC)
+- arsenal · Iván Cabrera: cargado LI, Transfermarkt «Defensa central» (DFC)
+- arsenal · Talo Colletta: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- arsenal · Alejo Antilef: cargado MO, Transfermarkt «Mediocentro» (MC)
+- arsenal · Dylan Cabral: cargado ED, Transfermarkt «Delantero centro» (DC)
+- arsenal · Uriel La Roza: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- atenas · Ignacio Castro: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- atenas · Franco Schiavoni: cargado ED, Transfermarkt «Mediocentro» (MC)
+- atenas · Matías Rosales: cargado MO, Transfermarkt «Mediocentro» (MC)
+- atenas · Mariano Martínez: cargado MO, Transfermarkt «Pivote» (MCD)
+- atenas · Facundo Quiroga: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- atenas · Emiliano Gómez: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- atlanta · Federico Álvarez: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- atlanta · Braian Rivero: cargado ED, Transfermarkt «Mediocentro» (MC)
+- atlanta · Ignacio Rodríguez: cargado MO, Transfermarkt «Delantero centro» (DC)
+- atletico · Luciano Vallejo: cargado LD, Transfermarkt «Defensa central» (DFC)
+- atletico · Nicolás Laméndola: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- atletico · Franco Nicola: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- atsanmartinmza · Joaquín León: cargado MD, Transfermarkt «Mediocentro ofensivo» (MO)
+- banfield · Tomás Adoryan: cargado MO, Transfermarkt «Interior derecho» (MD)
+- banfield · Neyder Moreno: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- barracas · Tomás Lavezzi: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- barracas · Wilfredo Rivera: cargado ED, Transfermarkt «Delantero centro» (DC)
+- belgrano · Álvaro Ocampo: cargado LD, Transfermarkt «Defensa central» (DFC)
+- belgrano · Federico Ricca: cargado LI, Transfermarkt «Defensa central» (DFC)
+- bmitre · Katriel Lukoski: cargado LD, Transfermarkt «Defensa central» (DFC)
+- boca · Leonel Flores: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- bocaunidos · Kevin Fernández: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- brownadrogue · Elián Robles: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- brownadrogue · Matías Sproat: cargado MI, Transfermarkt «Extremo derecho» (ED)
+- brownadrogue · Nicolás Meaurio: cargado EI, Transfermarkt «Mediapunta» (MO)
+- camioneros · Gabriel López: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- camioneros · Matías De Jesús: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- camioneros · Rodrigo Giorno: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- centralnorte · Matías Moravec: cargado EI, Transfermarkt «Mediocentro» (MC)
+- centralnorte · Tomás Castro: cargado ED, Transfermarkt «Mediocentro» (MC)
+- chacarita · Tomás Pérez Serra: cargado ED, Transfermarkt «Pivote» (MCD)
+- chacarita · Milton Leyendeker: cargado LD, Transfermarkt «Defensa central» (DFC)
+- chacarita · Maximiliano Meléndez: cargado MO, Transfermarkt «Interior derecho» (MD)
+- chacarita · Mario Sanabria: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- chacarita · Lucas Bustos: cargado EI, Transfermarkt «Mediocentro» (MC)
+- chacarita · Cristian Guanca: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- chacarita · Lorenzo Brun: cargado DC, Transfermarkt «Interior derecho» (MD)
+- chacarita · Mauricio Cuero: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- chaco · Enzo Gaggi: cargado ED, Transfermarkt «Interior derecho» (MD)
+- cipolletti · Marcos Pérez: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- cipolletti · Leandro Vella: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- cipolletti · Gonzalo Lucero: cargado EI, Transfermarkt «Interior izquierdo» (MI)
+- cipolletti · Ulises Romero: cargado EI, Transfermarkt «Interior izquierdo» (MI)
+- cipolletti · Fernando Pettineroli: cargado ED, Transfermarkt «Interior derecho» (MD)
+- circulo · Francisco Grahl: cargado MO, Transfermarkt «Mediocentro» (MC)
+- circulo · Ian Norberto: cargado ED, Transfermarkt «Interior izquierdo» (MI)
+- circulo · Leandro Piñeyro: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- ciudadbolivar · Facundo Mucignat: cargado ED, Transfermarkt «Lateral derecho» (LD)
+- ciudadbolivar · Federico Peralta: cargado LI, Transfermarkt «Defensa central» (DFC)
+- ciudadbolivar · Alex Díaz: cargado MI, Transfermarkt «Mediocentro ofensivo» (MO)
+- ciudadbolivar · Maximiliano Gutiérrez: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- ciudadbolivar · Tobías Fernández: cargado LD, Transfermarkt «Interior derecho» (MD)
+- ciudadbolivar · Agustín Díaz: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- colegiales · Lucio Castillo: cargado EI, Transfermarkt «Mediapunta» (MO)
+- colegiales · Leonardo González: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- colegiales · Facundo Montiel: cargado MO, Transfermarkt «Pivote» (MCD)
+- colon · Ignacio Lago: cargado MI, Transfermarkt «Extremo izquierdo» (EI)
+- comunicaciones · Pablo Ruiz: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- comunicaciones · Joaquín Ibáñez: cargado MO, Transfermarkt «Mediocentro» (MC)
+- comunicaciones · Ezequiel Ramírez: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- costabrava · Brian Alférez: cargado LD, Transfermarkt «Defensa central» (DFC)
+- costabrava · Alan Arce: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- costabrava · Rodrigo Martín: cargado MO, Transfermarkt «Mediocentro» (MC)
+- costabrava · Agustín López: cargado MD, Transfermarkt «Mediocentro ofensivo» (MO)
+- defbelgranovr · Tobías Garro: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- defensoresbelgrano · Diego Magallanes: cargado LD, Transfermarkt «Defensa central» (DFC)
+- defensoresunidos · Lautaro Montani: cargado MO, Transfermarkt «Mediocentro» (MC)
+- defensoresunidos · Alan Sosa: cargado MO, Transfermarkt «Mediocentro» (MC)
+- defensoresunidos · Alan Sombra: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- defensoresunidos · Joaquín Tello: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- deportivomerlo · Facundo Valdez: cargado LI, Transfermarkt «Defensa central» (DFC)
+- deportivomerlo · Juan Busto: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- deportivomerlo · Guillermo Ojeda: cargado MD, Transfermarkt «Mediocentro» (MC)
+- deportivomerlo · Rodrigo Hernández: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- deportivomerlo · Axel Páez: cargado EI, Transfermarkt «Delantero centro» (DC)
+- docksud · Giuliano Gualtieri: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- douglashaig · Carlos Arriola: cargado MI, Transfermarkt «Mediocentro ofensivo» (MO)
+- douglashaig · Elián Tus: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- douglashaig · Joaquín Castellano: cargado MO, Transfermarkt «Mediocentro» (MC)
+- douglashaig · Felipe Arcando: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- escobar · Carlos Di Pietro: cargado LD, Transfermarkt «Lateral izquierdo» (LI)
+- escobar · Santiago Piersigilli: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- escobar · Nicolás Kilanowski: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- estudiantes · Tiago Palacios: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- estudiantes · Bautista Kociubinski: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- estudiantes · Joaquín Correa: cargado SD, Transfermarkt «Mediapunta» (MO)
+- estudiantesba · Balthazar Bernardi: cargado LD, Transfermarkt «Defensa central» (DFC)
+- estudiantesba · Martín Albarracín: cargado LD, Transfermarkt «Defensa central» (DFC)
+- estudiantesba · Lucas Silva: cargado EI, Transfermarkt «Mediocentro» (MC)
+- estudiantesba · Rodrigo Iñaki Melo: cargado ED, Transfermarkt «Pivote» (MCD)
+- estudiantesba · Ian Vera: cargado MO, Transfermarkt «Delantero centro» (DC)
+- estudiantesba · Jorge Correa: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- estudiantesrc · Gabriel Alanís: cargado MO, Transfermarkt «Interior izquierdo» (MI)
+- estudiantesrc · Juan Fernando Garro: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- excursionistas · Antonio Paulides: cargado LI, Transfermarkt «Defensa central» (DFC)
+- excursionistas · Thiago Airala: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- excursionistas · Nicolás Damiolini: cargado MD, Transfermarkt «Mediapunta» (MO)
+- excursionistas · Juan Pereyra: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- fadep · Brayam Sosa: cargado LD, Transfermarkt «Defensa central» (DFC)
+- fadep · Enzo Kalinski: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- fadep · Pablo Dellarole: cargado MO, Transfermarkt «Mediocentro» (MC)
+- ferro · Sebastián Corda: cargado LD, Transfermarkt «Lateral izquierdo» (LI)
+- flandria · Alejandro González: cargado MD, Transfermarkt «Extremo derecho» (ED)
+- flandria · Alexis Dulón: cargado ED, Transfermarkt «Delantero centro» (DC)
+- gbrown · Alejandro Chiavetto: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- gbrown · Martín Rivero: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- gbrown · Ezequiel Goiburu: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- gbrown · Luis Dezi: cargado ED, Transfermarkt «Interior izquierdo» (MI)
+- gbrown · Axel Kostelak: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- germinal · Edwin Santilli: cargado MI, Transfermarkt «Extremo izquierdo» (EI)
+- germinal · Kevin Lencina: cargado ED, Transfermarkt «Pivote» (MCD)
+- gimchivilcoy · Nicolás Pavone: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- gimchivilcoy · Franco Cáseres: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- gimnasia · Augusto Max: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- gimnasiajujuy · Francisco Maidana: cargado EI, Transfermarkt «Mediocentro» (MC)
+- gimnasiajujuy · Francisco Molina: cargado EI, Transfermarkt «Interior izquierdo» (MI)
+- gimnasiajujuy · Federico Paradela: cargado MI, Transfermarkt «Mediocentro» (MC)
+- gimnasiajujuy · Hugo Soria: cargado ED, Transfermarkt «Mediocentro» (MC)
+- gimnasiajujuy · David Gallardo: cargado MD, Transfermarkt «Extremo izquierdo» (EI)
+- gimnasiajujuy · Mauro Cachi: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- gimnasiajujuy · Maximiliano Casa: cargado MD, Transfermarkt «Extremo derecho» (ED)
+- gimnasiamza · Nahuel Barboza: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- gimnasiamza · Luciano Cingolani: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- gimnasiatiro · Tiago Banega: cargado EI, Transfermarkt «Mediocentro» (MC)
+- gimnasiatiro · Franco Sivetti: cargado ED, Transfermarkt «Mediocentro» (MC)
+- gimnasiatiro · Nicolás Rinaldi: cargado MO, Transfermarkt «Mediocentro» (MC)
+- gimnasiatiro · Tiago Borquez: cargado MD, Transfermarkt «Mediocentro ofensivo» (MO)
+- gimnasiatiro · Juan Rocca: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- gimnasiatiro · Juan Capano: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- gimnasiatiro · Fabricio Rojas: cargado MO, Transfermarkt «Delantero centro» (DC)
+- godoycruz · Nahuel Brunet: cargado LI, Transfermarkt «Defensa central» (DFC)
+- godoycruz · Vicente Poggi: cargado ED, Transfermarkt «Mediocentro» (MC)
+- godoycruz · Misael Sosa: cargado DC, Transfermarkt «Mediapunta» (MO)
+- godoycruz · Bautista Cejas: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- guemes · Axel Alfredo Pinto: cargado MD, Transfermarkt «Extremo derecho» (ED)
+- guemes · Santiago Farrera: cargado EI, Transfermarkt «Mediocentro» (MC)
+- guemes · Walter Juárez: cargado MC, Transfermarkt «Defensa central» (DFC)
+- huracan · Ignacio Pussetto: cargado ED, Transfermarkt «Delantero centro» (DC)
+- huracanlh · Juan Alvacete: cargado LI, Transfermarkt «Defensa central» (DFC)
+- indchivilcoy · Uriel Ramírez Kloster: cargado MD, Transfermarkt «Mediocentro» (MC)
+- indchivilcoy · Francisco Funes: cargado MO, Transfermarkt «Mediocentro» (MC)
+- indchivilcoy · Juan Sánchez: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- instituto · Franco Moyano: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- instituto · Wilder Viera: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- ituzaingo · Josué Salvadores: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- ituzaingo · Juan Manuel Fernández: cargado MCD, Transfermarkt «Mediocentro ofensivo» (MO)
+- ituzaingo · Matías Campusano: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- ituzaingo · Juan Fanti: cargado MI, Transfermarkt «Interior derecho» (MD)
+- ituzaingo · Enzo Ibáñez: cargado MI, Transfermarkt «Extremo derecho» (ED)
+- ituzaingo · Jonathan Maza: cargado ED, Transfermarkt «Interior izquierdo» (MI)
+- ituzaingo · Mauricio Bermejo: cargado ED, Transfermarkt «Interior derecho» (MD)
+- juventudsl · Ezequiel Sosa: cargado LI, Transfermarkt «Defensa central» (DFC)
+- juventudsl · Juan Rosales: cargado LD, Transfermarkt «Defensa central» (DFC)
+- juventudsl · Cristian Chavarría: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- juventudsl · Francisco Aman: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- juventudsl · Lautaro Pérez Ontiveros: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- laferrere · Jeremías Denis: cargado MI, Transfermarkt «Pivote» (MCD)
+- laferrere · Alan Visco: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- laferrere · Alan Ortiz: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- laferrere · Franco Romero: cargado EI, Transfermarkt «Delantero centro» (DC)
+- liniers · Julián Canosa: cargado LI, Transfermarkt «Defensa central» (DFC)
+- liniers · Ignacio Sallaberry: cargado MD, Transfermarkt «Extremo derecho» (ED)
+- liniers · Guillermo Mac'Kay: cargado MI, Transfermarkt «Extremo izquierdo» (EI)
+- liniers · Franco Camejo: cargado ED, Transfermarkt «Interior derecho» (MD)
+- losandes · Tomás Díaz: cargado ED, Transfermarkt «Mediocentro» (MC)
+- losandes · Matías González: cargado MD, Transfermarkt «Extremo derecho» (ED)
+- madryn · Camilo Machado: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- madryn · Gabriel Gudiño: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- madryn · Ezequiel Montagna: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- maipu · Lucas Faggioli: cargado LD, Transfermarkt «Defensa central» (DFC)
+- maipu · Mirko Bonfigli: cargado MO, Transfermarkt «Mediocentro» (MC)
+- maipu · Gastón Mansilla: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- maipu · Julián Vera: cargado MD, Transfermarkt «Mediocentro» (MC)
+- maipu · Tomás Silva: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- midland · Pablo Casarico: cargado LI, Transfermarkt «Defensa central» (DFC)
+- midland · Facundo Marín: cargado MI, Transfermarkt «Extremo derecho» (ED)
+- midland · Matías Abbruzzese: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- midland · Marcos Roseti: cargado MI, Transfermarkt «Interior derecho» (MD)
+- mitre · Martín Vázquez: cargado MC, Transfermarkt «Defensa central» (DFC)
+- mitre · Pablo Minissale: cargado LD, Transfermarkt «Defensa central» (DFC)
+- mitre · Alan López: cargado MO, Transfermarkt «Mediocentro» (MC)
+- mitre · Agustín Ramírez: cargado MI, Transfermarkt «Extremo izquierdo» (EI)
+- mitre · Enzo Avaro: cargado MD, Transfermarkt «Extremo izquierdo» (EI)
+- mitre · Rodrigo González: cargado MI, Transfermarkt «Extremo derecho» (ED)
+- moron · Gastón González: cargado ED, Transfermarkt «Mediocentro» (MC)
+- moron · Santiago Kubiszyn: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- newells · Alejo Montero: cargado LI, Transfermarkt «Lateral derecho» (LD)
+- newells · Valentino Acuña: cargado MO, Transfermarkt «Pivote» (MCD)
+- newells · Facundo Guch: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- newells · Walter Mazzantti: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- nuevachicago · Evelio Cardozo: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- nuevachicago · Ramiro Balbuena: cargado EI, Transfermarkt «Interior derecho» (MD)
+- nuevachicago · Maximiliano Rogoski: cargado ED, Transfermarkt «Mediapunta» (MO)
+- nuevachicago · Diego Barros: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- nuevejulio · Marco Rossa: cargado LI, Transfermarkt «Defensa central» (DFC)
+- nuevejulio · Leandro Larrea: cargado MD, Transfermarkt «Extremo derecho» (ED)
+- nuevejulio · Braian Peralta: cargado MI, Transfermarkt «Mediocentro ofensivo» (MO)
+- olimpo · Leonardo Hertel: cargado LD, Transfermarkt «Defensa central» (DFC)
+- olimpo · Leandro Espejo: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- olimpo · Enzo Coacci: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- patronato · Benjamín Bravo: cargado LD, Transfermarkt «Extremo derecho» (ED)
+- patronato · Gonzalo Salega: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- platense · Bautista Merlini: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- platense · Juan Gauto: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- quilmes · Gonzalo Vega: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- quilmes · Ulises Vera: cargado EI, Transfermarkt «Mediocentro» (MC)
+- quilmes · Axel Batista: cargado MC, Transfermarkt «Mediocentro ofensivo» (MO)
+- racing · Ignacio Rodríguez: cargado MC, Transfermarkt «Lateral izquierdo» (LI)
+- racingcba · Francisco Monticelli: cargado MI, Transfermarkt «Mediocentro ofensivo» (MO)
+- rafaela · Nahuel Cainelli: cargado LD, Transfermarkt «Extremo derecho» (ED)
+- rafaela · Juan Cavallaro: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- rafaela · Agustín Obando: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- rafaela · Matías Pardo: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- rafaela · Alexis Rodríguez: cargado EI, Transfermarkt «Delantero centro» (DC)
+- realpilar · Nahuel Ríos: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- realpilar · Kevin González: cargado MI, Transfermarkt «Extremo derecho» (ED)
+- realpilar · Dylan Vergara: cargado MO, Transfermarkt «Interior izquierdo» (MI)
+- realpilar · Iván Aguirre: cargado MO, Transfermarkt «Mediocentro» (MC)
+- realpilar · Sebastián Blanco: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- realpilar · Brian Martín: cargado ED, Transfermarkt «Delantero centro» (DC)
+- realpilar · Valentín Mancini: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- riestra · Yeison Murillo: cargado LD, Transfermarkt «Defensa central» (DFC)
+- rincon · Carlos Esteves: cargado LI, Transfermarkt «Defensa central» (DFC)
+- rincon · Héctor Rueda: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- rincon · Cristóbal Valbuena: cargado MD, Transfermarkt «Mediocentro» (MC)
+- rincon · Daniel Carrasco: cargado MO, Transfermarkt «Mediocentro» (MC)
+- rivadavia · José Florentín: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- rivadavia · Alessandro Riep: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- rivadavia · Rodrigo Atencio: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- river · Mauro Arambarri: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- river · Sebastián Driussi: cargado SD, Transfermarkt «Delantero centro» (DC)
+- river · Ángel Correa: cargado SD, Transfermarkt «Mediapunta» (MO)
+- rosario · Alan Rodríguez: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- sanlorenzo · Daniel Herrera: cargado LD, Transfermarkt «Defensa central» (DFC)
+- sanlorenzo · Juan Pablo Álvarez: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- sanlorenzo · Gustavo Del Prete: cargado SD, Transfermarkt «Delantero centro» (DC)
+- sanmartinburzaco · Kevin Denis: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- sanmartinburzaco · Cristian Cuenca: cargado EI, Transfermarkt «Delantero centro» (DC)
+- sanmartinformosa · Matías Leguizamón: cargado LI, Transfermarkt «Defensa central» (DFC)
+- sanmartinformosa · Gianfranco Alegre: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- sanmartinformosa · Gervasio Núñez: cargado MO, Transfermarkt «Interior izquierdo» (MI)
+- sanmartinformosa · Lautaro Ceratto: cargado ED, Transfermarkt «Delantero centro» (DC)
+- sanmartinsj · Luciano Riveros: cargado ED, Transfermarkt «Delantero centro» (DC)
+- sanmartinsj · Bruno Juncos: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- sanmartintuc · Alan Cisnero: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- sanmartintuc · Matías García: cargado MO, Transfermarkt «Pivote» (MCD)
+- sanmartintuc · Bruno Cabrera: cargado ED, Transfermarkt «Delantero centro» (DC)
+- sanmartintuc · Álvaro Veliez: cargado EI, Transfermarkt «Delantero centro» (DC)
+- sanmiguel · Facundo Cardozo: cargado LI, Transfermarkt «Defensa central» (DFC)
+- sanmiguel · Leandro Desábato: cargado ED, Transfermarkt «Pivote» (MCD)
+- sanmiguel · Mateo Serra: cargado EI, Transfermarkt «Mediocentro» (MC)
+- sanmiguel · Daniel Juárez: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- santamarina · Matías Benítez: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- santelmo · Emanuel Díaz: cargado LD, Transfermarkt «Defensa central» (DFC)
+- santelmo · Elías Brítez: cargado EI, Transfermarkt «Pivote» (MCD)
+- santelmo · Román Gamarra: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- santelmo · Iñaki Larthirigoyen: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- santelmo · Javier Iritier: cargado MO, Transfermarkt «Interior derecho» (MD)
+- santelmo · Facundo Báez: cargado EI, Transfermarkt «Delantero centro» (DC)
+- sarmiento · Santiago Salle: cargado ED, Transfermarkt «Interior derecho» (MD)
+- sarmientolb · Lucas Zaineddin: cargado MCD, Transfermarkt «Mediocentro ofensivo» (MO)
+- sarmientores · Cristian Maidana: cargado MI, Transfermarkt «Mediocentro ofensivo» (MO)
+- sarmientores · Gonzalo Alarcón: cargado MD, Transfermarkt «Mediocentro» (MC)
+- soldeamerica · Mariano Mendoza: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- soldeamerica · Fabricio Olmedo: cargado MD, Transfermarkt «Mediocentro» (MC)
+- soldeamerica · Sebastián Jiménez: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- soldemayo · Miqueas Martínez: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- soldemayo · Diego Dietz: cargado MI, Transfermarkt «Mediocentro ofensivo» (MO)
+- soldemayo · Zadkiel Garrido: cargado MD, Transfermarkt «Extremo derecho» (ED)
+- sportivobelgrano · Mariano Sagristani: cargado MO, Transfermarkt «Interior derecho» (MD)
+- sportivobelgrano · Alfio Lehmann: cargado MO, Transfermarkt «Extremo izquierdo» (EI)
+- sportivoitaliano · Bruno Cenci: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- sportivoitaliano · Franco Centurión: cargado MD, Transfermarkt «Mediocentro» (MC)
+- sportivoitaliano · Kevin Giménez: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- sportivoitaliano · Tiago Hirigoyen: cargado ED, Transfermarkt «Delantero centro» (DC)
+- sportivoitaliano · Axel Guerra: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- talleres · Valentín Dávila: cargado ED, Transfermarkt «Delantero centro» (DC)
+- talleres · Valentín Depietri: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- talleresre · Matías Bazzi: cargado LI, Transfermarkt «Defensa central» (DFC)
+- talleresre · Pablo Cortizo: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- talleresre · Sebastián Gallardo: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- talleresre · Fernando Enrique: cargado MD, Transfermarkt «Mediocentro ofensivo» (MO)
+- talleresre · Axel Arce: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- tigre · Nicolás Dubersarsky: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- tigre · Simón Rivero: cargado MO, Transfermarkt «Mediocentro» (MC)
+- tigre · Santiago López: cargado ED, Transfermarkt «Extremo izquierdo» (EI)
+- tigre · Tiago Serrago: cargado ED, Transfermarkt «Mediocentro ofensivo» (MO)
+- tigre · Ian Subiabre: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- tristansuarez · Brian Aguilar: cargado LD, Transfermarkt «Defensa central» (DFC)
+- tristansuarez · Diego Mastrángelo: cargado LI, Transfermarkt «Defensa central» (DFC)
+- tristansuarez · Diego Becker: cargado MO, Transfermarkt «Interior izquierdo» (MI)
+- tristansuarez · Nicolás Sánchez: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- uai · Agustín Cáceres: cargado LI, Transfermarkt «Defensa central» (DFC)
+- uai · Nahuel Ríos: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- uai · Tomás Asprea: cargado MO, Transfermarkt «Extremo derecho» (ED)
+- uai · Valentín Pesse: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- union · Brahian Cuello: cargado EI, Transfermarkt «Interior derecho» (MD)
+- union · Mauro Luna Diale: cargado EI, Transfermarkt «Mediocentro ofensivo» (MO)
+- velez · Matías Pellegrini: cargado EI, Transfermarkt «Extremo derecho» (ED)
+- villadalmine · Cristian Broggi: cargado LD, Transfermarkt «Defensa central» (DFC)
+- villadalmine · Matías Nizzo: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- villadalmine · Facundo Garzino: cargado MD, Transfermarkt «Pivote» (MCD)
+- villadalmine · Santiago Prim: cargado MO, Transfermarkt «Interior izquierdo» (MI)
+- villasancarlos · Augusto Pontón: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- villasancarlos · Felipe Guallama: cargado MCD, Transfermarkt «Mediocentro» (MC)
+- villasancarlos · Ezequiel Melillo: cargado MD, Transfermarkt «Mediocentro ofensivo» (MO)
+- villasancarlos · Kevin Pavía: cargado EI, Transfermarkt «Extremo derecho» (ED)
+
+### Choque de línea (no se tocan) (164)
+- acassuso · Natán Acosta: línea MED, Transfermarkt «Lateral derecho»
+- acassuso · David Escalante: línea MED, Transfermarkt «Delantero centro»
+- acassuso · Lázaro Romero: línea MED, Transfermarkt «Delantero centro»
+- agropecuario · Federico Pérez: línea MED, Transfermarkt «Lateral derecho»
+- allboys · Emiliano Purita: línea MED, Transfermarkt «Lateral derecho»
+- almirantebrown · Pedro Velurtas: línea MED, Transfermarkt «Lateral derecho»
+- alvarado · Lucas Chiozza: línea DEF, Transfermarkt «Mediocentro ofensivo»
+- alvarado · Nahuel Speck: línea DEF, Transfermarkt «Extremo izquierdo»
+- argentinomerlo · Ezequiel Cohen: línea MED, Transfermarkt «Defensa central»
+- argentinoquilmes · Leandro Guzmán: línea MED, Transfermarkt «Lateral derecho»
+- argentinoquilmes · Enzo Diez: línea DEL, Transfermarkt «Lateral izquierdo»
+- argentinorosario · Ignacio Canteros: línea MED, Transfermarkt «Defensa central»
+- argentinorosario · Octavio Rubarth: línea MED, Transfermarkt «Delantero centro»
+- armenio · Benjamín Ortiz: línea DEF, Transfermarkt «Pivote»
+- atlanta · Gustavo Mendoza: línea DEF, Transfermarkt «Pivote»
+- atlas · Federico González: línea MED, Transfermarkt «Delantero centro»
+- atletico · Gabriel Compagnucci: línea DEF, Transfermarkt «Interior derecho»
+- atsanmartinmza · Juan Almeida: línea MED, Transfermarkt «Lateral izquierdo»
+- atsanmartinmza · Juan Manuel Mazzolo: línea DEF, Transfermarkt «Extremo izquierdo»
+- banfield · Santiago López García: línea DEF, Transfermarkt «Interior derecho»
+- banfield · Ignacio Abraham: línea MED, Transfermarkt «Lateral izquierdo»
+- belgrano · Juan Martín Velázquez: línea DEL, Transfermarkt «Interior izquierdo»
+- berazategui · Luciano De Respinis: línea DEF, Transfermarkt «Mediocentro ofensivo»
+- bmitre · Walter Romero: línea MED, Transfermarkt «Defensa central»
+- boca · Malcom Braida: línea DEL, Transfermarkt «Lateral izquierdo»
+- bocaunidos · Leandro Gómez: línea MED, Transfermarkt «Lateral derecho»
+- bocaunidos · Gustavo Mbombaj: línea MED, Transfermarkt «Lateral izquierdo»
+- brownadrogue · Braian Guerrero: línea MED, Transfermarkt «Lateral izquierdo»
+- cambaceres · Mariano Alderetes: línea MED, Transfermarkt «Defensa central»
+- camioneros · Facundo Moyano: línea DEL, Transfermarkt «Mediocentro»
+- camioneros · Lucas Brizuela: línea MED, Transfermarkt «Delantero centro»
+- canuelas · Juan Pablo Campos: línea MED, Transfermarkt «Defensa central»
+- canuelas · Mateo Tarrío: línea MED, Transfermarkt «Delantero centro»
+- centralballester · Enzo Castillo: línea MED, Transfermarkt «Lateral izquierdo»
+- centralcordobarosario · Nery Domínguez: línea MED, Transfermarkt «Defensa central»
+- centralcordobarosario · Emanuel Rodríguez: línea MED, Transfermarkt «Lateral derecho»
+- centroespanol · Nicolás Giovagnoli: línea MED, Transfermarkt «Lateral izquierdo»
+- centroespanol · Braian Hernández: línea MED, Transfermarkt «Delantero centro»
+- centroespanol · Walter Navarro: línea MED, Transfermarkt «Lateral izquierdo»
+- centroespanol · Facundo Rizzo: línea MED, Transfermarkt «Defensa central»
+- chacarita · Brian Calderara: línea MED, Transfermarkt «Lateral izquierdo»
+- chaco · Ezequiel Pacheco: línea MED, Transfermarkt «Delantero centro»
+- cipolletti · Lautaro Bassi: línea DEL, Transfermarkt «Mediocentro»
+- ciudadbolivar · Nahuel Yeri: línea DEF, Transfermarkt «Mediocentro»
+- ciudadbolivar · Agustín Paredes: línea MED, Transfermarkt «Lateral derecho»
+- ciudadbolivar · Brian Duarte: línea MED, Transfermarkt «Delantero centro»
+- ciudadbolivar · Tomás Guiacobini: línea DEL, Transfermarkt «Mediocentro»
+- colon · Conrado Ibarra: línea DEF, Transfermarkt «Extremo izquierdo»
+- comunicaciones · Luciano Brítez: línea MED, Transfermarkt «Lateral derecho»
+- comunicaciones · Rodrigo Figueroa: línea MED, Transfermarkt «Lateral derecho»
+- comunicaciones · Valentín Quevedo: línea DEL, Transfermarkt «Interior izquierdo»
+- costabrava · Joaquín Vivani: línea MED, Transfermarkt «Delantero centro»
+- defbelgranovr · Mateo Ramos: línea MED, Transfermarkt «Defensa central»
+- defensoresbelgrano · Brian Gómez: línea DEF, Transfermarkt «Extremo izquierdo»
+- deportivomerlo · Lucas Vallejo: línea DEF, Transfermarkt «Interior derecho»
+- deportivomerlo · Facundo Aguerre: línea DEF, Transfermarkt «Interior derecho»
+- deportivomerlo · Carlos Gugenheim: línea MED, Transfermarkt «Delantero centro»
+- docksud · Nahuel Guerrero: línea DEF, Transfermarkt «Interior derecho»
+- docksud · Gonzalo Gómez: línea DEL, Transfermarkt «Interior derecho»
+- douglashaig · Boris Magnago: línea DEF, Transfermarkt «Interior derecho»
+- escobar · Matías Billordo: línea DEF, Transfermarkt «Interior izquierdo»
+- escobar · Eliseo Aguirre: línea DEF, Transfermarkt «Mediocentro»
+- escobar · Alejandro Medina: línea MED, Transfermarkt «Delantero centro»
+- espanol · Toribio González: línea DEF, Transfermarkt «Interior izquierdo»
+- espanol · Nicolás Ríos: línea DEL, Transfermarkt «Interior derecho»
+- estrelladelsur · Kevin Araujo: línea MED, Transfermarkt «Lateral derecho»
+- estrelladelsur · Ciro Campuzano: línea MED, Transfermarkt «Delantero centro»
+- estrelladelsur · Santiago Gutiérrez: línea MED, Transfermarkt «Lateral izquierdo»
+- estudiantesba · Facundo Ardiles: línea MED, Transfermarkt «Lateral derecho»
+- estudiantesba · Fernando Duré: línea MED, Transfermarkt «Lateral derecho»
+- estudiantesba · Teo Cohen: línea MED, Transfermarkt «Delantero centro»
+- fadep · Nicolás Alí: línea MED, Transfermarkt «Lateral derecho»
+- fcezeiza · Mario Noguera: línea MED, Transfermarkt «Lateral izquierdo»
+- fenix · Iván Gorosito: línea DEF, Transfermarkt «Interior derecho»
+- gbrown · Emanuel Moreno: línea DEF, Transfermarkt «Interior izquierdo»
+- gbrown · Vito Esmay: línea DEL, Transfermarkt «Interior derecho»
+- germinal · Joaquín Estrada: línea MED, Transfermarkt «Delantero centro»
+- gimcdu · Juan Manuel Rodríguez: línea DEF, Transfermarkt «Interior izquierdo»
+- gimcdu · Nicolás Musico: línea DEF, Transfermarkt «Interior izquierdo»
+- gimcdu · Ezequiel Chiapella: línea DEF, Transfermarkt «Pivote»
+- gimcdu · Lautaro Dening: línea DEL, Transfermarkt «Mediocentro»
+- gimchivilcoy · Fausto Fiol: línea DEF, Transfermarkt «Mediocentro»
+- gimnasiajujuy · Juan Pablo Córdoba: línea DEF, Transfermarkt «Pivote»
+- gimnasiamza · Lautaro Carrera: línea MED, Transfermarkt «Defensa central»
+- guemes · Axel Bordón: línea MED, Transfermarkt «Lateral derecho»
+- ituzaingo · Alan Sotelo: línea DEF, Transfermarkt «Interior derecho»
+- jjurquiza · Nehuén Montoya: línea DEF, Transfermarkt «Interior derecho»
+- jjurquiza · Leandro Benites: línea MED, Transfermarkt «Lateral izquierdo»
+- jjurquiza · Tomás Mendoza: línea MED, Transfermarkt «Lateral izquierdo»
+- jjurquiza · Mateo De Olivera: línea DEL, Transfermarkt «Lateral izquierdo»
+- juventudsl · Julián Gómez: línea DEF, Transfermarkt «Pivote»
+- laferrere · Nicolás Vivas: línea DEF, Transfermarkt «Extremo derecho»
+- laferrere · David Bramajo: línea MED, Transfermarkt «Delantero centro»
+- lamadrid · Brandon Balbachán: línea MED, Transfermarkt «Lateral izquierdo»
+- lamadrid · Lorenzo Luna: línea MED, Transfermarkt «Defensa central»
+- lanus · Gonzalo Lobos: línea MED, Transfermarkt «Delantero centro»
+- leones · Patricio Acevedo: línea MED, Transfermarkt «Lateral derecho»
+- leones · Lautaro Giménez: línea MED, Transfermarkt «Defensa central»
+- leones · Kevin Collera: línea DEL, Transfermarkt «Interior derecho»
+- liniers · Joaquín Camejo: línea MED, Transfermarkt «Delantero centro»
+- liniers · Federico Moreno: línea MED, Transfermarkt «Delantero centro»
+- lujan · Adrián Ocampo: línea MED, Transfermarkt «Lateral izquierdo»
+- madryn · Álvaro Dionisio: línea DEL, Transfermarkt «Lateral derecho»
+- maipu · Santiago Paulini: línea DEF, Transfermarkt «Mediocentro»
+- midland · Mariano Penepil: línea MED, Transfermarkt «Lateral izquierdo»
+- mitre · Mateo Maldonado: línea MED, Transfermarkt «Lateral izquierdo»
+- moron · Franco Fagúndez: línea MED, Transfermarkt «Delantero centro»
+- nuevejulio · Ángel Molinari: línea DEF, Transfermarkt «Extremo derecho»
+- patronato · Juan Salas: línea DEF, Transfermarkt «Interior derecho»
+- patronato · Facundo Díaz: línea MED, Transfermarkt «Defensa central»
+- patronato · Walter Rueda: línea MED, Transfermarkt «Lateral derecho»
+- patronato · Santiago Piccioni: línea MED, Transfermarkt «Defensa central»
+- patronato · Facundo Heredia: línea DEL, Transfermarkt «Interior izquierdo»
+- porvenir · Fabián Agudelo: línea MED, Transfermarkt «Delantero centro»
+- puertonuevo · Ricardo Grance: línea MED, Transfermarkt «Lateral derecho»
+- quilmes · Agustín Lavezzi: línea MED, Transfermarkt «Delantero centro»
+- racingcba · Luciano Viano: línea DEF, Transfermarkt «Extremo izquierdo»
+- rafaela · Ulises Yegros: línea MED, Transfermarkt «Defensa central»
+- rafaela · Joel Bonifacio: línea MED, Transfermarkt «Delantero centro»
+- riestra · Pedro Ramírez: línea MED, Transfermarkt «Lateral izquierdo»
+- riestra · Tomás González: línea MED, Transfermarkt «Delantero centro»
+- rincon · Facundo Miguel: línea DEF, Transfermarkt «Interior derecho»
+- river · Juan Portillo: línea MED, Transfermarkt «Defensa central»
+- river · Lautaro Pereyra: línea DEL, Transfermarkt «Mediocentro»
+- sacachispas · Emanuel Abregú: línea MED, Transfermarkt «Delantero centro»
+- sacachispas · Facundo Durso: línea MED, Transfermarkt «Delantero centro»
+- sacachispas · Valentín Mancuso: línea MED, Transfermarkt «Defensa central»
+- sanmartinburzaco · Sergio Modón: línea MED, Transfermarkt «Lateral derecho»
+- sanmartinformosa · Alejandro Aquino: línea MED, Transfermarkt «Delantero centro»
+- sanmartinsj · Federico Murillo: línea MED, Transfermarkt «Lateral derecho»
+- sanmartinsj · Gonzalo Lucero: línea MED, Transfermarkt «Lateral izquierdo»
+- santamarina · Tomás Romero: línea MED, Transfermarkt «Delantero centro»
+- sarmiento · Yair Arismendi: línea DEF, Transfermarkt «Extremo izquierdo»
+- sarmiento · Gabriel Díaz: línea MED, Transfermarkt «Lateral izquierdo»
+- sarmientores · Matías Ayala: línea MED, Transfermarkt «Lateral izquierdo»
+- sarmientores · Danilo Gallardo: línea DEL, Transfermarkt «Defensa central»
+- soldemayo · Lucas Galiano: línea MED, Transfermarkt «Lateral izquierdo»
+- sportivobarracas · Felipe Estevez: línea MED, Transfermarkt «Lateral derecho»
+- sportivoitaliano · Jonathan Rivero: línea MED, Transfermarkt «Lateral derecho»
+- talleres · Bruno Trey: línea DEL, Transfermarkt «Pivote»
+- talleresre · Maximiliano Rodríguez: línea MED, Transfermarkt «Lateral derecho»
+- temperley · Oswaldo Pacheco: línea DEL, Transfermarkt «Defensa central»
+- tigre · Martín Garay: línea MED, Transfermarkt «Lateral derecho»
+- tigre · Ignacio Peluffo: línea DEL, Transfermarkt «Interior derecho»
+- union · Augusto Solari: línea DEL, Transfermarkt «Interior derecho»
+- uy_atenas · Lucas Arzamendia: línea DEF, Transfermarkt «Mediocentro ofensivo»
+- uy_atenas · Lucas Bassadone: línea DEF, Transfermarkt «Extremo izquierdo»
+- uy_atenas · Guillermo Oroño: línea DEL, Transfermarkt «Mediocentro»
+- uy_cerrito · Ezequiel Silveira: línea DEL, Transfermarkt «Defensa central»
+- uy_cerrito · Francisco Casanova: línea DEL, Transfermarkt «Portero»
+- uy_fenix · Diego Rosa: línea MED, Transfermarkt «Lateral izquierdo»
+- uy_fenix · Esteban González: línea MED, Transfermarkt «Lateral derecho»
+- uy_huracan · Franco Mederos: línea DEL, Transfermarkt «Interior izquierdo»
+- uy_miramar · Álex de Freitas: línea DEL, Transfermarkt «Lateral izquierdo»
+- uy_rentistas · Douglas Bittencourt: línea MED, Transfermarkt «Delantero centro»
+- vilelas · Juan Carlos Molina: línea DEF, Transfermarkt «Interior izquierdo»
+- vilelas · Jonathan Canario: línea MED, Transfermarkt «Delantero centro»
+- vilelas · Gonzalo Cañete: línea DEL, Transfermarkt «Interior derecho»
+- villadalmine · Lauro Gamba: línea DEF, Transfermarkt «Interior derecho»
+- villadalmine · Ezequiel Ramón: línea MED, Transfermarkt «Lateral izquierdo»
+- villamitre · Matías Aguirre: línea DEF, Transfermarkt «Mediocentro»
+- villamitre · Matías Páez: línea DEL, Transfermarkt «Mediocentro»
+- villasancarlos · Zago Zegarra: línea DEL, Transfermarkt «Interior izquierdo»
+- yupanqui · Lautaro Maside: línea MED, Transfermarkt «Lateral derecho»
+
+### Puesto genérico en la fuente (sin evidencia) (74)
+- alem · Cristian Seltzer (DEF, Transfermarkt «Defensa»)
+- alem · Agustín Almirón (DEL, Transfermarkt «Delantero»)
+- alem · Lautaro Leguizamón (DEL, Transfermarkt «Delantero»)
+- argentinoquilmes · Fabricio Filliol (MED, Transfermarkt «Centrocampista»)
+- argmontemaiz · Germán Crespo (DEL, Transfermarkt «Delantero»)
+- armenio · Lorenzo Pellegrino (DEL, Transfermarkt «Centrocampista»)
+- atlanta · Gonzalo Miranda (DEL, Transfermarkt «Delantero»)
+- atlas · Juan Cruz Arana (MED, Transfermarkt «Centrocampista»)
+- barrancas · Iván Leguizamón (DEL, Transfermarkt «Delantero»)
+- berazategui · Pablo Martínez (MED, Transfermarkt «Centrocampista»)
+- berazategui · Facundo Quiroga (MED, Transfermarkt «Centrocampista»)
+- berazategui · Emiliano Caballero (DEL, Transfermarkt «Centrocampista»)
+- berazategui · Alexis Godoy (DEL, Transfermarkt «Centrocampista»)
+- bmitre · Miguel Comes (MED, Transfermarkt «Centrocampista»)
+- brownadrogue · Luciano González (DEF, Transfermarkt «Centrocampista»)
+- cambaceres · Enzo Avalos (DEF, Transfermarkt «Defensa»)
+- cambaceres · Ignacio Lachalde (MED, Transfermarkt «Centrocampista»)
+- cambaceres · Rodolfo Fernández Gerzel (DEL, Transfermarkt «Centrocampista»)
+- camioneros · Liam Silva (MED, Transfermarkt «Centrocampista»)
+- centralballester · Pablo Balbuena (MED, Transfermarkt «Centrocampista»)
+- claypole · Manuel Gaitán (DEF, Transfermarkt «Defensa»)
+- claypole · Ramiro Gómez (DEF, Transfermarkt «Defensa»)
+- claypole · Tiziano Ramos (DEF, Transfermarkt «Defensa»)
+- claypole · Sergio Acosta (MED, Transfermarkt «Centrocampista»)
+- claypole · Jonathan Benítez (MED, Transfermarkt «Centrocampista»)
+- claypole · Rodrigo Ortíz (MED, Transfermarkt «Centrocampista»)
+- claypole · Aaron Caraballo (MED, Transfermarkt «Centrocampista»)
+- claypole · Tomás Luján (DEL, Transfermarkt «Delantero»)
+- claypole · Gastón Maidana (DEL, Transfermarkt «Delantero»)
+- espanol · Ricardo Cabrera (DEF, Transfermarkt «Defensa»)
+- estrelladelsur · Gastón David (DEF, Transfermarkt «Defensa»)
+- estrelladelsur · Nahuel Gómez (MED, Transfermarkt «Centrocampista»)
+- estudiantesba · Bautista Degregorio (MED, Transfermarkt «Centrocampista»)
+- fadep · Federico Pérez (DEF, Transfermarkt «Defensa»)
+- germinal · Fernando Rodríguez (DEL, Transfermarkt «Delantero»)
+- germinal · Santiago Marrone (DEF, Transfermarkt «Centrocampista»)
+- gimnasiatiro · Juan Cruz Oviedo (DEF, Transfermarkt «Defensa»)
+- indchivilcoy · Lázaro Mercado (MED, Transfermarkt «Centrocampista»)
+- indchivilcoy · Valentín Soriano (DEL, Transfermarkt «Delantero»)
+- juventudsl · Facundo Noguera (MED, Transfermarkt «Delantero»)
+- lamadrid · Francisco Crespi (MED, Transfermarkt «Centrocampista»)
+- lamadrid · Ramiro Maccarone (MED, Transfermarkt «Centrocampista»)
+- lasparejas · Valentín Martínez (DEL, Transfermarkt «Delantero»)
+- leones · Lucas Manochi (DEL, Transfermarkt «Delantero»)
+- liniers · Joaquín Tonet (MED, Transfermarkt «Centrocampista»)
+- linqueno · Martín Ochoa (DEF, Transfermarkt «Defensa»)
+- mercedes · Franco Ortigosa (MED, Transfermarkt «Delantero»)
+- muniz · Juan Carabali (DEF, Transfermarkt «Defensa»)
+- muniz · Alexis Oviedo (MED, Transfermarkt «Delantero»)
+- porvenir · Lautaro Miguens (DEL, Transfermarkt «Centrocampista»)
+- puertonuevo · Rodrigo Martínez (MED, Transfermarkt «Centrocampista»)
+- puertonuevo · Enzo Ritacco (MED, Transfermarkt «Centrocampista»)
+- puertonuevo · Santiago Roldán (DEL, Transfermarkt «Delantero»)
+- sanmartintuc · Agustín Graneros (MED, Transfermarkt «Centrocampista»)
+- sanmiguel · Franco Aguirre (DEF, Transfermarkt «Defensa»)
+- sanmiguel · Thomas Carosio (MED, Transfermarkt «Centrocampista»)
+- soldeamerica · Diego Villalba (DEF, Transfermarkt «Defensa»)
+- soldeamerica · Bruno Di Martino (DEL, Transfermarkt «Delantero»)
+- sportivobarracas · Nahuel Durruty (MED, Transfermarkt «Centrocampista»)
+- sportivobarracas · Lautaro Flores (MED, Transfermarkt «Centrocampista»)
+- sportivobarracas · Federico Gile (MED, Transfermarkt «Centrocampista»)
+- sportivobarracas · Tobías Mas (MED, Transfermarkt «Centrocampista»)
+- sportivobarracas · Alen Boschi (DEL, Transfermarkt «Delantero»)
+- sportivobarracas · Lautaro Ortega (DEL, Transfermarkt «Centrocampista»)
+- temperley · Nicolás Ávalos (DEF, Transfermarkt «Centrocampista»)
+- temperley · Francisco Silva (DEL, Transfermarkt «Delantero»)
+- tristansuarez · Máximo Ferulano (MED, Transfermarkt «Centrocampista»)
+- tucumancentral · Rodrigo Abregú (MED, Transfermarkt «Centrocampista»)
+- uribelarrea · Mariano Décima (MED, Transfermarkt «Centrocampista»)
+- victorianoarenas · Alan Salmantón (DEF, Transfermarkt «Defensa»)
+- villadalmine · Valentín Carlucci (MED, Transfermarkt «Centrocampista»)
+- yupanqui · Mateo Roumieux (DEF, Transfermarkt «Defensa»)
+- yupanqui · Bruno Galeano (MED, Transfermarkt «Delantero»)
+- yupanqui · Luciano Gallo (MED, Transfermarkt «Centrocampista»)
+
+### No encontrados en la fuente (1741)
+- acassuso · David de Estéfano
+- agropecuario · Gabriel Salort
+- agropecuario · Lucas Acosta
+- agropecuario · Ariel Pérez
+- agropecuario · Damián Actis
+- agropecuario · Matías Ramos
+- agropecuario · Bautista Aranda
+- agropecuario · Brian Rojas
+- agropecuario · Joaquín Heritier
+- agropecuario · Juan Valdez Chamorro
+- agropecuario · Julián Vega
+- agropecuario · Marcos Benítez
+- agropecuario · Marcos Millanes
+- agropecuario · Ramiro Castro
+- agropecuario · Santiago Gallucci
+- agropecuario · Agustín Gagliardi
+- agropecuario · Claudio Auzqui
+- agropecuario · Diego Ruíz Díaz
+- agropecuario · Ramiro Mosqueira
+- aldosivi · Kevin Báez
+- aldosivi · Santiago Filippini
+- aldosivi · Simón Sammarone
+- aldosivi · Pablo Argoytia
+- aldosivi · Lucas Castro
+- aldosivi · Nicolás Gaitán
+- aldosivi · Joaquín Salinas
+- aldosivi · Juan Bautista Dadín
+- alem · Santiago Alstitud
+- alem · Julián Cazaux
+- alem · Lucas Rodríguez
+- alem · Jeremías Armua
+- alem · Leandro Canton
+- alem · Andrés Fortini
+- alem · Lucas Maidana
+- alem · Diego Altamirano
+- alem · Thiago Arrieta
+- alem · Santiago Castellis
+- alem · Iván Colman
+- alem · Pedro Cristaldo
+- alem · Alan Cristeff
+- alem · Alan Falkiewicz
+- alem · Ciro Farias
+- alem · Nicolás Fortini
+- alem · Matías Medina
+- alem · Lautaro Segovia
+- alem · Gonzalo Mendiburu
+- alem · Rodrigo Onofrio
+- alem · Brian Risso Patrón
+- allboys · Agustín Melo
+- allboys · Tomás Calone
+- allboys · Lucas Leguizamón
+- allboys · Ulises Delgado
+- allboys · Tomás Pucciarelli
+- allboys · Cristo Lozada Echenique
+- almagro · Ezequiel González
+- almagro · Ezequiel Silcan
+- almagro · Franco Marco
+- almagro · Federico Bustamante
+- almagro · Juan Marchioni
+- almagro · Tomás Macies
+- almagro · Joaquín Bustos
+- almagro · Emanuel Martínez
+- almagro · Tomás Dornell
+- almagro · Tomás López
+- almagro · Joaquín Flores
+- almirantebrown · Agustín Bottini
+- almirantebrown · Matías Levi
+- almirantebrown · Leandro Iglesias
+- almirantebrown · Ramón González Herrero
+- almirantebrown · Gonzalo Nahuel Flores
+- almirantebrown · Julián Ignacio López Pérez
+- almirantebrown · Joaquín Noé Ibáñez Aro
+- alumni · Lionel Díaz Gómez
+- alumni · Leonel Nievas
+- alumni · Santiago Alfonsín
+- alumni · Gino Anania
+- alumni · Ramiro Fernández Molina
+- alumni · Carlos Maciel
+- alumni · Emiliano Pérez Piccoli
+- alumni · Rodrigo Peretz
+- alumni · Tomás Nahuel
+- alumni · Tiziano Genazzi
+- alumni · Bautista Marín
+- alumni · Uriel Quintana
+- alumni · Roberto Larrea
+- alumni · Lucas Peñaloza
+- alumni · Agustín Areco
+- alumni · Benjamín Figueroa
+- alumni · Santiago Lobos
+- alumni · Bruno Medina
+- alumni · Santino Valentini
+- alumni · Marcos Roa Ortigoza
+- alumni · Joan Duarte
+- alumni · Lisandro Guzmán
+- alumni · Maximiliano Machuca
+- alumni · Gabriel Barcos
+- alumni · Matías Cardozo
+- alumni · Leandro Juárez
+- alumni · Thiago Sánchez
+- alumni · Jonathan Ruíz Díaz
+- alumni · Braian Rigau
+- alvarado · F. Henricot
+- alvarado · J. Susvielles
+- antoniana · Agustín López Sarapura
+- antoniana · Gastón Osores
+- antoniana · Mateo Ramos
+- antoniana · Benjamín Marques
+- antoniana · Tomás Marchiori
+- antoniana · Pablo Ortega
+- antoniana · Ezequiel Serrano
+- antoniana · Dipp Lizondo Said
+- antoniana · R. Morinigo
+- antoniana · Ezequiel Santangelo
+- antoniana · M. Iglesias
+- argentinomerlo · Tomás Jerez
+- argentinomerlo · Brian Martín
+- argentinoquilmes · Cristian Núñez
+- argentinoquilmes · Juan Ignacio Quattrocchi
+- argentinorosario · Fabricio Manduca
+- argentinorosario · Francisco Olivera
+- argentinorosario · Tomás Ávalos
+- argentinorosario · Manuel Baez
+- argentinorosario · Juan Ignacio Braña
+- argentinorosario · Bruno Cabrera
+- argentinorosario · Luciano Cáceres
+- argentinorosario · Joaquín Cejas
+- argentinorosario · Tiago Celes
+- argentinorosario · Brandon Fontana
+- argentinorosario · Ciro Aiello
+- argentinorosario · Diego Albornoz
+- argentinorosario · Julián Andrada
+- argentinorosario · Miguel Báez
+- argentinorosario · Thiago Bartalini
+- argentinorosario · Juan Cruz Cisneros
+- argentinorosario · Manuel Correa Medina
+- argentinorosario · Lautaro Torrez
+- argentinorosario · Luciano Fernández
+- argentinorosario · Facundo Franceschini
+- argentinorosario · René González
+- argentinorosario · Rodrigo González
+- argentinorosario · Lucas Molina
+- argentinorosario · Wilfran Quinto Orejuela
+- argentinorosario · Kevin Schmidt
+- argentinos · Gonzalo Siri Payer
+- argentinos · Santiago Silveira
+- argentinos · Alan Alcaraz
+- argentinos · Thiago Gómez
+- argmontemaiz · Andrés Bovo
+- argmontemaiz · Martín Vaccaneo
+- argmontemaiz · Sebastián González
+- argmontemaiz · Lucas Rainero
+- argmontemaiz · Benjamín Salera
+- argmontemaiz · Alexis Pinardi
+- argmontemaiz · Lautaro Larrasábal
+- argmontemaiz · Bautista Priotto
+- armenio · Federico Motta
+- armenio · Gonzalo Figueroa
+- arsenal · Joaquín Ochoa Giménez
+- arsenal · Nahuel Frascone
+- atenas · Valentín Duco
+- atenas · P. Muchut
+- atenas · Enzo Godoy
+- atlanta · Cristian Bernardi
+- atlanta · Matías Ibarra
+- atlanta · Lautaro Fedele
+- atlanta · Abel Francisco Romero
+- atlas · Valentino Destéfano
+- atlas · Gustavo Alcaraz
+- atlas · Braian Brandán
+- atlas · Khalid Ceballos
+- atlas · Leandro Díaz
+- atlas · Lucas Flores
+- atlas · Jonas Palavecino
+- atlas · Gabriel Barrionuevo
+- atlas · Joaquín Blanco
+- atlas · Braian Bolli
+- atlas · Benjamín Casaux
+- atlas · Leonardo Celín
+- atlas · Juan Pablo González
+- atlas · Axel Orué
+- atlas · Nicolás Pérez
+- atlas · Adrián Dávalos
+- atlas · Brian Fassone
+- atlas · Simón Martínez
+- atlas · Ramiro Retamar
+- atlas · Fernando Rodríguez
+- atletico · Ramiro González
+- atletico · Tomás Jung
+- atletico · Juan Posse
+- atletico · Gastón Suso
+- atletico · Kevin Ortiz
+- atletico · Renzo Tesuri
+- atletico · Rodrigo Granillo
+- atpilar · Francisco Pocetti
+- atpilar · Luciano Tavarnie
+- atpilar · José Padilla
+- atpilar · Luciano Formento
+- atpilar · Thomas Alu Rodriguez
+- atpilar · Lucas Romero
+- atpilar · Nelson Portillo
+- atpilar · Pablo Arredondo
+- atpilar · Ulices Muchewicz
+- atpilar · Joaquín Borelli
+- atpilar · Elías Carisimo
+- atpilar · Demian Charras
+- atpilar · Santiago Migliore
+- atpilar · Franco Romano
+- atpilar · Agustín Fernández
+- atpilar · Luka Trumino
+- atpilar · Federico Cattaneo
+- atpilar · Tomás Palpacelli
+- atpilar · Rodrigo Ramirez
+- atpilar · Jorge Sosa
+- atpilar · Lucas Chaves
+- atpilar · Gonzalo Almang
+- atpilar · Ulises Cantero Herrera
+- atpilar · Nicolás Santiago Maldonado
+- atpilar · Gerardo Sotelo
+- atpilar · Lucas Vallejos
+- atpilar · Agustín Santeusanio
+- atpilar · Osmar Negri Fernandez
+- atpilar · Julián Olivera
+- atpilar · Cristian Ortega
+- atsanmartinmza · Francisco Corinti
+- atsanmartinmza · Fabricio Ojeda
+- atsanmartinmza · Emanuel Décimo
+- atsanmartinmza · Facundo Britos
+- atsanmartinmza · Leandro Barrera
+- atsanmartinmza · Juan Zanon
+- bacity · Juan Ignacio Batallan
+- bacity · Fabricio Medina
+- bacity · Lucca Di Biase
+- bacity · Matías Altamiranda
+- bacity · Julián Catán
+- bacity · Lucas Cohen
+- bacity · Manuel Wassouf
+- bacity · Lautaro González
+- bacity · Tomás Adone
+- bacity · Franco Silva
+- bacity · Iván Barraza
+- bacity · Rodrigo Sosa
+- bacity · Franco Castillo
+- bacity · Ezequiel Fischetti
+- bacity · Isaías Uriel Quispe
+- bacity · Dylan López
+- bacity · Kevin Szuchman
+- bacity · Axel Viani
+- bacity · Fabrizio Galano
+- bacity · Kevin Sotelo
+- bacity · Omar Santacruz
+- bacity · Fidel Meza
+- bacity · Marcelo Sánchez
+- bacity · Matías Mulfetti
+- bacity · Tobías Sosa
+- bacity · Ezequiel Marassa
+- bacity · Franco Martínez
+- bacity · Cristian Giménez Sotelo
+- bacity · Nahuel Fraquelli
+- banfield · Marcos López
+- banfield · Valentín Gonzalez
+- barracas · Luca Fernández
+- barracas · Manuel Duarte
+- barracas · Alex Juárez
+- barracas · Lucas Gamba
+- barracas · Valentino Gandín
+- barracas · Leandro Duarte
+- barrancas · Juan David Garay
+- barrancas · Joaquín López
+- barrancas · Matías Martínez
+- barrancas · Iván Romero
+- barrancas · Sahir Ali-Tas
+- barrancas · Martín Dasso
+- barrancas · Lautaro Di Diego
+- barrancas · Juan Cruz Díaz
+- barrancas · Esteban Dilge
+- barrancas · Leandro Galvez
+- barrancas · Joaquín Garrido
+- barrancas · Facundo Holz
+- barrancas · Thiago Benítez
+- barrancas · Tomás Chaiman
+- barrancas · Bautista Díaz
+- barrancas · Enzo Gallo
+- barrancas · Franco González
+- barrancas · Luciano Guitian
+- barrancas · Luca Luna
+- barrancas · Matías Machado
+- barrancas · Cristian Moreira
+- barrancas · Thiago Arredondo
+- barrancas · Lautaro Burgueño
+- barrancas · Luca Ferrucci
+- barrancas · Marcos Figueredo
+- barrancas · Iván González
+- barrancas · Brandon Maciel
+- barrancas · Franco Petrone
+- barrancas · Rodrigo Villamayor
+- belgrano · Santiago Ferez
+- belgrano · Joaquín Flandes
+- belgrano · Thiago Cortes
+- belgrano · Santino Gatti
+- belgrano · Gastón Martínez
+- belgrano · Lucas Zelarayán
+- belgrano · Agustín Bono
+- belgrano · Julián Nuñez
+- berazategui · Facundo Collazo
+- berazategui · Santiago Escudero
+- berazategui · Adrián Alfonzo
+- berazategui · Joaquín Asselborn
+- berazategui · Derek Bentancor
+- berazategui · Facundo Caballero
+- berazategui · Giovanni Centurión
+- berazategui · Braian Robles
+- berazategui · Thiago Benítez
+- berazategui · Luca Bergliavaz
+- berazategui · Matías Corrales
+- berazategui · Thiago Ferreyra
+- berazategui · Nahuel Pombo
+- berazategui · Camilo Díaz
+- bmitre · Matías Espíndola
+- bmitre · Lucciano Arraya Feraud
+- bmitre · Esteban Klyniauk
+- boca · Agustín Marchesín
+- boca · Leandro Paredes
+- boca · Williams Alarcón
+- bocaunidos · D. Acuña
+- bocaunidos · P. Moreyra
+- bocaunidos · Esteban Orfano
+- brownadrogue · Alan Visco
+- cambaceres · Facundo Fajardo
+- cambaceres · Pablo Fernández
+- cambaceres · Tiziano García
+- cambaceres · Dylan Godoy
+- cambaceres · Benjamín González
+- cambaceres · Sergio Luayza
+- cambaceres · Román Abelando
+- cambaceres · Matías Arbizu
+- cambaceres · Santiago Argüello
+- cambaceres · Patricio Contana
+- cambaceres · Matías Domínguez
+- cambaceres · Alessandro Duarte
+- cambaceres · Federico Giménez
+- cambaceres · Nicolas Le Bellot
+- cambaceres · Carlos Raga Córdoba
+- cambaceres · Dago Sanchez Palencia
+- cambaceres · Facundo Aronna
+- cambaceres · Damián Martínez
+- cambaceres · Bautista Odo Medina
+- cambaceres · Matías Rebagliati
+- cambaceres · Juan Segundo Vera
+- camioneros · Emmanuel del Bianco
+- camioneros · Pablo Nicolás Moyano
+- camioneros · Juan Álvarez Morinigo
+- canuelas · Adrián Marín
+- canuelas · Uriel Rivero
+- canuelas · Santino Cari
+- canuelas · Agustín Coali
+- canuelas · Agustín Rojas
+- canuelas · Santino Sapio
+- canuelas · Lucas Fernández
+- canuelas · Thiago González Roca
+- canuelas · Enzo Ibáñez
+- canuelas · Francisco Johnston Follis
+- canuelas · Gian Laurito
+- canuelas · Dylan Sandoval
+- canuelas · Leonel Scelzi
+- canuelas · Agustín Scelzi
+- canuelas · Kevin Silcan
+- canuelas · Rodrigo Acuña
+- canuelas · Emiliano Brignani
+- canuelas · Federico Gueler Laje
+- canuelas · Valentino Lazarte
+- canuelas · Francisco Riscino
+- centralballester · Santiago Garro
+- centralballester · Santino Gutiérrez
+- centralballester · Axel Arredondo
+- centralballester · Julián Bernal
+- centralballester · Alejo Camejo
+- centralballester · Lucas Campenni
+- centralballester · Agustín Corbalán
+- centralballester · Enzo D'Angelis
+- centralballester · Lucas Der Meguerditchian
+- centralballester · Jesús Monzón
+- centralballester · Lautaro Fernández
+- centralballester · Ramiro Franco
+- centralballester · Horacio Gutiérrez
+- centralballester · Javier Herrera
+- centralballester · David Alejo
+- centralballester · Nicolás Álvarez
+- centralballester · Donato Lanzillotta
+- centralballester · Maximiliano Maciel
+- centralballester · Luca Navarra
+- centralballester · Santiago Peredo
+- centralballester · Carlos Perrona
+- centralcba · Máximo Alvarez
+- centralcba · Fernando Juárez
+- centralcba · Federico Rodriguez
+- centralcba · Agustín Romero
+- centralcba · Kevin Ibañez
+- centralcordobarosario · Santino Francone
+- centralcordobarosario · Fausto Moresco
+- centralcordobarosario · Agustín Chaui
+- centralcordobarosario · Paulo Killer
+- centralcordobarosario · Stéfano Pizzio
+- centralcordobarosario · Jeremías Blanco
+- centralcordobarosario · Marco Brusutti
+- centralcordobarosario · Marcos Córdoba
+- centralcordobarosario · Franco Fagúndez
+- centralcordobarosario · Franco Fernández
+- centralcordobarosario · Facundo Galli
+- centralcordobarosario · Benjamín Gallucci
+- centralcordobarosario · Agustín Moyano
+- centralcordobarosario · Martín Porta
+- centralcordobarosario · Aaron Quijano
+- centralcordobarosario · Mateo Spelzini
+- centralcordobarosario · Santiago Arduino
+- centralcordobarosario · Diego Barrionuevo
+- centralnorte · Emanuel Vázquez
+- centralnorte · Franco Hass
+- centralnorte · Ezequiel Calderón
+- centralnorte · Matías Rosales
+- centralnorte · Lucas Felissia
+- centralnorte · Matías Padilla
+- centralnorte · Agustín Pucheta
+- centralnorte · Gonzalo Mancuso
+- centralnorte · Pablo Sanz
+- centralnorte · Matías Ribero
+- centralnorte · Facundo Borda
+- centralnorte · Facundo Vedoya
+- centralnorte · Tomás Taobas
+- centralnorte · Sergio Alejandro Quiroga Gabutti
+- centroespanol · Agustín Forgaral
+- centroespanol · Sebastián Soto
+- centroespanol · Ian Cetrángolo
+- centroespanol · Uriel Heras
+- centroespanol · Santino Capurro
+- centroespanol · Emanuel Castañeda
+- centroespanol · Yahia Corvalan
+- centroespanol · Arian Galarza
+- centroespanol · Lisandro Llarin
+- centroespanol · Lautaro Méndez
+- centroespanol · Mateo Raimondi
+- centroespanol · Elian Robledo
+- centroespanol · Pedro Alfonso
+- centroespanol · Alessandro Quezada Encalada
+- chacarita · Dylan Durán
+- chacarita · Juan Cuevas
+- chacarita · Miguel Mellado
+- chacarita · André Maldonado
+- chacarita · Ezequiel Gerez
+- chaco · Ezequiel Garcete
+- chaco · Agustín Luque
+- chaco · Franco Molina
+- chaco · Lautaro Mihovilcevich
+- chaco · Martín Silvera
+- chaco · Ricardo Garay Lima
+- chaco · Santiago Villalba
+- chaco · Agustín Zabaleta
+- chaco · Joaquín Cerrudo
+- chaco · Lisandro Alfonso
+- chaco · Matías Díaz Chaves
+- cipolletti · Sebastián Rivas
+- cipolletti · Franco Papazian
+- cipolletti · Luis Mateo Agustín Loncon
+- cipolletti · Alejo Palomeque
+- cipolletti · Máximo Ramos
+- cipolletti · Nicolás Peralta
+- circulo · Matías Leguizamón
+- circulo · Quimey Marín
+- circulo · Mateo Sasso
+- circulo · Daniel Opazo
+- circulo · Rodrigo Juárez
+- circulo · Nicolás Báez
+- circulo · Agustín Velasco
+- ciudadbolivar · Alan Rufinetti
+- ciudadbolivar · Ezequiel Álvarez
+- ciudadbolivar · Joaquín Ruíz
+- ciudadbolivar · Agustín Carrión
+- ciudadbolivar · Santiago Navarro
+- ciudadbolivar · Agustín González
+- ciudadbolivar · Bruno Quintana
+- ciudadbolivar · Thiago Rodríguez
+- ciudadbolivar · Camilo García
+- ciudadbolivar · Gonzalo Sánchez
+- ciudadbolivar · José Abentín
+- ciudadbolivar · Joaquín Maciel
+- claypole · Facundo De Nicola
+- claypole · Ezequiel Gatta
+- claypole · Mario Godoy
+- claypole · Juan Ignacio Barretta
+- claypole · Axel Copa
+- claypole · Matías Correa
+- claypole · Julián Genez
+- claypole · Axel Aguirre
+- claypole · Pablo Almada
+- claypole · Lautaro Cossio
+- colegiales · Gonzalo Baglivo
+- colegiales · Tomás Perri
+- colon · Emiliano Beltrán
+- colon · Franco Rasmussen
+- colon · Gonzalo Risso Patrón
+- colon · Lucas Picech
+- colon · Matías Peinipil
+- colon · Pablo Barrios
+- colon · Santiago Olmedo
+- colon · Zahir Ibarra
+- colon · Agustín Toledo Gamarra
+- colon · Bautista Maillier
+- colon · Matías Cardozo
+- colon · Matías Muñoz
+- colon · Zaid Yunis
+- colon · Agustín Bonansea
+- colon · Franco García
+- colon · Iván Ojeda
+- colon · Jerónimo Buosi
+- colon · Máximo Ingravidi
+- comunicaciones · Juan Francisco Mattia
+- comunicaciones · Sebastián Carruega
+- comunicaciones · Maximiliano Brambillo
+- controlorientado · Tomás Esponda
+- controlorientado · Thyago Barcos
+- controlorientado · Javier Leoni
+- controlorientado · Bautista Delgado
+- controlorientado · Matias Proud
+- controlorientado · Joaquín Chavez
+- controlorientado · Jonás Aguirre Cabreros
+- controlorientado · Benjamín Ferreyra
+- controlorientado · Santino Crivelli
+- controlorientado · Juan Manuel Punta
+- controlorientado · Felipe Cobo
+- controlorientado · Agustín Baez
+- controlorientado · Mauro Rapa
+- controlorientado · Joaquín Cordero
+- controlorientado · Jerónimo Roldán
+- controlorientado · Alejandro Villalba
+- controlorientado · Tomas Ignacio Poletto
+- controlorientado · Ignacio Canzani
+- controlorientado · Jorge Rivas
+- controlorientado · Franco Joaquin Torres
+- controlorientado · Ian Soler
+- controlorientado · Lautaro Cammi
+- controlorientado · Lucas Pereyro
+- controlorientado · Luka Biscardi
+- controlorientado · Elías Barca
+- controlorientado · Lautaro Ruiz
+- controlorientado · Bruno Caterina
+- controlorientado · Balthazar Estevanez
+- controlorientado · Maximiliano Valles
+- costabrava · Nicolás Ovando
+- defensa · Facundo Quintana
+- defensa · Mateo López
+- defensa · Fernando Román Villalba
+- defensa · Ramiro Gagliardi
+- defensa · Juan Pablo Moreno
+- defensa · Santiago Sosa Yung
+- defensa · Emiliano Cantero
+- defensa · Leandro Fernández
+- defensoresbelgrano · Ezequiel Aguirre
+- defensoresbelgrano · Juan De Tomasso
+- defensoresbelgrano · Fabián Sánchez
+- defensoresbelgrano · Nicolás Vaquer
+- defensoresbelgrano · Gonzalo Aquilino Pintos
+- defensoresbelgrano · Dilan Acosta
+- defensoresunidos · Santiago Patroni
+- defensoresunidos · Stefano Herrera
+- defglew · Marcos Álvarez
+- defglew · Ramiro Álvarez
+- defglew · Joaquín Lemos
+- defglew · Santiago Villalba
+- defglew · Luca Souto
+- defglew · Kevin Pla
+- defglew · Sacha Pizarro
+- defglew · Gustavo Romero
+- defglew · Leandro Colque
+- defglew · Lucas Guillermón
+- defglew · Jean Franco Piacenza
+- defglew · Santiago Segovia
+- defglew · Axel Martínez
+- defglew · Lautaro Ojeda
+- defglew · Thiago Rodríguez
+- defglew · Thiago Scacheri
+- defglew · Germán Crivaro
+- defglew · Tobías Ristagno
+- defglew · Bruno Robles
+- defglew · Román Capalbo
+- defglew · Kevin Luque
+- defglew · Alex Pérez Caballero
+- defglew · Federico Cano
+- defglew · Facundo Brites
+- defglew · Patricio Canteros
+- defglew · Andrés Romano
+- defglew · Maximiliano Cassinelli
+- defglew · Sebastián Alcaraz
+- defglew · Lucas Arrabito
+- deportivomerlo · Nahuel Casasola
+- deportivomerlo · Gonzalo Sarsotto
+- docksud · Santiago Collares
+- docksud · Pablo Despósito
+- docksud · Kevin Ghigliazza
+- docksud · José Sánchez
+- douglashaig · J. Carrera
+- douglashaig · A. Auil
+- douglashaig · Bruno Bianchi
+- douglashaig · N. Bazzana
+- escobar · Dante Verón
+- escobar · Raúl Villarreal
+- escobar · Osías Barreto
+- escobar · Juan Vila
+- escobar · Carlos Vera Arévalos
+- escobar · Lucas Núñez
+- escobar · Agustín Lezcano
+- espanol · Matías Caputo
+- espanol · Franco Lopresti
+- espanol · Juan Torre
+- espanol · Lautaro Barros
+- espanol · Santiago Caldas
+- espanol · Luca Morales
+- espanol · Ramiro Morales
+- espanol · Marcelo Asto Fonseca
+- espanol · Maximiliano Barrios
+- espanol · Tomás Di Gregorio
+- espanol · Santino Felizzola
+- espanol · Jonathan Giménez
+- espanol · Fabián Leguizamón
+- espanol · Gonzalo Monzón
+- espanol · Ignacio Muñoz
+- espanol · Ramiro Cruz
+- espanol · Lucas De Bony
+- espanol · Tobías Narejko
+- espanol · Jonathan Papillú
+- estrellaberisso · Lucas Benítez
+- estrellaberisso · Juan Ignacio Gerardi
+- estrellaberisso · Valentino Mena Di Luca
+- estrellaberisso · Nicolás Prychodko
+- estrellaberisso · Rafael Arboleda Chila
+- estrellaberisso · Joaquín Barneix
+- estrellaberisso · Santino Biagini
+- estrellaberisso · Caetano Donoso
+- estrellaberisso · Enzo Grasso
+- estrellaberisso · Rocco Nuccetelli
+- estrellaberisso · Martín Aguilera
+- estrellaberisso · Tiziano Arias González
+- estrellaberisso · Alexander Arias
+- estrellaberisso · Federico Díaz
+- estrellaberisso · Matías Díaz
+- estrellaberisso · Juanse Fidel
+- estrellaberisso · Bruno Fogolini
+- estrellaberisso · Santiago Gallardo
+- estrellaberisso · Brandon Gauto
+- estrellaberisso · Brian Gómez
+- estrellaberisso · Jeremías Leguiza
+- estrellaberisso · Luciano Dedomingo
+- estrellaberisso · Santiago García
+- estrellaberisso · Tomás Martínez
+- estrellaberisso · Julián Pérez
+- estrellaberisso · Roy Ramos
+- estrellaberisso · Tomás Rastelli
+- estrellaberisso · Ulises Romo
+- estrellaberisso · Samir Torres
+- estrellaberisso · Martín Videla
+- estrellaberisso · Thiago Villoldo
+- estrelladelsur · Santiago Delabarba
+- estrelladelsur · Valentín Díaz
+- estrelladelsur · Tomás Lingua Bender
+- estrelladelsur · Lucas Cabrera
+- estrelladelsur · Tomás Eguia
+- estrelladelsur · Kevin Escobar
+- estrelladelsur · Sebastián Feletto
+- estrelladelsur · Kevin Aquino
+- estrelladelsur · Gonzalo Contreras
+- estrelladelsur · Marcos Del Río
+- estrelladelsur · Joshua Gómez
+- estrelladelsur · Dylan Garzón
+- estrelladelsur · Nicolás Maldonado
+- estrelladelsur · Geremías Martínez
+- estrelladelsur · Aaron Spagna
+- estrelladelsur · Lucas Vázquez
+- estudiantes · Máximo Desábato
+- estudiantes · José Ramiro Funes Mori
+- estudiantes · Faustino Messina
+- estudiantes · Gabriel Neves
+- estudiantes · Guido Carrillo
+- estudiantesba · Gabriel Barca
+- estudiantesba · Juan Sánchez de León
+- estudiantesba · Rodrigo Giménez
+- estudiantesba · Tobías Salas
+- estudiantesba · Valentino Pereyra
+- estudiantesba · Joaquín Vergara
+- estudiantesrc · Matías Lautaro Ruiz Díaz
+- estudiantesrc · Abel Francisco Romero
+- estudiantesrc · Yeison Daniel Moreno Murillo
+- estudiantesrc · Joaquín Rivero
+- everton · Joaquín Arraras
+- everton · Facundo Di Sibio
+- everton · Franco González
+- everton · Joaquín Luque
+- everton · Juan Cruz Bruzzoni
+- everton · León Bruzzoni
+- everton · Tomás Carranza
+- everton · Santino De Luca
+- everton · Aneas Eijo
+- everton · Leonel Felipe
+- everton · Tomás Ibáñez
+- everton · Valentino Medina
+- everton · Michael Aguilera
+- everton · Joel Alvarez
+- everton · Donato Amigucci
+- everton · Facundo Aquino Mendez
+- everton · Santiago Benz
+- everton · Cono Leonardo Cancro
+- everton · Federico Caro
+- everton · Germán Castro
+- everton · Ciro Cejas
+- everton · Thiago Fernández
+- everton · Nicolás Gauna
+- everton · Mateo Lojo
+- everton · Tomás Paez
+- everton · Valentín Peñalva
+- everton · Agustín Zuccarelli
+- excursionistas · Horacio Igarzábal
+- excursionistas · Matías Fernández
+- excursionistas · William Giménez
+- fadep · Thiago Ramírez
+- fadep · Lucas Cogorno
+- fadep · Ramón Lentini
+- fcezeiza · Valentín Gambarte
+- fcezeiza · Franco Gómez
+- fcezeiza · Ivo Regules
+- fcezeiza · Iván Barraza
+- fcezeiza · Alexis Colman
+- fcezeiza · Enzo Gauna
+- fcezeiza · Francisco Gómez
+- fcezeiza · Diego Gorgieff
+- fcezeiza · Diego Martino
+- fcezeiza · Nahuel Santillán
+- fcezeiza · Santiago Segovia
+- fcezeiza · Manuel Alegre
+- fcezeiza · José Benítez
+- fcezeiza · Santino China
+- fcezeiza · Iván Franco
+- fcezeiza · Ian Galván
+- fcezeiza · Thiago González
+- fcezeiza · Thiago Luna
+- fcezeiza · Horacio Maccio
+- fcezeiza · Maximiliano Montenegro
+- fcezeiza · Lautaro Navarro
+- fcezeiza · Alan Quiroz López
+- fcezeiza · Joaquín Villordo
+- fcezeiza · Lucas Gallo
+- fcezeiza · Sebastián Kajganich
+- fcezeiza · Luciano Lizondo
+- fcezeiza · Lautaro Manzanos
+- fcezeiza · Juan Pablo Reitano
+- fcezeiza · Ramiro Rojas
+- fenix · Mariano Mittelman
+- fenix · Nahuel Ortigoza
+- fenix · Jeremías Alcalde
+- fenix · Bautista Álvarez
+- fenix · Gonzalo Bravo
+- fenix · Ciro Florentin
+- fenix · Joaquín Juárez
+- fenix · Lucas Rancic
+- fenix · Diego Zumbo
+- fenix · Augusto Ghiglione
+- fenix · Santiago Liva
+- fenix · Sebastián Montero
+- fenix · Diego Palacios Mena
+- ferro · Alfonso Álvarez
+- ferro · Federico Torrent
+- ferro · Francisco Cuzzani
+- ferro · Federico Obradovich
+- ferro · Gonzalo Olguín
+- ferro · Lucas Marra
+- ferro · Tiago Esidín González
+- ferro · Ulises Pepe
+- ferro · Ezequiel Dening
+- ferro · Facundo García
+- ferro · Luis Parisi
+- ferro · Mateo Daniel Benegas
+- flandria · Agustín Anacaratti
+- flandria · Ramiro De la Riva
+- gbrown · Ignacio Zapulla
+- germinal · Nicolás Macarof
+- germinal · Lautaro Yocco Sequeira
+- germinal · Lautaro Veloso
+- germinal · Jonathan Ojeda
+- germinal · Santiago Dencor
+- germinal · Facundo Benítez
+- germinal · Luciano Sveruk
+- germinal · F. Cárcamo
+- gimcdu · Joaquín Bortagaray
+- gimcdu · Jonathan Benítez
+- gimcdu · Nicolás Gómez
+- gimcdu · Felipe Rocca
+- gimcdu · Franco Bochatay
+- gimcdu · Matías Márquez
+- gimcdu · Juan Ignacio Alberto
+- gimcdu · Gabriel Garzón
+- gimcdu · Lucas Basualdo
+- gimcdu · Federico Iribarren
+- gimcdu · Tomás Valle
+- gimchivilcoy · T. Gardella
+- gimchivilcoy · M. Gallo
+- gimchivilcoy · V. Robatto
+- gimchivilcoy · P. Ferreira
+- gimnasia · Máximo Cabrera
+- gimnasia · Patricio Schroeder
+- gimnasia · Alejo Gelsomino
+- gimnasia · Ignacio Fernández
+- gimnasia · Leonel Troncoso
+- gimnasia · Jorge de Asís
+- gimnasiajujuy · Jesús Endrizzi
+- gimnasiajujuy · Guillermo Cosaro
+- gimnasiajujuy · Héctor Varela
+- gimnasiajujuy · Emiliano Zambrano
+- gimnasiajujuy · Nahuel Zapatiel
+- gimnasiajujuy · Pablo Toledo
+- gimnasiajujuy · Pablo Abel Argañaraz Paradi
+- gimnasiajujuy · Gonzalo Puntano
+- gimnasiamza · Santiago Roggero
+- gimnasiamza · Facundo Saavedra
+- gimnasiamza · Matías Úbeda
+- gimnasiatiro · Lucas Pedernera
+- gimnasiatiro · Gabriel Díaz
+- gimnasiatiro · Joel Gordillo
+- gimnasiatiro · Cristian Pantoja
+- gimnasiatiro · Felipe Karabulut
+- gimnasiatiro · Lucas Rodríguez
+- gimnasiatiro · Agustín Rodríguez
+- gimnasiatiro · Valentín Yampa
+- gimnasiatiro · Franco Lautaro Gordillo
+- godoycruz · Diego Francisco Viera Ruiz Díaz
+- godoycruz · Felipe Cairus Arabeity
+- godoycruz · Agustín Guerrero
+- godoycruz · Camilo Alessandria
+- godoycruz · Leandro Quiroz
+- godoycruz · Ezequiel Tejada
+- godoycruz · Bruno Barrionuevo
+- guemes · Agustín González (2004)
+- guemes · Agustín González (1996)
+- guemes · Álvaro Tévez
+- guemes · Brian Gerez
+- guemes · Diego Véliz
+- guemes · Franco Godoy
+- guemes · Gonzalo Baier
+- guemes · Gonzalo Pugliese
+- guemes · Joaquín Carranza
+- guemes · Lucas Finochietto
+- guemes · Lucas Guiñazú Fernández
+- guemes · Lucas Martínez
+- guemes · Matías Benítez
+- guemes · Matías Gerez
+- guemes · Ramiro Silisque
+- guemes · Tomás Oneto
+- hacoaj · Santiago Andjell Tobal
+- hacoaj · Julián Bespresvany
+- hacoaj · Dylan Giercowski
+- hacoaj · Eitan Ryba
+- hacoaj · Dan Abramovich
+- hacoaj · Enrique Cohen
+- hacoaj · Gastón Cohen
+- hacoaj · Joaquín Filarent
+- hacoaj · Emanuel Friedman
+- hacoaj · Tomás Gauna
+- hacoaj · Noah Goldfarb
+- hacoaj · Iván Gutman
+- hacoaj · Lucas Baredes
+- hacoaj · Franco Busso
+- hacoaj · Federico Cabelli
+- hacoaj · Tiago Capeluto
+- hacoaj · Federico Goldstein
+- hacoaj · Lucas Gorenstein
+- hacoaj · Jack Guelman
+- hacoaj · Santiago Izzo
+- hacoaj · Nicolás Leonson
+- hacoaj · Mateo Lief
+- hacoaj · Thiago Rosental
+- hacoaj · Benjamín Schmitt
+- hacoaj · Teo Abramovich
+- hacoaj · Matías Baldoma
+- hacoaj · Manuel Isersky
+- hacoaj · Roger Rojas
+- hacoaj · Valentino Suaya
+- huracan · Hernán Galíndez
+- huracan · Fabrizio Martínez
+- huracan · Martín Nervo
+- huracan · Thiago Pérez
+- huracan · Luca Babino
+- huracan · Santino Raynelli
+- huracan · Martín Soto
+- huracanlh · Santiago Grande
+- huracanlh · Jonathan Ramírez
+- huracanlh · Iván Arce
+- huracanlh · Martín Correa
+- huracanlh · Julián Moyano
+- huracanlh · Gabriel Vallés
+- huracanlh · B. Aldunate
+- huracanlh · A. Giordano
+- indchivilcoy · Gerónimo Fernández
+- indchivilcoy · Leonardo Retamozo
+- indchivilcoy · A. Aquino
+- indchivilcoy · M. Masino
+- indchivilcoy · E. Cabrera
+- indchivilcoy · Marcos Gimenez
+- independiente · Joshua Velardez
+- independiente · Ramiro Martino
+- independiente · Santiago Arias
+- independiente · Gonzalo Bordón
+- independiente · Iván Marcone
+- independiente · Facundo Cruz
+- independiente · Joel Medina
+- independiente · Nahuel Junco
+- independiente · Ezequiel Ávila
+- independiente · Santino Viollaz
+- instituto · Gerardo Larraya
+- instituto · Fernando Alarcón
+- instituto · Iván Erquiaga
+- instituto · Jonathan Galván
+- instituto · Juan Andrés Meli
+- instituto · Genaro Ordóñez
+- instituto · Augusto Coronel
+- instituto · Lorenzo Albarracín
+- instituto · Alex Luna
+- instituto · Juan Manuel Romero
+- ituzaingo · Emmanuel Mantovani
+- ituzaingo · Lautaro Giménez
+- ituzaingo · Matías Gargano
+- ituzaingo · Alcides Miranda Moreira
+- ituzaingo · Edilson Giménez
+- jjurquiza · Maximiliano Hernán Colman
+- jjurquiza · Facundo Durán
+- jjurquiza · Mateo Figueroa
+- jjurquiza · Martín Busto
+- jjurquiza · Patricio Díaz
+- jjurquiza · Luca Fusca
+- jjurquiza · Bautista García
+- jjurquiza · Leonardo Luna
+- jjurquiza · Elías Quiroga
+- jjurquiza · Nahuel Barrionuevo
+- jjurquiza · Valentino Cantafio
+- jjurquiza · Mateo Chade
+- jjurquiza · Joaquín Del Castillo
+- jjurquiza · Fabián Lucero
+- jjurquiza · Axel Meridione
+- jjurquiza · Issa Jean Sane
+- jjurquiza · Thiago Urquiza
+- jjurquiza · Thiago Ventura
+- jjurquiza · Lionel Benítez
+- jjurquiza · Gastón Cueto
+- jjurquiza · Lautaro Ferro
+- jjurquiza · David Giménez
+- juventudsl · Lautaro Lucero Longo
+- juventudsl · Iván Escobares
+- juventudsl · J. Alvacete
+- juventudsl · Bautista Roldán Villalba Juan
+- juventudsl · M. A. Godoy
+- juventudunida · Agustín Burlón
+- juventudunida · Ezequiel Figueroa
+- juventudunida · Alessandro López
+- juventudunida · Matías Ayala
+- juventudunida · Franco Cardozo
+- juventudunida · Mariano Di Franco
+- juventudunida · Esteban Fernández
+- juventudunida · Felipe Ameijeiras
+- juventudunida · Santino Barletta
+- juventudunida · Tobías Barrientos
+- juventudunida · Kevin Barrionuevo
+- juventudunida · Diego López
+- juventudunida · Ángel Luna
+- juventudunida · Lautaro Montes
+- juventudunida · Nahuel Aiuto
+- juventudunida · Alexis Albistur
+- juventudunida · Lautaro Candia
+- juventudunida · Daniel Mafrici
+- kimberley · Bautista Lleral
+- kimberley · Santiago Reyes
+- kimberley · Federico Rojas
+- kimberley · Federico Mañas
+- kimberley · Agustín Aquino
+- kimberley · Joaquín Fritzler
+- kimberley · Bruno Suárez
+- kimberley · Matías Miori
+- kimberley · Ezequiel Ullúa
+- kimberley · Santiago Vázquez
+- kimberley · Lautaro Tello
+- kimberley · Facundo Zárate
+- kimberley · Benjamín Mármol
+- kimberley · Santiago Chávez
+- kimberley · Valentín Ávalos
+- kimberley · Tomás Hidalgo
+- kimberley · Lucas Vella
+- kimberley · Joaquín Hurcade
+- kimberley · Lautaro Nivollet
+- kimberley · Ezequiel Cérica
+- kimberley · Axel Pereyra
+- kimberley · Tobías Villán
+- laferrere · Juan Rois Esteberena
+- laferrere · Juan Redondo
+- laferrere · Emmanuel Trejo
+- laferrere · Cristian Ramírez
+- laferrere · Jonatan Morán
+- lamadrid · Tiziano Colla
+- lamadrid · Franco Davalos
+- lamadrid · Luan Carusso
+- lamadrid · Valentino Colla
+- lamadrid · Ivo Gutiérrez
+- lamadrid · Jonathan Irala
+- lamadrid · Lucas Nuesch
+- lamadrid · Thiago Pittella
+- lamadrid · Gianluca Francone
+- lamadrid · Thiago Gaeto
+- lamadrid · Valentino Lozano
+- lamadrid · Lucas Sesano
+- lamadrid · Matías Bilbao
+- lamadrid · Darío Nami
+- lanus · Martín Díaz
+- lanus · Evaristo Dieguiz
+- lanus · Carlos Izquierdoz
+- lanus · Tomás López
+- lanus · Tobías Quiroz
+- lanus · Mateo Ramírez
+- lanus · Mariano Gerez
+- lanus · Thiago Balbuena
+- lanus · Jeremías Chavero
+- lasparejas · Emilio Rébora
+- lasparejas · Juan Godoy
+- lasparejas · Agustín Arcando
+- lasparejas · Nicolás Herranz
+- lasparejas · Yair Bohnhoff
+- lasparejas · Ivo Cantadori
+- lasparejas · Facundo Lonardi
+- lasparejas · Aarón Martínez Retamar
+- lasparejas · Luciano Segovia
+- lasparejas · Joel Piccinini
+- lasparejas · Santiago Moracci
+- lasparejas · Maximiliano Meynier
+- leones · Nicolás Baleani
+- leones · Mateo Gallego
+- leones · Rodrigo Quinteros
+- leones · Valentino Stizza
+- leones · Franco Tanneur
+- leones · Guido Vergini
+- leones · Francisco Bravo Ocampo
+- leones · Federico Chapartegui
+- leones · Román Elsegood
+- leones · Javier Falcón
+- leones · Alejo Fernández
+- leones · Cristian Ortigoza
+- liniers · Martín Bouvier
+- liniers · Rodrigo Dimotta
+- liniers · Juan Puglisi
+- linqueno · Gastón Ríos
+- linqueno · Emmanuel Corchete
+- linqueno · M. Alcaraz
+- linqueno · G. Joannaz
+- linqueno · Ezequiel Alvarez Romeo
+- losandes · Matías Brey
+- losandes · Joaquín Bustillos
+- losandes · Cristian Linares
+- losandes · Diego Franco
+- losandes · Federico Rodríguez
+- losandes · Gonzalo Carrasco
+- losandes · Juan Rodríguez Vuotto
+- losandes · Juan Navas
+- losandes · Nicolás Fernández Colombo
+- losandes · Pablo Martínez Grance
+- losandes · Gonzalo Cañete
+- losandes · Ariel Valdez Chamorro
+- losandes · Santiago Ortíz
+- losandes · Thiago Cicerone
+- losandes · Joaquín Vázquez
+- losandes · Matías Asenjo
+- losandes · Tomás Modlin
+- losandes · Federico Echevarría
+- losandes · Matías Galeano
+- losandes · Leandro Alegre
+- losandes · Carlos Viganoni
+- lugano · Gonzalo Berozuk
+- lugano · Jonathan García Procopio
+- lugano · Bautista Aguirre
+- lugano · Matías Benardoni
+- lugano · Tomás Cagliari
+- lugano · Braian Curbelo
+- lugano · Ignacio Gallo
+- lugano · Pablo Quiroga
+- lugano · Nicolás Blanco
+- lugano · Nicolás Campa
+- lugano · Pedro Chozas Alzaga
+- lugano · Dylan Galarza
+- lugano · Luca Godoy
+- lugano · Ángel Gómez
+- lugano · Pablo Herrera
+- lugano · Lucas Esquivel
+- lugano · Denzel Giménez
+- lugano · Nicolás Insaurralde
+- lugano · Joaquín López
+- lugano · Leonel Ovejero
+- lugano · Nazareno Plaza
+- lugano · Valentino Rizzo
+- lujan · Valentín Alegre
+- lujan · Matías Lescano
+- lujan · Nahuel Icazatti
+- lujan · Juan Moreno
+- lujan · Diogenes Notta
+- lujan · Maximiliano Piñeiro
+- lujan · Fermín Urtasun
+- lujan · Román Busto
+- lujan · Santiago Díaz
+- lujan · Martín Duna
+- lujan · Tobías Ferrari
+- lujan · Facundo Rojas
+- lujan · Lucas Gómez
+- lujan · Gonzalo Ramírez
+- lujan · Aaron Villecco
+- madryn · Gastón Claudio Corvalán
+- maipu · Luciano Arnijas
+- maipu · Diego Agustín Yavante Gaitán
+- maipu · Matías Agustín Leiva
+- maipu · Agustín Pavón
+- mercedes · Rodrigo Nicasio
+- mercedes · Facundo Alani
+- mercedes · Máximo Chan
+- mercedes · Román Cruz
+- mercedes · Román López
+- mercedes · Emanuel Murillo
+- mercedes · Hernán Pineda
+- mercedes · Sabino Redondi
+- mercedes · Lucas Calderón
+- mercedes · Tomás Chaparro
+- mercedes · Franco Cruz
+- mercedes · Juan Culio
+- mercedes · Ulises Antonio Dematei
+- mercedes · Dante Díaz
+- mercedes · Juan Román López
+- mercedes · Santiago Romagnoli
+- mercedes · Tomás Ángel Acosta
+- mercedes · Leandro Amado
+- mercedes · Mateo Blanco
+- mercedes · Lautaro Lagos
+- mercedes · Lisandro Sánchez Olmos
+- mercedes · Juan Cruz Vera Borda
+- metalurgico · Franco Aldeco
+- metalurgico · Jonathan Salvatierra
+- metalurgico · Juan Cruz Vaja
+- metalurgico · Martín Zgoda
+- metalurgico · Gustavo Bronstrup
+- metalurgico · Román Duarte
+- metalurgico · Carlos Ispizua
+- metalurgico · Mario Mendieta Benítez
+- metalurgico · Tiziano Morales
+- metalurgico · Leandro Paredes
+- metalurgico · Luciano Quiroz
+- metalurgico · Brian Rodríguez
+- metalurgico · Martín Valdez
+- metalurgico · Rodrigo Acosta Barrios
+- metalurgico · Alexis Dalul
+- metalurgico · Leandro De Robertis
+- metalurgico · Aaron Ibañez
+- metalurgico · Lucas Izaguirre
+- metalurgico · Franco Migueles
+- metalurgico · Matías Ojeda
+- metalurgico · Lautaro Robin
+- metalurgico · Tobías Sotelo
+- metalurgico · Agustín Varela
+- metalurgico · Lucas Zamorano
+- metalurgico · Valentino Cozza
+- metalurgico · Thiago Domínguez
+- metalurgico · Juan Cruz Gallo
+- metalurgico · Elian Luca
+- metalurgico · Gabriel Luque
+- metalurgico · Franco Morales
+- metalurgico · Tobías Schmit
+- midland · Santiago García
+- midland · Bautista Lamosa
+- midland · Mirko Olavarría
+- midland · Gonzalo Gómez
+- midland · Santino Primante
+- mitre · Gonzalo Unrein
+- mitre · Iván Pietrobono
+- mitre · Juan Alessandroni
+- mitre · Mauro Barraza
+- mitre · Santiago Lugones
+- moron · Franco Díaz
+- moron · Joaquín Mancuso
+- moron · Jorge Salvá
+- moron · Matías Casalinuovo
+- moron · Brian Salvareschi
+- moron · Ezequiel Lazza
+- moron · Facundo Flores
+- moron · Juan Livera
+- moron · Lucas Ramírez
+- moron · Ezequiel Contreras
+- moron · Emiliano Gabriel Franco Pola
+- moron · Matías Burruchaga
+- moron · Matías González
+- moron · Valentín Huertas
+- moron · Facundo Toloza
+- moron · Joaquín Esquivel
+- muniz · Agustín Di Biase
+- muniz · Gonzalo Soplan
+- muniz · Ignacio Colman
+- muniz · David De La Rosa
+- muniz · Emiliano Fernández
+- muniz · Eric Giménez
+- muniz · Juan Ignacio Lagarrigue
+- muniz · Franco Saavedra
+- muniz · Franco Baigorria
+- muniz · Iván Bazán
+- muniz · Facundo Berón
+- muniz · Murilo Arrais
+- muniz · Hernán González
+- muniz · Agustín Gutiérrez
+- muniz · Maximiliano López
+- muniz · Iván Malmoria
+- muniz · Brian Picca
+- muniz · Ezequiel Ponce
+- muniz · Ignacio Corbo
+- muniz · Lautaro López Bertoni
+- muniz · Ezequiel López
+- muniz · Gonzalo Maguna
+- muniz · Santiago Verdún
+- newells · Francisco Sciarini
+- newells · Luca Regiardo
+- newells · Blas Benedetto
+- newells · Juan Ignacio Ramírez
+- nuevachicago · Alejo González
+- nuevachicago · Iván Antúnez
+- nuevejulio · Tomás Roullier
+- nuevejulio · Pablo Ramírez Greblo
+- nuevejulio · Joaquín Cabral
+- olimpo · Jonathan Acosta
+- olimpo · Elio Ercoli
+- olimpo · Joaquín Vidal
+- olimpo · J. Vivas
+- olimpo · A. Stancato
+- olimpo · M. Kucich
+- olimpo · C. Amarilla
+- paraguayo · Enzo De La Peña
+- paraguayo · Rolando Herrera
+- paraguayo · Sergio Quiroga
+- paraguayo · Juan José Aguilar
+- paraguayo · Ignacio Alvite
+- paraguayo · Alejandro Aquino
+- paraguayo · David Carabajal
+- paraguayo · Diego Fassi
+- paraguayo · Joaquín Flores
+- paraguayo · Tomás Garay
+- paraguayo · Alexis Barrionuevo
+- paraguayo · Camilo Cardona
+- paraguayo · Tobías Chávez
+- paraguayo · Carlos Esparragoza
+- paraguayo · Iván Fidalgo
+- paraguayo · Ezequiel García
+- paraguayo · José Luis Gómez
+- paraguayo · Maximiliano Leal
+- paraguayo · Walter Lugo
+- paraguayo · Francisco Musumeci
+- paraguayo · Leandro Fernández
+- paraguayo · Guillermo Giménez
+- paraguayo · Rodrigo Ávalos
+- paraguayo · Rolando González
+- paraguayo · Juan Mendoza
+- paraguayo · Rodrigo Ortiz
+- paraguayo · Martín Reinoso
+- patronato · Matías Sosa
+- patronato · Matías Caballero
+- patronato · Ramiro Peralta
+- patronato · Facundo Evangelista
+- patronato · Facundo Meritello
+- patronato · Facundo Moreyra
+- patronato · Gastón Díaz
+- patronato · Nicolás Génez
+- patronato · Agustín Picco
+- patronato · Bruno Cortés
+- patronato · Bartolomé Velásquez
+- patronato · Lucas Pacco
+- patronato · Agustín Cardoso
+- patronato · Ignacio Giacinti
+- patronato · Ramiro Reynaga
+- platense · Santino Cambiasso
+- platense · Thiago Currado
+- platense · Ignacio Vázquez
+- platense · Luciano Giménez
+- platense · Tomás Nasif
+- porvenir · Luis Andrade
+- porvenir · Diego Freire
+- porvenir · Lautaro Guzmán
+- porvenir · Sergio Juárez
+- porvenir · Franco Avalos
+- porvenir · Esteban Ayala
+- porvenir · Kevin Delgado
+- porvenir · Pedro Ibarra
+- porvenir · Leandro Villagra
+- porvenir · Jeremías Arrieta
+- porvenir · Joaquín Caballero
+- porvenir · Iván Espinosa
+- porvenir · Uriel Gamarra
+- porvenir · Lucca Gianella
+- porvenir · Agustín Ignacio Invernizzi
+- porvenir · Hernán Rodríguez
+- porvenir · Nicolás De Benedetti
+- porvenir · Luca Tadeo Lagiglia
+- porvenir · Ismael Ortiz
+- porvenir · Luis Pérez Díaz
+- porvenir · Agustín Monteleone
+- puertonuevo · Facundo Brito
+- puertonuevo · Thiago Ricalde
+- puertonuevo · Maximiliano Carnelutto
+- puertonuevo · Franco Coronel
+- puertonuevo · Darío Ferreyra
+- puertonuevo · Uriel Huarte
+- puertonuevo · Octavio López Rinaldi
+- puertonuevo · Lisandro Mercuri
+- puertonuevo · Yair Núñez
+- puertonuevo · Federico Aciar
+- puertonuevo · Ignacio Cahiza
+- puertonuevo · Benjamín Ferreyra
+- puertonuevo · Ulises Mangiantini
+- puertonuevo · Maximiliano Monzón Dylan
+- puertonuevo · Carlos Ortiz
+- puertonuevo · Tomás Schefer
+- puertonuevo · Nicolás Pena
+- puertonuevo · Joaquín Pillwein
+- puertonuevo · Jeremías Villarreal
+- quilmes · Matías Rodríguez
+- quilmes · Alex Bindella
+- quilmes · Agustín Kippes
+- quilmes · Lautaro Closter
+- quilmes · Leonel Vangioni
+- quilmes · Tiago Marghetich
+- quilmes · Facundo Yozwiak
+- quilmes · Joaquín Yangali
+- quilmes · Máximo Paredes
+- quilmes · Ramiro Martínez
+- quilmes · Santino Rodríguez
+- quilmes · Agustín Spetale
+- quilmes · Santiago Arias
+- racing · Francisco Gómez
+- racing · Thiago De Bellis
+- racing · Marco Di Cesare
+- racing · Gastón Martirena
+- racing · Luis Espino
+- racing · Alan Forneris
+- racing · Santiago Sosa
+- racingcba · Marcio Gómez Pereyra
+- racingcba · Catriel Peña
+- racingcba · Lautaro Ávila
+- racingcba · Francisco Taborda
+- racingcba · Leandro Córdoba
+- rafaela · Máximo Spesso
+- rafaela · Enzo Wattier
+- rafaela · Esteban Pepino
+- rafaela · Cristian Gabriel Esparza
+- realpilar · Iván Smith
+- realpilar · Nahuel Pansardi
+- realpilar · Ramiro Estenoz
+- riestra · Benjamin Pérez
+- riestra · Jonatan Goitia
+- riestra · Lautaro Duarte
+- riestra · Dariel Sánchez Ganly
+- rincon · Braian Stivel
+- rincon · Ariel Páez
+- rincon · Edgardo Cano
+- rivadavia · Kevin Vasquez
+- rivadavia · Maximiliano Salas
+- river · Jeremías Martinet
+- river · Nicolás Otamendi
+- river · Aníbal Moreno
+- river · Fausto Vera
+- river · Agustín Ruberto
+- rosario · Jeremías Ledesma
+- rosario · Facundo Mallo Blanco
+- rosario · Marcelo Cabrera
+- rosario · Guillermo Fernández
+- rosario · Federico Navarro
+- rosario · Lucas Ramos López
+- rosario · Bautista Cantero
+- rosario · Kevin Gutiérrez
+- rosario · Ángel Di María
+- rosario · Lisandro Duarte
+- sacachispas · Ezequiel Barreiro
+- sacachispas · Héctor Navarro
+- sacachispas · Alan Abregú
+- sacachispas · Benjamín Arias
+- sacachispas · Alan Buonofiglio
+- sacachispas · Santiago Arrieta
+- sacachispas · Leandro Ríos
+- sacachispas · Bautista Brange
+- sacachispas · Santiago Ciotta
+- sacachispas · Ernesto Gallardo
+- sacachispas · Sebastián Martínez
+- sacachispas · Maximiliano Quinteros
+- sacachispas · Santiago Romero
+- sacachispas · Gonzalo Vivanco
+- sacachispas · Matías Arias
+- sanlorenzo · Gastón Hernández
+- sanlorenzo · Nicolás Blanco
+- sanlorenzo · Nahuel Barrios
+- sanlorenzo · Matías Reali
+- sanmartinburzaco · José Geneiro
+- sanmartinburzaco · Matías Morales
+- sanmartinformosa · Blas Finardi Niz
+- sanmartinformosa · Maximiliano Denis
+- sanmartinformosa · Maximiliano García
+- sanmartinformosa · Orlando Vega
+- sanmartinformosa · Edwin Santilli
+- sanmartinsj · Lucas Garzón
+- sanmartinsj · Matías Velazco
+- sanmartinsj · Sebastián Díaz
+- sanmartinsj · Héctor Zuliani
+- sanmartinsj · Joaquín Marchio
+- sanmartinsj · Leandro Álvarez
+- sanmartinsj · Lucas Verón
+- sanmartinsj · Matías Osores
+- sanmartinsj · Gonzalo Acosta
+- sanmartinsj · Lucas Ferreyra
+- sanmartinsj · Lucas Monje
+- sanmartinsj · Nicolás Pelaitay
+- sanmartinsj · Rodrigo Nieva
+- sanmartinsj · Sergio González
+- sanmartinsj · Santiago Jaurena
+- sanmartinsj · Facundo Coronel
+- sanmartinsj · Gonzalo Rossi
+- sanmartinsj · Nicolás Fúnez
+- sanmartintuc · Valentín Salazar
+- sanmartintuc · Nahuel Ferreyra
+- sanmartintuc · Kevin López
+- sanmartintuc · Leonardo Monroy
+- sanmiguel · David Müller
+- sanmiguel · Fabricio Almeida
+- sanmiguel · Leandro Ortiz
+- sanmiguel · Tomás Díaz Grassano
+- sanmiguel · Tiago Gordillo
+- sanmiguel · Lucas Brochero
+- santamarina · Ignacio Turnes
+- santamarina · Luciano Domínguez
+- santamarina · Matías Labaroni
+- santelmo · Jerónimo Porto Lapegüe
+- santelmo · Cristian Nicolás Ortíz
+- sarmiento · Lautaro Monza
+- sarmiento · Juan Manuel Insaurralde
+- sarmiento · Facundo Alaggia
+- sarmientolb · Maximiliano Núñez
+- sarmientolb · Luis Benac
+- sarmientolb · J. Vaschetto
+- sarmientolb · I. Garzón
+- sarmientolb · B. Pinto
+- sarmientolb · R. Cansinos
+- sarmientores · David Acuña
+- sarmientores · Braian Nicolás Molina
+- sarmientores · Gerónimo Ulibarri
+- sarmientores · Nahuel Franco
+- sarmientores · Valentino Mozzi
+- sarmientores · Daniel Duarte
+- sarmientores · Braian Galván
+- sarmientores · Juan Canesini
+- sarmientores · Lucas Genolet
+- sarmientores · Maximiliano Ibáñez
+- sarmientores · Max Pared
+- soldeamerica · Gastón Giraudo
+- soldeamerica · Franco Paredes
+- soldeamerica · Luis Rodríguez
+- soldemayo · Gabriel Otero
+- soldemayo · Claudio Curima
+- soldemayo · Gustavo Areco
+- sportivobarracas · Bautista Nocefore
+- sportivobarracas · Brandon Costilla
+- sportivobarracas · Facundo Morán
+- sportivobarracas · Thiago Rodríguez
+- sportivobarracas · Jorge Rosas Quintero
+- sportivobarracas · Nicolás Boynarian
+- sportivobarracas · Tomás Di Criscenzo
+- sportivobarracas · José Lazarte
+- sportivobarracas · Enzo Rodrigues
+- sportivobarracas · Thiago Dini
+- sportivobarracas · Luca López
+- sportivobelgrano · Román Negri
+- sportivobelgrano · Gonzalo Díaz
+- sportivobelgrano · Juan Ignacio Bono Merlo
+- sportivobelgrano · Pedro Bravo
+- sportivobelgrano · Juan Carena
+- sportivobelgrano · Juan Manuel Carballo
+- sportivobelgrano · Germán Lesman
+- sportivoitaliano · Iván Bifiguer
+- talleres · Jeremías Florentín
+- talleres · Franco Yennerich
+- talleres · Thiago Baroni
+- talleres · Lucio Ferrari
+- talleres · Gonzalo Nuccio
+- talleres · Giovanni Baroni
+- talleres · Jeremías Gallard
+- talleres · Agustín Alvarez Martínez
+- talleres · Rick Lima Morais
+- talleresre · Federico Ulayar
+- talleresre · Mateo Muñoz
+- talleresre · Lautaro César
+- temperley · Joaquín Pourtau
+- temperley · Lautaro Morrone
+- temperley · Franco Tirotta
+- temperley · Luciano Angelini
+- temperley · Matías Calzón
+- temperley · Pablo Souto
+- temperley · Federico Díaz
+- temperley · Gonzalo Tomasetti
+- temperley · Lorenzo Monti Azpiazu
+- temperley · Lucas Nieto
+- temperley · León Trebotic
+- temperley · Bautista Fernández
+- temperley · Facundo Benítez
+- temperley · Franco Krüger
+- temperley · Juan Díaz
+- temperley · Matías Echeverría
+- temperley · Román Quiroga
+- tigre · Máximo Leguizamón
+- tigre · Ramón Arias
+- tigre · Bautista Feversani
+- tigre · Thiago Sánchez
+- tigre · Lucian Carracedo
+- tristansuarez · Matías Funes
+- tristansuarez · César Romero
+- tristansuarez · Gianluca Banuera
+- tristansuarez · Luis Álvarez
+- tristansuarez · Santiago Aquino
+- tristansuarez · Tiziano Noriega
+- tristansuarez · Joaquín Berón
+- tristansuarez · Matías Álvarez
+- uai · Martín Polizzotto
+- union · Agustín Chávez
+- union · Mateo Aimar
+- union · Lucas Cacciabue
+- union · Nazareno Fazzi
+- union · Ignacio Isla
+- union · Lautaro Vargas
+- union · Víctor Ignacio Malcorra
+- union · Mateo Peresutti
+- union · Ricardo Solbes
+- union · Santino Vera
+- uribelarrea · Ezequiel Borsotti
+- uribelarrea · Nicolás Domínguez
+- uribelarrea · Marco Antonio Maidana Sánchez
+- uribelarrea · Gonzalo Rodríguez
+- uribelarrea · Sebastián Casalderrey
+- uribelarrea · Tomás Córdoba
+- uribelarrea · Kevin Corzo
+- uribelarrea · Tobías González
+- uribelarrea · Sebastián Leiva
+- uribelarrea · Tomás Lovizio
+- uribelarrea · Facundo Ríos
+- uribelarrea · Ramiro Almagro
+- uribelarrea · Nahuel Ávila
+- uribelarrea · Ezequiel Barreiro
+- uribelarrea · Francisco Blasco
+- uribelarrea · Alexis Bordón
+- uribelarrea · Franco Castro
+- uribelarrea · Gonzalo Coronel
+- uribelarrea · Ramiro Dorrego
+- uribelarrea · Héctor Fernández Chacón
+- uribelarrea · Patricio Fernández
+- uribelarrea · Nicolás Franco
+- uribelarrea · Dante Corbalan
+- uribelarrea · Jacky Ntomba
+- uribelarrea · Matías Ramos
+- uribelarrea · Francisco Salas
+- uribelarrea · Agustín Vaccaro
+- uribelarrea · Ramiro Villalba Bernal
+- uribelarrea · Axel Nuñez
+- uribelarrea · Stéfano Gigena
+- uy_atenas · Fernando Chávez
+- uy_atenas · Vito Magno
+- uy_atenas · Agustín da Rocha
+- uy_atenas · Maximiliano Rodríguez
+- uy_atenas · Agustín Navarro
+- uy_atenas · Juvenil (MED) 1
+- uy_cerrito · Luis Barbat
+- uy_cerrito · Rodrigo Viega
+- uy_cerrito · Juvenil (ARQ) 1
+- uy_cerrito · Juvenil (DEF) 1
+- uy_cerrito · Juvenil (DEF) 2
+- uy_cerrito · Juvenil (MED) 1
+- uy_cerrito · Juvenil (MED) 2
+- uy_colon · Martín González
+- uy_colon · Ignacio Milans
+- uy_colon · Facundo Barreto
+- uy_colon · Juvenil (ARQ) 1
+- uy_colon · Juvenil (ARQ) 2
+- uy_colon · Juvenil (ARQ) 3
+- uy_colon · Juvenil (DEF) 1
+- uy_colon · Juvenil (DEF) 2
+- uy_colon · Juvenil (DEF) 3
+- uy_colon · Juvenil (MED) 1
+- uy_fenix · Renzo Galeano
+- uy_fenix · Ángel Rodríguez
+- uy_fenix · Axel Pérez
+- uy_fenix · Bryan Fernández
+- uy_fenix · Heber Colman
+- uy_huracan · Dilan Flores
+- uy_huracan · Sergio Cortelezzi
+- uy_huracan · Juvenil (ARQ) 1
+- uy_huracan · Juvenil (ARQ) 2
+- uy_huracan · Juvenil (DEF) 1
+- uy_huracan · Juvenil (DEF) 2
+- uy_huracan · Juvenil (DEF) 3
+- uy_huracan · Juvenil (DEF) 4
+- uy_huracan · Juvenil (MED) 1
+- uy_huracan · Juvenil (DEF) 5
+- uy_laluz · Matías Silva
+- uy_laluz · Jhonathan Ramis
+- uy_laluz · Juvenil (ARQ) 1
+- uy_laluz · Juvenil (DEF) 1
+- uy_laluz · Juvenil (DEF) 2
+- uy_laluz · Juvenil (DEF) 3
+- uy_laluz · Juvenil (DEF) 4
+- uy_laluz · Juvenil (DEF) 5
+- uy_laluz · Juvenil (DEF) 6
+- uy_miramar · Bruno Serrón
+- uy_miramar · Diego Mercapide
+- uy_miramar · Juvenil (ARQ) 1
+- uy_miramar · Juvenil (ARQ) 2
+- uy_miramar · Juvenil (ARQ) 3
+- uy_miramar · Juvenil (MED) 1
+- uy_miramar · Juvenil (MED) 2
+- uy_miramar · Juvenil (MED) 3
+- uy_miramar · Juvenil (MED) 4
+- uy_miramar · Juvenil (MED) 5
+- uy_miramar · Juvenil (DEF) 1
+- uy_miramar · Juvenil (MED) 6
+- uy_oriental · Claudio Innella
+- uy_oriental · Julio Caballero
+- uy_oriental · Benjamín Núñez
+- uy_oriental · Juvenil (ARQ) 1
+- uy_oriental · Juvenil (ARQ) 2
+- uy_oriental · Juvenil (DEF) 1
+- uy_oriental · Juvenil (DEF) 2
+- uy_oriental · Juvenil (DEF) 3
+- uy_oriental · Juvenil (DEF) 4
+- uy_oriental · Juvenil (MED) 1
+- uy_oriental · Juvenil (MED) 2
+- uy_oriental · Juvenil (MED) 3
+- uy_oriental · Juvenil (DEF) 5
+- uy_paysandu · Leonardo Gómez
+- uy_paysandu · Jhon Guzmán
+- uy_paysandu · Maximiliano Cantera
+- uy_paysandu · Miguel Samudio
+- uy_paysandu · Lucero Lanterna
+- uy_plaza · Máximo Lorenzi
+- uy_plaza · Facundo Píriz
+- uy_plaza · Tomás Escalante
+- uy_plaza · Lucas Morgan
+- uy_plaza · Hebert Vergara
+- uy_plaza · Guillermo Reyes
+- uy_plaza · Yvo Calleros
+- uy_plaza · Segundo Pachamé
+- uy_rentistas · Matías Ruiz
+- uy_rentistas · Anthony Posio
+- uy_rentistas · Carlos Sánchez
+- uy_rentistas · Facundo Simoes
+- uy_rentistas · Douglas Douglas Jardel
+- uy_rentistas · Stiwar Silveira
+- uy_rentistas · Hugo Sequeira
+- uy_riverplate · Damián Frascarelli
+- uy_riverplate · Franco Caro
+- uy_riverplate · Guillermo Bentancour
+- uy_riverplate · Emanuel Leal
+- uy_riverplate · Nicolás Olivera
+- uy_riverplate · Thiago Correa
+- uy_riverplate · Bruno Téliz
+- uy_riverplate · Francisco Sanchís
+- uy_riverplate · Raúl Burruzo
+- uy_tacuarembo · Leonardo Olavarría
+- uy_tacuarembo · Joaquín Moreira
+- uy_tacuarembo · Agustín Coitto
+- uy_tacuarembo · Juvenil (ARQ) 1
+- uy_tacuarembo · Juvenil (ARQ) 2
+- uy_tacuarembo · Juvenil (ARQ) 3
+- uy_uruguaymvd · Juvenil (ARQ) 1
+- uy_uruguaymvd · Juvenil (DEF) 1
+- uy_uruguaymvd · Juvenil (DEF) 2
+- uy_uruguaymvd · Juvenil (MED) 1
+- uy_uruguaymvd · Juvenil (DEF) 3
+- uy_uruguaymvd · Juvenil (MED) 2
+- uy_uruguaymvd · Juvenil (DEL) 1
+- velez · Emanuel Mammana
+- velez · Elías Gómez
+- velez · Simón Escobar
+- velez · Alexis Pereyra
+- velez · Ulises Piedrabuena
+- velez · Thiago Villalba
+- velez · Juan Cruz Policella
+- velez · Simón Prima
+- velez · Lautaro Piola
+- victorianoarenas · Nicolás Baus
+- victorianoarenas · Santiago Benvenutti
+- victorianoarenas · Lucas Borras
+- victorianoarenas · Matías Gómez
+- victorianoarenas · Joaquín Grane Morrone
+- victorianoarenas · Eneas Gutiérrez
+- victorianoarenas · Santiago Fernandez
+- victorianoarenas · Isaías González
+- victorianoarenas · Juan Cruz López
+- victorianoarenas · Tobías Mercado Rusch
+- victorianoarenas · Ivo Patiño
+- victorianoarenas · Lucas Pérez
+- victorianoarenas · Ramiro Rivarola
+- victorianoarenas · Emanuel Saporito
+- victorianoarenas · Sebastián Benega
+- victorianoarenas · Uriel Parejas
+- victorianoarenas · Aaron Rolando
+- victorianoarenas · Agustín Serrizuela
+- victorianoarenas · Leandro Zacarías
+- vilelas · Brian Berlo
+- vilelas · Juan Rea
+- vilelas · Williams Fernández
+- vilelas · Nahuel Molina
+- vilelas · Lautaro Remotti
+- vilelas · Joaquín Acevedo
+- villadalmine · Guillermo Friedrich
+- villadalmine · Santino Sienra
+- villadalmine · Maximiliano Resquín
+- villamitre · Juan Barreto
+- villamitre · Thiago Pérez Castillo
+- villamitre · Thiago Díaz
+- villamitre · Santiago Gómez
+- villamitre · Ramiro Gerk
+- villasancarlos · Tiago Piris
+- villasancarlos · Alejandro Lugones
+- villasancarlos · Rodrigo Salinas
+- yupanqui · Nahuel Castro López
+- yupanqui · Valentín Rodríguez
+- yupanqui · Tobías Coria
+- yupanqui · Jacinto Duhalde
+- yupanqui · Roberto Gómez
+- yupanqui · Fernando Alarcón
+- yupanqui · Mauro Álvarez
+- yupanqui · Luca Carrizo
+- yupanqui · Santino Colángelo
+- yupanqui · Alexis González Portillo
+- yupanqui · Juan Cruz La Scaleia
+- yupanqui · Agustín Meloño
+- yupanqui · Matías Cáceres
+- yupanqui · Santiago Cenci
+- yupanqui · Máximo Magallanes
+- yupanqui · Nahuel Paz
+- yupanqui · Jean Rousseau
+
+### Clubes sin plantel en la fuente (2)
+- juventudbernal
+- mandarinas
