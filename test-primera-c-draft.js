@@ -17,7 +17,7 @@ const expected={
  estrelladelsur:30,
  argentinorosario:30,
  victorianoarenas:30,
- sacachispas:24,
+ sacachispas:23,
  alem:30,
  mercedes:30,
  berazategui:30,
@@ -60,7 +60,7 @@ for(const [i,row] of rows.entries()){
  if(!crossNames.has(normalizedName(name)))crossNames.set(normalizedName(name),[]);
  crossNames.get(normalizedName(name)).push({club,pos,name});
 }
-assert.deepEqual(totalByClub,expected,'Cambió la cantidad nominal de las cuatro tandas');assert.equal(total,819,'Total nominal inesperado')   // 10/12/2026: vigencia TM + Promiedos (antes 839);
+assert.deepEqual(totalByClub,expected,'Cambió la cantidad nominal de las cuatro tandas');assert.equal(total,818,'Total nominal inesperado')   // 10/12/2026: vigencia TM + Promiedos (antes 839) y par «mismo apellido» de Sacachispas (819 → 818);
 const collisions=[...crossNames.entries()].filter(([,v])=>v.length>1).map(([n])=>n).sort();
 assert.deepEqual(collisions,["lautaro torres","rodrigo ortiz","santiago diaz"],'Cambió el conjunto de homónimos entre clubes');
 const sapio=rows.filter(row=>row[col.nombre]==='Santino Sapio');assert.equal(sapio.length,1);assert.equal(sapio[0][col.posiciones_secundarias],'MED');
