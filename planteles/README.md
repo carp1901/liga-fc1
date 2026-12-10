@@ -82,3 +82,7 @@ A pedido del dueño, ningún plantel cargado supera los 32 jugadores (el mismo m
 ## Regla de laterales (10/12/2026)
 
 Regla del juego, más allá de las fuentes: todo plantel tiene al menos 1 LD, 1 LI y 3 laterales en total (2 + 2, 2 + 1 o 1 + 2). La aplica `asegurarLaterales` (`public/player-regens.js`) al importar y en cada cierre de temporada; **los CSV no se tocan**. Solo completa (no le quita laterales a nadie) y elige en este orden: LD/LI como secundaria con fuente → central con el pie de ese lado → volante o extremo de esa banda → central de menor media, sin dejar menos de 3 centrales mientras haya otra opción. El jugador cambiado lleva `roleRule: true`, `roleOrig` con su puesto anterior y un `roleSource` que empieza con «Regla del juego». Al comparar el juego con el CSV, los tests usan `roleOrig` para estos jugadores.
+
+## Regla del pie (10/12/2026)
+
+Quien no tiene pie en las fuentes recibe uno al azar, determinista por club y nombre (`asegurarPies` en `public/player-regens.js`, al importar y en cada cierre de temporada). La mayoría es diestra, salvo LI, MI y EI, que son mayormente zurdos. Va rotulado con `footRule` y un `footSource` «Regla del juego»; los CSV no se tocan.

@@ -68,7 +68,7 @@ function ajustarTamano(rosters,season){
   }
   // Regla de laterales: se sostiene después de retiros, liberados y juveniles.
   const lat=asegurarLaterales(sq);lat.eventos.forEach(e=>events.push({club:id,lateral:e.jugador,from:e.de,role:e.a,season}));
-  out[id]=lat.plantel;
+  out[id]=asegurarPies(lat.plantel,id).plantel;
  });
  return{rosters:out,events};
 }
@@ -115,6 +115,24 @@ function asegurarLaterales(sq){
  }
  return{plantel:out,eventos};
 }
-const API={init,next,ajustarTamano,asegurarLaterales,TAM,LAT};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
+// Regla del juego (decisión del dueño, 10/12/2026): quien no tiene pie hábil en las fuentes recibe uno al azar,
+// determinista por club y nombre. La mayoría es diestra; por la banda izquierda (LI, MI, EI), la mayoría es zurda.
+// Va después de la regla de laterales, así quien pasó a un lateral recibe el pie de esa banda. Rotulado como regla del juego.
+const PIE_IZQ=['LI','MI','EI'],PIE_DER=['LD','MD','ED'];
+function pieAlAzar(p,clave){
+ const rol=rolDe(p),x=hash('pie|'+clave)%100;
+ if(PIE_IZQ.includes(rol))return x<80?'Izquierdo':x<97?'Derecho':'Ambidiestro';
+ if(PIE_DER.includes(rol))return x<92?'Derecho':x<98?'Izquierdo':'Ambidiestro';
+ return x<78?'Derecho':x<97?'Izquierdo':'Ambidiestro';
+}
+function asegurarPies(sq,club){
+ let n=0;
+ const out=(sq||[]).map(p=>{
+  if(p.foot)return p;n++;
+  return{...p,foot:pieAlAzar(p,(club||'')+'|'+(p.uid||p.n)),footRule:true,footSource:'Regla del juego: pie al azar (sin dato en las fuentes)'};
+ });
+ return{plantel:out,asignados:n};
+}
+const API={init,next,ajustarTamano,asegurarLaterales,asegurarPies,TAM,LAT};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
 
 })();

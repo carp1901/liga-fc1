@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-10T05:52:29.000Z",
+  "updatedAt": "2026-12-10T06:48:01.000Z",
   "source": "Planteles recopilados y verificados manualmente",
   "ratings": "1544 medias con fuente individual + 4092 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
@@ -13913,7 +13913,7 @@
     "estimatedRatings": 4092,
     "provisionalRatings": 0,
     "playersMissingNationality": 486,
-    "playersMissingFoot": 1382,
+    "playersMissingFoot": 0,
     "playersMissingSpecificRole": 1057,
     "playersWithoutManualAttributes": 4576
   }
