@@ -58,4 +58,7 @@ ok(!calc([0, 1, 2, 3, 4, 5].map(i => des(dia(i))).concat([des(dia(5))])).semana.
 const col = calc(Array.from({ length: 30 }, (_, i) => des(dia(i * 2))));
 ok(col.coleccionista.ok && !calc(Array.from({ length: 29 }, (_, i) => des(dia(i * 2)))).coleccionista.ok, 'Coleccionista: 30 desafíos cumplidos');
 ok(L.COLUMNAS.split(',').includes('origen'), 'COLUMNAS trae origen para los logros del desafío');
+{ const m = L.desafiosDe([{ origen: 'desafio:2026-12-10', club: 'boca', campeon: true }, { origen: 'desafio:2026-12-10', club: 'river', campeon: true }, { origen: 'desafio:2026-12-09', club: 'x', campeon: false }, { origen: 'desafio:2026-99-01', club: 'y', campeon: true }, { origen: 'offline', club: 'z', campeon: true }]);
+  ok(JSON.stringify(m) === JSON.stringify({ '2026-12-10': 'boca' }), 'desafiosDe: solo campeón, fecha válida y una vez por día (' + JSON.stringify(m) + ')'); }
+ok(/campeon/.test(L.DESAFIOS_SQL) && /desafio:%/.test(L.DESAFIOS_SQL) && /usuario_id=\$1/.test(L.DESAFIOS_SQL), 'la consulta de desafíos filtra por cuenta, campeón y origen');
 console.log(fails ? 'FALLAS: ' + fails : 'Todo OK'); process.exit(fails ? 1 : 0);

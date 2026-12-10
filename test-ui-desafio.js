@@ -18,7 +18,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
     let p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
     await p.waitForSelector('#bnv:not([hidden])', { timeout: 5000 }).catch(() => {});
-    const hoy = await p.evaluate(() => DESAFIO.desafioDe(DESAFIO.hoyAR(), DATA));
+    const hoy = await p.evaluate(() => DESAFIO.desafioDe(DESAFIO.hoyAR(), DATA)), DESAFIO_AYER = await p.evaluate(() => DESAFIO.sumar(DESAFIO.hoyAR(), -1));
     ok(await p.evaluate(() => !document.querySelector('#bnv').hidden), 'primer ingreso: aparece la bienvenida');
     const tarjetas = [];
     for (let i = 0; i < 3; i++) { tarjetas.push(await p.evaluate(() => document.querySelector('#bnc h2').textContent)); await foto(p, 'bienvenida-' + (i + 1)); if (i < 2) await p.click('#bnok'); }
@@ -85,6 +85,23 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
       if (r) malas.push(d.comp + ':' + r);
     }
     ok(!malas.length, 'las ' + (await p.evaluate(() => DESAFIO.grupo(DATA).length)) + ' variantes del ciclo se crean en el motor' + (malas.length ? ': ' + malas.slice(0, 3).join(' | ') : ''));
+    // con cuenta: la racha suma lo cumplido en otros dispositivos (GET /api/auth/desafios), sin mezclarse con la del invitado
+    { const q = await ctx.newPage(); q.on('pageerror', e => errs.push(String(e)));
+      await q.route('**/api/auth/desafios', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ desafios: { [hoy.fecha]: 'boca', [DESAFIO_AYER]: 'river' } }) }));
+      await q.route('**/api/amigos**', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ amigos: [], recibidas: [], enviadas: [] }) }));
+      await q.route('**/api/auth/yo', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ usuario: 'Racha' }) }));
+      await q.route('**/api/auth/perfil', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ enabled: true, perfilCompleto: true, logros: [] }) }));
+      await q.goto(URL0); await q.evaluate(() => CSTORE.whenReady);
+      await q.evaluate(() => { localStorage.desafios = JSON.stringify({ '2020-01-01': 'x' }); localStorage.lfcAuth = JSON.stringify({ tok: 'tok-prueba', usuario: 'Racha' }); localStorage.intro = '1'; });
+      await q.reload(); await q.evaluate(() => CSTORE.whenReady);
+      await q.waitForFunction(() => /Racha: 2 días/.test(document.querySelector('#dsf').textContent), null, { timeout: 6000 }).catch(() => {});
+      const c = await q.evaluate(() => document.querySelector('#dsf').textContent);
+      ok(/Cumplido hoy/.test(c) && /Racha: 2 días/.test(c), 'con cuenta, en un celular sin nada local: «Cumplido hoy» y «Racha: 2 días» traídos del servidor');
+      ok(await q.evaluate(() => Object.keys(JSON.parse(localStorage['desafios:Racha'] || '{}')).length === 2 && JSON.parse(localStorage.desafios)['2020-01-01'] === 'x'), 'se guarda aparte por cuenta (no pisa la del invitado)');
+      await q.evaluate(() => setAuth(null)); await q.waitForTimeout(200);
+      const g = await q.evaluate(() => document.querySelector('#dsf').textContent);
+      ok(!/Cumplido hoy|Racha/.test(g), 'al cerrar sesión se ve la del invitado');
+      await q.close(); }
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
     await ctx.close();
   } finally { await browser.close(); srv.kill(); }

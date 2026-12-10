@@ -18,6 +18,7 @@ const stub = new Proxy({}, { get: (t, k) => ({
   init: () => Promise.resolve(false),
   userByToken: tok => Promise.resolve(USERS[tok] || null),
   chatEsModerador: id => Promise.resolve(id === 3),
+  desafios: uid => Promise.resolve(uid === 1000 ? { '2026-12-10': 'boca' } : {}),
   addCareers: recs => { careers.push(...recs); return Promise.resolve(); },
   chatEnviar: (uid, msg) => { sent.push(msg); return Promise.resolve({ ok: 1, mensaje: { id: sent.length, mensaje: msg } }); },
 }[k] || (() => Promise.resolve({}))) });
@@ -120,6 +121,11 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
   ok(careers.at(-1).origen === 'offline', 'sin planteles parejos se guarda como offline común');
   await car({});
   ok(careers.at(-1).origen === 'offline', 'sin desafío: offline común');
+
+  { const g = (h) => new Promise(res => require('http').get({ host: '127.0.0.1', port: +process.env.PORT, path: '/api/auth/desafios', headers: h }, r => { let b = ''; r.on('data', d => b += d); r.on('end', () => res({ s: r.statusCode, b })); }));
+    ok((await g({})).s === 401, '/api/auth/desafios sin sesión: 401');
+    const r = await g({ Authorization: 'Bearer owner' });
+    ok(r.s === 200 && JSON.parse(r.b).desafios['2026-12-10'] === 'boca', '/api/auth/desafios con sesión: los desafíos cumplidos de la cuenta'); }
 
   console.log('\n== SRV-07: archivos estáticos');
   ok((await raw('GET', '/%E0%A4%A', [])).status === 400, 'URI mal formada: 400 (antes 500)');
