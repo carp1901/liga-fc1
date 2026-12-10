@@ -312,3 +312,66 @@ En el modelo B el motor decide el resultado de cada jugada (`hostAttack`, `hostS
 | 5 a 8 | 2,31 → 2,24 | dentro del ruido |
 
 Darle a un equipo +10 de velocidad, resistencia y aceleración no cambia sus resultados. Es lo esperable: el resultado lo pondera el motor con la media de cada jugador, y el 2D lo hace visible. Remates, córners y faltas no cambian.
+
+## 13. Auditoría de errores reportados por el dueño (10/12/2026)
+
+Seis errores vistos jugando. Para cada uno: causa en el código, evidencia y estado.
+
+### 13.1 Las estadísticas «se inventan» — causa de fondo, sin corregir (decide el dueño)
+Lo que ves en el 2D y lo que produce las estadísticas no es la misma simulación:
+- **Online, el 2D de tu pantalla es una animación aparte.** El partido lo decide el 2D sin pantalla del servidor (`hostHeadless`, engine.js) o, si no entra, el motor minuto a minuto. Tu navegador corre otro 2D, con otra semilla (`index.html`: hash con base 7; servidor: base 0) y sin recibir las posiciones del servidor. Solo recibe eventos («ataque», «córner», «falta») y los actúa. Por eso las estadísticas no coinciden con lo que ves.
+- **Online, muchos partidos ni siquiera usan el 2D:** los partidos entre CPU y los que superan `SERVER_2D_MAX=2` por alarma juegan con el motor minuto a minuto (modelo A), que tira dados cada minuto. En las salas aleatorias el tope es **global**, porque todas comparten un solo Durable Object (`srvCount`).
+- **Aun con el 2D alojado (offline o servidor), el desenlace de cada ataque lo tira el motor:** cuando el 2D llega a zona de ataque, `hostAttack` llama a `simMin`, que decide al azar el fuera de juego (`offP`), la pérdida (`lostP`) y el resultado del remate. El 2D solo aporta la geometría. Los offsides de las estadísticas (`m.of`) no salen de una línea real.
+
+### 13.2 Penal sin panel para decidir — **corregido**
+- **Causa (engine.js, `advanceMatch`):**
+  - el penal no esperaba a que tu 2D llegara a la jugada (la espera exigía `pd.kind`, y el penal no lo tiene);
+  - el tope duro era de 6 s desde el cobro;
+  - agotado el presupuesto de espera del tiempo (`waitMaxS`=5 s por tiempo), el plazo bajaba a 1 s.
+  - Si tu 2D tardaba en mostrar la jugada (falta, caminata, repetición de un gol), el servidor decidía solo y el panel nunca se abría. Lo mismo podía pasar con tiros libres y córners.
+- **Arreglo:**
+  - penales y pelotas paradas esperan a que tu 2D avise que el pateador está en posición: hasta 12 s (`CFG.spReach`), o 6 s si ya se agotó el presupuesto del tiempo;
+  - una vez abierto el panel, el plazo para decidir es siempre completo (5 s);
+  - si tu 2D dejó de avisar (pestaña cerrada), no se espera.
+- **Test:** `test-espera-decision.js` (falla en `main`, pasa con el arreglo). `test-duracion-liga` sigue en ≤ 15 min en el peor caso (14,8).
+
+### 13.3 Córners y tiros libres «al azar» — misma causa que 13.1, sin corregir
+- **Online:** tu 2D recibe el córner del 2D del servidor, o del motor minuto a minuto, y lo actúa aunque en tu pantalla la pelota no haya salido. Para eso reubica la pelota en el lugar de la jugada (sim2d.js:509, «jugada pedida desde afuera»).
+- **Offline, con tu partido alojado:** los córners y las faltas sí salen del 2D (`hostFact`).
+- **En las faltas:** el tipo (penal, tiro libre directo o lateral) lo sortea `foul()` por zona.
+
+### 13.4 El minuto del gol no coincide (38' en el marcador para un gol a los 45') — **corregido**
+- **Causa:** con el 2D alojado, el motor decide el ataque cuando el 2D lo pide (`hostAttack` → `simMin(min)`), y el remate ocurre minutos después. `hostShot` corregía `ev.m` al minuto real, pero `scoreG`/`scoreOG` anotaban el gol con el `min` viejo de la clausura. El marcador (`m.gl`) mostraba el minuto del pedido.
+- **Arreglo:** el gol se anota con `ev.m` (engine.js, `fin` dentro de `simMin`).
+- **Test:** `test-minuto-gol-2d.js`. En `main` encuentra, por ejemplo, remate 17' → marcador 14' y remate 84' → marcador 82'.
+
+### 13.5 La pelota «con guante»: control, conducción y pases poco realistas — sin corregir (requiere reescribir la posesión)
+La posesión es cinemática, no física:
+- **Pelota fijada al portador:** mientras un jugador «la tiene» (`B.own`), cada paso se fija la posición de la pelota hacia un punto delante de él (sim2d.js:671-673). Se mueve hasta 3,2-4,4 px por paso aunque esté atrás o al costado, y la velocidad de la pelota se pone en 0.
+- **Recepción:** al recibir, la pelota se frena en un solo paso: 94 de 621 recepciones fuertes (más de 4 px por paso) en 6 partidos medidos. No hay primer toque.
+- **En las jugadas armadas, la pelota se entrega:** `B.own=st` cuando está a menos de 2,6 radios o tras 360 pasos (sim2d.js:233-235), y se reubica (sim2d.js:509).
+- **Quites:** traspasan la pelota al instante (`won`).
+
+**Arreglo propuesto:**
+- la pelota siempre física;
+- el portador la empuja con toques (impulsos) cuya distancia y precisión dependen de `ctl`, de la velocidad y de la presión;
+- primer toque orientado según `ctl` y el ángulo de llegada, que puede fallar;
+- el quite disputa la pelota en lugar de teletransportarla.
+
+Cambia el núcleo del 2D y la regla «nada de reescrituras» de la sección 1.
+
+### 13.6 Movimientos sin propósito / jugadores que se van a la banda — sin reproducir
+- **Medido sin pantalla** (6 partidos de juego libre más 320 jugadas armadas): jugadores de campo a menos de 22 px de la banda, 0,1% del tiempo en juego libre y 0,4-1,4% en jugadas. Con la pelota en la otra mitad del ancho, 0,0-0,4%. **No se reproduce.**
+- **Sospecha:** es propio del 2D de la página. Ese 2D se re-sincroniza con eventos que no coinciden con su estado (13.1/13.3):
+  - reubicación de la pelota;
+  - cadenas de pase (`ch`) que el motor elige sin mirar las posiciones, con jugadores que corren a la ruta del guion;
+  - defensa decorativa en las escenas (P2 de la sección 4).
+- **Falta:** partido, minuto y modo (online u offline), o un video.
+
+### Propuesta: el 2D como única fuente del partido
+13.1, 13.3, parte de 13.5 y probablemente 13.6 tienen una sola causa: hay dos simulaciones (o una simulación más dados). La solución de fondo:
+1. **Online, una sola simulación.** Dos caminos:
+   - **(a) Lockstep:** tu navegador corre el mismo 2D determinista que el servidor (la matemática ya es determinista, cabecera de sim2d.js), con la misma semilla, y recibe solo las entradas (táctica, cambios, decisiones) con el paso en que se aplican.
+   - **(b) Instantáneas:** el servidor manda posiciones unas 10 veces por segundo y la página interpola.
+2. **El 2D decide los desenlaces:** offside por la línea real, pérdidas por quites reales y remates con física más atributos. Esto quita el dado de `simMin` del modo alojado y **cambia la calibración** (`CFG.shotN`, `atkK`, `atkP`, `atkCd`, hoy protegidos), así que se mide con el banco contra la línea de base.
+3. **Posesión física** (13.5).
