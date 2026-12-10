@@ -7,6 +7,23 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 10/12/2026: los 12 abiertos de los medios y bajos
+
+| Hallazgo | Estado al 10/12 | Qué se hizo |
+|---|---|---|
+| REN-04 | **Resuelto (medido)** | Banco de prueba sobre el motor: ~5,5 ms por tick sin espectadores y ~7,6 ms con 60; cada `view()` cuesta ~0,035 ms. No hace falta cambiar código. Se vuelve a mirar en la prueba real con 10–20 personas. |
+| REN-05 | **Aceptado: después de la beta** | Pasar los 394 KB de JS en línea a un archivo con hash es un cambio grande. Cloudflare ya los sirve comprimidos. |
+| REA-01 | **Resuelto** | `test-desarrollo-multitemporada.js` (rápido, 0,2 s): los 933 jugadores de Primera pasan por `developRound` durante 10 temporadas. La media no se desvía (76,52 → 76,10), los ≤21 años crecen (+0,59), los ≥32 bajan (−3,02) y la dispersión se mantiene (5,61 → 5,60). |
+| TOR-02 | **Resuelto** | `test-ui-personalizado.js` (largo, Playwright en Pixel 5): recorre el modo personalizado en copa, liga + playoffs y grupos + playoffs hasta el campeón. Encontró un error: la cabecera decía «Mata-mata» al pasar a los playoffs y «jugadores» en el modo sin conexión. Corregido en `index.html` (usa `displayFmt` y dice «clubes»). |
+| PLA-11 | **Resuelto** | Ituzaingó tiene segundo arquero: Axel Almirón (TM y Promiedos, nacido el 20/06/2005). Media 44 **estimada**, 3 por debajo del titular, y dorsal 12 estimado, ambos marcados así en el CSV. |
+| PLA-19 | **Resuelto** | Son personas distintas, según el id de perfil en Soloascenso: Franco González 33849 (Barrancas) y 33448 (Everton); Franco Barraza 27846 (Juventud de Bernal) y 32195 (U. D. Provincial). |
+| PLA-16 | **Avanzado** | `tools/plantel-tm.js` leyó el plantel 2026 de TM de 179 clubes y completó **1.514 pies** (columna `pie_source`), solo donde estaba vacío. Sin pie quedan 2.052 de 5.549: nombres que no coinciden con TM, Uruguay y dos clubes sin plantel en TM (Juventud de Bernal, Mandarinas). No impide simular. |
+| PLA-02, PLA-07, PLA-08 | **Avanzado** | `puestos-fuente.js --solo-aplanados` sobre los 20 CSV: **466 puestos** que estaban en el puesto por defecto de su línea pasan al puesto de TM dentro de la misma línea (92 MCD, 71 MO, 52 ED, 43 EI, 40 LI, 38 LD…). Quedan en el reporte, sin tocar, 164 choques de línea, 339 puestos específicos distintos de TM y 74 genéricos. Reporte: `planteles/fuentes/reporte-puestos-tm-2026-12-10.md`. |
+| PLA-10 | **Avanzado** | Ciudad de Bolívar y Patronato ya tienen LD. Ferro sigue sin LI: TM dice que Sebastián Corda es lateral izquierdo y nosotros lo tenemos como LD, así que hace falta una segunda fuente. En el ascenso quedan clubes sin LI o LD por falta de puestos (PLA-05). |
+| PLA-13 | **Avanzado (cola de contraste)** | `planteles/fuentes/plantel-transfermarkt-2026-12-10.md` compara cada plantel con TM: 1.741 nuestros no figuran en TM y 1.421 de TM no figuran en nuestro CSV. Incluye nombres escritos distinto, así que **no se agregó ni se borró a nadie**. Cada alta o baja necesita confirmación. |
+
+Mapa de clubes de TM: `planteles/fuentes/transfermarkt-clubes.json` pasa de 58 a 181 clubes, tomados de las páginas de cada competición. Los 19 nombres ambiguos se asignaron a mano.
+
 ## Actualización 09/12/2026: estado de los críticos y altos
 
 Se volvió a comprobar cada hallazgo crítico o alto contra el código de producción, que ahora es el Worker de Cloudflare (`src/`) más `public/`. `server.js` queda solo para desarrollo local.

@@ -11,7 +11,7 @@ const pools={POR:[1,12,22,30,40],DEF:[2,3,4,6,13,14,15,16,18,21,24,25],MED:[5,7,
 const estimated='Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.';
 const batches=[
  {file:'planteles/borradores/primera-b-metro-2026/tanda1.csv',expected:{arsenal:22,brownadrogue:25,armenio:20,argentinomerlo:21,argentinoquilmes:25,camioneros:25,comunicaciones:24,defensoresunidos:23}},
- {file:'planteles/borradores/primera-b-metro-2026/tanda2.csv',expected:{docksud:27,laferrere:26,deportivomerlo:27,excursionistas:27,flandria:26,ituzaingo:21,liniers:25}},
+ {file:'planteles/borradores/primera-b-metro-2026/tanda2.csv',expected:{docksud:27,laferrere:26,deportivomerlo:27,excursionistas:27,flandria:26,ituzaingo:22,liniers:25}},
  {file:'planteles/borradores/primera-b-metro-2026/tanda3.csv',expected:{realpilar:27,sanmartinburzaco:22,sportivoitaliano:21,talleresre:27,uai:24,villadalmine:22,villasancarlos:26}}
 ];
 const allNames=new Set(),allNumbers=new Set();let total=0,verifiedDorsals=0,estimatedDorsals=0;
@@ -31,5 +31,5 @@ for(const batch of batches){
  }
  assert.deepEqual(counts,batch.expected,batch.file+': cambió la cantidad de jugadores por club');
 }
-assert.equal(batches.reduce((n,b)=>n+Object.keys(b.expected).length,0),22);assert.equal(total,533);assert.equal(verifiedDorsals,6);assert.equal(estimatedDorsals,527);
-console.log('OK: 22 clubes, 533 jugadores, 6 dorsales oficiales + 527 estimados, cero vacíos y cero duplicados.');
+assert.equal(batches.reduce((n,b)=>n+Object.keys(b.expected).length,0),22);assert.equal(total,534);assert.equal(verifiedDorsals,6);assert.equal(estimatedDorsals,528);
+console.log('OK: 22 clubes, 534 jugadores, 6 dorsales oficiales + 528 estimados, cero vacíos y cero duplicados.');
