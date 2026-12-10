@@ -57,7 +57,8 @@ function main() {
   const cacheTM = JSON.parse(fs.readFileSync(arg('--cache-tm'), 'utf8')), cacheProm = JSON.parse(fs.readFileSync(arg('--cache-prom'), 'utf8'));
   const mapaTM = JSON.parse(fs.readFileSync(path.join(ROOT, 'planteles/fuentes/transfermarkt-clubes.json'), 'utf8'));
   const mapaProm = JSON.parse(fs.readFileSync(path.join(ROOT, 'planteles/fuentes/promiedos-clubes.json'), 'utf8'));
-  const rep = { bajas: [], altas: [], noBaja: [], noAlta: [], mismo: [], sinFuentes: [], porClub: [] };
+  const rep = { bajas: [], altas: [], noBaja: [], noAlta: [], mismo: [], sinFuentes: [], porClub: [], apellido: [], renombres: [] };
+  const resolver = process.argv.includes('--resolver-apellido'), renombresPorArchivo = {};
 
   const plantelTM = club => {
     const ruta = mapaTM[club]; if (!ruta) return null;
@@ -70,7 +71,7 @@ function main() {
     const datos = rows.slice(1).filter(r => r.some(x => String(x).trim()));
     const usaARQ = datos.some(r => r[c('posicion')] === 'ARQ'), usaCodigo = datos.filter(r => /^[A-Z]{3}$/.test(r[c('nat')] || '')).length > datos.length / 2;
     const clubes = [...new Set(datos.map(r => r[c('club_id')]))];
-    const quitar = new Set(), nuevas = [];
+    const quitar = new Set(), nuevas = [], renombrar = [];
     for (const club of clubes) {
       const tm = plantelTM(club), pr = mapaProm[club] && cacheProm[mapaProm[club]];
       if (!tm || !pr || !pr.lista || !pr.lista.length) { rep.sinFuentes.push(club); continue; }
@@ -82,15 +83,32 @@ function main() {
       const apellido = s => norm(s).split(' ').pop(), todos = nuestros.map(r => ({ nombre: r[c('nombre')] }));
       const sinFuente = nuestros.filter(r => !buscar(tm.lista, r[c('nombre')]) && !buscar(pr.lista, r[c('nombre')]));
       const nuevosTM = tm.lista.filter(p => !buscar(todos, p.nombre)), mismoR = new Set(), mismoP = new Set();
+      const paresApellido = [];
       for (const r of sinFuente) {
         const fr = (c('fecha_nacimiento') >= 0 && r[c('fecha_nacimiento')]) || '';
-        const par = nuevosTM.find(p => !mismoP.has(p) && ((fr && p.fecha === fr) || apellido(p.nombre) === apellido(r[c('nombre')])));
-        if (par) { mismoR.add(r); mismoP.add(par); rep.mismo.push(`${club} · nuestro «${r[c('nombre')]}» / TM «${par.nombre}»${fr && par.fecha === fr ? ' (misma fecha de nacimiento)' : ' (mismo apellido)'}`); }
+        // Primero la misma fecha (en todo el plantel nuevo de TM); recién después, el mismo apellido.
+        const par = nuevosTM.find(p => !mismoP.has(p) && fr && p.fecha === fr) || nuevosTM.find(p => !mismoP.has(p) && apellido(p.nombre) === apellido(r[c('nombre')]));
+        if (!par) {
+          // Su par de apellido ya resultó ser otro jugador nuestro (misma fecha): es una persona distinta y no figura en ninguna fuente.
+          const otro = resolver && nuevosTM.find(p => mismoP.has(p) && apellido(p.nombre) === apellido(r[c('nombre')]));
+          if (otro) { paresApellido.push(r); rep.apellido.push(`${club} · nuestro «${r[c('nombre')]}» / TM «${otro.nombre}»: TM «${otro.nombre}» es otro jugador nuestro (misma fecha de nacimiento): personas distintas`); }
+          continue;
+        }
+        const misma = fr && par.fecha === fr;
+        if (resolver && !misma) {
+          const d = decidirApellido(r, c, par);
+          rep.apellido.push(`${club} · nuestro «${r[c('nombre')]}» / TM «${par.nombre}»: ${d.motivo}`);
+          if (!d.mismo) { paresApellido.push(r, par); continue; }
+          renombrar.push({ r, par, club, tm, pr });
+        }
+        mismoR.add(r); mismoP.add(par); rep.mismo.push(`${club} · nuestro «${r[c('nombre')]}» / TM «${par.nombre}»${misma ? ' (misma fecha de nacimiento)' : ' (mismo apellido)'}`);
       }
+      // Con --resolver-apellido solo se aplican las bajas y altas de los pares que resultaron ser personas distintas.
+      const soloPares = x => !resolver || paresApellido.includes(x);
       // Bajas
       for (const r of nuestros) {
         const nom = r[c('nombre')];
-        if (!sinFuente.includes(r) || mismoR.has(r)) continue;
+        if (!sinFuente.includes(r) || mismoR.has(r) || !soloPares(r)) continue;
         const esPor = lineaDe(r[c('posicion')]) === 'POR';
         if (n - 1 < MIN) { rep.noBaja.push(`${club} · ${nom}: el plantel quedaría con menos de ${MIN}`); continue; }
         if (esPor && por - 1 < MIN_POR) { rep.noBaja.push(`${club} · ${nom}: el plantel quedaría con menos de ${MIN_POR} arqueros`); continue; }
@@ -101,7 +119,7 @@ function main() {
       const quedan = nuestros.filter(r => !quitar.has(r)), nombres = quedan.map(r => ({ nombre: r[c('nombre')] }));
       const dorsales = new Set(quedan.map(r => String(r[c('dorsal')] || '').trim()).filter(Boolean));
       for (const p of tm.lista) {
-        if (mismoP.has(p) || buscar(nombres, p.nombre)) continue;
+        if (mismoP.has(p) || buscar(nombres, p.nombre) || !soloPares(p)) continue;
         const pp = buscar(pr.lista, p.nombre);
         if (!pp) { rep.noAlta.push(`${club} · ${p.nombre}: solo en Transfermarkt`); continue; }
         const mTM = FUENTES.transfermarkt.mapa[p.puesto], lineasTM = mTM ? mTM[1] : LINEA_TM_GEN[p.puesto] || [], lineaP = LINEA_PROM[pp.grupo];
@@ -136,7 +154,20 @@ function main() {
       }
       cuenta.despues = n; rep.porClub.push(cuenta);
     }
-    if (!aplicar || (!quitar.size && !nuevas.length)) continue;
+    // Misma persona con otro nombre: toma el nombre de las fuentes y conserva media, atributos y dorsal.
+    for (const { r, par, club, tm, pr } of renombrar) {
+      const antes = r[c('nombre')], enProm = buscar(pr.lista, par.nombre), cambios = [];
+      const nota = `${enProm ? 'Transfermarkt y Promiedos lo nombran' : 'Transfermarkt lo nombra'} «${par.nombre}» (${tm.url}, consultado ${hoy}); antes figuraba como «${antes}». Mismo apellido, edad y línea.`;
+      r[c('nombre')] = par.nombre; cambios.push('nombre');
+      while (r.length < head.length) r.push('');
+      if (c('fecha_nacimiento') >= 0 && !String(r[c('fecha_nacimiento')] || '').trim() && par.fecha) { r[c('fecha_nacimiento')] = par.fecha; cambios.push('nacimiento ' + par.fecha); }
+      if (c('pie') >= 0 && !String(r[c('pie')] || '').trim() && par.pie) { r[c('pie')] = par.pie; if (c('pie_source') >= 0) r[c('pie_source')] = `Transfermarkt (plantel ${tm.url}, consultado ${hoy})`; cambios.push('pie ' + par.pie); }
+      const col = ['fuente_participacion', 'fuente_edad'].map(c).find(i => i >= 0);
+      if (col != null) r[col] = nota + (String(r[col] || '').trim() ? ' ' + r[col] : '');
+      (renombresPorArchivo[f] = renombresPorArchivo[f] || []).push({ club, antes, despues: par.nombre });
+      rep.renombres.push(`${club} · «${antes}» pasa a «${par.nombre}» (${cambios.join(', ')}; media ${r[c('rating')]} sin cambios)`);
+    }
+    if (!aplicar || (!quitar.size && !nuevas.length && !renombrar.length)) continue;
     const fila = v => head.map(k => q(v[k] != null ? String(v[k]) : ''));
     // Las altas van al final del bloque de su club, para no desordenar el archivo.
     const salida = [head.map(q).join(',')];
@@ -147,7 +178,16 @@ function main() {
       if (r === ultimo) for (const a of nuevas.filter(x => x.club === club)) salida.push(fila(a.v).join(','));
     }
     fs.writeFileSync(abs, salida.join('\n') + '\n');
-    for (const e of ESPEJOS[f] || []) espejo(path.join(ROOT, e), quitar, nuevas, head, c);
+    for (const e of ESPEJOS[f] || []) espejo(path.join(ROOT, e), quitar, nuevas, head, c, renombresPorArchivo[f] || []);
+  }
+  if (resolver) {
+    const lista = (t, xs) => `\n### ${t} (${xs.length})\n` + (xs.length ? xs.map(x => '- ' + x).join('\n') : '- ninguno') + '\n';
+    const md = `## Pares «mismo apellido»: decisión · ${hoy}\n\nCriterio del dueño: si las dos fechas de nacimiento se conocen, mandan (distintas = personas distintas). Sin fecha nuestra: misma persona si la edad coincide con la de Transfermarkt (±1 año) y la línea de TM cae en la nuestra; sin edad, si la línea coincide y el nombre es compatible (inicial o nombre contenido). Si es la misma persona, toma el nombre de las fuentes y conserva media, atributos y dorsal. Si son distintas, se aplica el criterio de vigencia: baja del nuestro (no figura en ninguna fuente) y alta del de TM solo si Promiedos también lo tiene en la misma línea, con media estimada.\n`
+      + lista('Decisión por par', rep.apellido) + lista('Renombrados (misma persona)', rep.renombres) + lista('Bajas', rep.bajas) + lista('Altas (media estimada)', rep.altas) + lista('Bajas no aplicadas', rep.noBaja) + lista('Altas no aplicadas', rep.noAlta);
+    if (arg('--reporte')) fs.writeFileSync(path.resolve(arg('--reporte')), md);
+    console.log(`pares: ${rep.apellido.length} · renombrados: ${rep.renombres.length} · bajas: ${rep.bajas.length} · altas: ${rep.altas.length} · no aplicadas: ${rep.noBaja.length + rep.noAlta.length}${aplicar ? '' : ' (en seco)'}`);
+    if (process.argv.includes('--detalle')) console.log(md);
+    return;
   }
 
   const tabla = rep.porClub.filter(x => x.bajas || x.altas).map(x => `| ${x.club} | ${x.antes} | ${x.bajas} | ${x.altas} | ${x.despues} |`).join('\n');
@@ -159,18 +199,39 @@ function main() {
   console.log(`bajas: ${rep.bajas.length} · altas: ${rep.altas.length} · posible mismo: ${rep.mismo.length} · bajas no aplicadas: ${rep.noBaja.length} · altas no aplicadas: ${rep.noAlta.length} · clubes sin las dos fuentes: ${new Set(rep.sinFuentes).size}${aplicar ? '' : ' (en seco)'}`);
 }
 
+// Par «mismo apellido» sin la misma fecha de nacimiento: ¿es la misma persona? (criterio del dueño, 10/12/2026)
+function decidirApellido(r, c, p) {
+  const fr = String((c('fecha_nacimiento') >= 0 && r[c('fecha_nacimiento')]) || '').trim();
+  if (fr && p.fecha) return { mismo: false, motivo: `fechas distintas (${fr} / ${p.fecha}): personas distintas` };
+  const mTM = FUENTES.transfermarkt.mapa[p.puesto], lineasTM = mTM ? mTM[1] : LINEA_TM_GEN[p.puesto] || [];
+  const linea = lineaDe(r[c('posicion')]), lineaOk = lineasTM.includes(linea);
+  const edad = Number(String(r[c('edad')] || '').trim()) || null;
+  if (edad != null && p.edad != null) {
+    const ok = Math.abs(edad - p.edad) <= 1 && lineaOk;
+    return { mismo: ok, motivo: `sin fecha nuestra; edad ${edad} / ${p.edad}, línea ${linea} / TM «${p.puesto || 'sin puesto'}»: ${ok ? 'misma persona' : 'personas distintas'}` };
+  }
+  // Sin edad: alcanza la línea si el nombre es compatible (la inicial o el nombre nuestro aparece entre los de TM).
+  const nuestros = norm(r[c('nombre')]).replace(/\./g, '').split(' ').slice(0, -1), suyos = norm(p.nombre).split(' ').slice(0, -1);
+  const compatible = nuestros.length > 0 && nuestros.every(t => suyos.some(s => t.length === 1 ? s.startsWith(t) : s === t));
+  const ok = lineaOk && compatible;
+  return { mismo: ok, motivo: `sin fecha ni edad nuestra; línea ${linea} / TM «${p.puesto || 'sin puesto'}», nombre ${compatible ? 'compatible' : 'distinto'}: ${ok ? 'misma persona' : 'personas distintas'}` };
+}
+
 // Replica en un archivo «tanda» los cambios hechos en el completo (mismo club, columnas por nombre).
-function espejo(abs, quitar, nuevas, headC, cC) {
+function espejo(abs, quitar, nuevas, headC, cC, renombres = []) {
   const rows = parseCSV(fs.readFileSync(abs, 'utf8')), head = rows[0], c = k => head.indexOf(k);
   const clave = r => r[c('club_id')] + '|' + r[c('nombre')], fuera = new Set([...quitar].map(r => r[cC('club_id')] + '|' + r[cC('nombre')]));
   const clubes = new Set(rows.slice(1).map(r => r[c('club_id')]));
   const salida = [head.map(q).join(',')], datos = rows.slice(1).filter(r => r.some(x => String(x).trim()));
+  let renombrados = 0;
   for (const r of datos) {
+    const rn = renombres.find(x => x.club === r[c('club_id')] && x.antes === r[c('nombre')]);
+    if (rn) { r[c('nombre')] = rn.despues; renombrados++; }
     if (!fuera.has(clave(r))) salida.push(r.map(q).join(','));
     const club = r[c('club_id')];
     if (r === datos.filter(x => x[c('club_id')] === club).pop()) for (const a of nuevas.filter(x => x.club === club)) salida.push(head.map(k => q(a.v[k] != null ? String(a.v[k]) : '')).join(','));
   }
-  if ([...clubes].some(cl => nuevas.some(a => a.club === cl)) || datos.some(r => fuera.has(clave(r)))) fs.writeFileSync(abs, salida.join('\n') + '\n');
+  if (renombrados || [...clubes].some(cl => nuevas.some(a => a.club === cl)) || datos.some(r => fuera.has(clave(r)))) fs.writeFileSync(abs, salida.join('\n') + '\n');
 }
 
 // Rehace los dorsales estimados de las altas (y los que quedaron fuera del grupo de su línea) con el grupo de su línea (sin repetir dentro del club) y replica en las tandas.

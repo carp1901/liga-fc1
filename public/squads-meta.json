@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-10T04:24:10.000Z",
+  "updatedAt": "2026-12-10T05:52:29.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "1545 medias con fuente individual + 4094 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "1544 medias con fuente individual + 4092 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 32,
     "boca": 32,
@@ -118,7 +118,7 @@
     "sportivobelgrano": 24,
     "huracanlh": 28,
     "olimpo": 30,
-    "antoniana": 27,
+    "antoniana": 26,
     "linqueno": 24,
     "indchivilcoy": 21,
     "escobar": 22,
@@ -126,14 +126,14 @@
     "lasparejas": 28,
     "vilelas": 25,
     "argmontemaiz": 25,
-    "kimberley": 25,
+    "kimberley": 24,
     "villamitre": 29,
     "sarmientores": 22,
     "juventudunida": 30,
     "estrelladelsur": 30,
     "argentinorosario": 30,
     "victorianoarenas": 30,
-    "sacachispas": 24,
+    "sacachispas": 23,
     "alem": 30,
     "mercedes": 30,
     "berazategui": 30,
@@ -467,12 +467,13 @@
         "https://www.velez.com.ar/futbol/plantel/perfil/426-thiagoaguirre",
         "https://velez.com.ar/futbol/notas/2025/09/02/153511_juan-policella-primera-firma",
         "https://velez.com.ar/futbol/plantel/perfil/422-simonprima",
-        "https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1 (nacimiento 2003-04-01; Promiedos 01/04/2003)"
+        "https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1 (nacimiento 2003-04-01; Promiedos 01/04/2003)",
+        "https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1 (nacimiento 2006-02-03; Promiedos 03/02/2006)"
       ],
       "numberSource": [
         "https://www.velezsarsfield.com.ar/futbol/plantel",
-        "https://www.ligaprofesional.ar/clubes/velez",
-        "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado."
+        "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
+        "Transfermarkt (https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1, consultado 2026-12-10)"
       ],
       "ratingSource": [
         "https://fcscoutdb.com/clubs/velez-sarsfield",
@@ -480,7 +481,8 @@
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/manuel-lanzini/188988",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/rodrigo-aliendro/233029",
         "https://www.ea.com/es/games/ea-sports-fc/ratings/player-ratings/matias-pellegrini/244884",
-        "Estimación propia: mediana de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
+        "Estimación propia: mediana de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
+        "Estimación propia: percentil 25 de la línea POR en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
       ],
       "roleSource": [
         "https://www.transfermarkt.com.ar/ca-velez-sarsfield/kader/verein/1029",
@@ -488,7 +490,8 @@
         "Transfermarkt «Lateral izquierdo» (https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1) + Promiedos «Defensa Lateral Izquierdo» (https://www.promiedos.com.ar/team/velez-sarsfield/ihc), consultados 2026-12-10",
         "Transfermarkt «Extremo derecho» (https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1) + Promiedos «Delantero Derecho» (https://www.promiedos.com.ar/team/velez-sarsfield/ihc), consultados 2026-12-10",
         "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://www.velezsarsfield.com.ar/futbol/plantel",
-        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.velezsarsfield.com.ar/futbol/plantel"
+        "Transfermarkt (puesto «Mediocentro ofensivo», https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.velezsarsfield.com.ar/futbol/plantel",
+        "Transfermarkt «Portero» (https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/kader/verein/1029/saison_id/2025/plus/1) + Promiedos «Arquero» (https://www.promiedos.com.ar/team/velez-sarsfield/ihc), consultados 2026-12-10"
       ],
       "natSource": [
         "https://www.velezsarsfield.com.ar/futbol/plantel",
@@ -4848,7 +4851,8 @@
         "https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1 (nacimiento 2004-12-16; Promiedos 16/12/2004)",
         "https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1 (nacimiento 1993-03-11; Promiedos 11/03/1993)",
         "https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1 (nacimiento 2003-03-09; Promiedos 09/03/2003)",
-        "https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1 (nacimiento 2004-07-27; Promiedos 27/07/2004)"
+        "https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1 (nacimiento 2004-07-27; Promiedos 27/07/2004)",
+        "https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1 (nacimiento 1997-04-08; Promiedos 08/04/1997)"
       ],
       "numberSource": [
         "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
@@ -4878,7 +4882,6 @@
         "https://www.footballmanagerblog.org/database/fm27/clubs/108524-cipolletti",
         "https://es.besoccer.com/jugador/nehuen-garcia-3140045",
         "https://www.ceroacero.es/jugador/sebastian-jeldres/849728",
-        "Transfermarkt: Martín Nicolás Peralta, Club Cipolletti, Argentina; club roster lists Martín Nicolás Peralta as forward. https://www.transfermarkt.com.ar/martin-peralta/profil/spieler/517439 | https://clubcipolletti.com/futbol-profesional/",
         "https://www.sofascore.com/football/player/enzo-vallejos/2159883",
         "Transfermarkt (https://www.transfermarkt.com.ar/club-cipolletti/kader/verein/19870/saison_id/2025/plus/1, consultado 2026-12-10)"
       ]
@@ -5151,7 +5154,8 @@
         "https://www.transfermarkt.com.ar/fadep/kader/verein/92982/saison_id/2025/plus/1 (nacimiento 2004-08-25; Promiedos 25/08/2004)",
         "https://www.transfermarkt.com.ar/fadep/kader/verein/92982/saison_id/2025/plus/1 (nacimiento 2004-03-30; Promiedos 30/03/2004)",
         "https://www.transfermarkt.com.ar/fadep/kader/verein/92982/saison_id/2025/plus/1 (nacimiento 2004-10-29; Promiedos 29/10/2004)",
-        "https://www.transfermarkt.com.ar/fadep/kader/verein/92982/saison_id/2025/plus/1 (nacimiento 2003-08-29; Promiedos 29/08/2003)"
+        "https://www.transfermarkt.com.ar/fadep/kader/verein/92982/saison_id/2025/plus/1 (nacimiento 2003-08-29; Promiedos 29/08/2003)",
+        "https://www.transfermarkt.com.ar/fadep/kader/verein/92982/saison_id/2025/plus/1 (nacimiento 2001-09-07; Promiedos 07/09/2001)"
       ],
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": [
@@ -5719,7 +5723,6 @@
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/clubs/108538-juv-antoniana",
         "ZeroZero: https://www.zerozero.pe/jugador/said-dipp/3572835?epoca_id=155",
-        "ZeroZero: Rodrigo Leonel Morínigo, Argentina, defensor de Juventud Antoniana en 2026. https://www.zerozero.pe/jugador/rodrigo-morinigo/1003780",
         "Transfermarkt: https://www.transfermarkt.com.ar/centro-juventud-antoniana/transfers/verein/10129",
         "LiveSoccerTV: Matías Iglesias, Argentina, mediocampista de Juventud Antoniana. https://www.livesoccertv.com/es/teams/argentina/juventud-antoniana/",
         "Transfermarkt (https://www.transfermarkt.com.ar/juventud-antoniana/kader/verein/10129/saison_id/2025/plus/1, consultado 2026-12-10)"
@@ -5888,7 +5891,8 @@
       "ageSource": [
         "https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1 (nacimiento 1995-05-28; Promiedos 28/05/1995)",
         "https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1 (nacimiento 1995-03-28; Promiedos 28/03/1995)",
-        "https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1 (nacimiento 1999-02-23; Promiedos 23/02/1999)"
+        "https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1 (nacimiento 1999-02-23; Promiedos 23/02/1999)",
+        "https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1 (nacimiento 2005-04-15; Promiedos 15/04/2005)"
       ],
       "numberSource": [
         "Confirmado en planilla de partido 2026: https://gamesare.live/match/1606507",
@@ -5897,7 +5901,8 @@
       "ratingSource": [
         "Estimación propia / FM27 referencia de escala y comparativa por rol; CA individual no disponible",
         "Estimación propia / mediana de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
-        "Estimación propia / mediana de la línea MED en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
+        "Estimación propia / mediana de la línea MED en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
+        "Estimación propia / mediana de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
       ],
       "roleSource": [
         "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
@@ -5909,7 +5914,8 @@
         "Transfermarkt (puesto «Extremo izquierdo», https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1, consultado 2026-12-10) + línea DEL según https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
         "Transfermarkt «Defensa central» (https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1) + Promiedos «Defensa Central» (https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj), consultados 2026-12-10",
         "Transfermarkt «Lateral izquierdo» (https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1) + Promiedos «Defensa Lateral Izquierdo» (https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj), consultados 2026-12-10",
-        "Transfermarkt «Mediocentro» (https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1) + Promiedos «Mediocampista Central» (https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj), consultados 2026-12-10"
+        "Transfermarkt «Mediocentro» (https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1) + Promiedos «Mediocampista Central» (https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj), consultados 2026-12-10",
+        "Transfermarkt «Extremo izquierdo» (https://www.transfermarkt.com.ar/sportivo-las-parejas/kader/verein/14597/saison_id/2025/plus/1) + Promiedos «Centro Delantero» (https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj), consultados 2026-12-10"
       ],
       "natSource": [
         "https://www.mundoascenso.com.ar/plantel/1950-sportivo-las-parejas",
@@ -6066,7 +6072,8 @@
       "ageSource": [
         "https://tacazo.com.ar/equipo.html?id=club-1953",
         "https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1 (nacimiento 2004-06-22; Promiedos 22/06/2004)",
-        "https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1 (nacimiento 2001-04-10; Promiedos 10/04/2001)"
+        "https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1 (nacimiento 2001-04-10; Promiedos 10/04/2001)",
+        "https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1 (nacimiento 2003-06-21; Promiedos 21/06/2003)"
       ],
       "numberSource": "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado.",
       "ratingSource": [
@@ -6083,7 +6090,8 @@
         "Transfermarkt (puesto «Pivote», https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1, consultado 2026-12-10) + línea MED según https://tacazo.com.ar/equipo.html?id=club-1953",
         "Promiedos (puesto «Delantero Derecho», https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac, consultado 2026-12-09) + línea DEL según https://tacazo.com.ar/equipo.html?id=club-1953",
         "Transfermarkt «Defensa central» (https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1) + Promiedos «Defensa Central» (https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac), consultados 2026-12-10",
-        "Transfermarkt «Extremo izquierdo» (https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1) + Promiedos «Delantero Izquierdo» (https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac), consultados 2026-12-10"
+        "Transfermarkt «Extremo izquierdo» (https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1) + Promiedos «Delantero Izquierdo» (https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac), consultados 2026-12-10",
+        "Transfermarkt «Extremo derecho» (https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1) + Promiedos «Delantero Derecho» (https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac), consultados 2026-12-10"
       ],
       "natSource": [
         "https://tacazo.com.ar/equipo.html?id=club-1953",
@@ -6280,7 +6288,6 @@
       "natSource": [
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=7",
         "Cancha Llena, plantel de Sacachispas: Ezequiel Barreiro aparece con país ARG. https://canchallena.lanacion.com.ar/equipo/sacachispas-90mt9cra390ajdlq5vu8db0bi/",
-        "Cancha Llena, plantel de Sacachispas: Héctor Navarro aparece con país ARG. https://canchallena.lanacion.com.ar/equipo/sacachispas-90mt9cra390ajdlq5vu8db0bi/",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=5",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=13",
         "https://www.footballmanagerblog.org/database/fm27/competitions/14037258-primera-c?playerPage=20",
@@ -7632,7 +7639,8 @@
         "https://www.transfermarkt.com.ar/ca-penarol/kader/verein/861/saison_id/2025/plus/1 (nacimiento 2004-11-09; Promiedos 09/11/2004)",
         "https://www.transfermarkt.com.ar/ca-penarol/kader/verein/861/saison_id/2025/plus/1 (nacimiento 2008-05-14; Promiedos 14/05/2008)",
         "https://www.transfermarkt.com.ar/ca-penarol/kader/verein/861/saison_id/2025/plus/1 (nacimiento 2006-07-14; Promiedos 14/07/2006)",
-        "https://www.transfermarkt.com.ar/ca-penarol/kader/verein/861/saison_id/2025/plus/1 (nacimiento 2007-10-14; Promiedos 14/10/2007)"
+        "https://www.transfermarkt.com.ar/ca-penarol/kader/verein/861/saison_id/2025/plus/1 (nacimiento 2007-10-14; Promiedos 14/10/2007)",
+        "https://www.transfermarkt.com.ar/ca-penarol/kader/verein/861/saison_id/2025/plus/1 (nacimiento 1993-07-06; Promiedos 06/07/1993)"
       ],
       "numberSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
@@ -7642,7 +7650,6 @@
       "ratingSource": [
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (3 goles, 0 asistencias)",
-        "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (0 goles, 1 asistencias)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (9 goles, 0 asistencias)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 0 asistencias)",
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (1 goles, 1 asistencias)",
@@ -7656,7 +7663,8 @@
         "Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026 (5 goles, 0 asistencias)",
         "Estimación propia identificada (no EA): mediana de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
         "Estimación propia identificada (no EA): percentil 25 de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
-        "Estimación propia identificada (no EA): percentil 25 de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
+        "Estimación propia identificada (no EA): percentil 25 de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
+        "Estimación propia identificada (no EA): mediana de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
@@ -7967,7 +7975,8 @@
         "https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1 (nacimiento 2005-10-03; Promiedos 03/10/2005)",
         "https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1 (nacimiento 2004-06-15; Promiedos 15/06/2004)",
         "https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1 (nacimiento 2005-08-17; Promiedos 17/08/2005)",
-        "https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1 (nacimiento 1994-05-31; Promiedos 31/05/1994)"
+        "https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1 (nacimiento 1994-05-31; Promiedos 31/05/1994)",
+        "https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1 (nacimiento 2002-02-11; Promiedos 11/02/2002)"
       ],
       "numberSource": [
         "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
@@ -7986,7 +7995,8 @@
         "Estimación propia identificada (no EA): mediana de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
         "Estimación propia identificada (no EA): percentil 25 de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
         "Estimación propia identificada (no EA): mediana de la línea MED en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
-        "Estimación propia identificada (no EA): mediana de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
+        "Estimación propia identificada (no EA): mediana de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
+        "Estimación propia identificada (no EA): mediana de la línea POR en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
@@ -7999,7 +8009,8 @@
         "Transfermarkt «Delantero centro» (https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1) + Promiedos «Centro Delantero» (https://www.promiedos.com.ar/team/cerro-largo/igbi), consultados 2026-12-10",
         "Transfermarkt «Extremo izquierdo» (https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1) + Promiedos «Delantero Izquierdo» (https://www.promiedos.com.ar/team/cerro-largo/igbi), consultados 2026-12-10",
         "Transfermarkt «Mediocentro» (https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1) + Promiedos «Mediocampista Central» (https://www.promiedos.com.ar/team/cerro-largo/igbi), consultados 2026-12-10",
-        "Transfermarkt «Extremo derecho» (https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1) + Promiedos «Delantero Derecho» (https://www.promiedos.com.ar/team/cerro-largo/igbi), consultados 2026-12-10"
+        "Transfermarkt «Extremo derecho» (https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1) + Promiedos «Delantero Derecho» (https://www.promiedos.com.ar/team/cerro-largo/igbi), consultados 2026-12-10",
+        "Transfermarkt «Portero» (https://www.transfermarkt.com.ar/cerro-largo-fc/kader/verein/20189/saison_id/2025/plus/1) + Promiedos «Arquero» (https://www.promiedos.com.ar/team/cerro-largo/igbi), consultados 2026-12-10"
       ],
       "natSource": [
         "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
@@ -8028,7 +8039,8 @@
         "https://www.transfermarkt.com.ar/ca-progreso/kader/verein/17595/saison_id/2025/plus/1 (nacimiento 1999-05-11; Promiedos 11/05/1999)",
         "https://www.transfermarkt.com.ar/ca-progreso/kader/verein/17595/saison_id/2025/plus/1 (nacimiento 2006-02-21; Promiedos 21/02/2006)",
         "https://www.transfermarkt.com.ar/ca-progreso/kader/verein/17595/saison_id/2025/plus/1 (nacimiento 2002-06-09; Promiedos 09/06/2002)",
-        "https://www.transfermarkt.com.ar/ca-progreso/kader/verein/17595/saison_id/2025/plus/1 (nacimiento 2004-02-09; Promiedos 09/02/2004)"
+        "https://www.transfermarkt.com.ar/ca-progreso/kader/verein/17595/saison_id/2025/plus/1 (nacimiento 2004-02-09; Promiedos 09/02/2004)",
+        "https://www.transfermarkt.com.ar/ca-progreso/kader/verein/17595/saison_id/2025/plus/1 (nacimiento 2006-03-31; Promiedos 31/03/2006)"
       ],
       "numberSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
@@ -8049,7 +8061,8 @@
         "Estimación propia identificada (no EA): percentil 25 de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
         "Estimación propia identificada (no EA): mediana de la línea MED en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
         "Estimación propia identificada (no EA): mediana de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
-        "Estimación propia identificada (no EA): percentil 25 de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
+        "Estimación propia identificada (no EA): percentil 25 de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
+        "Estimación propia identificada (no EA): percentil 25 de la línea POR en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
@@ -8255,7 +8268,8 @@
         "https://www.transfermarkt.com.ar/juventud-de-las-piedras/kader/verein/17428/saison_id/2025/plus/1 (nacimiento 2001-03-02; Promiedos 02/03/2001)",
         "https://www.transfermarkt.com.ar/juventud-de-las-piedras/kader/verein/17428/saison_id/2025/plus/1 (nacimiento 2006-07-11; Promiedos 11/07/2006)",
         "https://www.transfermarkt.com.ar/juventud-de-las-piedras/kader/verein/17428/saison_id/2025/plus/1 (nacimiento 1995-06-11; Promiedos 11/06/1995)",
-        "https://www.transfermarkt.com.ar/juventud-de-las-piedras/kader/verein/17428/saison_id/2025/plus/1 (nacimiento 2007-07-01; Promiedos 01/07/2007)"
+        "https://www.transfermarkt.com.ar/juventud-de-las-piedras/kader/verein/17428/saison_id/2025/plus/1 (nacimiento 2007-07-01; Promiedos 01/07/2007)",
+        "https://www.transfermarkt.com.ar/juventud-de-las-piedras/kader/verein/17428/saison_id/2025/plus/1 (nacimiento 1998-02-10; Promiedos 10/02/1998)"
       ],
       "numberSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
@@ -8277,7 +8291,8 @@
         "Estimación propia identificada (no EA): mediana de la línea DEF en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
         "Estimación propia identificada (no EA): percentil 25 de la línea MED en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
         "Estimación propia identificada (no EA): mediana de la línea MED en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
-        "Estimación propia identificada (no EA): percentil 25 de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
+        "Estimación propia identificada (no EA): percentil 25 de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial.",
+        "Estimación propia identificada (no EA): mediana de la línea DEL en el club; alta confirmada por Transfermarkt y Promiedos, sin ficha FM disponible. No es FM ni OVR oficial."
       ],
       "roleSource": [
         "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
@@ -9043,9 +9058,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 5121,
+    "assigned": 5118,
     "missing": 518,
-    "total": 5639,
+    "total": 5636,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -9618,8 +9633,8 @@
         "missing": 0
       },
       "antoniana": {
-        "total": 27,
-        "assigned": 27,
+        "total": 26,
+        "assigned": 26,
         "missing": 0
       },
       "linqueno": {
@@ -9658,8 +9673,8 @@
         "missing": 0
       },
       "kimberley": {
-        "total": 25,
-        "assigned": 25,
+        "total": 24,
+        "assigned": 24,
         "missing": 0
       },
       "villamitre": {
@@ -9693,8 +9708,8 @@
         "missing": 0
       },
       "sacachispas": {
-        "total": 24,
-        "assigned": 24,
+        "total": 23,
+        "assigned": 23,
         "missing": 0
       },
       "alem": {
@@ -10051,10 +10066,10 @@
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 4025,
-    "missing": 1614,
-    "birthDates": 2807,
-    "total": 5639,
+    "assigned": 4027,
+    "missing": 1609,
+    "birthDates": 2822,
+    "total": 5636,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -10528,8 +10543,8 @@
       },
       "cipolletti": {
         "total": 26,
-        "assigned": 22,
-        "missing": 4
+        "assigned": 23,
+        "missing": 3
       },
       "defbelgranovr": {
         "total": 26,
@@ -10627,9 +10642,9 @@
         "missing": 4
       },
       "antoniana": {
-        "total": 27,
+        "total": 26,
         "assigned": 19,
-        "missing": 8
+        "missing": 7
       },
       "linqueno": {
         "total": 24,
@@ -10653,8 +10668,8 @@
       },
       "lasparejas": {
         "total": 28,
-        "assigned": 3,
-        "missing": 25
+        "assigned": 4,
+        "missing": 24
       },
       "vilelas": {
         "total": 25,
@@ -10667,9 +10682,9 @@
         "missing": 1
       },
       "kimberley": {
-        "total": 25,
+        "total": 24,
         "assigned": 8,
-        "missing": 17
+        "missing": 16
       },
       "villamitre": {
         "total": 29,
@@ -10702,9 +10717,9 @@
         "missing": 30
       },
       "sacachispas": {
-        "total": 24,
+        "total": 23,
         "assigned": 5,
-        "missing": 19
+        "missing": 18
       },
       "alem": {
         "total": 30,
@@ -11059,9 +11074,9 @@
     }
   },
   "nationalityCoverage": {
-    "assigned": 5153,
+    "assigned": 5150,
     "missing": 486,
-    "total": 5639,
+    "total": 5636,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -11520,8 +11535,8 @@
         "assigned": 30
       },
       "antoniana": {
-        "total": 27,
-        "assigned": 27
+        "total": 26,
+        "assigned": 26
       },
       "linqueno": {
         "total": 24,
@@ -11552,8 +11567,8 @@
         "assigned": 25
       },
       "kimberley": {
-        "total": 25,
-        "assigned": 25
+        "total": 24,
+        "assigned": 24
       },
       "villamitre": {
         "total": 29,
@@ -11580,8 +11595,8 @@
         "assigned": 27
       },
       "sacachispas": {
-        "total": 24,
-        "assigned": 23
+        "total": 23,
+        "assigned": 22
       },
       "alem": {
         "total": 30,
@@ -11866,9 +11881,9 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 4577,
-    "missing": 1062,
-    "total": 5639,
+    "assigned": 4579,
+    "missing": 1057,
+    "total": 5636,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -12327,8 +12342,8 @@
         "specific": 30
       },
       "antoniana": {
-        "total": 27,
-        "specific": 27
+        "total": 26,
+        "specific": 26
       },
       "linqueno": {
         "total": 24,
@@ -12359,8 +12374,8 @@
         "specific": 25
       },
       "kimberley": {
-        "total": 25,
-        "specific": 25
+        "total": 24,
+        "specific": 24
       },
       "villamitre": {
         "total": 29,
@@ -12387,7 +12402,7 @@
         "specific": 10
       },
       "sacachispas": {
-        "total": 24,
+        "total": 23,
         "specific": 18
       },
       "alem": {
@@ -12556,7 +12571,7 @@
       },
       "uy_penarol": {
         "total": 32,
-        "specific": 31
+        "specific": 32
       },
       "uy_defensor": {
         "total": 26,
@@ -12580,11 +12595,11 @@
       },
       "uy_cerrolargo": {
         "total": 32,
-        "specific": 31
+        "specific": 32
       },
       "uy_progreso": {
         "total": 32,
-        "specific": 29
+        "specific": 30
       },
       "uy_racing": {
         "total": 25,
@@ -12600,7 +12615,7 @@
       },
       "uy_juventud": {
         "total": 30,
-        "specific": 28
+        "specific": 29
       },
       "uy_albion": {
         "total": 29,
@@ -12673,9 +12688,9 @@
     }
   },
   "ratingCoverage": {
-    "rated": 1545,
-    "estimated": 4094,
-    "total": 5639,
+    "rated": 1544,
+    "estimated": 4092,
+    "total": 5636,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -12710,8 +12725,8 @@
       },
       "velez": {
         "total": 28,
-        "verified": 27,
-        "estimated": 1,
+        "verified": 26,
+        "estimated": 2,
         "provisional": 0
       },
       "racing": {
@@ -13363,9 +13378,9 @@
         "provisional": 0
       },
       "antoniana": {
-        "total": 27,
+        "total": 26,
         "verified": 0,
-        "estimated": 27,
+        "estimated": 26,
         "provisional": 0
       },
       "linqueno": {
@@ -13411,9 +13426,9 @@
         "provisional": 0
       },
       "kimberley": {
-        "total": 25,
+        "total": 24,
         "verified": 0,
-        "estimated": 25,
+        "estimated": 24,
         "provisional": 0
       },
       "villamitre": {
@@ -13453,9 +13468,9 @@
         "provisional": 0
       },
       "sacachispas": {
-        "total": 24,
+        "total": 23,
         "verified": 0,
-        "estimated": 24,
+        "estimated": 23,
         "provisional": 0
       },
       "alem": {
@@ -13884,22 +13899,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1060,
-    "derivedPlayers": 4579,
+    "derivedPlayers": 4576,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
     "clubs": 200,
-    "players": 5639,
+    "players": 5636,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
-    "playersMissingAge": 1614,
+    "playersMissingAge": 1609,
     "playersMissingDorsal": 518,
-    "verifiedRatings": 1545,
-    "estimatedRatings": 4094,
+    "verifiedRatings": 1544,
+    "estimatedRatings": 4092,
     "provisionalRatings": 0,
     "playersMissingNationality": 486,
-    "playersMissingFoot": 1404,
-    "playersMissingSpecificRole": 1062,
-    "playersWithoutManualAttributes": 4579
+    "playersMissingFoot": 1382,
+    "playersMissingSpecificRole": 1057,
+    "playersWithoutManualAttributes": 4576
   }
 }

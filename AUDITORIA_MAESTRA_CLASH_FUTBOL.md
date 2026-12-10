@@ -7,6 +7,19 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 10/12/2026 (4): pares «mismo apellido», choques y lo que sigue bloqueado
+
+- **Pares «mismo apellido» (23), con el criterio del dueño.** Si se conocen las dos fechas de nacimiento, mandan. Sin fecha nuestra, es la misma persona si la edad coincide con la de TM (±1 año) y la línea de TM cae en la nuestra. Sin edad, si la línea coincide y el nombre es compatible. Herramienta: `tools/vigencia-planteles.js --resolver-apellido`.
+  - **11 son la misma persona.** Toman el nombre de las fuentes y conservan media, atributos y dorsal. Por ejemplo, «Sebastián Carruega» pasa a «Ignacio Carruega» (Comunicaciones) y «David Acuña» a «Enzo Acuña» (Sarmiento de Resistencia). Se completaron la fecha de nacimiento y el pie de TM, con la nota de procedencia en el CSV.
+  - **12 son personas distintas.** El nuestro sale porque no figura en ninguna fuente, y entran 9 jugadores de TM confirmados por Promiedos en la misma línea, con la **media estimada** y rotulada. Las otras 3 altas no se aplicaron porque solo figuran en TM.
+  - Güemes tenía dos pares mal rotulados: TM tiene dos «Alan González», cada uno con la misma fecha que uno de nuestros «Agustín González», así que son las mismas personas y no se tocan.
+  - En Vélez sale Thiago Villalba, que figuraba en la web oficial del club al 05/11 pero no está hoy en TM ni en Promiedos, y entra el arquero Franco Villalba.
+  - Reporte: `planteles/fuentes/mismo-apellido-2026-12-10.md`.
+- **Choques de línea sin segunda fuente: 29, para que decida el dueño.** No se tocan. Son 23 de la revisión del 09/12 (otros 3 ya quedaron en la línea de TM por correcciones posteriores) y 6 en los que Promiedos coincide con nuestra línea y TM no. Lista: `planteles/fuentes/choques-para-el-duenio.md`.
+- **PLA-03:** cerrado. Thiago Díaz ya no está en Villa Mitre.
+- **E0:** no quedan PR abiertos.
+- **Sigue bloqueado por fuentes (PLA-05):** puestos y pies de Primera C y la Promocional. De los 1.404 jugadores sin pie, 1.074 son de esas dos categorías: Promiedos no las cubre, TM no tiene el pie de esos jugadores, y FM, Mundoascenso y Ceroacero bloquean con anti-bots. Se puede retomar si el dueño consigue un export de FM.
+
 ## Actualización 10/12/2026 (3): regla de laterales, pies y fuentes de Football Manager
 
 - **Regla del juego: 3 o 4 laterales por plantel.** A pedido del dueño, todo club tiene al menos 1 LD, al menos 1 LI y 3 laterales en total (2 + 2, 2 + 1 o 1 + 2), más allá de las fuentes. La regla solo **completa**: los clubes que según las fuentes tienen más laterales quedan como están, y al agregar nunca se pasa de 2 por lado. Vive en `asegurarLaterales` (`public/player-regens.js`) y se aplica en dos lugares: al importar (`import-squads.js`, así que los CSV siguen fieles a las fuentes) y en cada cierre de temporada de una carrera (al final de `ajustarTamano`). Orden para elegir a quién pasar a lateral: 1) LD/LI como puesto secundario con fuente; 2) central con el pie de ese lado; 3) volante o extremo de esa banda; 4) el central de menor media. Los pasos con centrales no dejan al club con menos de 3 mientras haya otra opción. El jugador cambiado lleva `roleRule`, conserva su puesto anterior en `roleOrig` y su `roleSource` dice «Regla del juego», nunca dato de fuente. Resultado: **141 jugadores en 73 clubes** pasan a LD/LI, y ahora los 200 clubes cumplen la regla. Test: `test-laterales.js` (casos de unidad, los 200 clubes publicados y una carrera que cierra temporada).
