@@ -11,7 +11,7 @@ const SPA=T.SPA,SPD=T.SPD,ok=(k,at,d)=>T.spOK({kind:k},at,d);
 ck(ok('fkd',1,'L')&&ok('fkd',1,'R')&&!ok('fkd',1,'C')&&!ok('fkd',1,'P')&&!ok('fkd',1,'S'),'tiro libre directo: solo izq/der');
 ck(ok('fkd',0,'L')&&ok('fkd',0,'R')&&!ok('fkd',0,'1'),'defensa directo: solo izq/der');
 ck(ok('fkl',1,'C')&&ok('fkl',1,'P')&&!ok('fkl',1,'L')&&!ok('fkl',1,'S'),'lateral: solo centro/preparada');
-ck(!ok('fkl',0,'L')&&!ok('fkl',0,'1')&&!ok('fkl',0,'-')&&!ok('fkl',0,'P'),'lateral: sin decisión defensiva');
+ck(ok('fkl',0,'Z')&&ok('fkl',0,'P')&&!ok('fkl',0,'L')&&!ok('fkl',0,'1')&&!ok('fkl',0,'-'),'lateral: el defensor elige cerrar el área o presionar');
 ck(ok('cor',1,'S')&&ok('cor',1,'1')&&ok('cor',1,'2')&&!ok('cor',1,'P')&&!ok('cor',1,'L'),'córner ataque: corto/1º/2º');
 ck(ok('cor',0,'1')&&ok('cor',0,'2')&&ok('cor',0,'P')&&!ok('cor',0,'S')&&!ok('cor',0,'L'),'córner defensa: 1º/2º/presionar');
 // 2) resolución estadística: las 9 combinaciones del córner, perspectiva L/R, filosofía
@@ -30,11 +30,12 @@ ck(Object.values(res).every(v=>v.g<.4),'ninguna combinación garantiza el gol');
 const fk=await rate('fkd','L','L','equilibrada',N),fk2=await rate('fkd','L','R','equilibrada',N);console.log('directo gol%: atajó el lado '+(fk.g*100).toFixed(1)+'  lado contrario '+(fk2.g*100).toFixed(1));
 ck(fk.g<fk2.g&&fk2.g<.7&&fk.g>0,'directo: acertar el lado reduce el gol, pero el lado contrario no garantiza');
 ck(!(await rate('fkd','L','R','equilibrada',200)).bad,'directo evento válido');
-const lc=await rate('fkl','C','-','equilibrada',N),lp=await rate('fkl','P','-','equilibrada',N);console.log('lateral gol%: centro '+(lc.g*100).toFixed(1)+' preparada '+(lp.g*100).toFixed(1)+' (perdida '+(lp.l*100).toFixed(0)+'%)');
+const lc=await rate('fkl','C','Z','equilibrada',N),lp=await rate('fkl','P','Z','equilibrada',N);console.log('lateral gol%: centro '+(lc.g*100).toFixed(1)+' preparada '+(lp.g*100).toFixed(1)+' (perdida '+(lp.l*100).toFixed(0)+'%)');
 ck(lp.l>.1&&lc.l==0,'la jugada preparada arriesga perder la pelota y el centro no');
+{const cp=await rate('fkl','C','P','equilibrada',N),pp=await rate('fkl','P','P','equilibrada',N);console.log('lateral con presión: centro '+(cp.g*100).toFixed(1)+' preparada '+(pp.g*100).toFixed(1)+' (perdida '+(pp.l*100).toFixed(0)+'%)');ck(cp.g>lc.g&&pp.g<lp.g&&pp.l>lp.l,'lateral defensa: cerrar el área frena el centro y presionar frena la preparada')}
 // filosofía
 const P=async(k,a,d,ph)=>(await rate(k,a,d,ph,N*2)).g,eq=await P('cor','1','2','equilibrada'),ru=await P('cor','1','2','rustica');ck(ru>eq,'rústico: más gol de córner ('+ru.toFixed(3)+' vs '+eq.toFixed(3)+')');
-const el=await P('fkl','C','-','equilibrada'),li=await P('fkl','C','-','lirica');ck(li>el,'lírico: más gol de lateral ('+li.toFixed(3)+' vs '+el.toFixed(3)+')');
+const el=await P('fkl','C','Z','equilibrada'),li=await P('fkl','C','Z','lirica');ck(li>el,'lírico: más gol de lateral ('+li.toFixed(3)+' vs '+el.toFixed(3)+')');
 const od=await P('fkd','L','R','equilibrada'),of=await P('fkd','L','R','ofensiva');ck(of>od,'ofensivo: más gol de directo ('+of.toFixed(3)+' vs '+od.toFixed(3)+')');
 ck((await P('cor','1','2','lirica'))<=ru&&(await P('fkd','L','R','rustica'))<of,'cada filosofía mejora lo suyo, no lo ajeno');
 
@@ -47,7 +48,7 @@ ck((await P('cor','1','2','lirica'))<=ru&&(await P('fkd','L','R','rustica'))<of,
 // 3) flujo en vivo: una sala con humanos, se deciden pedidos reales, sin duplicados ni bloqueos
 E.CFG.tick=4;const st={pend:{},res:{},dup:0,bad:0},rooms=[];
  for(let k=0;k<10;k++){const room='pp'+k;E.act({a:'create',pid:'a'+k,name:'A',room,uid:'ua'+k,cfg:{div:'ar1',fmt:'liga1',n:4}});['b','c','d'].forEach(x=>E.act({a:'join',pid:x+k,name:x,room,uid:'u'+x+k}));['a','b','c','d'].forEach((x,i)=>{E.listen(room,x+k,()=>{});E.act({a:'pick',pid:x+k,room,team:teams[(k*4+i)%teams.length]})});rooms.push(room)}
- const t0=Date.now(),seen=new Set(),got=new Set(),OPA={fkd:'LR',fkl:'CP',cor:'S12'},OPD={fkd:'LR',cor:'12P'};
+ const t0=Date.now(),seen=new Set(),got=new Set(),OPA={fkd:'LR',fkl:'CP',cor:'S12'},OPD={fkd:'LR',fkl:'ZP',cor:'12P'};
  while(Date.now()-t0<45000){for(const room of rooms){const r=E.rooms[room];if(r.phase=='pre')r.t=0;(r.ms||[]).forEach(m=>{const p=m.pend;if(p&&p.kind&&!seen.has(room+':'+p.id)){seen.add(room+':'+p.id);st.pend[p.kind]=(st.pend[p.kind]||0)+1;const A=p.o?m.b:m.a,Dd=p.o?m.a:m.b,n=seen.size%3;
    E.act({a:'pdec',pid:A,room,id:p.id,d:'Z'});E.act({a:'pdec',pid:A,room,id:p.id,d:p.kind=='cor'?'P':'S'});   // opciones que no corresponden: se ignoran
    if(p.sh!=null)st.bad++;
