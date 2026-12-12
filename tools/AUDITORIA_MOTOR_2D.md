@@ -512,3 +512,30 @@ Banco modelo B, 120 partidos:
 | penales (goles) | 0,03 | 0,22 | 0,19 |
 
 Límite honesto: el volumen lo frena el ritmo comprimido del partido (≈100 pases y ~14 llegadas al último tercio por partido; 38% termina en remate). Para llegar a 20+ remates hay que acelerar el tiempo de juego (menos escenas y esperas), no solo bajar umbrales.
+
+## 18. Errores de prueba, auditoría de tácticas y jugadas de estilo (2026-12-12)
+
+### Errores corregidos
+- **Lateral como pared:** el centro de córner en vivo quedaba encerrado por el límite de la cancha. Ahora sale de verdad (lateral o saque de arco).
+- **Pelota parada sin panel:** todo córner automático pasa por `autoCor` → `onFact`, así que siempre abre la decisión. El tiro libre lejano ahora también le pide decisión al que defiende: *Cerrar el área* frena el centro, *Presionar* frena la jugada preparada pero da más rebotes.
+- **Estadísticas que adelantaban el remate:** los remates de pelota parada se suman cuando el 2D los muestra (`hostSpShot`). El minuto del gol de pelota parada es el de la definición, no el de la falta.
+- **Gol → saque del medio:** repetición más corta. De gol a saque pasan 340 pasos en vez de 440 (unos 5,7 s en vez de 7,3 s).
+- **Goles en contra del arquero:** el rechazo hacia la línea de fondo que caía dentro de la boca ahora sale hacia adelante. Si entra igual tras un rechazo, el gol es del rematador. Los goles en contra del arquero sin remate bajaron de 0,175 a 0,025 por partido.
+
+### Auditoría (`node tools/auditoria-tacticas.js --n 60`, contra un 4-4-2 equilibrado, modelo B)
+| config | goles a favor-en contra | remates | G/E/P | rasgo propio |
+|---|---|---|---|---|
+| base | 1,15-1,35 | 8,1-8,5 | 15/22/23 | — |
+| defensivo | 0,40-1,03 | 4,5-11,2 | 5/24/31 | 60% de remates y 45% de goles de contra; más goles de pelota parada que de jugada armada |
+| ofensivo | 1,85-1,17 | 12,7-7,7 | 31/22/7 | 44% de remates de lejos; 18% de sus goles de afuera |
+| al hombre | 1,02-0,80 | 9,3-5,5 | 21/25/14 | antes ganaba 39/19/2: corregido |
+| presión alta / baja | — | — | 19/24/17 y 14/23/23 | — |
+
+Pendiente: el ofensivo todavía gana de más y el defensivo hace pocos goles. La rústica, la lírica y la filosofía ofensiva cambian el tipo de goles pero casi no cambian el resultado.
+
+### Jugadas nuevas (modo libre)
+- **Defensivo:** sus delanteros quedan arriba como salida y contragolpea más seguido. Con bloque bajo, el rival remata peor y hay más bloqueos. El córner pesa 1,4 en la fórmula del córner y el tiro libre 1,3.
+- **Lírica:** pared (pase, devolución de primera al espacio) y triangulación, que se cuentan con `parN`.
+- **Ofensiva:** remates desde afuera, más fuertes, y el arquero lee peor (`lgG`).
+- **4-3-3 (también 3-4-3 y 5-2-3):** el extremo a pie cambiado engancha hacia el medio y remata (`engN`).
+- **Origen del remate:** cada remate se etiqueta como `cnt` (contra), `par` (pared), `eng` (enganche), `lej` (de lejos) o `pos` (posicional). La auditoría lo muestra.
