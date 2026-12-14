@@ -680,3 +680,23 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
 - **Motor** (semillas 1 y 2): base 1,13-1,23 goles; defensivo 0,78-0,93 a favor; ofensivo 1,63-1,65 a favor. En el rango habitual.
 
 **Test de regresión (18.9):** `test-movimiento-2d.js` (en `npm test`) juega 4 partidos en modo libre y cuenta saltos de jugador (>6,5 px por paso), saltos de pelota (>16 px), jugadores fuera de la cancha, giros bruscos y pelota que aparece de golpe en reanudaciones. Con el motor actual da 0 / 0,25 / 0 / 2,75 / 0 por partido; con el motor anterior a los arreglos daba 15,5 / 3 / 0 / 17 / 6 (falla 4 de 5 aserciones).
+
+### 18.10 Pruebas del dueño en carrera offline realista (San Martín de Burzaco)
+
+Reportado: remates en la pizarra sin remate en el 2D, tiros libres desordenados (amontonamiento en el área, sin barrera), comba «serpiente», arquero muy lejos del arco, saque del medio tosco.
+
+- **Remates fantasma:** en esta rama, con el 2D en modo libre, el 2D nunca le pide jugadas al motor (`attackCheck` no llama a `onAttack`). Los remates solo se suman por `hostShotFree`, `hostSpShot` y, al cerrar el tiempo, el gol de pelota parada que no llegó a verse (`hostDetach`). Detector en la página (carrera realista, 5 partidos): 69 remates del 2D, 63 sumas en la pizarra, **0** sumas sin un remate del 2D en el segundo y medio anterior. El demorado más largo entre el disparo y la suma es de 45 pasos. `main` (producción) todavía no tiene el modo libre (`hostShotFree` no existe ahí): con el motor viejo los remates salen de dados y el 2D actúa un guion, así que la pizarra puede sumar remates que no se ven. Las vistas previas de esta rama en Cloudflare Pages figuran sin construir.
+- **Tiro libre directo (modo libre):**
+  - **Barrera:** a 9 m.
+  - **Línea de atacantes y marcadores:** entre la barrera y el arco, a una profundidad de 8 a 16 m que depende de dónde quede la barrera, dentro del ancho del área. Separados cada 44 px y fuera del carril del tiro. La marca va del lado del arco y un poco hacia adentro.
+  - **Defensor libre:** completa la línea; si no hay lugar, va al borde del área (antes podía terminar en la esquina del arco).
+  - **Atacante sin puesto:** afuera del área.
+  - **Lugares asignados:** se comparan ya ajustados a la cancha.
+  - **Mientras se arma la jugada:** el que todavía va camino a su lugar no choca, porque en las escenas dos compañeros a menos de 38 px se separaban de golpe y se trababan de a dos.
+  - **Ejecución:** la pelota parada (tiro libre y córner) espera a que todos estén en su lugar, con un tope de 220 pasos (`asT`).
+  - **Resultado:** al esperar la decisión hay 0 jugadores lejos de su lugar (antes 31 en 12 tiros libres) y 0 hombres corridos de la barrera (antes 7).
+- **Comba:** en modo libre, el giro total del tiro es de 20-35° (`curl` 0,007-0,013 rad por paso). Antes llegaba a ~70°, como un boomerang. En la página, la pelota dibujada se corría para no quedar tapada por los jugadores aun en vuelo, y al pasar junto a la barrera zigzagueaba («serpiente»). Ahora se corre solo con la pelota en el pie o casi quieta.
+- **Saque del medio:** después del gol vuelven al trote (`koV` 2,6 px por paso; antes 4,2-5,2, una estampida). El saque espera a que el que patea llegue al centro (antes aparecía ahí de golpe), y el tope de desplazamiento por paso también rige durante el saque.
+- **Arquero:** en juego libre nunca pasa los ~8,5 m de su línea, ni con los atributos reales de San Martín. Donde sí se lo veía lejos era al empezar el 2.º tiempo: la página sacaba con «vuelta caminando» desde donde terminó el 1.º, y por el cambio de lado cada arquero cruzaba media cancha. En modo libre, el 2.º tiempo arranca con cada uno en su puesto.
+- **Motor** (40 partidos, semillas 1 y 2): base 1,13-1,23 y 1,05-1,02; defensivo 0,97-1,05 y 0,75-1,35; ofensivo 1,30-1,00 y 1,40-1,18 (el ofensivo gana 16/15/9 y 18/11/11). Un poco menos de goles en total que antes, dentro del rango.
+- **Test nuevo:** `test-pelota-parada-libre-2d.js` (en `npm test`). Mide la preparación del tiro libre, la barrera, los encimados, el giro de la comba y la velocidad y los saltos en el saque del medio. Con el código anterior falla 4 de 7 comprobaciones.
