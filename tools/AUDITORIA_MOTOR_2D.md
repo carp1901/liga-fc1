@@ -622,3 +622,22 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - unos 0,18 pases atrás por partido (aproximadamente un 10-15% de las llegadas al fondo);
   - cerca del 60% termina en remate.
 - **Por qué no más:** llegan al fondo aproximadamente 1,5 por partido, y en ese momento casi nunca hay un compañero en la zona del punto penal: el 55% de los candidatos todavía está a más de 27 m del arco.
+
+### 18.6 Pelota por el aire y peinada del 9
+- **Física de vuelo:**
+  - **Antes:** la altura de la pelota era solo dibujo. Un pelotazo, un despeje o un cambio de frente se podían cortar con el pie en pleno vuelo, y la mayoría de los pelotazos los cortaba el que presionaba, a 20-40 px del pateador.
+  - **Ahora:** en juego libre, mientras `air()` supera el alcance de un cabezazo (`ahR` 3, alrededor de un cuarto de la altura de un pelotazo), nadie la toca. El arquero en su área llega más alto (`ahG` 6).
+  - Cada tipo de envío fija su altura: al hueco y lateral 4 (`thH`, casi rasante), centro 9 (`crH`), cambio de frente 9 (`swH`), pelotazo y saque de arco 11, despeje 12. Antes heredaban la del envío anterior.
+- **Duelo aéreo en la caída del pelotazo** (`aerial`, zona de segunda pelota `S.sb`):
+  - el primero que llega disputa de cabeza con el rival más cercano (`aeD` 28 px). El resultado sale de cabezazo y fuerza (`aeK` 60), con una leve ventaja para el que defiende;
+  - si gana el atacante, prolonga de cabeza (peinada) para el compañero habilitado que pica a espaldas de la defensa (`fkP` .65, `fkL` 150 px). Si no hay nadie, la baja para el volante que llega, o la deja muerta;
+  - si gana el defensor, la rechaza de cabeza hacia adelante y la segunda pelota se mueve al nuevo punto de caída;
+  - contadores: `aeN` (duelos), `aeW` (ganados por el atacante), `fkN` (peinadas), `kdN` (bajadas), `aeL` (rechazos).
+- **Medición sin motor, con salida directa:**
+  - 8,6 pelotazos y 1,1 duelos por partido;
+  - en las peinadas y las bajadas, el atacante se queda con la pelota en 5 de cada 6 casos.
+- **Medición con el motor** (40 partidos, semillas 1 y 2):
+  - **Salida directa:** gana 17/12/11 y 18/10/12, con 1,40-1,57 goles a favor y 1,15-1,40 en contra.
+  - **Base:** 1,18-1,30 goles por equipo.
+  - **Defensivo:** 0,80-0,95 a favor y 1,07-1,30 en contra, como antes.
+  - **Remates:** bajan a unos 12 por partido, porque los envíos largos ya no se cortan en el aire. Es la física correcta; por criterio del dueño, los números no tienen que igualar al fútbol real.
