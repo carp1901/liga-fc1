@@ -25,7 +25,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     await p.tap('h1.tt').catch(() => p.mouse.click(10, 10)); await sleep(1200);
     ok(await p.evaluate(() => SND.musica && SND.log.includes('musica')), 'con el primer toque arranca la música del menú');
     const o1 = await p.evaluate(() => ({ ...window.__osc }));
-    ok((o1.square || 0) > 0 && (o1.triangle || 0) > 0, 'la música se genera con osciladores (melodía cuadrada: ' + (o1.square || 0) + ', bajo triangular: ' + (o1.triangle || 0) + ')');
+    ok((o1.sawtooth || 0) >= 15 && (o1.square || 0) > 0, 'la música se genera con osciladores (sierras de los sintes: ' + (o1.sawtooth || 0) + ', cuadradas del arpegio: ' + (o1.square || 0) + ')');
     // Ajustes
     await p.click('#bset');
     const filas = await p.evaluate(() => [...document.querySelectorAll('#m40 .r2 b')].map(b => b.textContent));
@@ -52,7 +52,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok(await caso('SND.goal(0)', 'gol'), 'gol a favor: festejo');
     const saw0 = await p.evaluate(() => window.__osc.sawtooth || 0);
     ok(await caso('SND.goal(1)', 'gol-en-contra'), 'gol en contra: la hinchada se apaga y silba');
-    ok(await p.evaluate(s => (window.__osc.sawtooth || 0) >= s + 6, saw0), 'el abucheo se sintetiza (6 voces graves)');
+    ok(await p.evaluate(s => (window.__osc.sawtooth || 0) >= s + 6, saw0), 'el lamento y el abucheo se sintetizan con voces (sierras por formantes)');
     ok(await caso("SND.on('red',0)", 'abucheo-roja'), 'roja para tu equipo: abucheo');
     ok(await caso("SND.on('red',1)", 'festejo-roja'), 'roja para el rival: festejo corto');
     ok(await caso('SND.st(60,-1,true)', 'x') === false && await caso('SND.st(75,-1,false)', 'x') === false, 'perdiendo antes del 70 o de visitante: la tribuna no cambia');
