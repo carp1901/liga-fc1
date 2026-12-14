@@ -16,3 +16,7 @@
 
 /*.css
   Cache-Control: public, max-age=300
+
+# Música del menú: los archivos no cambian de contenido (si cambian, cambia el nombre).
+/musica/*
+  Cache-Control: public, max-age=2592000

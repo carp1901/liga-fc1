@@ -1,6 +1,6 @@
 // Sonido en Chromium (WebAudio real, con AudioContext espiado): volúmenes de efectos y música en Ajustes (se guardan y
-// migran el «silencio» viejo), música del menú generada por código (solo en el menú, se corta en el partido) y qué
-// suena en cada caso del partido: gol a favor y en contra, roja, perdiendo de local al final, ovación y silbidos.
+// migran el «silencio» viejo), música del menú con 8 temas de house reales (archivos en public/musica, loop sin corte,
+// volumen parejo, solo en el menú) y qué suena en cada caso del partido: goles, roja, final, ovación, silbidos y cánticos.
 // node test-ui-sonido.js [carpeta-capturas]
 'use strict';
 const { chromium, devices } = require('playwright'), { spawn } = require('child_process'), path = require('path');
@@ -22,28 +22,27 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
     ok(await p.evaluate(() => SND.fx === 2 && SND.mu === 1 && !SND.musica), 'por defecto: efectos en «Normal», música en «Bajo» y nada suena antes del primer toque');
-    await p.tap('h1.tt').catch(() => p.mouse.click(10, 10)); await sleep(1200);
+    const pedidos = []; p.on('request', r => { if (/\/musica\//.test(r.url())) pedidos.push(r.url()); });
+    ok(pedidos.length === 0, 'al cargar la página no se baja ningún archivo de música');
+    await p.tap('h1.tt').catch(() => p.mouse.click(10, 10)); await p.waitForFunction(() => SND.musica, null, { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => SND.musica && SND.log.includes('musica')), 'con el primer toque arranca la música del menú');
-    const o1 = await p.evaluate(() => ({ ...window.__osc }));
-    ok(Object.values(o1).reduce((a, b) => a + b, 0) >= 10, 'la música se genera con osciladores (' + JSON.stringify(o1) + ')');
-    ok(await p.evaluate(() => SND.estilo === 'v' && SND.sonando === 'house-clasico'), 'por defecto el estilo es «Variado» y arranca con house clásico');
+    ok(pedidos.length === 1 && /musica\/house-u\.mp3$/.test(pedidos[0]), 'se baja solo la pista que suena (' + pedidos.map(u => u.split('/').pop()).join(', ') + ')');
+    const f1 = await p.evaluate(() => SND._fuente);
+    ok(await p.evaluate(() => SND.sonando === 'house-u') && f1 && f1.loop && Math.abs(f1.ini - .5) < 1e-6 && f1.fin > f1.ini + 55 && f1.dur >= f1.fin + .45, 'es una grabación real en loop: arranca con «House U» (loop de ' + (f1 ? (f1.fin - f1.ini).toFixed(2) : '?') + ' s dentro de un archivo de ' + (f1 ? f1.dur.toFixed(2) : '?') + ' s)');
     await p.waitForFunction(() => ['gol', 'silb', 'boo', 'uhh'].every(k => SND.listos.includes(k)), null, { timeout: 20000 }).catch(() => {});
     ok(await p.evaluate(() => ['gol', 'silb', 'boo', 'uhh'].every(k => SND.listos.includes(k))), 'se pre-renderizan el grito de gol, la silbatina, el abucheo y el lamento');
     ok(await p.evaluate(() => SND.silbidos >= 250), 'la lluvia de silbidos tiene ' + await p.evaluate(() => SND.silbidos) + ' silbidos');
     // Ajustes
     await p.click('#bset');
     const filas = await p.evaluate(() => [...document.querySelectorAll('#m40 .r2 b')].map(b => b.textContent));
-    ok(filas.includes('Efectos') && filas.includes('Música') && filas.includes('Estilo de música') && !filas.includes('Sonido'), 'Ajustes tiene «Efectos», «Música» y «Estilo de música»');
-    ok(await p.evaluate(() => [...document.querySelectorAll('#m40 [data-pk=vest]')].map(b => b.textContent).join('|') === 'Variado|House|Cumbia|Tango'), 'estilos: Variado / House / Cumbia / Tango');
-    for (const e of ['cumbia', 'tango', 'house']) { await p.click('#m40 [data-pk=vest][data-av=' + e + ']'); await sleep(1500); const r = await p.evaluate(() => ({ e: SND.estilo, s: SND.sonando, ls: localStorage.vest })); ok(r.e === e && String(r.s).startsWith(e + '-') && r.ls === e, 'elegir «' + e + '» lo hace sonar y se guarda'); }
-    await p.click('#m40 [data-pk=vest][data-av=v]'); await sleep(1500); const v1 = await p.evaluate(() => SND.sonando); await p.evaluate(() => SND.setEstilo('v')); await sleep(1500); const v2 = await p.evaluate(() => SND.sonando);
-    ok(v1 && v2 && v1 !== v2, 'Variado cambia de estilo cada vez que vuelve a sonar (' + v1 + ' → ' + v2 + ')');
+    ok(filas.includes('Efectos') && filas.includes('Música') && !filas.includes('Estilo de música') && !filas.includes('Sonido'), 'Ajustes tiene «Efectos» y «Música» (sin selector de estilo: es todo house)');
     ok(await p.evaluate(() => ['vfx', 'vmu'].every(k => [...document.querySelectorAll('#m40 [data-pk=' + k + ']')].map(b => b.textContent).join('|') === 'Apagado|Bajo|Normal')), 'cada uno con Apagado / Bajo / Normal');
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'sonido-ajustes.png') });
     await p.click('#m40 [data-pk=vmu][data-av="0"]'); await sleep(900);
     ok(await p.evaluate(() => !SND.musica && SND.mu === 0 && localStorage.vmu === '0'), 'Música «Apagado» corta la música y se guarda');
-    await p.click('#m40 [data-pk=vmu][data-av="2"]'); await sleep(900);
+    await p.click('#m40 [data-pk=vmu][data-av="2"]'); await p.waitForFunction(() => SND.musica, null, { timeout: 15000 }).catch(() => {});
     ok(await p.evaluate(() => SND.musica && SND.mu === 2), 'Música «Normal» la vuelve a prender');
+    ok(await p.evaluate(() => SND.sonando === 'lost'), 'cada vez que vuelve a sonar pasa al tema siguiente (ahora «' + await p.evaluate(() => SND.sonando) + '»)');
     await p.click('#m40 [data-pk=vfx][data-av="1"]');
     ok(await p.evaluate(() => SND.fx === 1 && localStorage.vfx === '1' && document.querySelector('#m40 [data-pk=vfx][data-av="1"]').classList.contains('on')), 'Efectos «Bajo» queda marcado y guardado');
     await p.reload(); await p.evaluate(() => CSTORE.whenReady);
@@ -53,19 +52,23 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok(await p.evaluate(() => SND.fx === 0 && SND.mu === 0 && SND.muted), 'quien tenía el sonido en silencio sigue sin efectos ni música');
     await p.evaluate(() => { localStorage.vfx = '2'; localStorage.vmu = '1'; });
     await p.reload(); await p.evaluate(() => CSTORE.whenReady); await p.tap('h1.tt').catch(() => {}); await p.waitForFunction(() => SND.listos.length >= 4, null, { timeout: 20000 }).catch(() => {});
-    // 9 pistas de 60 s exactos; cada estilo rota sus 3 variantes; el loop no corta al reiniciar
+    // 8 temas de house; cada uno suena, tiene el mismo volumen y pasa del final del loop al principio sin silencio
     const ps = await p.evaluate(() => SND.pistas);
-    ok(ps.length === 9 && ['house', 'cumbia', 'tango'].every(g => ps.filter(x => x.g === g).length === 3), '9 pistas: 3 de house, 3 de cumbia y 3 de tango (' + ps.map(x => x.nom).join(', ') + ')');
-    ok(ps.every(x => Math.abs(x.seg - 60) < 1e-9), 'cada pista dura exactamente 60 s (' + ps.map(x => x.bpm + '×' + x.bars).join(', ') + ')');
-    for (const g of ['house', 'cumbia', 'tango']) { const vis = new Set(); for (let k = 0; k < 3; k++) { await p.evaluate(g => SND.setEstilo(g), g); await sleep(1200); vis.add(await p.evaluate(() => SND.sonando)); } ok(vis.size === 3, g + ': las 3 variantes rotan (' + [...vis].join(', ') + ')'); }
+    ok(ps.length === 8 && ps.every(x => x.seg > 55 && x.seg < 70), '8 temas de house con loops de 55 a 70 s (' + ps.map(x => x.nom).join(', ') + ')');
+    const nivMed = [], vm = a => Math.min(...a.map((v, k, b) => Math.max(...b.slice(k, k + 4))).slice(0, -3));
     for (const x of ps) {
-      await p.evaluate(id => SND._pista(id), x.id); await sleep(2500);
-      const med = []; for (let k = 0; k < 40; k++) { await sleep(100); med.push(await p.evaluate(() => SND._nivel())); } const vm = a => Math.min(...a.map((v, k, b) => Math.max(...b.slice(k, k + 4))).slice(0, -3)), refMed = vm(med);
+      await p.evaluate(id => SND._pista(id), x.id); await p.waitForFunction(id => SND.sonando === id, x.id, { timeout: 15000 }).catch(() => {}); await sleep(2000);
+      const med = []; for (let k = 0; k < 40; k++) { await sleep(100); med.push(await p.evaluate(() => SND._nivel())); }
+      nivMed.push(await p.evaluate(() => SND._fuente.rms)); const refMed = vm(med);   // nivel del loop entero (el archivo ya decodificado)
       await p.evaluate(() => SND._alFinal());
-      const niv = [], pasos = []; for (let k = 0; k < 40; k++) { await sleep(100); niv.push(await p.evaluate(() => SND._nivel())); pasos.push(await p.evaluate(() => SND._paso)); }
-      const volvio = pasos.some((v, k) => k && v < pasos[k - 1]), min = vm(niv.slice(2));   // máximo por ventana de 400 ms: entre golpes sueltos hay silencios normales; un corte del loop vaciaría la ventana entera
-      ok(await p.evaluate(id => SND.sonando === id, x.id) && volvio && min >= refMed * .5, x.nom + ': suena y pasa del último compás al primero sin silencio (nivel mínimo por ventana en el reinicio ' + min.toFixed(4) + ', en el medio ' + refMed.toFixed(4) + ')');
+      const niv = []; for (let k = 0; k < 60; k++) { await sleep(100); niv.push(await p.evaluate(() => SND._nivel())); }
+      const min = vm(niv.slice(2));   // máximo por ventana de 400 ms: un corte en el loop vaciaría la ventana entera
+      ok(await p.evaluate(id => SND.sonando === id, x.id) && refMed > 0.005 && min >= refMed * .3, x.nom + ': suena y pasa del final del loop al principio sin silencio (mínimo por ventana en el cruce ' + min.toFixed(4) + ', en el medio ' + refMed.toFixed(4) + ')');
     }
+    const dB = nivMed.map(v => 20 * Math.log10(v)), rango = Math.max(...dB) - Math.min(...dB);
+    ok(rango < 3, 'volumen parejo: los 8 temas quedan dentro de ' + rango.toFixed(1) + ' dB entre sí (' + dB.map(v => v.toFixed(1)).join(', ') + ')');
+    const e0 = errs.length; await p.evaluate(() => SND._musFalta('no-existe')); await sleep(2500);
+    ok(await p.evaluate(() => !SND.musica && SND.log.includes('musica-falta-no-existe')) && errs.length === e0, 'si falta el archivo no suena nada y no hay errores');
     await p.evaluate(() => SND._pista(null));
     // casos del partido (llamando al módulo como lo hace el partido)
     const caso = async (fn, k) => p.evaluate(([f, k]) => { const n = SND.log.length; (0, eval)(f); const L = SND.log; return L.slice(Math.max(0, n - 1)).includes(k) || L[L.length - 1] === k; }, [fn, k]);
