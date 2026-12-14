@@ -596,3 +596,15 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - el que recibe la devolución cerca del área encara y define;
   - remates de pared: 6% de los de jugada de la lírica contra 3% del equilibrado; en el 2D solo, 0,47 por partido contra 0,07.
 - **Pendiente:** la lírica pierde algo más que el equilibrado. Viene de sus atributos en el motor (`data.js`: menos marca, anticipación y fuerza atrás a cambio de pase y control), que en el 2D pesan más del lado defensivo.
+
+### 18.4 Volumen de llegadas y juego por las bandas
+- **Agregado:**
+  - con «por las bandas», el extremo mantiene la amplitud en campo rival en vez de cerrarse (`bwE`);
+  - el de banda con el carril libre conduce hasta tres cuartos (`wdP`), y con un solo rival adelante lo encara uno contra uno (gambeta contra marca). Si le gana, sigue por la banda y después centra o pasa;
+  - perillas nuevas sin cambio por defecto: `bwK` (premio al pase abierto) y `eqW` (verticalidad del equilibrado).
+- **Medición** (`band*.js`, `fin3.js`, `tiempo.js`):
+  - el 45% de las llegadas al último tercio ya termina en remate (en el fútbol real, 25-30%);
+  - lo que falta son llegadas, y su cantidad está atada al tiempo físico del partido: con las velocidades actuales hay aproximadamente una recepción cada 60 pasos, y el partido tiene 90 × 120 = 10.800 pasos;
+  - ninguna perilla de decisión (umbral de remate, centros, ritmo de pase, verticalidad) movió el total de remates (~15 por partido con el motor);
+  - más volumen sin acelerar el juego requiere más pasos por minuto (`CFG.spm`), es decir, partidos algo más largos en tiempo real.
+- **Nota de medición:** sin motor, el 2D espera la decisión del panel (penal, córner) con el reloj detenido. En el juego no se pierde tiempo de partido, pero las simulaciones de pasos fijos sin motor subestiman el volumen. Para volumen hay que medir con el motor (`tools/auditoria-tacticas.js`).
