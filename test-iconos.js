@@ -42,7 +42,7 @@ delete globalThis.Path2D;
 I.icoCanvas(cx, 'choque', 10, 10, 15); // sin Path2D no hace nada
 
 // 6) El script se carga antes de la interfaz (que usa ico al armar las pantallas)
-assert(/<script src="iconos\.js\?v=[a-f0-9]+"><\/script><script>/.test(html), 'iconos.js se carga antes del script principal');
+assert(/<script src="iconos\.js\?v=[a-f0-9]+"><\/script>(<script src="[\w.-]+\?v=[a-f0-9]+"><\/script>)*<script>/.test(html), 'iconos.js se carga antes del script principal');
 vm.runInNewContext(fs.readFileSync('public/iconos.js', 'utf8'), { window: {} });
 
 // Los íconos escritos fijos en el HTML (fuera de los scripts) son copias: tienen que coincidir con el dibujo actual
