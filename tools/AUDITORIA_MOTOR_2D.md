@@ -608,3 +608,17 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - ninguna perilla de decisión (umbral de remate, centros, ritmo de pase, verticalidad) movió el total de remates (~15 por partido con el motor);
   - más volumen sin acelerar el juego requiere más pasos por minuto (`CFG.spm`), es decir, partidos algo más largos en tiempo real.
 - **Nota de medición:** sin motor, el 2D espera la decisión del panel (penal, córner) con el reloj detenido. En el juego no se pierde tiempo de partido, pero las simulaciones de pasos fijos sin motor subestiman el volumen. Para volumen hay que medir con el motor (`tools/auditoria-tacticas.js`).
+
+### 18.5 Pase atrás desde el fondo (cutback)
+- **Criterio del dueño:** no se busca igualar los números de un partido real (los partidos duran 2-3 minutos y se quedan en 120 pasos por minuto). El realismo se busca en los movimientos y en la física.
+- **Agregado:**
+  - el de banda que conduce desde tres cuartos (`u0>.6`) sigue hasta el fondo (`wdT` 80). Mientras tanto, un volante central llega desde atrás al punto penal (`cuX` 82 px del arco; contador `arN`);
+  - ya en el fondo (`uo>cuU` .82), sin un rival a menos de `cuC` 20 px y con un compañero libre en la zona del punto penal, el de banda la tira atrás, por abajo y firme (contador `cuN`). Ese compañero puede estar parado en la zona o llegando lanzado: en ese caso el pase va adonde va a estar;
+  - el carril se mide desde la pelota (`cuL` 16), y el receptor tiene que quedar libre (`cuF` 22) y a menos de `cuD` 165 px;
+  - el de banda llega al fondo frenando y con el cuerpo abierto. Antes, el giro de unos 9 pasos para pasar hacia atrás le daba tiempo al defensor a cortar;
+  - el receptor usa la lógica normal de recepción: va al encuentro de la pelota.
+  - Velocidad del pase: `clamp(d/cuS, 5, 6.4)`, con `cuS` 14.
+- **Medición** (`cb*.js`, 4 semillas × 30 partidos):
+  - unos 0,18 pases atrás por partido (aproximadamente un 10-15% de las llegadas al fondo);
+  - cerca del 60% termina en remate.
+- **Por qué no más:** llegan al fondo aproximadamente 1,5 por partido, y en ese momento casi nunca hay un compañero en la zona del punto penal: el 55% de los candidatos todavía está a más de 27 m del arco.
