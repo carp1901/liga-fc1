@@ -661,3 +661,20 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - **Arreglo:** en juego libre también sale de contra el equipo con dos delanteros o más.
   - **Medición con el motor** (semillas 2 y 3): la contra pasa del 9-12% al 16-20% de sus remates de jugada. Resultados 13/11/16 y 9/17/14 (antes 7/22/11 y 13/14/13), con más goles a favor.
 - **«Por el medio»:** ya se diferencia del juego por las bandas. Hace el doble de paredes (6-7% de los remates contra 3%) y rinde bien (16/12/12 y 17/12/11), así que no se tocó.
+
+### 18.9 Revisión de partido completo: saltos, giros y teletransportes
+- **Detector paso a paso** (`rev/det.js` en el scratchpad): compara cada paso con el anterior y anota todo movimiento físicamente imposible. Separa el juego en movimiento de las reanudaciones.
+- **Medición:** 8 partidos, en eventos por partido, antes → después.
+
+| Anomalía | Antes | Después | Causa y arreglo (todo en juego libre) |
+|---|---|---|---|
+| Jugador salta >6,5 px en un paso, en juego | 16 | 0,25 | **Causa:** el defensor gambeteado se teletransportaba 10 px; el portador se reacomodaba (`mvT`) hasta 4 px además del paso que ya daba; y se sumaban choques. **Arreglo:** el gambeteado trastabilla con impulso de velocidad; el reacomodo usa solo lo que le queda de velocidad; red de seguridad en `step()` (envoltorio de `step0`) que no deja moverse más de `mvC` 4,6 (+0,6) px por paso, salvo barridas y estiradas. |
+| Giro brusco (>120°) a velocidad | 14 | 3 | **Causa:** el portador orbitaba la pelota a 4,4 px por paso al perfilarse, y volvía de golpe a buscar la pelota que le quedó atrás. **Arreglo:** perfilarse va a `pdV` 2,6 y volver a buscarla a `bdV` 2 px por paso. Los que quedan son choques. |
+| Jugador fuera de la cancha en juego | 2 | 0 | **Causa:** la separación en una pelota parada lo empujaba detrás de la línea de fondo. **Arreglo:** la separación no saca afuera al que está adentro. |
+| Pelota salta >16 px en juego | 3 | 0,25-0,5 | **Causa:** el centro tapado ponía la pelota del otro lado del marcador (hasta 60 px). **Arreglo:** se desvía desde donde está. Lo que queda son rebotes de pelota rápida contra una ficha. |
+| Pelota salta en reanudaciones | 8-10 | 1,6 | **Arreglo:** saque de arco, córner desde afuera y penal: la pelota rueda hasta su lugar (`sc.rt`, libre de la pared mientras rueda). |
+| Jugador salta en reanudaciones | 4 | 0,5-0,75 | **Arreglo:** la barrera solo se acomoda de golpe a menos de 6 px (antes 30); `reach` hace trotar al que no llega (teletransporte solo pasado 3 veces el plazo); al reiniciar tras un gol se borra la estirada del arquero, que lo volvía a pegar a ese punto. |
+
+- **Espacio entre compañeros:** en juego libre solo se corrige la superposición física (2 fichas, con tope `spC` 1,6 px). La distancia de comodidad (hasta 38 px) pasa a ser un empujón suave en la velocidad (`spK` .22).
+- **Modo sin `free`** (el modelo viejo, que usan algunos tests): se mantiene igual. El empujón del gambeteado como impulso solo aplica en juego libre.
+- **Motor** (semillas 1 y 2): base 1,13-1,23 goles; defensivo 0,78-0,93 a favor; ofensivo 1,63-1,65 a favor. En el rango habitual.
