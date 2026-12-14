@@ -228,7 +228,7 @@ const SND=(()=>{let AN=null,FORZ=null,C=null,FX=null,FXIN=null,REV=null,MU=null,
    if(bar%4==2&&(s==4||s==12))chicharra(c,t,.07,m.mg);
    const x=melAt(mel,bar,s);if(x){const d=ST*2*x.l*.97;violin(c,t,x.n,d+.1,.045,m.lead);violin(c,t,x.n+12,d+.1,.02,m.lead)}
    if(s%4==2){const y=melAt(mel,bar,s-2);if(y)band(c,t,ter(y.n,DMEN)-12,ST*1.6,.03,m.lead,.03)}}}})();   // contracanto del bandoneón
- const VOLP={'cumbia-villera':1.75,'cumbia-santafesina':1.5,'cumbia-fusion':1.45,'tango-clasico':1.8,'tango-criollo':1.4,'tango-orquestal':1.9};   // volumen parejo: medido el nivel medio de cada pista, todas quedan en torno al del house
+ const VOLP={'house-clasico':1.3,'cumbia-villera':1.75,'cumbia-santafesina':1.5,'cumbia-fusion':1.45,'tango-clasico':1.8,'tango-criollo':1.4,'tango-orquestal':1.9};   // volumen parejo: medido el nivel medio de cada pista, todas quedan en torno al del house
  const PISTAS=[H_CL,H_DEEP,H_EN,C_VIL,C_SFE,C_FUS,T_CL,T_CRI,T_ORQ],GEN={house:PISTAS.slice(0,3),cumbia:PISTAS.slice(3,6),tango:PISTAS.slice(6)};
  let est=rd('vest')||'v';if(est!='v'&&!GEN[est])est='v';
  const elegir=()=>{const L=est=='v'?PISTAS:GEN[est],k='vestN'+(est=='v'?'':':'+est),n=(+rd(k)||0)%L.length;wr(k,String(n+1));return L[n]};   // cada vez que vuelve a sonar, la pista siguiente (Variado recorre las 9)
