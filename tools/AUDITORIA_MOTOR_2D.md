@@ -641,3 +641,16 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - **Base:** 1,18-1,30 goles por equipo.
   - **Defensivo:** 0,80-0,95 a favor y 1,07-1,30 en contra, como antes.
   - **Remates:** bajan a unos 12 por partido, porque los envíos largos ya no se cortan en el aire. Es la física correcta; por criterio del dueño, los números no tienen que igualar al fútbol real.
+
+### 18.7 Robo alto, enganche del 4-2-3-1 y cuidar la ventaja
+- **Robo alto:**
+  - **Antes:** el que recuperaba en el último 40% de la cancha (`rgU` .6) se tomaba la misma pausa de reorganización que el que recupera en su área (12-22 pasos).
+  - **Ahora:** juega en 3-6 pasos (`rgH` 3).
+  - Con presión alta ya se roba arriba unas 4 veces por partido (3,4 sin ella), y cerca del 40% de esos robos termina en remate. El cambio es de movimiento: el que roba ya no se frena.
+- **Enganche (rol `O`, el MO del 4-2-3-1):**
+  - en el ataque armado, entre `e10A` .42 y `e10B` .8 de la cancha, puede tirar el pase filtrado de la contra: el que pica está habilitado, gana la carrera, y la velocidad del pase sale de la física;
+  - la probabilidad es `e10P` .45, escalada por su pase; el carril mínimo es `e10L` 16; contador `e10N`;
+  - también lo intenta presionado, con menos precisión.
+  - **Medición:** alrededor de 0,5-1 por partido (con `e10L` 14 era ~1,1, con 18 ~0,4). Con 14, cerca del 40% terminaba cortado.
+  - **Motor, semillas 2 y 3:** el 4-2-3-1 queda 14/12/14 y 17/9/14 (antes era de las formaciones flojas), contra 11/14/15 y 8/20/12 de la base.
+- **Cuidar la ventaja:** no se tocó. El que gana tiene desde el 70' el 68% de la posesión, con la pelota en su campo (u media .28), y el que pierde remata cinco veces más (1,9 contra 0,4). Desde el 85' conduce al banderín si no tiene a nadie encima.
