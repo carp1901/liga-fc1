@@ -563,3 +563,18 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
 - base: 62/55/43;
 - ofensivo: antes 89/46/25, ahora 56/58/46 (11,1 remates contra 8,7, recibe más que el base);
 - defensivo: antes 22/55/83, ahora 26/58/76 con la primera parte, y 10/28/22 en la corrida final con 60 partidos.
+
+### 18.2 Enganche del extremo y remates de contra
+- **Enganche:**
+  - el extremo remataba desde unos 27 m apenas empezaba a moverse hacia adentro;
+  - ahora remata al llegar a 15-19 m, con la línea libre, al segundo palo con rosca;
+  - arranca más cerca (u > 0,58, antes 0,5) y conduce más rápido (2,35);
+  - recibe algo menos de falta (×0,6), porque antes el 40% de los enganches terminaba en falta;
+  - resultado: de 3 a 11 remates por cada ~45 enganches, la mitad al arco, unos 0,05 de gol esperado por remate (lo normal para ese tiro).
+- **Contra:** no se patea de más de 18 m salvo que el tiro sea claro (`gtV`). El umbral rebajado solo vale con la línea libre. Los remates de contra pasaron de 0,04 a ~0,11 de gol esperado por remate.
+- **Auditoría con 4 semillas × 40 partidos** (goles a favor-en contra, G/E/P):
+  - base: 1,09-1,17, 43/62/55;
+  - ofensivo: 1,48-1,35, 57/51/52;
+  - defensivo: 0,63-1,10, 23/65/72;
+  - 4-3-3: 1,18-1,07, 59/57/44.
+- **Remates por partido:** unos 14 (antes 16). Desaparecen remates malos de lejos; los goles quedan iguales (alrededor de 2,25 por partido).
