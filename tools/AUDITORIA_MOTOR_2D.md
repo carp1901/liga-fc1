@@ -678,3 +678,5 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
 - **Espacio entre compañeros:** en juego libre solo se corrige la superposición física (2 fichas, con tope `spC` 1,6 px). La distancia de comodidad (hasta 38 px) pasa a ser un empujón suave en la velocidad (`spK` .22).
 - **Modo sin `free`** (el modelo viejo, que usan algunos tests): se mantiene igual. El empujón del gambeteado como impulso solo aplica en juego libre.
 - **Motor** (semillas 1 y 2): base 1,13-1,23 goles; defensivo 0,78-0,93 a favor; ofensivo 1,63-1,65 a favor. En el rango habitual.
+
+**Test de regresión (18.9):** `test-movimiento-2d.js` (en `npm test`) juega 4 partidos en modo libre y cuenta saltos de jugador (>6,5 px por paso), saltos de pelota (>16 px), jugadores fuera de la cancha, giros bruscos y pelota que aparece de golpe en reanudaciones. Con el motor actual da 0 / 0,25 / 0 / 2,75 / 0 por partido; con el motor anterior a los arreglos daba 15,5 / 3 / 0 / 17 / 6 (falla 4 de 5 aserciones).
