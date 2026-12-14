@@ -578,3 +578,21 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - defensivo: 0,63-1,10, 23/65/72;
   - 4-3-3: 1,18-1,07, 59/57/44.
 - **Remates por partido:** unos 14 (antes 16). Desaparecen remates malos de lejos; los goles quedan iguales (alrededor de 2,25 por partido).
+
+### 18.3 Goles del defensivo (contraataque) y paredes de la lírica
+- **Pase filtrado en la contra:**
+  - con espacio detrás de la última línea y el delantero habilitado, el delantero pica y le tiran la pelota al hueco;
+  - la fuerza del pase se calcula con el roce real de la cancha para que frene en el espacio;
+  - solo se tira si el delantero gana la carrera: el defensor que mira a su arco tarda en girar (unos 10 pasos);
+  - antes el delantero corría a un punto fijo y la pelota se pasaba de largo: llegaban el 0-15% de los pases, ahora entre el 30 y el 40%.
+- **Mano a mano:**
+  - el que recibe encara hacia el área a velocidad de contragolpe y no la pasa con el camino libre;
+  - define a 10-12 m, o antes si lo alcanzan cerca del arco, pegado al palo; el arquero no llega a acomodarse;
+  - si el arquero sale encima, a veces lo elude según su gambeta.
+- **Resultado del defensivo** (4 semillas × 40 partidos): goles de contra en el 2D solo de 0 a 0,13 por partido; en las dos corridas con el motor, 0,77-0,87 a favor, 0,97-1,14 en contra, 32-43 ganados de 160 (antes 23). Más de la mitad de sus goles son de pelota parada, y entre el 35 y el 41% de los de jugada, de contra.
+- **Paredes de la lírica:**
+  - la pared devuelve solo con la línea libre; si está tapada y no la aprietan, espera un momento a que el que picó se desmarque;
+  - el marcador del que toca se queda mirando la pelota;
+  - el que recibe la devolución cerca del área encara y define;
+  - remates de pared: 6% de los de jugada de la lírica contra 3% del equilibrado; en el 2D solo, 0,47 por partido contra 0,07.
+- **Pendiente:** la lírica pierde algo más que el equilibrado. Viene de sus atributos en el motor (`data.js`: menos marca, anticipación y fuerza atrás a cambio de pase y control), que en el 2D pesan más del lado defensivo.
