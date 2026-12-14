@@ -539,3 +539,27 @@ Pendiente: el ofensivo todavía gana de más y el defensivo hace pocos goles. La
 - **Ofensiva:** remates desde afuera, más fuertes, y el arquero lee peor (`lgG`).
 - **4-3-3 (también 3-4-3 y 5-2-3):** el extremo a pie cambiado engancha hacia el medio y remata (`engN`).
 - **Origen del remate:** cada remate se etiqueta como `cnt` (contra), `par` (pared), `eng` (enganche), `lej` (de lejos) o `pos` (posicional). La auditoría lo muestra.
+
+### 18.1 Equilibrio de estilos (2026-12-14)
+- **Contras que nacían muertas:** el 72% de las contras arrancaba con la pelota dividida tras el quite, y el rival la recuperaba en menos de 15 pasos. Ahora la contra sale cuando un compañero controla la pelota (`cPend`). El defensivo pasó de 0 a 1,3 contras con remate por partido (2D solo).
+- **El defensivo salía lento al recuperar:** en la transición su velocidad era la menor (2,5). Ahora es la mayor (3,1): vive de la contra.
+- **Ventaja acumulada del ofensivo:** al anular por separado cada pieza que depende del estilo, ninguna sola explicaba la ventaja; al anularlas todas, el partido quedaba parejo. Se moderaron:
+  - avance en ataque 1,15 → 1,05;
+  - empuje de línea 0,035 → 0,015;
+  - presionantes tras pérdida 3 → 2, a velocidad 2,9 (antes 3,2);
+  - desmarques 0,9 → 0,82;
+  - piques 1,4 → 1,2;
+  - velocidad de pase 1,08 → 1,04;
+  - peso del pase hacia adelante 0,7 → 0,65.
+- **El defensivo:**
+  - piques 0,7 → 0,9; pase 0,9 → 0,96; desmarques 0,55 → 0,65;
+  - piensa menos cuando va ganando (1,6/2,1 → 1,25/1,7);
+  - avance 0,88 → 1,05;
+  - contra su bloque bajo el rival decide peor (`lbK` 0,55) y, si remata con un defensor encima, lo hace con más error (`lbE` 1,25);
+  - radio de bloqueo +5 px (más grande se veía como imán).
+- **Contra un ofensivo:** los delanteros del rival quedan arriba como salida (`olO`).
+
+Auditoría con 4 semillas × 40 partidos (G/E/P):
+- base: 62/55/43;
+- ofensivo: antes 89/46/25, ahora 56/58/46 (11,1 remates contra 8,7, recibe más que el base);
+- defensivo: antes 22/55/83, ahora 26/58/76 con la primera parte, y 10/28/22 en la corrida final con 60 partidos.
