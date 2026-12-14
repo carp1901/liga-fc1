@@ -654,3 +654,10 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - **Medición:** alrededor de 0,5-1 por partido (con `e10L` 14 era ~1,1, con 18 ~0,4). Con 14, cerca del 40% terminaba cortado.
   - **Motor, semillas 2 y 3:** el 4-2-3-1 queda 14/12/14 y 17/9/14 (antes era de las formaciones flojas), contra 11/14/15 y 8/20/12 de la base.
 - **Cuidar la ventaja:** no se tocó. El que gana tiene desde el 70' el 68% de la posesión, con la pelota en su campo (u media .28), y el que pierde remata cinco veces más (1,9 contra 0,4). Desde el 85' conduce al banderín si no tiene a nadie encima.
+
+### 18.8 5-3-2 y «por el medio»
+- **5-3-2:**
+  - **Causa:** la contra solo se activaba si el equipo tenía jugadores abiertos (extremos o volantes por banda). El 5-3-2 no tiene, así que salía de contra solo con estilo defensivo.
+  - **Arreglo:** en juego libre también sale de contra el equipo con dos delanteros o más.
+  - **Medición con el motor** (semillas 2 y 3): la contra pasa del 9-12% al 16-20% de sus remates de jugada. Resultados 13/11/16 y 9/17/14 (antes 7/22/11 y 13/14/13), con más goles a favor.
+- **«Por el medio»:** ya se diferencia del juego por las bandas. Hace el doble de paredes (6-7% de los remates contra 3%) y rinde bien (16/12/12 y 17/12/11), así que no se tocó.
