@@ -15,7 +15,7 @@ async function partido(p) {
   await sleep(500);
 }
 // termina el torneo con el campeón indicado (el motor ya está probado aparte: acá importa la interfaz)
-const terminar = (p, quien, extra) => p.evaluate(([quien, extra]) => { const r = ENG.rooms[room]; r.phase = 'end'; r.ms = []; r.champ = quien == 'yo' ? S.me.team : Object.keys(r.table).find(t => t != S.me.team); r.tid = 'prueba-' + quien; Object.assign(r.cfg, extra || {}); return post({ a: 'pause', v: 1 }); }, [quien, extra]);
+const terminar = (p, quien, extra) => p.evaluate(([quien, extra]) => { const r = ENG.rooms[room]; r.phase = 'end'; r.ms = []; r.champ = quien == 'yo' ? S.me.team : Object.keys(r.table).find(t => t != S.me.team); r.tid = 'prueba-' + quien; PZSEEN.add('pz:' + r.tid);   /* la gala de premios tiene su propio test (test-ui-premios.js) */ Object.assign(r.cfg, extra || {}); return post({ a: 'pause', v: 1 }); }, [quien, extra]);
 const visible = p => p.evaluate(() => !document.querySelector('#chm').hidden);
 (async () => {
   const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
