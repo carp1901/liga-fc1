@@ -129,8 +129,13 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     ok(await p.evaluate(() => { const h = document.createElement('div'); h.innerHTML = pillSel('uv', 'Ver', [['a', 'Apertura'], ['y', 'Tabla anual']], 'a'); document.body.appendChild(h); const sl = h.querySelector('select[data-psel=uv]'); sl.value = 'y'; sl.dispatchEvent(new Event('change', { bubbles: true })); const r = UVV == 'y' && !!h.querySelector('label.ovsel'); UVV = null; h.remove(); return r; }), 'tabla: zonas y torneos en un menú desplegable de píldora');
     await p.evaluate(() => document.querySelector('#gear').click());
     ok(await p.evaluate(() => document.querySelectorAll('#gearm [data-gpal]').length == 5), 'el engranaje de la partida tiene la fila «Color»');
-    await p.click('#gearm [data-gpal=celeste]'); await p.waitForFunction(() => { const b = document.querySelector('#gtop .pgb button.on'); return b && getComputedStyle(b).backgroundColor == 'rgb(79, 179, 232)'; }, null, { timeout: 5000 }).catch(() => {});
-    ok(await p.evaluate(() => document.documentElement.dataset.pal == 'celeste' && getComputedStyle(document.querySelector('#gtop .pgb button.on')).backgroundColor == 'rgb(79, 179, 232)'), 'desde la partida se cambia la paleta y la pestaña activa toma el color');
+    // en el celular el menú de la partida es la barra de abajo: la pestaña activa lleva el acento de la paleta (texto y rayita de arriba)
+    const acento = () => p.evaluate(() => { const b = document.querySelector('#gtop .pgb button.on'); return b ? [getComputedStyle(b).color, getComputedStyle(b, '::before').backgroundColor] : []; });
+    const antes = await acento();
+    await p.click('#gearm [data-gpal=celeste]'); await p.waitForFunction(() => { const b = document.querySelector('#gtop .pgb button.on'); return b && getComputedStyle(b).color == 'rgb(143, 211, 245)'; }, null, { timeout: 5000 }).catch(() => {});
+    const despues = await acento();
+    ok(await p.evaluate(() => document.documentElement.dataset.pal == 'celeste') && despues[0] == 'rgb(143, 211, 245)' && despues[1] == despues[0] && antes[0] != despues[0], 'desde la partida se cambia la paleta y la pestaña activa toma el acento (' + antes[0] + ' → ' + despues[0] + ')');
+    if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'barra-celeste.png') });
     // Etapa 2 · tocar un club lo elige; después, tabla con DG y «Próximos partidos» con el escudo junto al VS y el DT debajo
     await p.evaluate(() => { const g = document.querySelector('#gearm'); if (g) g.hidden = true; document.querySelector('#pk [data-p]').click(); });
     await p.waitForSelector('#pk [data-rvr]', { timeout: 10000 }); await p.click('#pk [data-rvr]');
@@ -145,6 +150,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     const pc = await browser.newContext({ viewport: { width: 1440, height: 900 } }), q = await pc.newPage();
     await q.goto(URL0); await q.evaluate(() => CSTORE.whenReady);
     ok(await q.evaluate(() => document.querySelector('#menu .bd').getBoundingClientRect().width >= 1380 && document.documentElement.scrollWidth <= innerWidth), 'en PC la pizarra ocupa todo el ancho, sin desplazamiento horizontal');
+    // en PC las pestañas de la partida van arriba, con fondo del color de la paleta
+    await q.evaluate(async () => { localStorage.pal = 'celeste'; }); await q.reload(); await q.evaluate(() => CSTORE.whenReady);
+    await q.evaluate(async () => { await offline(); }); await q.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
+    await q.waitForFunction(() => document.querySelector('#gtop .pgb button.on'), null, { timeout: 5000 }).catch(() => {});
+    ok(await q.evaluate(() => { const b = document.querySelector('#gtop .pgb button.on'); return !!b && getComputedStyle(b).backgroundColor == 'rgb(79, 179, 232)'; }), 'en PC la pestaña activa de la partida toma el color de la paleta');
     await pc.close();
   } finally { await browser.close(); srv.kill(); }
   console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);
