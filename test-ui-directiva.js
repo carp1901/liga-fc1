@@ -22,11 +22,11 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'directiva-
       await new Promise((r, j) => { const t0 = Date.now(), iv = setInterval(() => { if (S && S.phase == 'pre') { clearInterval(iv); r(); } else if (Date.now() - t0 > 20000) { clearInterval(iv); j(new Error('no llegó a pretemporada')); } }, 20); });
       post({ a: 'pause', v: 1 }); render();
     });
-    await p.waitForSelector('#cxdir:not([hidden])', { timeout: 5000 }).catch(() => {});
-    const bar = await p.evaluate(() => { const b = document.querySelector('#cxdir'); return { vis: !b.hidden, txt: b.textContent, w: b.querySelector('.dirb i') && b.querySelector('.dirb i').style.width, col: b.querySelector('.dirb i') && getComputedStyle(b.querySelector('.dirb i')).backgroundColor, obj: CAR.dir && CAR.dir.obj && CAR.dir.obj.txt }; });
-    ok(bar.vis && /Objetivo de la directiva/.test(bar.txt) && bar.txt.includes(bar.obj) && bar.w === '50%', 'durante la temporada: objetivo («' + bar.obj + '») y confianza al 50 %');
+    await p.waitForSelector('#cldir:not([hidden])', { timeout: 5000 }).catch(() => {});
+    const bar = await p.evaluate(() => { const b = document.querySelector('#cldir'); return { vis: !b.hidden, txt: b.textContent, w: b.querySelector('.dirb i') && b.querySelector('.dirb i').style.width, col: b.querySelector('.dirb i') && getComputedStyle(b.querySelector('.dirb i')).backgroundColor, obj: CAR.dir && CAR.dir.obj && CAR.dir.obj.txt }; });
+    ok(bar.vis && /Objetivo/.test(bar.txt) && bar.txt.includes(bar.obj) && bar.w === '50%', 'durante la temporada: objetivo («' + bar.obj + '») y confianza al 50 %');
     ok(!/rgb\(2[0-5]\d, 2[0-5]\d, [0-9]{1,2}\)/.test(bar.col), 'la barra de confianza no es amarilla (' + bar.col + ')');
-    await p.evaluate(() => document.querySelector('#cxdir').scrollIntoView({ block: 'center' })); await foto(p, '1-temporada');
+    await p.evaluate(() => goPg(3, true)); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#cldir').scrollIntoView({ block: 'center' })); await foto(p, '1-temporada'); await p.evaluate(() => goPg(1, true));
 
     // cierre perdiendo (último) → advertencia
     const cierra = async (pos) => p.evaluate(async pos => {
@@ -41,7 +41,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'directiva-
     await p.click('#rnd [data-cd]');
     await p.evaluate(() => { const o = ENG.rooms[room]; if (o) { clearInterval(o.timer); delete ENG.rooms[room]; } return cxSeason(); });
     await p.evaluate(() => { post({ a: 'pause', v: 1 }); render(); });
-    ok(/advertencia/i.test(await p.textContent('#cxdir')), 'la temporada siguiente recuerda la advertencia');
+    ok(/advertencia/i.test(await p.textContent('#cldir')), 'la temporada siguiente recuerda la advertencia');
 
     // segunda temporada sin cumplir → despido y ofertas
     const viejo = await p.evaluate(() => CAR.me.club);
@@ -58,8 +58,8 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'directiva-
     const fin = await p.evaluate(() => ({ club: CAR.me.club, team: S && S.me && S.me.team, of: CAR.dir.ofertas, obj: CAR.dir.obj && CAR.dir.obj.club }));
     ok(fin.club === s2.of[0] && fin.team === s2.of[0] && !fin.of && fin.obj === s2.of[0], 'al elegir una oferta: nuevo club en la sala y objetivo nuevo');
     await p.evaluate(() => { post({ a: 'pause', v: 1 }); render(); });
-    await p.waitForSelector('#cxdir:not([hidden])', { timeout: 5000 }).catch(() => {});
-    ok(await p.evaluate(() => !document.querySelector('#cxdir').hidden), 'con el club nuevo se ve el objetivo');
+    await p.waitForSelector('#cldir:not([hidden])', { timeout: 5000 }).catch(() => {});
+    ok(await p.evaluate(() => !document.querySelector('#cldir').hidden), 'con el club nuevo se ve el objetivo');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.join(' | ') : ''));
   } catch (e) { ok(false, 'error: ' + e.message); }
   await browser.close(); srv.kill();

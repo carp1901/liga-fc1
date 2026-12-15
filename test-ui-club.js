@@ -1,0 +1,97 @@
+// Sección «Club» (Chromium, celular): pestaña Club, Opciones y pantalla completa en la caja del torneo, directiva, hinchada
+// (baja con una derrota en el clásico, la barra aprieta, despido en 0 con ofertas), camiseta propia, calendario por mes,
+// trofeos, historial e ídolos. node test-ui-club.js [carpeta-capturas]
+'use strict';
+const { chromium, devices } = require('playwright'), { spawn } = require('child_process'), path = require('path');
+const PORT = 39000 + Math.floor(Math.random() * 1000), URL0 = 'http://127.0.0.1:' + PORT + '/', SHOTS = process.argv[2] || '';
+let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
+const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.join(SHOTS, 'club-' + n + '.png') }) : p.screenshot({ path: path.join(SHOTS, 'club-' + n + '.png') })) : null;
+(async () => {
+  const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  await new Promise((res, rej) => { srv.stdout.on('data', d => { if (/localhost/.test(d)) res(); }); setTimeout(() => rej(new Error('server no arrancó')), 20000); });
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ ...devices['Pixel 5'] }), errs = [];
+    const p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e))); p.on('framenavigated', f => { if (f === p.mainFrame()) console.log('  (navegó: ' + f.url() + ')'); });
+    await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
+    // carrera de 4 categorías: el DT en Racing (Primera), con Independiente en la misma categoría (clásico)
+    await p.evaluate(async () => {
+      ENG.CFG.fastWaits = true; CUR = { slot: 1 };
+      CAR = ENG.careerNew({ k: 4, n: 6, ud: 1, fmt: 'liga1', me: { club: 'racing', cat: 0 }, picks: [['independiente'], [], []] });
+      await cxSeason();
+      await new Promise((r, j) => { const t0 = Date.now(), iv = setInterval(() => { if (S && S.phase == 'pre') { clearInterval(iv); r(); } else if (Date.now() - t0 > 20000) { clearInterval(iv); j(new Error('no llegó a pretemporada')); } }, 20); });
+      post({ a: 'pause', v: 1 }); render();
+    });
+    // menú y caja del torneo
+    const nav = await p.evaluate(() => ({ tabs: [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()), gear: !!document.querySelector('#hdw #gear'), gtopGear: !!document.querySelector('#gtop #gear'), fs: !!document.querySelector('#hdw #fsb') }));
+    ok(nav.tabs.join('|') === 'Plantel|Partido|Competición|Club', 'menú de páginas: ' + nav.tabs.join(' · '));
+    ok(nav.gear && !nav.gtopGear, 'Opciones está en la caja del torneo y ya no en el menú');
+    ok(nav.fs, 'botón de pantalla completa junto a Opciones');
+    await p.click('#hdw #gear');
+    ok(await p.evaluate(() => !document.querySelector('#gearm').hidden && document.querySelector('#gearm').children.length > 0), 'el engranaje abre el mismo menú de opciones');
+    await p.click('#hdw #gear');
+    ok(await p.evaluate(() => !document.querySelector('#cxdir') || document.querySelector('#cxdir').hidden), 'la caja de la directiva ya no está en la página del partido');
+    await foto(p, '0-caja', '#hdw');
+    await p.click('#gtop .pgb [data-pg="3"]'); await p.waitForTimeout(600);
+    const cl = await p.evaluate(() => { const c = document.querySelector('#club'); return { txt: c.textContent, cur: PGN.cur, dias: c.querySelectorAll('.cald.pj').length, sun: [...c.querySelectorAll('.cald.pj')].every(b => new Date(b.dataset.cld + 'T12:00:00Z').getUTCDay() === 0 || /Copa/.test(b.getAttribute('aria-label'))) }; });
+    ok(cl.cur === 3 && /La directiva/.test(cl.txt) && /Objetivo/.test(cl.txt) && /La hinchada/.test(cl.txt) && /60 %/.test(cl.txt), 'Club: directiva con objetivo y hinchada al 60 %');
+    ok(cl.dias > 0 && cl.sun, 'calendario por mes: ' + cl.dias + ' partidos este mes, todos en domingo');
+    await foto(p, '1-arriba');
+    // tocar un día muestra el detalle
+    const d0 = await p.evaluate(() => document.querySelector('#club .cald.pj').dataset.cld);
+    await p.click('#club .cald.pj');
+    ok(await p.evaluate(d => document.querySelector('#club .cald.sel') && document.querySelector('#club .cald.sel').dataset.cld === d && /Fecha \d/.test(document.querySelector('#club .caldet').textContent), d0), 'tocar un día marca el partido y muestra el detalle');
+    await p.click('#club [data-clm="1"]');
+    ok(await p.evaluate(() => /marzo|febrero|abril/i.test(document.querySelector('#club .calh b').textContent)), 'se puede pasar de mes (' + await p.evaluate(() => document.querySelector('#club .calh b').textContent) + ')');
+    await p.locator('#club .calg').scrollIntoViewIfNeeded(); await foto(p, '2-calendario', '#club .box:nth-child(4)');
+
+    // camiseta propia
+    await p.click('#club [data-kits="stripes"]');
+    await p.evaluate(() => { const i = document.querySelector('#club [data-kitc="c1"]'); i.value = '#123456'; i.dispatchEvent(new Event('change', { bubbles: true })); });
+    const kit = await p.evaluate(() => ({ k: KIT_STYLES.racing, ls: JSON.parse(localStorage.kitmio || '{}').racing }));
+    ok(kit.k.s === 'stripes' && kit.k.c1 === '#123456' && kit.ls && kit.ls.c1 === '#123456', 'la camiseta cambia el diseño y el color y se guarda');
+    await p.locator('#club .kitf').scrollIntoViewIfNeeded(); await foto(p, '3-camiseta', '#club .box:nth-child(5)');
+
+    // hinchada: perder el clásico la baja; por debajo del 25 % la barra aprieta; en 0, despido con ofertas
+    const baja = await p.evaluate(() => { CAR.hin.conf = 60; const fh = [[['racing', 'independiente', 0, 3, '', 'l']]]; hinTick({ ...S, fh, phase: 'lobby' }); return CAR.hin.conf; });
+    ok(baja === 60 - 15 - 2, 'perder el clásico de local baja la hinchada 17 puntos (' + baja + ')');
+    await p.evaluate(() => { CAR.hin.conf = 20; CAR.hin.bk = ''; BARRA = null; const v = { ...S, next: { o: 'independiente', h: 1 } }; barraTick(v); if (BARRA) barraUI(); });
+    const br = await p.evaluate(() => ({ vis: !document.querySelector('#rnd').hidden, txt: document.querySelector('#rnd').textContent }));
+    ok(br.vis && /La barra te fue a ver/.test(br.txt) && /clásico/.test(br.txt) && /te vas/.test(br.txt), 'con el clásico cerca y la hinchada baja, la barra aprieta');
+    await foto(p, '4-barra');
+    await p.click('[data-barra]');
+    ok(await p.evaluate(() => !BARRA && document.querySelector('#rnd').hidden), '«Entendido» cierra el cartel');
+    await p.evaluate(() => { CAR.hin.conf = 0; BARRA = null; post({ a: 'pause', v: 1 }); render(); });
+    await p.waitForFunction(() => /La hinchada te echó/.test(document.querySelector('#rnd').textContent), null, { timeout: 5000 }).catch(() => {});
+    const of = await p.evaluate(() => [...document.querySelectorAll('#rnd [data-hof]')].map(b => b.dataset.hof)), cat0 = await p.evaluate(() => CAR.cats[0].teams);
+    ok(of.length === 3 && !of.includes('racing') && of.every(id => cat0.includes(id)), 'hinchada en 0: despido con 3 ofertas de la misma categoría');
+    await foto(p, '5-despido');
+    await p.click('#rnd [data-hof="' + of[0] + '"]');
+    await p.waitForFunction(id => S && S.me && S.me.team === id, of[0], { timeout: 10000 }).catch(() => {});
+    const nw = await p.evaluate(() => ({ club: CAR.me.club, team: S.me.team, hin: CAR.hin.conf, dir: CAR.dir.conf, obj: CAR.dir.obj && CAR.dir.obj.club, bot: Object.values(ENG.rooms[room].pl).find(x => x.bot && x.team === 'racing') }));
+    ok(nw.club === of[0] && nw.team === of[0] && nw.hin === 60 && nw.dir === 50 && nw.obj === of[0] && !!nw.bot, 'al elegir: dirigís el club nuevo en la misma liga; Racing pasa a la IA; hinchada 60 y directiva 50');
+
+    // trofeos, historial e ídolos con datos armados
+    await p.evaluate(() => { const id = CAR.me.club; CAR.hist = [{ y: 2025, cat: 'Primera', pos: 1, champ: true, club: id, cpc: 1, pz: [{ k: 'gol', t: id, n: 'Goleador Prueba', v: 12 }] }]; CAR.h2h = { [id]: { racing: [3, 2, 1, 0, 5, 2], independiente: [1, 0, 0, 1, 0, 1] } }; CAR.idol = { [id]: { 'Ídolo Uno': { pj: 30, g: 15, a: 4 }, 'Ídolo Dos': { pj: 40, g: 2, a: 9 } } }; cache['#club'] = ''; render(); });
+    const ex = await p.evaluate(() => document.querySelector('#club').textContent);
+    ok(/Sala de trofeos/.test(ex) && /1Liga/.test(ex.replace(/\s+/g, '')) && /1Copa/.test(ex.replace(/\s+/g, '')) && /Goleador Prueba/.test(ex), 'sala de trofeos: liga, copa y premio individual');
+    ok(/Historial contra rivales/.test(ex) && /Racing Club/.test(ex) && /Ídolo Uno/.test(ex) && /15 goles/.test(ex) && /40 PJ/.test(ex), 'historial contra rivales e ídolos');
+    await p.locator('#club .h2h').scrollIntoViewIfNeeded(); await foto(p, '6-abajo');
+
+    // fixture de Primera con zonas: cada partido una sola vez y el interzonal aclarado
+    const fz = await p.evaluate(() => {
+      const [a, b, c, d, e, f] = Object.keys(TM), Z = [[a, b, e], [c, d, f]], cuenta = (h, n) => (h.match(new RegExp(TM[n].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length;
+      const mk = rd => { FXS = null; FXK = null; const h = fxtHTML({ cfg: { fmt: 'liga', zones: Z }, fxl: [rd], round: 0, phase: 'pre', fh: [] }, { team: '' }); return { z: [...h.matchAll(/<div class=fxz>([^<]*)<\/div>/g)].map(x => x[1]), n: [a, b, c, d, e, f].map(t => cuenta(h, t)) }; };
+      return [mk([[a, c], [b, d]]), mk([[a, b], [c, d], [e, f]])];
+    });
+    ok(JSON.stringify(fz[0].z) === '["Fecha de clásicos (interzonal)"]' && fz[0].n.slice(0, 4).every(x => x === 1), 'fecha de clásicos interzonal: un solo bloque y sin partidos repetidos (' + JSON.stringify(fz[0]) + ')');
+    ok(JSON.stringify(fz[1].z) === '["Zona A","Zona B","Interzonal"]' && fz[1].n.every(x => x === 1), 'fecha mixta: zonas y el cruce aparte como «Interzonal» (' + JSON.stringify(fz[1]) + ')');
+
+    // la camiseta se mantiene al recargar
+    await p.reload(); await p.evaluate(() => CSTORE.whenReady);
+    ok(await p.evaluate(() => KIT_STYLES.racing && KIT_STYLES.racing.c1 === '#123456'), 'la camiseta propia sigue al recargar');
+    ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.join(' | ') : ''));
+  } catch (e) { ok(false, 'error: ' + e.message + ' ' + String(e.stack).split('\n').slice(0, 4).join(' | ')); }
+  await browser.close(); srv.kill();
+  console.log(fails ? `\n${fails} FALLA(S)` : '\nTodo OK'); process.exit(fails ? 1 : 0);
+})();
