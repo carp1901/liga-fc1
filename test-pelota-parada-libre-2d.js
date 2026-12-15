@@ -44,5 +44,17 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   ck(max < 3.9, 'vuelven al trote, no en estampida (' + max.toFixed(2) + ' px/paso)');
   ck(jumps === 0, 'sin saltos en el saque del medio (' + jumps + ')');
 }
+// 3) auditoría 15/12: en la espera del saque, ningún compañero queda encimado al que saca (el 9 tenía su puesto en el centro, a 7 px del punto de saque, y se empujaban todo el tiempo)
+{
+  let enc = 0, n = 0;
+  for (let i = 0; i < 14; i++) for (const soft of [false, true]) {
+    const S = new Sim(); S.mseed = 500 + i; S.setup(i % 7, (i + 3) % 7, 'k' + i); S.frozen = false; S.auto = 1; S.free = 1; S.spm = 120; S.hosted = 1; S.noRp = 1;
+    S.onFact = () => {}; S.onShot2 = () => {}; S.onSpShot = () => {}; S.kickoff(0); for (let j = 0; j < 150; j++) S.step();
+    S.kickoff(i % 2, soft); n++; const o = S.ko ? S.ko.o : S.koP;
+    for (let j = 0; j < 300 && (S.ko || j < 20); j++) { S.step(); if (S.P.some(p => p !== o && !p.off && p.s === o.s && Math.hypot(p.x - o.x, p.y - o.y) < 24)) { enc++; break } }
+  }
+  console.log('saques del medio con compañero encimado', enc, 'de', n);
+  ck(enc === 0, 'nadie encimado al que saca del medio (' + enc + ')');
+}
 console.log(fail ? 'FALLAS: ' + fail : 'Todo OK');
 process.exitCode = fail ? 1 : 0;
