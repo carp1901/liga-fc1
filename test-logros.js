@@ -29,7 +29,7 @@ ok(!calc([camp(), camp()]).todoterreno.ok && calc([camp(), camp({ modalidad: 'of
 const cl = calc([C({ clasicos_ganados: 2 }), C({ clasicos_ganados: 2 })]), cl5 = calc([C({ clasicos_ganados: 3 }), camp({ clasicos_ganados: 2, formato: 'copa', pj: null })]);
 ok(!cl.clasicos.ok && cl.clasicos.prog === 4 && cl5.clasicos.ok && cl5.clasicos.icono === 'clasico', 'Ganador de clásicos: suma entre carreras y se cumple con 5 (progreso 4/5)');
 ok(!calc([C({ modalidad: 'clasico', participantes: 2, clasicos_ganados: 9 })]).clasicos.ok, 'Ganador de clásicos: el mano a mano no cuenta');
-ok(L.clasicosValidos({ clw: 7, pj: 3 }) === 3 && L.clasicosValidos({ clw: 500 }) === 99 && L.clasicosValidos({ clw: -2 }) === 0 && L.clasicosValidos({}) === 0, 'clásicos ganados: entero de 0 a 99 y no más que los partidos');
+ok(L.clasicosValidos({ clw: 7, pj: 3 }) === 3 && L.clasicosValidos({ clw: 500 }) === 6 && L.clasicosValidos({ clw: -2 }) === 0 && L.clasicosValidos({}) === 0, 'clásicos ganados: entero de 0 a 6 (un torneo no tiene más clásicos) y no más que los partidos');
 const liga = o => C({ formato: 'liga2', pj: 10, ...o });
 ok(calc([liga({ p: 0 })]).invicto.ok && !calc([liga({ p: 0, pj: 9 })]).invicto.ok && !calc([liga({ p: 0, formato: 'copa' })]).invicto.ok, 'Invicto: liga de 10 partidos o más sin perder (9 no alcanza; copa no cuenta)');
 ok(calc([liga({ gc: 5 })]).muralla.ok && !calc([liga({ gc: 6 })]).muralla.ok, 'Muralla: menos de 0,6 goles en contra por partido');
@@ -48,12 +48,19 @@ ok(mar.maraton.ok && mar.maraton.prog === 250 && !calc([C({ pj: 249 })]).maraton
 
 ok(calc([camp({ uy: 0 }), camp({ club: 'uy_penarol', competicion: 'uy1' })]).rioplatense.ok && !calc([camp(), camp()]).rioplatense.ok, 'Rioplatense: títulos en Argentina y en Uruguay');
 ok(calc([camp({ formato: 'copa', participantes: 2, pj: null })]).manoamano.ok && !calc([camp({ formato: 'copa', participantes: 2, modalidad: 'offline' })]).manoamano.ok, 'Mano a mano: ganar un mano a mano online');
-{ const mm = (w, d) => C({ formato: 'copa', participantes: 2, pj: 1, campeon: w, finalizado: '2026-12-' + String(d).padStart(2, '0') + 'T12:00:00Z' });
+{ const mm = (w, d, rv = 5, h = 12) => C({ formato: 'copa', participantes: 2, pj: 1, campeon: w, rival_id: rv, finalizado: '2026-12-' + String(d).padStart(2, '0') + 'T' + String(h).padStart(2, '0') + ':00:00Z' });
   const nueve = calc([1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => mm(true, d)).concat([mm(false, 10)]));
   ok(!nueve.mano10.ok && nueve.mano10.prog === 9 && calc([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(d => mm(true, d))).mano10.ok, 'Rey del mano a mano: 10 ganados (progreso 9/10)');
   const corta = calc([mm(true, 1), mm(true, 2), mm(false, 3), mm(true, 4)]), tres = calc([mm(true, 5), mm(false, 1), mm(true, 3), mm(true, 4)]);
   ok(!corta.manoracha.ok && corta.manoracha.prog === 2 && tres.manoracha.ok, 'Imparable: 3 seguidos por fecha; una derrota corta la racha');
   ok(!calc([camp(), camp(), camp()]).manoracha.ok && !calc([1, 2, 3].map(d => ({ ...mm(true, d), modalidad: 'offline' }))).manoracha.ok, 'Imparable: los torneos y los offline no cuentan');
+  // Regla del dueño (15/12): solo contra otra cuenta y hasta 3 victorias por día contra el mismo rival
+  ok(!calc([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(d => mm(true, d, null))).mano10.ok && !calc([1, 2, 3].map(d => mm(true, d, null))).manoracha.ok, 'contra invitados (sin cuenta rival) no suman para Rey del mano a mano ni Imparable');
+  const mismoDia = calc([13, 14, 15, 16, 17].map(h => mm(true, 20, 5, h)));
+  ok(mismoDia.mano10.prog === 3 && mismoDia.manoracha.prog === 3, 'contra el mismo rival el mismo día cuentan 3 victorias, no 5 (' + mismoDia.mano10.prog + ')');
+  ok(calc([13, 14, 15, 16].map(h => mm(true, 20, 5, h)).concat([mm(true, 20, 6, 18), mm(true, 21, 5, 12)])).mano10.prog === 5, 'otro rival u otro día vuelven a contar');
+  ok(calc([mm(true, 20, 5, 13), mm(true, 20, 5, 14), mm(true, 20, 5, 15), mm(true, 20, 5, 16), mm(true, 20, 6, 17)]).manoracha.prog === 3, 'la victoria de más se ignora: no corta ni alarga la racha');
+  ok(L.manoComputables([mm(true, 20, 5, 2), mm(true, 20, 5, 4), mm(true, 20, 5, 13), mm(true, 20, 5, 14)]).length === 4, 'el día se cuenta en hora argentina (02 y 04 UTC son del día anterior)');
   const rs = L.resumenMano([{ campeon: true, rival_id: 5, rival: 'ana', rival_club: 'racing' }, { campeon: true, rival_id: 5, rival: 'ana', rival_club: 'racing' }, { campeon: false, rival_id: null, rival_club: 'lanus' }, { campeon: true, rival_id: 7, rival: null, rival_club: 'tigre' }, { campeon: true, rival_id: 5, rival: 'ana', rival_club: 'racing' }]);
   ok(rs.racha.t === 'g' && rs.racha.n === 2 && rs.mejor === 2 && rs.rivales[0].usuario === 'ana' && rs.rivales[0].pj === 3 && rs.rivales[0].g === 3 && rs.rivales.some(x => x.usuario === null && !x.borrada && x.p === 1) && rs.rivales.some(x => x.borrada), 'resumen: racha actual, mejor racha y récord por rival (invitado y cuenta borrada aparte)');
   ok(L.rivalValido({ rivalUid: 5, uid: 3, n: 2, mod: 'clasico' }) === 5 && L.rivalValido({ rivalUid: 3, uid: 3, n: 2, mod: 'clasico' }) === null && L.rivalValido({ rivalUid: 5, uid: 3, n: 8, mod: 'clasico' }) === null && L.rivalClubValido({ rivalClub: 'racing', n: 2, mod: 'clasico' }) === 'racing' && L.rivalClubValido({ rivalClub: 'x;drop', n: 2, mod: 'clasico' }) === null, 'el rival se valida: solo mano a mano, cuenta distinta y club con formato válido');
