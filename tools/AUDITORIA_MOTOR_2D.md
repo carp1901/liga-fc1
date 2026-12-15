@@ -700,3 +700,17 @@ Reportado: remates en la pizarra sin remate en el 2D, tiros libres desordenados 
 - **Arquero:** en juego libre nunca pasa los ~8,5 m de su línea, ni con los atributos reales de San Martín. Donde sí se lo veía lejos era al empezar el 2.º tiempo: la página sacaba con «vuelta caminando» desde donde terminó el 1.º, y por el cambio de lado cada arquero cruzaba media cancha. En modo libre, el 2.º tiempo arranca con cada uno en su puesto.
 - **Motor** (40 partidos, semillas 1 y 2): base 1,13-1,23 y 1,05-1,02; defensivo 0,97-1,05 y 0,75-1,35; ofensivo 1,30-1,00 y 1,40-1,18 (el ofensivo gana 16/15/9 y 18/11/11). Un poco menos de goles en total que antes, dentro del rango.
 - **Test nuevo:** `test-pelota-parada-libre-2d.js` (en `npm test`). Mide la preparación del tiro libre, la barrera, los encimados, el giro de la comba y la velocidad y los saltos en el saque del medio. Con el código anterior falla 4 de 7 comprobaciones.
+
+### 18.11 Marcador y 2D de la mano (segunda prueba del dueño, ya publicado)
+
+Errores reportados en un tiempo: un jugador empujando al compañero en el saque del medio, un córner en contra sin el cartel para defenderlo, un gol en contra sumado de la nada (sin animación ni repetición) después de sacar del medio, y unos 8 segundos perdidos entre ese gol y el saque de arco.
+
+- **Gol fantasma de pelota parada (causa de los dos últimos):** con el 2D libre, el motor todavía sortea el resultado de penales, tiros libres y córners (`resSp`/`resPen0`), y sumaba el gol al marcador en el momento del sorteo, antes de que el 2D pateara. La prueba nueva midió un adelanto de 45 a 1644 pasos (hasta unos 14 minutos de partido, en tiros libres laterales). Si la jugada se cortaba en pantalla, el gol quedaba sumado sin verse, el reloj esperaba un festejo que no llegaba y el 2D seguía con un saque de arco.
+  - Ahora el resultado viaja al 2D (`spDefer`) y el gol se suma cuando la pelota cruza la línea (`onSpGoal` → `hostSpGoal`), con el minuto en que entra.
+  - Si la jugada se corta o se descarta (`spgCheck`), no hay gol y el relato la cuenta como remate afuera.
+  - El fin del tiempo espera a un gol de pelota parada en camino (hasta 3 veces el margen normal). Si el 2D se desconecta a mitad de tiempo (nadie mira), el gol pendiente se anota.
+- **Córner sin cartel:** con el presupuesto de espera del tiempo gastado (goles y repeticiones), la decisión del humano tenía 6 s para que el 2D armara la jugada (1 s al final del tiempo); si no, decidía la IA sin cartel. Ahora, mientras el 2D está mostrando esa jugada, siempre se espera al cartel (tope `spReach`, 12 s).
+- **Saque del medio:** el 9 de varias formaciones tiene su puesto en el centro, a 7 px del punto de saque, y se superponía con el que saca durante toda la espera (se empujaban paso a paso). Ahora el compañero que queda a menos de 42 px del punto se para al costado (24 px atrás y 44 px al lado).
+- **Tests:**
+  - `test-marcador-2d.js` (nuevo, en `npm test`): cada gol del marcador tiene su festejo en el 2D y al revés, y el marcador nunca se adelanta. Con el código anterior falla: 5 adelantados y 2 sin pareja.
+  - `test-pelota-parada-libre-2d.js` suma la revisión del compañero encimado al que saca del medio. Con el código anterior: 2 de 28.
