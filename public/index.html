@@ -2766,7 +2766,7 @@ function dsfPuesto(i,k=0){if(!AUTH||!i.dsf||k>3)return;const yo=AUTH.usuario;set
 /* Desafío del día en texto, sin spoilers (estilo Wordle): número del día, competición, resultado, G/E/P (empate con penales cuenta como E) y racha */
 function dsfRec(v,club){const r={g:0,e:0,p:0};((v&&v.fh)||[]).forEach(rd=>(rd||[]).forEach(x=>{if(x[0]!=club&&x[1]!=club)return;const gf=x[0]==club?x[2]:x[3],gc=x[0]==club?x[3]:x[2];if(gf>gc)r.g++;else if(gf<gc)r.p++;else r.e++}));return r}
 function dsfTexto(i){const d=window.DESAFIO&&DESAFIO.desafioDe(i.dsf,DATA),n=Math.round((Date.parse(i.dsf+'T00:00:00Z')-Date.UTC(2026,0,1))/864e5),r=i.rec||{g:0,e:0,p:0};   // N = días desde el 01/01/2026 (diaN de desafio.js)
- return'Desafío #'+n+' · '+((d&&d.nombre)||i.comp||'')+' '+(i.res||'🏆 Campeón')+'\n'+r.g+'G '+r.e+'E '+r.p+'P'+(i.racha?' · Racha '+i.racha+' 🔥':'')+'\n'+SH_DOM}
+ return'Desafío #'+n+' · '+((d&&d.nombre)||i.comp||'')+' '+(i.res||'\u{1F3C6} Campeón')+'\n'+r.g+'G '+r.e+'E '+r.p+'P'+(i.racha?' · Racha '+i.racha+' \u{1F525}':'')+'\n'+SH_DOM}
 async function dsfShare(i,b){if(!i||!i.dsf)return;const t=dsfTexto(i),av=m=>{if(b){b.textContent=m;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='Compartir desafío'},2000)}};
  if(typeof navigator.share=='function'){try{await navigator.share({text:t});return}catch(e){if(e&&e.name=='AbortError')return}}
  try{await navigator.clipboard.writeText(t);av('Copiado')}catch(e){try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const okc=document.execCommand('copy');a.remove();av(okc?'Copiado':'No se pudo copiar')}catch(e2){av('No se pudo copiar')}}}
