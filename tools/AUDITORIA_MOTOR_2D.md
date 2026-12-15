@@ -312,3 +312,391 @@ En el modelo B el motor decide el resultado de cada jugada (`hostAttack`, `hostS
 | 5 a 8 | 2,31 → 2,24 | dentro del ruido |
 
 Darle a un equipo +10 de velocidad, resistencia y aceleración no cambia sus resultados. Es lo esperable: el resultado lo pondera el motor con la media de cada jugador, y el 2D lo hace visible. Remates, córners y faltas no cambian.
+
+## 13. Auditoría de errores reportados por el dueño (10/12/2026)
+
+Seis errores vistos jugando. Para cada uno: causa en el código, evidencia y estado.
+
+### 13.1 Las estadísticas «se inventan» — causa de fondo, sin corregir (decide el dueño)
+Lo que ves en el 2D y lo que produce las estadísticas no es la misma simulación:
+- **Online, el 2D de tu pantalla es una animación aparte.** El partido lo decide el 2D sin pantalla del servidor (`hostHeadless`, engine.js) o, si no entra, el motor minuto a minuto. Tu navegador corre otro 2D, con otra semilla (`index.html`: hash con base 7; servidor: base 0) y sin recibir las posiciones del servidor. Solo recibe eventos («ataque», «córner», «falta») y los actúa. Por eso las estadísticas no coinciden con lo que ves.
+- **Online, muchos partidos ni siquiera usan el 2D:** los partidos entre CPU y los que superan `SERVER_2D_MAX=2` por alarma juegan con el motor minuto a minuto (modelo A), que tira dados cada minuto. En las salas aleatorias el tope es **global**, porque todas comparten un solo Durable Object (`srvCount`).
+- **Aun con el 2D alojado (offline o servidor), el desenlace de cada ataque lo tira el motor:** cuando el 2D llega a zona de ataque, `hostAttack` llama a `simMin`, que decide al azar el fuera de juego (`offP`), la pérdida (`lostP`) y el resultado del remate. El 2D solo aporta la geometría. Los offsides de las estadísticas (`m.of`) no salen de una línea real.
+
+### 13.2 Penal sin panel para decidir — **corregido**
+- **Causa (engine.js, `advanceMatch`):**
+  - el penal no esperaba a que tu 2D llegara a la jugada (la espera exigía `pd.kind`, y el penal no lo tiene);
+  - el tope duro era de 6 s desde el cobro;
+  - agotado el presupuesto de espera del tiempo (`waitMaxS`=5 s por tiempo), el plazo bajaba a 1 s.
+  - Si tu 2D tardaba en mostrar la jugada (falta, caminata, repetición de un gol), el servidor decidía solo y el panel nunca se abría. Lo mismo podía pasar con tiros libres y córners.
+- **Arreglo:**
+  - penales y pelotas paradas esperan a que tu 2D avise que el pateador está en posición: hasta 12 s (`CFG.spReach`), o 6 s si ya se agotó el presupuesto del tiempo;
+  - una vez abierto el panel, el plazo para decidir es siempre completo (5 s);
+  - si tu 2D dejó de avisar (pestaña cerrada), no se espera.
+- **Test:** `test-espera-decision.js` (falla en `main`, pasa con el arreglo). `test-duracion-liga` sigue en ≤ 15 min en el peor caso (14,8).
+
+### 13.3 Córners y tiros libres «al azar» — misma causa que 13.1, sin corregir
+- **Online:** tu 2D recibe el córner del 2D del servidor, o del motor minuto a minuto, y lo actúa aunque en tu pantalla la pelota no haya salido. Para eso reubica la pelota en el lugar de la jugada (sim2d.js:509, «jugada pedida desde afuera»).
+- **Offline, con tu partido alojado:** los córners y las faltas sí salen del 2D (`hostFact`).
+- **En las faltas:** el tipo (penal, tiro libre directo o lateral) lo sortea `foul()` por zona.
+
+### 13.4 El minuto del gol no coincide (38' en el marcador para un gol a los 45') — **corregido**
+- **Causa:** con el 2D alojado, el motor decide el ataque cuando el 2D lo pide (`hostAttack` → `simMin(min)`), y el remate ocurre minutos después. `hostShot` corregía `ev.m` al minuto real, pero `scoreG`/`scoreOG` anotaban el gol con el `min` viejo de la clausura. El marcador (`m.gl`) mostraba el minuto del pedido.
+- **Arreglo:** el gol se anota con `ev.m` (engine.js, `fin` dentro de `simMin`).
+- **Test:** `test-minuto-gol-2d.js`. En `main` encuentra, por ejemplo, remate 17' → marcador 14' y remate 84' → marcador 82'.
+
+### 13.5 La pelota «con guante»: control, conducción y pases poco realistas — sin corregir (requiere reescribir la posesión)
+La posesión es cinemática, no física:
+- **Pelota fijada al portador:** mientras un jugador «la tiene» (`B.own`), cada paso se fija la posición de la pelota hacia un punto delante de él (sim2d.js:671-673). Se mueve hasta 3,2-4,4 px por paso aunque esté atrás o al costado, y la velocidad de la pelota se pone en 0.
+- **Recepción:** al recibir, la pelota se frena en un solo paso: 94 de 621 recepciones fuertes (más de 4 px por paso) en 6 partidos medidos. No hay primer toque.
+- **En las jugadas armadas, la pelota se entrega:** `B.own=st` cuando está a menos de 2,6 radios o tras 360 pasos (sim2d.js:233-235), y se reubica (sim2d.js:509).
+- **Quites:** traspasan la pelota al instante (`won`).
+
+**Arreglo propuesto:**
+- la pelota siempre física;
+- el portador la empuja con toques (impulsos) cuya distancia y precisión dependen de `ctl`, de la velocidad y de la presión;
+- primer toque orientado según `ctl` y el ángulo de llegada, que puede fallar;
+- el quite disputa la pelota en lugar de teletransportarla.
+
+Cambia el núcleo del 2D y la regla «nada de reescrituras» de la sección 1.
+
+### 13.6 Movimientos sin propósito / jugadores que se van a la banda — sin reproducir
+- **Medido sin pantalla** (6 partidos de juego libre más 320 jugadas armadas): jugadores de campo a menos de 22 px de la banda, 0,1% del tiempo en juego libre y 0,4-1,4% en jugadas. Con la pelota en la otra mitad del ancho, 0,0-0,4%. **No se reproduce.**
+- **Sospecha:** es propio del 2D de la página. Ese 2D se re-sincroniza con eventos que no coinciden con su estado (13.1/13.3):
+  - reubicación de la pelota;
+  - cadenas de pase (`ch`) que el motor elige sin mirar las posiciones, con jugadores que corren a la ruta del guion;
+  - defensa decorativa en las escenas (P2 de la sección 4).
+- **Falta:** partido, minuto y modo (online u offline), o un video.
+
+### Propuesta: el 2D como única fuente del partido
+13.1, 13.3, parte de 13.5 y probablemente 13.6 tienen una sola causa: hay dos simulaciones (o una simulación más dados). La solución de fondo:
+1. **Online, una sola simulación.** Dos caminos:
+   - **(a) Lockstep:** tu navegador corre el mismo 2D determinista que el servidor (la matemática ya es determinista, cabecera de sim2d.js), con la misma semilla, y recibe solo las entradas (táctica, cambios, decisiones) con el paso en que se aplican.
+   - **(b) Instantáneas:** el servidor manda posiciones unas 10 veces por segundo y la página interpola.
+2. **El 2D decide los desenlaces:** offside por la línea real, pérdidas por quites reales y remates con física más atributos. Esto quita el dado de `simMin` del modo alojado y **cambia la calibración** (`CFG.shotN`, `atkK`, `atkP`, `atkCd`, hoy protegidos), así que se mide con el banco contra la línea de base.
+3. **Posesión física** (13.5).
+
+## 14. Fase C1: el 2D decide remates, atajadas, goles y córners (modo libre)
+
+Con el 2D alojado (offline, la página: `hostAttach`; online con `SERVER_2D=1`: `hostHeadless`), el 2D pasa a jugar el partido de verdad, detrás de `CFG.free2d`. Viene encendido por defecto; en la página se apaga con `?free2d=0`, que vuelve a las jugadas armadas.
+
+### Qué cambia
+- **Sin dados de ataque.** `attackCheck` ya no le pide la jugada al motor (`onAttack`/`simMin`). Solo marca una «fase de ataque» del equipo que llega, que acelera el juego (pases verticales, desmarques, menos pausa).
+- **Remate físico** (`shotQ`, `shootNow`, `shoot` en `sim2d.js`):
+  - **Calidad:** distancia, ángulo entre palos, rivales en la línea, presión y arquero adelantado.
+  - **Ejecución:** apunta al palo con más espacio, con error según `rem`, presión y distancia, y a veces va por arriba del travesaño.
+  - **Primera:** cabezazos y voleas en el área tras un centro o un pase (`firstT`).
+  - **Media distancia:** el que se queda sin pase con espacio también puede probar.
+- **Arquero físico** (`gkRead`, `gkSave`): lee el remate tras su reacción (`ref`) y se estira. Al contacto la retiene o da rebote; parte de los rebotes sale al córner.
+- **Bloqueos:** el defensor en la línea desvía la pelota o la devuelve.
+- **Centro tapado:** el marcador puede tapar el centro y mandarla al córner.
+- **Despeje de cabeza:** el central despeja de cabeza el centro que llega al área, a veces al córner.
+- **Gol real:** la pelota que cruza la boca del arco es gol (antes el arco era una pared en juego libre). El gol con desvío es del que remató; el gol en contra sale del último toque.
+- **Córner real:** pelota que sale por el fondo con último toque del defensor → `onFact({k:'cor'})`. Cuenta en las estadísticas y abre el panel de decisión. Se quitó el córner por dado de `endSc`.
+- **Motor** (`engine.js`): `hostShotFree` suma remates, remates al arco, xG, puntajes y goles (con el minuto del 2D) a partir de lo que avisa el 2D (`onShot2`).
+- **Correcciones encontradas al probar:**
+  - **Gol doble en el marcador de la página (0-1 → 0-2 → 0-1).** El gol del 2D y el del motor tenían distinto id, y la página lo sumaba dos veces. Ahora comparten el id.
+  - **Minuto 1 con dados en el servidor.** El 2D del servidor se enganchaba recién con `clock>=1`, así que el minuto 1 lo jugaba `simMin` con dados (córners y remates inventados). Ahora se engancha desde el minuto 0.
+  - **Exceso de faltas.** Las faltas por forcejeo en modo libre bajaron (`foulBase` .0045): el marcador presiona pegado todo el tiempo y la probabilidad por paso las multiplicaba.
+
+### Medición (banco, modelo B, 120 partidos, semilla 2)
+
+| métrica | antes (dados) | modo libre |
+|---|---|---|
+| goles | 1,92 | 1,37–1,5 |
+| remates | 9,4 | 8,9–9,3 |
+| al arco | — | 5,1–5,3 |
+| atajadas | — | 72% |
+| córners | 1,25 (dado) | 0,4–0,5 (reales) |
+| faltas | 6,4 | 7,5–7,9 |
+
+- Goles por tipo: de jugada ~1,1, de tiro libre ~0,25, de córner y penal ~0,05 cada uno.
+- La conversión es realista (~12%), pero el volumen es bajo: un partido son ~7.600 pasos, ~93 pases por partido. El límite es el ritmo del 2D (90 minutos comprimidos), no el remate.
+- Subir el volumen (más goles y córners) va junto con la fase B (posesión física y recepciones más rápidas) y la fase D (movimientos con propósito, más apoyos para el portador: hoy se queda sin pase ~450 veces por partido).
+
+### Tests nuevos
+- `test-libre-2d.js`:
+  - todo 2D alojado está en modo libre y nunca llama a `onAttack`;
+  - los remates de jugada del motor son los del 2D;
+  - cada gol de jugada es una pelota que entró en el 2D;
+  - cada córner del motor salió por el fondo en el 2D.
+- `test-arquero-2d.js`: un remate al cuerpo se ataja (20/20); uno fuerte al ángulo lejano con el arquero en el otro palo es gol (20/20).
+- **Prueba en Chromium:** partido offline real en la página.
+  - Se ven «¡ATAJÓ!» y «¡GOOOL!» con autor y minuto correctos.
+  - Las estadísticas salen de la cancha y el marcador queda estable.
+  - El panel de decisión se abre en córners y tiros libres.
+  - Sin errores de JavaScript.
+
+## 15. Remates fantasmas en las estadísticas y fase B (primera parte: sin «guante»)
+
+### Remates fantasmas
+Se midió en Chromium un partido offline real: cada vez que subían los remates en la estadística, qué estaba mostrando el 2D. Había tres fuentes de remates que no se veían:
+
+1. **Jugadas de ataque con dados (versión anterior al modo libre).** El motor sumaba el remate al tirar el dado y el 2D lo actuaba después, o no lo actuaba si la escena se perdía. Con el modo libre (sección 14) eso ya no existe: el remate de jugada lo cuenta el 2D cuando patea.
+2. **Pelotas paradas (tiro libre, centro de tiro libre, córner y penal).** El motor sumaba el remate (y el remate al arco) al resolverlas, antes de que el 2D mostrara la jugada. Si la escena no llegaba a verse, el remate quedaba igual. Ahora, con el 2D en modo libre, el remate atajado o afuera queda pendiente (`spShot`) y se suma cuando el 2D lo patea en pantalla (`markShot` → `onSpShot` → `hostSpShot`). Los goles y los remates a la barrera siguen sumándose al resolverse.
+3. **Remates después del pitazo.** El partido se cerraba (`m.finished`) pero el 2D seguía en juego hasta terminar la escena y podía rematar: se veía un remate que no contaba. Ahora el 2D no inicia remates nuevos con el tiempo cumplido (`isOver`).
+
+El test `test-libre-2d.js` ahora exige que cada remate del motor sea un remate del 2D: los de jugada, más los de pelota parada pateados en pantalla, más goles y barreras. Pasó 8 corridas de 8.
+
+### Fase B, primera parte: la pelota no se pega a distancia
+Se midió cada vez que la pelota pasaba al pie de un jugador que estaba lejos («guante»):
+- **Antes:** 5 por partido en juego (hasta 48 px) y unas 6 por partido en pelotas paradas (hasta 79 px).
+- **Ahora:** 3 por partido en juego, todas dentro del alcance normal (28 px), y casi ninguna en pelotas paradas.
+
+Cambios:
+- **Quite (`won`):** si el que roba no está pegado a la pelota, la toca y la deja dividida hacia él (sale rodando y la va a buscar). La entrada de frente, pegada a la pelota, se la queda.
+- **Jugadas armadas** (centro de córner, lateral, saque y destrabe): el receptor va a buscar la pelota. La entrega por tiempo quedó como último recurso, a los 200 pasos.
+- **Primer control:** la pelota que llega fuerte ya no se clava en el pie: sigue un poco y se amortigua en 2 o 3 pasos, menos cuanto mejor el control (`ctl`).
+
+## 16. Fase D: movimientos con propósito
+
+### Qué se midió
+- **Partido offline en Chromium:** fichas a menos de 30 px de la banda con la pelota lejos (a más de 170 px) y fichas lejos de su ancla.
+- **Partidos sin pantalla:** largo del bloque, jugadores descolgados, vaivenes (cambios bruscos de dirección sin pelota), situaciones sin pase y offsides.
+
+### Hallazgos y cambios
+1. **Banda pegada a la raya.**
+   - Con su equipo atacando, el ancla del lateral y del volante o extremo de banda podía quedar a 24 px de la línea, aunque la pelota estuviera del otro lado. El lateral que pasa al ataque subía a 28 px y la contra abría a los extremos a 40 px.
+   - Ahora depende del lado de la pelota. Si está de su lado, da amplitud a ~36-40 px de la raya. Si está del otro lado, se cierra a ~64-80 px.
+   - En la página, los extremos quedan a 30-36 px de la raya con la pelota de su lado. Los casos «en el borde» del segundo tiempo eran jugadores volviendo a entrar a la cancha.
+2. **Conducir al banderín.** El que iba ganando lo hacía desde el 70' cada vez que pasaba la mitad de cancha. Ahora solo desde el 85', ganando, en campo rival y sin un rival a menos de 70 px.
+3. **Offside real** (antes, en modo libre, no existía: salía del dado de `simMin`).
+   - Al patear se registra quién está adelantado (`offMark`): en campo rival, delante de la pelota y del penúltimo rival (el arquero cuenta), con 4 px de tolerancia.
+   - Si el primero de ese equipo que toca la pelota estaba adelantado, se cobra (`offCall`). También se cobra si el pase iba dirigido a él y disputa la pelota que corta un defensor (participa en la jugada).
+   - Se cobra con tiro libre en el lugar, el cartel «FUERA DE JUEGO» y `onFact({k:'off'})`, que suma `m.of` y el relato.
+   - El pasador ve o no al adelantado según su `pas`.
+4. **El 9 fija a la defensa.** En ataque, los delanteros quedaban 50-200 px detrás del último defensor, en su ancla de formación. Ahora el 9 vive en la línea (sin despegarse más de 260 px de la pelota). A veces queda pasado unos píxeles, según su `ant`. El desmarque usa la línea real (antes se frenaba 8 px antes del penúltimo defensor de campo).
+5. **Sin pase bajo presión.**
+   - El portador presionado descartaba opciones con puntaje menor a 30 y retenía hasta 7 veces. Ahora, presionado, acepta una opción aceptable, y el pase atrás seguro a un compañero libre vale.
+   - Las situaciones «sin pase» bajaron de ~345 a ~150 por partido y los pases subieron de 95 a 103.
+
+### Lo que ya estaba bien (medido)
+- **Bloque defensivo:** 256 px de largo en la mediana (~39 m) y 361 px en el 10% más estirado.
+- **Vaivenes:** 0,03 por jugador y por minuto.
+- **Portador pegado a la raya:** 0,1-0,5% del tiempo.
+
+### Banco (modelo B, 120 partidos, semilla 2)
+
+| métrica | valor |
+|---|---|
+| goles | 1,28-1,33 |
+| remates | 7,7-7,9 (al arco 4,1-4,2) |
+| córners | ~0,46 |
+| faltas | ~7 |
+| offsides | 0,1-0,2 |
+| pases | ~103 |
+
+- **Remates:** bajaron respecto de la sección 14 (8,8) porque los remates de pelota parada que el 2D no muestra ya no se cuentan (sección 15).
+- **Offsides:** el número es proporcional al volumen comprimido del 2D (~100 pases por partido, contra ~900 en un partido real). Forzar más offsides apagaba los ataques: el pasador evita al adelantado y la jugada muere.
+- **Test:** `test-libre-2d.js` también exige que cada offside del motor lo haya cobrado el 2D.
+
+## 17. Más volumen de remates y goles (modo libre)
+
+Cambios en `public/sim2d.js` (solo con `S.free`, salvo la curva de xG):
+- Pases más rápidos (`psK` 1,25): menos intercepciones en el medio (21 → 14 por partido).
+- Umbral de remate más bajo (`shK` 0,25).
+- Curva de xG más generosa a media distancia: `.85/(1+q²·√q)` con `q=dm/8`.
+- El equipo que recupera arranca antes: espera de 12-22 pasos (antes 30-44) y 16-28 tras un quite (antes 36-58).
+- Faltas en el área más probables (`pbK` 3): penales ≈ 0,2 por partido.
+- Perillas probadas y apagadas porque empeoraban: re-espera tras pase fallido (`npH`), premio al pase al vacío (`thB`), conducción más rápida (`cvV`/`cvD`).
+- `tools/banco-partidos.js` acepta `BANCO_2D='{"perilla":valor}'` para probar perillas sin tocar el código.
+
+Banco modelo B, 120 partidos:
+
+| | antes | semilla 1 | semilla 2 |
+|---|---|---|---|
+| goles | 1,28-1,33 | 1,62 | 1,53 |
+| remates | ~7,7 | 10,2 | 9,8 |
+| al arco | ~4,2 | 5,3 | 4,9 |
+| córners | ~0,46 | 0,98 | 0,91 |
+| penales (goles) | 0,03 | 0,22 | 0,19 |
+
+Límite honesto: el volumen lo frena el ritmo comprimido del partido (≈100 pases y ~14 llegadas al último tercio por partido; 38% termina en remate). Para llegar a 20+ remates hay que acelerar el tiempo de juego (menos escenas y esperas), no solo bajar umbrales.
+
+## 18. Errores de prueba, auditoría de tácticas y jugadas de estilo (2026-12-12)
+
+### Errores corregidos
+- **Lateral como pared:** el centro de córner en vivo quedaba encerrado por el límite de la cancha. Ahora sale de verdad (lateral o saque de arco).
+- **Pelota parada sin panel:** todo córner automático pasa por `autoCor` → `onFact`, así que siempre abre la decisión. El tiro libre lejano ahora también le pide decisión al que defiende: *Cerrar el área* frena el centro, *Presionar* frena la jugada preparada pero da más rebotes.
+- **Estadísticas que adelantaban el remate:** los remates de pelota parada se suman cuando el 2D los muestra (`hostSpShot`). El minuto del gol de pelota parada es el de la definición, no el de la falta.
+- **Gol → saque del medio:** repetición más corta. De gol a saque pasan 340 pasos en vez de 440 (unos 5,7 s en vez de 7,3 s).
+- **Goles en contra del arquero:** el rechazo hacia la línea de fondo que caía dentro de la boca ahora sale hacia adelante. Si entra igual tras un rechazo, el gol es del rematador. Los goles en contra del arquero sin remate bajaron de 0,175 a 0,025 por partido.
+
+### Auditoría (`node tools/auditoria-tacticas.js --n 60`, contra un 4-4-2 equilibrado, modelo B)
+| config | goles a favor-en contra | remates | G/E/P | rasgo propio |
+|---|---|---|---|---|
+| base | 1,15-1,35 | 8,1-8,5 | 15/22/23 | — |
+| defensivo | 0,40-1,03 | 4,5-11,2 | 5/24/31 | 60% de remates y 45% de goles de contra; más goles de pelota parada que de jugada armada |
+| ofensivo | 1,85-1,17 | 12,7-7,7 | 31/22/7 | 44% de remates de lejos; 18% de sus goles de afuera |
+| al hombre | 1,02-0,80 | 9,3-5,5 | 21/25/14 | antes ganaba 39/19/2: corregido |
+| presión alta / baja | — | — | 19/24/17 y 14/23/23 | — |
+
+Pendiente: el ofensivo todavía gana de más y el defensivo hace pocos goles. La rústica, la lírica y la filosofía ofensiva cambian el tipo de goles pero casi no cambian el resultado.
+
+### Jugadas nuevas (modo libre)
+- **Defensivo:** sus delanteros quedan arriba como salida y contragolpea más seguido. Con bloque bajo, el rival remata peor y hay más bloqueos. El córner pesa 1,4 en la fórmula del córner y el tiro libre 1,3.
+- **Lírica:** pared (pase, devolución de primera al espacio) y triangulación, que se cuentan con `parN`.
+- **Ofensiva:** remates desde afuera, más fuertes, y el arquero lee peor (`lgG`).
+- **4-3-3 (también 3-4-3 y 5-2-3):** el extremo a pie cambiado engancha hacia el medio y remata (`engN`).
+- **Origen del remate:** cada remate se etiqueta como `cnt` (contra), `par` (pared), `eng` (enganche), `lej` (de lejos) o `pos` (posicional). La auditoría lo muestra.
+
+### 18.1 Equilibrio de estilos (2026-12-14)
+- **Contras que nacían muertas:** el 72% de las contras arrancaba con la pelota dividida tras el quite, y el rival la recuperaba en menos de 15 pasos. Ahora la contra sale cuando un compañero controla la pelota (`cPend`). El defensivo pasó de 0 a 1,3 contras con remate por partido (2D solo).
+- **El defensivo salía lento al recuperar:** en la transición su velocidad era la menor (2,5). Ahora es la mayor (3,1): vive de la contra.
+- **Ventaja acumulada del ofensivo:** al anular por separado cada pieza que depende del estilo, ninguna sola explicaba la ventaja; al anularlas todas, el partido quedaba parejo. Se moderaron:
+  - avance en ataque 1,15 → 1,05;
+  - empuje de línea 0,035 → 0,015;
+  - presionantes tras pérdida 3 → 2, a velocidad 2,9 (antes 3,2);
+  - desmarques 0,9 → 0,82;
+  - piques 1,4 → 1,2;
+  - velocidad de pase 1,08 → 1,04;
+  - peso del pase hacia adelante 0,7 → 0,65.
+- **El defensivo:**
+  - piques 0,7 → 0,9; pase 0,9 → 0,96; desmarques 0,55 → 0,65;
+  - piensa menos cuando va ganando (1,6/2,1 → 1,25/1,7);
+  - avance 0,88 → 1,05;
+  - contra su bloque bajo el rival decide peor (`lbK` 0,55) y, si remata con un defensor encima, lo hace con más error (`lbE` 1,25);
+  - radio de bloqueo +5 px (más grande se veía como imán).
+- **Contra un ofensivo:** los delanteros del rival quedan arriba como salida (`olO`).
+
+Auditoría con 4 semillas × 40 partidos (G/E/P):
+- base: 62/55/43;
+- ofensivo: antes 89/46/25, ahora 56/58/46 (11,1 remates contra 8,7, recibe más que el base);
+- defensivo: antes 22/55/83, ahora 26/58/76 con la primera parte, y 10/28/22 en la corrida final con 60 partidos.
+
+### 18.2 Enganche del extremo y remates de contra
+- **Enganche:**
+  - el extremo remataba desde unos 27 m apenas empezaba a moverse hacia adentro;
+  - ahora remata al llegar a 15-19 m, con la línea libre, al segundo palo con rosca;
+  - arranca más cerca (u > 0,58, antes 0,5) y conduce más rápido (2,35);
+  - recibe algo menos de falta (×0,6), porque antes el 40% de los enganches terminaba en falta;
+  - resultado: de 3 a 11 remates por cada ~45 enganches, la mitad al arco, unos 0,05 de gol esperado por remate (lo normal para ese tiro).
+- **Contra:** no se patea de más de 18 m salvo que el tiro sea claro (`gtV`). El umbral rebajado solo vale con la línea libre. Los remates de contra pasaron de 0,04 a ~0,11 de gol esperado por remate.
+- **Auditoría con 4 semillas × 40 partidos** (goles a favor-en contra, G/E/P):
+  - base: 1,09-1,17, 43/62/55;
+  - ofensivo: 1,48-1,35, 57/51/52;
+  - defensivo: 0,63-1,10, 23/65/72;
+  - 4-3-3: 1,18-1,07, 59/57/44.
+- **Remates por partido:** unos 14 (antes 16). Desaparecen remates malos de lejos; los goles quedan iguales (alrededor de 2,25 por partido).
+
+### 18.3 Goles del defensivo (contraataque) y paredes de la lírica
+- **Pase filtrado en la contra:**
+  - con espacio detrás de la última línea y el delantero habilitado, el delantero pica y le tiran la pelota al hueco;
+  - la fuerza del pase se calcula con el roce real de la cancha para que frene en el espacio;
+  - solo se tira si el delantero gana la carrera: el defensor que mira a su arco tarda en girar (unos 10 pasos);
+  - antes el delantero corría a un punto fijo y la pelota se pasaba de largo: llegaban el 0-15% de los pases, ahora entre el 30 y el 40%.
+- **Mano a mano:**
+  - el que recibe encara hacia el área a velocidad de contragolpe y no la pasa con el camino libre;
+  - define a 10-12 m, o antes si lo alcanzan cerca del arco, pegado al palo; el arquero no llega a acomodarse;
+  - si el arquero sale encima, a veces lo elude según su gambeta.
+- **Resultado del defensivo** (4 semillas × 40 partidos): goles de contra en el 2D solo de 0 a 0,13 por partido; en las dos corridas con el motor, 0,77-0,87 a favor, 0,97-1,14 en contra, 32-43 ganados de 160 (antes 23). Más de la mitad de sus goles son de pelota parada, y entre el 35 y el 41% de los de jugada, de contra.
+- **Paredes de la lírica:**
+  - la pared devuelve solo con la línea libre; si está tapada y no la aprietan, espera un momento a que el que picó se desmarque;
+  - el marcador del que toca se queda mirando la pelota;
+  - el que recibe la devolución cerca del área encara y define;
+  - remates de pared: 6% de los de jugada de la lírica contra 3% del equilibrado; en el 2D solo, 0,47 por partido contra 0,07.
+- **Pendiente:** la lírica pierde algo más que el equilibrado. Viene de sus atributos en el motor (`data.js`: menos marca, anticipación y fuerza atrás a cambio de pase y control), que en el 2D pesan más del lado defensivo.
+
+### 18.4 Volumen de llegadas y juego por las bandas
+- **Agregado:**
+  - con «por las bandas», el extremo mantiene la amplitud en campo rival en vez de cerrarse (`bwE`);
+  - el de banda con el carril libre conduce hasta tres cuartos (`wdP`), y con un solo rival adelante lo encara uno contra uno (gambeta contra marca). Si le gana, sigue por la banda y después centra o pasa;
+  - perillas nuevas sin cambio por defecto: `bwK` (premio al pase abierto) y `eqW` (verticalidad del equilibrado).
+- **Medición** (`band*.js`, `fin3.js`, `tiempo.js`):
+  - el 45% de las llegadas al último tercio ya termina en remate (en el fútbol real, 25-30%);
+  - lo que falta son llegadas, y su cantidad está atada al tiempo físico del partido: con las velocidades actuales hay aproximadamente una recepción cada 60 pasos, y el partido tiene 90 × 120 = 10.800 pasos;
+  - ninguna perilla de decisión (umbral de remate, centros, ritmo de pase, verticalidad) movió el total de remates (~15 por partido con el motor);
+  - más volumen sin acelerar el juego requiere más pasos por minuto (`CFG.spm`), es decir, partidos algo más largos en tiempo real.
+- **Nota de medición:** sin motor, el 2D espera la decisión del panel (penal, córner) con el reloj detenido. En el juego no se pierde tiempo de partido, pero las simulaciones de pasos fijos sin motor subestiman el volumen. Para volumen hay que medir con el motor (`tools/auditoria-tacticas.js`).
+
+### 18.5 Pase atrás desde el fondo (cutback)
+- **Criterio del dueño:** no se busca igualar los números de un partido real (los partidos duran 2-3 minutos y se quedan en 120 pasos por minuto). El realismo se busca en los movimientos y en la física.
+- **Agregado:**
+  - el de banda que conduce desde tres cuartos (`u0>.6`) sigue hasta el fondo (`wdT` 80). Mientras tanto, un volante central llega desde atrás al punto penal (`cuX` 82 px del arco; contador `arN`);
+  - ya en el fondo (`uo>cuU` .82), sin un rival a menos de `cuC` 20 px y con un compañero libre en la zona del punto penal, el de banda la tira atrás, por abajo y firme (contador `cuN`). Ese compañero puede estar parado en la zona o llegando lanzado: en ese caso el pase va adonde va a estar;
+  - el carril se mide desde la pelota (`cuL` 16), y el receptor tiene que quedar libre (`cuF` 22) y a menos de `cuD` 165 px;
+  - el de banda llega al fondo frenando y con el cuerpo abierto. Antes, el giro de unos 9 pasos para pasar hacia atrás le daba tiempo al defensor a cortar;
+  - el receptor usa la lógica normal de recepción: va al encuentro de la pelota.
+  - Velocidad del pase: `clamp(d/cuS, 5, 6.4)`, con `cuS` 14.
+- **Medición** (`cb*.js`, 4 semillas × 30 partidos):
+  - unos 0,18 pases atrás por partido (aproximadamente un 10-15% de las llegadas al fondo);
+  - cerca del 60% termina en remate.
+- **Por qué no más:** llegan al fondo aproximadamente 1,5 por partido, y en ese momento casi nunca hay un compañero en la zona del punto penal: el 55% de los candidatos todavía está a más de 27 m del arco.
+
+### 18.6 Pelota por el aire y peinada del 9
+- **Física de vuelo:**
+  - **Antes:** la altura de la pelota era solo dibujo. Un pelotazo, un despeje o un cambio de frente se podían cortar con el pie en pleno vuelo, y la mayoría de los pelotazos los cortaba el que presionaba, a 20-40 px del pateador.
+  - **Ahora:** en juego libre, mientras `air()` supera el alcance de un cabezazo (`ahR` 3, alrededor de un cuarto de la altura de un pelotazo), nadie la toca. El arquero en su área llega más alto (`ahG` 6).
+  - Cada tipo de envío fija su altura: al hueco y lateral 4 (`thH`, casi rasante), centro 9 (`crH`), cambio de frente 9 (`swH`), pelotazo y saque de arco 11, despeje 12. Antes heredaban la del envío anterior.
+- **Duelo aéreo en la caída del pelotazo** (`aerial`, zona de segunda pelota `S.sb`):
+  - el primero que llega disputa de cabeza con el rival más cercano (`aeD` 28 px). El resultado sale de cabezazo y fuerza (`aeK` 60), con una leve ventaja para el que defiende;
+  - si gana el atacante, prolonga de cabeza (peinada) para el compañero habilitado que pica a espaldas de la defensa (`fkP` .65, `fkL` 150 px). Si no hay nadie, la baja para el volante que llega, o la deja muerta;
+  - si gana el defensor, la rechaza de cabeza hacia adelante y la segunda pelota se mueve al nuevo punto de caída;
+  - contadores: `aeN` (duelos), `aeW` (ganados por el atacante), `fkN` (peinadas), `kdN` (bajadas), `aeL` (rechazos).
+- **Medición sin motor, con salida directa:**
+  - 8,6 pelotazos y 1,1 duelos por partido;
+  - en las peinadas y las bajadas, el atacante se queda con la pelota en 5 de cada 6 casos.
+- **Medición con el motor** (40 partidos, semillas 1 y 2):
+  - **Salida directa:** gana 17/12/11 y 18/10/12, con 1,40-1,57 goles a favor y 1,15-1,40 en contra.
+  - **Base:** 1,18-1,30 goles por equipo.
+  - **Defensivo:** 0,80-0,95 a favor y 1,07-1,30 en contra, como antes.
+  - **Remates:** bajan a unos 12 por partido, porque los envíos largos ya no se cortan en el aire. Es la física correcta; por criterio del dueño, los números no tienen que igualar al fútbol real.
+
+### 18.7 Robo alto, enganche del 4-2-3-1 y cuidar la ventaja
+- **Robo alto:**
+  - **Antes:** el que recuperaba en el último 40% de la cancha (`rgU` .6) se tomaba la misma pausa de reorganización que el que recupera en su área (12-22 pasos).
+  - **Ahora:** juega en 3-6 pasos (`rgH` 3).
+  - Con presión alta ya se roba arriba unas 4 veces por partido (3,4 sin ella), y cerca del 40% de esos robos termina en remate. El cambio es de movimiento: el que roba ya no se frena.
+- **Enganche (rol `O`, el MO del 4-2-3-1):**
+  - en el ataque armado, entre `e10A` .42 y `e10B` .8 de la cancha, puede tirar el pase filtrado de la contra: el que pica está habilitado, gana la carrera, y la velocidad del pase sale de la física;
+  - la probabilidad es `e10P` .45, escalada por su pase; el carril mínimo es `e10L` 16; contador `e10N`;
+  - también lo intenta presionado, con menos precisión.
+  - **Medición:** alrededor de 0,5-1 por partido (con `e10L` 14 era ~1,1, con 18 ~0,4). Con 14, cerca del 40% terminaba cortado.
+  - **Motor, semillas 2 y 3:** el 4-2-3-1 queda 14/12/14 y 17/9/14 (antes era de las formaciones flojas), contra 11/14/15 y 8/20/12 de la base.
+- **Cuidar la ventaja:** no se tocó. El que gana tiene desde el 70' el 68% de la posesión, con la pelota en su campo (u media .28), y el que pierde remata cinco veces más (1,9 contra 0,4). Desde el 85' conduce al banderín si no tiene a nadie encima.
+
+### 18.8 5-3-2 y «por el medio»
+- **5-3-2:**
+  - **Causa:** la contra solo se activaba si el equipo tenía jugadores abiertos (extremos o volantes por banda). El 5-3-2 no tiene, así que salía de contra solo con estilo defensivo.
+  - **Arreglo:** en juego libre también sale de contra el equipo con dos delanteros o más.
+  - **Medición con el motor** (semillas 2 y 3): la contra pasa del 9-12% al 16-20% de sus remates de jugada. Resultados 13/11/16 y 9/17/14 (antes 7/22/11 y 13/14/13), con más goles a favor.
+- **«Por el medio»:** ya se diferencia del juego por las bandas. Hace el doble de paredes (6-7% de los remates contra 3%) y rinde bien (16/12/12 y 17/12/11), así que no se tocó.
+
+### 18.9 Revisión de partido completo: saltos, giros y teletransportes
+- **Detector paso a paso** (`rev/det.js` en el scratchpad): compara cada paso con el anterior y anota todo movimiento físicamente imposible. Separa el juego en movimiento de las reanudaciones.
+- **Medición:** 8 partidos, en eventos por partido, antes → después.
+
+| Anomalía | Antes | Después | Causa y arreglo (todo en juego libre) |
+|---|---|---|---|
+| Jugador salta >6,5 px en un paso, en juego | 16 | 0,25 | **Causa:** el defensor gambeteado se teletransportaba 10 px; el portador se reacomodaba (`mvT`) hasta 4 px además del paso que ya daba; y se sumaban choques. **Arreglo:** el gambeteado trastabilla con impulso de velocidad; el reacomodo usa solo lo que le queda de velocidad; red de seguridad en `step()` (envoltorio de `step0`) que no deja moverse más de `mvC` 4,6 (+0,6) px por paso, salvo barridas y estiradas. |
+| Giro brusco (>120°) a velocidad | 14 | 3 | **Causa:** el portador orbitaba la pelota a 4,4 px por paso al perfilarse, y volvía de golpe a buscar la pelota que le quedó atrás. **Arreglo:** perfilarse va a `pdV` 2,6 y volver a buscarla a `bdV` 2 px por paso. Los que quedan son choques. |
+| Jugador fuera de la cancha en juego | 2 | 0 | **Causa:** la separación en una pelota parada lo empujaba detrás de la línea de fondo. **Arreglo:** la separación no saca afuera al que está adentro. |
+| Pelota salta >16 px en juego | 3 | 0,25-0,5 | **Causa:** el centro tapado ponía la pelota del otro lado del marcador (hasta 60 px). **Arreglo:** se desvía desde donde está. Lo que queda son rebotes de pelota rápida contra una ficha. |
+| Pelota salta en reanudaciones | 8-10 | 1,6 | **Arreglo:** saque de arco, córner desde afuera y penal: la pelota rueda hasta su lugar (`sc.rt`, libre de la pared mientras rueda). |
+| Jugador salta en reanudaciones | 4 | 0,5-0,75 | **Arreglo:** la barrera solo se acomoda de golpe a menos de 6 px (antes 30); `reach` hace trotar al que no llega (teletransporte solo pasado 3 veces el plazo); al reiniciar tras un gol se borra la estirada del arquero, que lo volvía a pegar a ese punto. |
+
+- **Espacio entre compañeros:** en juego libre solo se corrige la superposición física (2 fichas, con tope `spC` 1,6 px). La distancia de comodidad (hasta 38 px) pasa a ser un empujón suave en la velocidad (`spK` .22).
+- **Modo sin `free`** (el modelo viejo, que usan algunos tests): se mantiene igual. El empujón del gambeteado como impulso solo aplica en juego libre.
+- **Motor** (semillas 1 y 2): base 1,13-1,23 goles; defensivo 0,78-0,93 a favor; ofensivo 1,63-1,65 a favor. En el rango habitual.
+
+**Test de regresión (18.9):** `test-movimiento-2d.js` (en `npm test`) juega 4 partidos en modo libre y cuenta saltos de jugador (>6,5 px por paso), saltos de pelota (>16 px), jugadores fuera de la cancha, giros bruscos y pelota que aparece de golpe en reanudaciones. Con el motor actual da 0 / 0,25 / 0 / 2,75 / 0 por partido; con el motor anterior a los arreglos daba 15,5 / 3 / 0 / 17 / 6 (falla 4 de 5 aserciones).
+
+### 18.10 Pruebas del dueño en carrera offline realista (San Martín de Burzaco)
+
+Reportado: remates en la pizarra sin remate en el 2D, tiros libres desordenados (amontonamiento en el área, sin barrera), comba «serpiente», arquero muy lejos del arco, saque del medio tosco.
+
+- **Remates fantasma:** en esta rama, con el 2D en modo libre, el 2D nunca le pide jugadas al motor (`attackCheck` no llama a `onAttack`). Los remates solo se suman por `hostShotFree`, `hostSpShot` y, al cerrar el tiempo, el gol de pelota parada que no llegó a verse (`hostDetach`). Detector en la página (carrera realista, 5 partidos): 69 remates del 2D, 63 sumas en la pizarra, **0** sumas sin un remate del 2D en el segundo y medio anterior. El demorado más largo entre el disparo y la suma es de 45 pasos. `main` (producción) todavía no tiene el modo libre (`hostShotFree` no existe ahí): con el motor viejo los remates salen de dados y el 2D actúa un guion, así que la pizarra puede sumar remates que no se ven. Las vistas previas de esta rama en Cloudflare Pages figuran sin construir.
+- **Tiro libre directo (modo libre):**
+  - **Barrera:** a 9 m.
+  - **Línea de atacantes y marcadores:** entre la barrera y el arco, a una profundidad de 8 a 16 m que depende de dónde quede la barrera, dentro del ancho del área. Separados cada 44 px y fuera del carril del tiro. La marca va del lado del arco y un poco hacia adentro.
+  - **Defensor libre:** completa la línea; si no hay lugar, va al borde del área (antes podía terminar en la esquina del arco).
+  - **Atacante sin puesto:** afuera del área.
+  - **Lugares asignados:** se comparan ya ajustados a la cancha.
+  - **Mientras se arma la jugada:** el que todavía va camino a su lugar no choca, porque en las escenas dos compañeros a menos de 38 px se separaban de golpe y se trababan de a dos.
+  - **Ejecución:** la pelota parada (tiro libre y córner) espera a que todos estén en su lugar, con un tope de 220 pasos (`asT`).
+  - **Resultado:** al esperar la decisión hay 0 jugadores lejos de su lugar (antes 31 en 12 tiros libres) y 0 hombres corridos de la barrera (antes 7).
+- **Comba:** en modo libre, el giro total del tiro es de 20-35° (`curl` 0,007-0,013 rad por paso). Antes llegaba a ~70°, como un boomerang. En la página, la pelota dibujada se corría para no quedar tapada por los jugadores aun en vuelo, y al pasar junto a la barrera zigzagueaba («serpiente»). Ahora se corre solo con la pelota en el pie o casi quieta.
+- **Saque del medio:** después del gol vuelven al trote (`koV` 2,6 px por paso; antes 4,2-5,2, una estampida). El saque espera a que el que patea llegue al centro (antes aparecía ahí de golpe), y el tope de desplazamiento por paso también rige durante el saque.
+- **Arquero:** en juego libre nunca pasa los ~8,5 m de su línea, ni con los atributos reales de San Martín. Donde sí se lo veía lejos era al empezar el 2.º tiempo: la página sacaba con «vuelta caminando» desde donde terminó el 1.º, y por el cambio de lado cada arquero cruzaba media cancha. En modo libre, el 2.º tiempo arranca con cada uno en su puesto.
+- **Motor** (40 partidos, semillas 1 y 2): base 1,13-1,23 y 1,05-1,02; defensivo 0,97-1,05 y 0,75-1,35; ofensivo 1,30-1,00 y 1,40-1,18 (el ofensivo gana 16/15/9 y 18/11/11). Un poco menos de goles en total que antes, dentro del rango.
+- **Test nuevo:** `test-pelota-parada-libre-2d.js` (en `npm test`). Mide la preparación del tiro libre, la barrera, los encimados, el giro de la comba y la velocidad y los saltos en el saque del medio. Con el código anterior falla 4 de 7 comprobaciones.
