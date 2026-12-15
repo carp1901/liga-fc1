@@ -64,7 +64,39 @@ const fecha = p => p.evaluate(() => {
       await p.evaluate(() => { SHB = null; }); await p.click('#fxt [data-shm]');
       await p.waitForFunction(() => { const i = document.querySelector('#shi img'); return !document.querySelector('#shm').hidden && i && i.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
       ok(await p.evaluate(() => { const i = document.querySelector('#shi img'); return !!i && i.naturalWidth === 1080 && !!SHB; }), '«Compartir mi resultado» genera la imagen sin abrir la carta a mano');
-      await p.click('#shx');
+      await p.click('#shx'); await sleep(200);
+      // rivalidades: en la fecha que viene juego contra mi rival principal (si tengo) y hay un clásico, una pica, rivales y un cruce sin rivalidad
+      const rv = await p.evaluate(() => {
+        const r = ENG.rooms[room], yo = S.me.team, mi = (ENG.RIV[yo][0] || [])[0] || null, k = r.round, prs = r.fx[k], im = prs.findIndex(x => x.includes(yo)), sin = x => !x.includes(yo) && !x.includes(mi);
+        const el = L => L.find(sin), C = { c: el([['boca', 'river'], ['rosario', 'newells'], ['colon', 'union']]), p: el([['argentinos', 'platense'], ['lanus', 'talleresre'], ['boca', 'sanlorenzo']]), r: el([['velez', 'huracan'], ['uy_liverpool', 'uy_danubio'], ['patronato', 'colon']]).slice(), n: el([['tigre', 'colon'], ['aldosivi', 'madryn'], ['olimpo', 'lanus']]) };
+        if (C.r[0] == 'patronato') C.r = ['patronato', 'chaco']; // por si acaso: cualquier par que sea «rivales»
+        if (mi) prs[im] = prs[im][0] == yo ? [yo, mi] : [mi, yo];
+        const o = prs.map((x, j) => j).filter(j => j != im);['c', 'p', 'r', 'n'].forEach((t, q) => { prs[o[q]] = C[t]; });
+        post({ a: 'pause', v: 1 }); const nm = t => TM[t].name;
+        return { yo, mi, op: prs[im].find(t => t != yo), niv: { c: ENG.nivel(...C.c), p: ENG.nivel(...C.p), r: ENG.nivel(...C.r), n: ENG.nivel(...C.n) }, nm: { c: nm(C.c[0]), p: nm(C.p[0]), r: nm(C.r[0]), n: nm(C.n[0]) } };
+      });
+      ok(rv.niv.c === 'c' && rv.niv.p === 'p' && rv.niv.r === 'r' && rv.niv.n === null, 'los cruces armados son clásico, pica, rivales y sin rivalidad');
+      await p.waitForFunction(m => S && S.next && S.next.o === m, rv.op, { timeout: 5000 }).catch(() => {}); await p.evaluate(() => render()); await sleep(300);
+      const mk = await p.evaluate(rv => { const rows = [...document.querySelectorAll('#fxt .fxr')], fila = n => rows.find(x => x.textContent.includes(n)), b = x => x && x.querySelector('[data-rv]');
+        const inf = e => { if (!e) return null; const sv = e.querySelector('svg.fl'), ps = sv ? [...sv.querySelectorAll('path')].map(x => x.getAttribute('fill')) : []; return { rv: e.dataset.rv, tx: e.textContent, t: e.title, an: sv ? getComputedStyle(sv).animationName : '', fills: ps, col: getComputedStyle(e).color }; };
+        const nx = document.querySelector('.nxc [data-rv]'), pp = [...document.querySelectorAll('.m1.vx')].find(x => x.textContent.includes(rv.nm.c));
+        return { c: inf(b(fila(rv.nm.c))), p: inf(b(fila(rv.nm.p))), r: inf(b(fila(rv.nm.r))), n: !!b(fila(rv.nm.n)), nx: nx ? nx.dataset.rv : null, pc: inf(pp && pp.querySelector('[data-rv]')) };
+      }, rv);
+      ok(mk.c && mk.c.rv === 'c' && mk.c.tx === 'Clásico' && /^Clásico: /.test(mk.c.t) && mk.c.an === 'flk' && mk.c.fills[0] === '#e0301e', 'clásico: llama roja viva animada, «Clásico» y el nombre en el título («' + (mk.c && mk.c.t) + '»)');
+      ok(mk.p && mk.p.rv === 'p' && mk.p.tx === 'Pica' && mk.p.an === 'flk' && mk.p.fills[0] === '#e8701a', 'pica: llama naranja animada y «Pica»');
+      ok(mk.r && mk.r.rv === 'r' && mk.r.tx === 'Rivales' && mk.r.an === 'none' && mk.r.fills[0] === '#8a948e', 'rivales: llama gris quieta y «Rivales»');
+      ok(!mk.n, 'un cruce sin rivalidad no lleva llama');
+      ok(mk.pc && mk.pc.rv === 'c', 'en «Próximos partidos» el clásico también lleva su llama');
+      const nvMio = await p.evaluate(rv => ENG.nivel(rv.yo, rv.op), rv);
+      ok((mk.nx || null) === (nvMio || null), '«Próximo rival» muestra la llama del nivel de mi partido (' + (nvMio || 'sin rivalidad') + ')');
+      const amar = c => { const m = /^#(..)(..)(..)$/.exec(c || ''); if (!m) return false; const [r, g, b] = m.slice(1).map(h => parseInt(h, 16)); return r > 180 && g > 160 && b < 90; };
+      ok(![mk.c, mk.p, mk.r].some(x => x && x.fills.some(amar)), 'ninguna llama usa amarillo');
+      if (SHOTS) { await p.evaluate(() => { const x = document.querySelector('.nxc') || document.querySelector('#fxt'); x.scrollIntoView({ block: 'start' }); }); await sleep(200); await p.screenshot({ path: path.join(SHOTS, nom + '-3-clasicos.png') }); }
+      if (SHOTS && nom == 'escritorio') {
+        await p.evaluate(() => { SHB = null; shareMatch({ a: 'boca', b: 'river', ga: 2, gb: 1, pen: '', k: 0, i: 99, d: { ev: [[23, 1, 'g', 'Delantero (RIV)', ''], [61, 0, 'g', 'Volante (BOC)', ''], [88, 0, 'g', 'Delantero (BOC)', '']] } }); });
+        await p.waitForFunction(() => { const i = document.querySelector('#shi img'); return i && i.naturalWidth > 0 && !!SHB; }, null, { timeout: 8000 }).catch(() => {});
+        const b64 = await p.evaluate(() => document.querySelector('#shi img').src.split(',')[1]); require('fs').writeFileSync(path.join(SHOTS, 'tarjeta-clasico.png'), Buffer.from(b64, 'base64')); await p.click('#shx');
+      }
       ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
       await ctx.close();
     }

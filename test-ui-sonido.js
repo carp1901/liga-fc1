@@ -85,6 +85,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     ok(await caso('SND.ph("fin",2,false)', 'ovacion'), 'final ganando: ovación');
     await p.evaluate(() => SND.ph('m2', 0, false));
     ok(await p.evaluate(() => { const n = SND.log.length; SND.ph('fin', 0, true); return SND.log.length === n; }), 'empate: solo el silbato');
+    // rivalidades: la hinchada de fondo suena más fuerte (clásico ×1,4, pica ×1,25, rivales ×1,1)
+    const niv = await p.evaluate(async () => { const o = {}; for (const [k, rv] of [['n', null], ['c', 'c'], ['p', 'p'], ['r', 'r']]) { SND.ph('m1', 0, true, rv); await new Promise(r => setTimeout(r, 120)); o[k] = SND.ambNivel; o['l' + k] = SND.log.slice(-3).join(','); SND.ph('fin', 0, true); } return o; });
+    ok(Math.abs(niv.c / niv.n - 1.4) < 1e-6 && Math.abs(niv.p / niv.n - 1.25) < 1e-6 && Math.abs(niv.r / niv.n - 1.1) < 1e-6, 'la tribuna de fondo sube ×1,4 en un clásico, ×1,25 con pica y ×1,1 entre rivales (' + [niv.n, niv.c, niv.p, niv.r].map(x => x.toFixed(3)).join(' / ') + ')');
+    ok(/clasico/.test(niv.lc) && /pica/.test(niv.lp) && /rival/.test(niv.lr) && !/clasico|pica|rival/.test(niv.ln), 'el registro marca el nivel del partido solo cuando hay rivalidad');
     // cánticos apagados por ahora (vuelven con grabaciones reales): en el partido solo grito de gol, aplausos, abucheos y silbidos
     ok(await p.evaluate(() => SND.cantos === false), 'los cánticos están apagados por ahora');
     const cantos = () => p.evaluate(() => SND.log.filter(x => x.startsWith('canto') || x === 'cantico').length);

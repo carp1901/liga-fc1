@@ -69,8 +69,9 @@ const delCuadro = p => p.evaluate(() => S.br[0].map(t => t.bye ? 'bye:' + TM[t.a
       await p.click('#dwa'); await sleep(300);
       const e2 = await enEscena(p), c2 = await delCuadro(p);
       ok(e2.length == 32 && c2.every(c => e2.includes(c)), 'Copa Argentina: 32 cruces, iguales al cuadro');
-      ok(await p.evaluate(() => [...document.querySelectorAll('#drw .dw-r')].every(r => { const b = [...r.querySelectorAll('b')].map(x => x.textContent.trim()), id = n => Object.keys(TM).find(k => TM[k].name == n), v = DATA.venueFor('copa', S.cfg.sy || 2026, id(b[0]) + '|' + id(b[1]) + '|0'); return v && (r.querySelector('.dw-rs') || {}).textContent == '📍 Sede: ' + v.n; })), 'Copa Argentina: la sede de cada cruce es la que asigna el motor');
+      ok(await p.evaluate(() => [...document.querySelectorAll('#drw .dw-r')].every(r => { const b = [...r.querySelectorAll('b')].map(x => x.textContent.trim()), id = n => Object.keys(TM).find(k => TM[k].name == n), v = DATA.venueFor('copa', S.cfg.sy || 2026, id(b[0]) + '|' + id(b[1]) + '|0'); return v && ((r.querySelector('.dw-rs') || {}).textContent || '').trim() == 'Sede: ' + v.n; })), 'Copa Argentina: la sede de cada cruce es la que asigna el motor');
       ok(await p.evaluate(() => !/ascenso/i.test(document.querySelector('#drw .dw-list').textContent)), 'Copa Argentina: no se rotulan cruces «del ascenso»');
+      ok(await p.evaluate(() => { const r = [...document.querySelectorAll('#drw .dw-rs, #dwcur .dw-sede')]; return r.length > 0 && r.every(x => !/<svg|viewBox|path d=/.test(x.textContent) && !!x.querySelector('svg')); }), 'Copa Argentina: el ícono de la sede se dibuja (no aparece el código <svg> como texto)');
       await p.click('#dwok');
       // 3) mata-mata offline de 8 con cruces al azar; con «Los elijo yo» no aparece
       for (const seed of ['rand', 'pick']) {
