@@ -67,4 +67,20 @@ function ordenarMano(rows) {
   R.forEach((x, i) => { const q = R[i - 1]; x.pos = q && q.g === x.g && q.pct === x.pct ? q.pos : i + 1; x.empate = !!(q && q.pos === x.pos) || !!(R[i + 1] && R[i + 1].g === x.g && R[i + 1].pct === x.pct); });
   return R.slice(0, 50);
 }
-module.exports = { MANO_MIN, MANO_SQL_RANK, ordenarMano, TIPOS, tipoRanking, eligibleCareerSql, tipoDeCarrera, puntosTecnico, esPodio, agruparTecnicos, resumenDe, resumenVacio, cacheCorto, RANKING_TTL_MS };
+// Tabla del Desafío del día (origen 'desafio:AAAA-MM-DD'): cuenta solo el PRIMER intento terminado de cada cuenta en esa fecha.
+// Orden: mejor resultado (puntosTecnico: posición en liga, ronda alcanzada en copa), después más puntos, más diferencia de gol
+// y más goles a favor; si todo eso empata comparten puesto y se listan por quién terminó antes. Devuelve los 50 primeros, la fila de «yo» (si jugó) y la cuenta del día.
+const DESAFIO_SQL = "SELECT DISTINCT ON (c.usuario_id) u.usuario, c.club, c.club_nombre, c.formato, c.participantes, c.posicion, c.resultado, c.campeon, c.g, c.e, c.p, c.gf, c.gc, c.pts, c.finalizado, c.id FROM carreras c JOIN usuarios u ON u.id=c.usuario_id WHERE c.origen=$1 ORDER BY c.usuario_id, c.finalizado ASC, c.id ASC";
+const DESAFIO_TOP = 50;
+const nz = v => Number(v) || 0, cmpDesafio = (a, b) => b.puntos - a.puntos || nz(b.pts) - nz(a.pts) || (nz(b.gf) - nz(b.gc)) - (nz(a.gf) - nz(a.gc)) || nz(b.gf) - nz(a.gf);
+function tablaDesafio(rows, yo) {
+  const R = (rows || []).map(c => ({ usuario: String(c.usuario), club: c.club, clubNombre: c.club_nombre || c.club, formato: c.formato, resultado: c.resultado || '',
+    campeon: !!c.campeon, posicion: c.posicion == null ? null : Number(c.posicion), g: c.g, e: c.e, p: c.p, gf: c.gf, gc: c.gc, pts: c.pts,
+    puntos: puntosTecnico(c), t: new Date(c.finalizado).getTime() || 0, id: Number(c.id) || 0 }))
+    .sort((a, b) => cmpDesafio(a, b) || a.t - b.t || a.id - b.id);
+  R.forEach((x, i) => { const q = R[i - 1]; x.pos = q && !cmpDesafio(q, x) ? q.pos : i + 1; });
+  R.forEach((x, i) => { x.empate = !!(R[i - 1] && R[i - 1].pos === x.pos) || !!(R[i + 1] && R[i + 1].pos === x.pos); });
+  const out = x => { const { t, id, puntos, ...o } = x; return o; }, k = String(yo || '').toLowerCase(), mio = k ? R.find(x => x.usuario.toLowerCase() === k) : null;
+  return { jugaron: R.length, campeones: R.filter(x => x.campeon).length, rows: R.slice(0, DESAFIO_TOP).map(out), yo: mio ? out(mio) : null };
+}
+module.exports = { DESAFIO_SQL, DESAFIO_TOP, tablaDesafio, MANO_MIN, MANO_SQL_RANK, ordenarMano, TIPOS, tipoRanking, eligibleCareerSql, tipoDeCarrera, puntosTecnico, esPodio, agruparTecnicos, resumenDe, resumenVacio, cacheCorto, RANKING_TTL_MS };

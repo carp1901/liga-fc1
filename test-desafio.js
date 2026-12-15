@@ -60,5 +60,14 @@ for (const div of ['ar1', 'ar6']) {
   const ids = D.DIVS.find(d => d.id === div).teams.map(t => t.id), q = ids.map(id => D.xiQuality(D.squadMode(id, true)));
   ok(q.every(x => Math.abs(x - D.BAL_T) < 3), div + ': con planteles parejos todos los onces quedan cerca de ' + D.BAL_T + ' (' + Math.min(...q).toFixed(1) + '–' + Math.max(...q).toFixed(1) + ')');
 }
+// tabla del día (shared/ranking.js): resultado, después pts, diferencia de gol y goles; con todo igual comparten puesto (primero quien terminó antes)
+{ const RK = require('./shared/ranking'), fila = (usuario, formato, pos, resultado, campeon, m, x = {}) => ({ usuario, club: 'boca', club_nombre: 'Boca', formato, participantes: 10, posicion: pos, resultado, campeon, finalizado: new Date(Date.UTC(2026, 11, 15, m)), id: m, ...x });
+  const L = RK.tablaDesafio([fila('Caro', 'liga1', 5, '5.º de 10', false, 0, { pts: 12 }), fila('Beto', 'liga1', 1, 'Campeón', true, 3, { pts: 21, gf: 14, gc: 4 }), fila('Ana', 'liga1', 1, 'Campeón', true, 2, { pts: 22, gf: 18, gc: 5 }), fila('Dani', 'liga1', 1, 'Campeón', true, 1, { pts: 21, gf: 14, gc: 4 })], 'caro');
+  ok(L.rows.map(x => x.usuario + x.pos).join(' ') === 'Ana1 Dani2 Beto2 Caro4' && L.rows[1].empate && !L.rows[0].empate, 'liga: campeones primero por pts; empate total comparte puesto y va primero quien terminó antes (' + L.rows.map(x => x.usuario + x.pos).join(' ') + ')');
+  ok(L.jugaron === 4 && L.campeones === 3 && L.yo && L.yo.usuario === 'Caro' && L.yo.pos === 4, 'cuenta del día y fila de «yo» (sin distinguir mayúsculas)');
+  const C = RK.tablaDesafio([fila('a', 'copa', null, 'Eliminado en cuartos de final', false, 0), fila('b', 'copa', null, 'Finalista', false, 1), fila('c', 'copa', null, 'Campeón', true, 2)]);
+  ok(C.rows.map(x => x.usuario).join('') === 'cba' && !C.yo, 'copa: ordena por ronda alcanzada');
+  ok(RK.tablaDesafio(Array.from({ length: 60 }, (_, i) => fila('u' + i, 'liga1', 1 + (i % 10), 'x', false, i)), 'u59').rows.length === RK.DESAFIO_TOP, 'la tabla devuelve como mucho ' + RK.DESAFIO_TOP + ' filas');
+  ok(/DISTINCT ON \(c\.usuario_id\)/.test(RK.DESAFIO_SQL) && /ORDER BY c\.usuario_id, c\.finalizado ASC/.test(RK.DESAFIO_SQL), 'la consulta toma solo el primer intento de cada cuenta'); }
 console.log(fails ? 'FALLAS: ' + fails : 'Todo OK');
 process.exit(fails ? 1 : 0);

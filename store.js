@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS carreras(
  UNIQUE(usuario_id, torneo_id)
 );
 CREATE INDEX IF NOT EXISTS carreras_usuario_idx ON carreras(usuario_id, finalizado DESC);
+CREATE INDEX IF NOT EXISTS carreras_origen_idx ON carreras(origen);
 ALTER TABLE carreras ADD COLUMN IF NOT EXISTS competitivo BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE carreras ADD COLUMN IF NOT EXISTS participantes_reales INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE carreras ADD COLUMN IF NOT EXISTS filosofia TEXT;
@@ -451,5 +452,7 @@ async function quitarAmigo(uid,otro){
   if(!configured)return{error:'Las cuentas no están disponibles en este servidor'};otro=Math.floor(+otro);if(!(otro>0))return{error:'Amigo inválido'};await ensure();
   const r=await pool.query(`DELETE FROM amistades WHERE estado='aceptada' AND ((de_id=$1 AND a_id=$2) OR (de_id=$2 AND a_id=$1))`,[uid,otro]);return r.rowCount?{ok:1}:{error:'Ya no son amigos'}}
 // desafíos del día cumplidos por la cuenta (racha compartida entre dispositivos)
+const DSF_CACHE=Ranking.cacheCorto();
+async function desafioTabla(fecha,yo){if(!configured)return{enabled:false,fecha,jugaron:0,campeones:0,rows:[],yo:null};await ensure();const rows=await DSF_CACHE.get(fecha,async()=>(await pool.query(Ranking.DESAFIO_SQL,['desafio:'+fecha])).rows);return{enabled:true,fecha,...Ranking.tablaDesafio(rows,yo)}}
 async function desafios(uid){if(!configured)return{};await ensure();return Logros.desafiosDe((await pool.query(Logros.DESAFIOS_SQL,[uid])).rows)}
-module.exports={desafios,definirDescripcion,cleanDesc,perfilPublico,rankingTecnicos,rankingHinchas,rankingMano,puntosTecnico,chatHistorial,chatEliminar,chatVotar,chatReaccionUsuarios,chatEnviar,chatEsModerador,chatModeracion,chatModeracionNombre,definirFavorito,amigos,solicitar,responder,cancelarSol,quitarAmigo,AMG_MAX,AMG_PEND,registrar,login,userByToken,logout,addCareers,perfil,USER_RE,init,register,insert,list,ranking,rankRows,club,clubStats,titulo,tituloInfo,status,SCHEMA,INSERT,LIST,COUNT,ALL};
+module.exports={desafioTabla,desafios,definirDescripcion,cleanDesc,perfilPublico,rankingTecnicos,rankingHinchas,rankingMano,puntosTecnico,chatHistorial,chatEliminar,chatVotar,chatReaccionUsuarios,chatEnviar,chatEsModerador,chatModeracion,chatModeracionNombre,definirFavorito,amigos,solicitar,responder,cancelarSol,quitarAmigo,AMG_MAX,AMG_PEND,registrar,login,userByToken,logout,addCareers,perfil,USER_RE,init,register,insert,list,ranking,rankRows,club,clubStats,titulo,tituloInfo,status,SCHEMA,INSERT,LIST,COUNT,ALL};

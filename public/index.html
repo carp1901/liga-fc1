@@ -525,6 +525,7 @@ main:has(#gm:not([hidden])){max-width:1000px}
 .dsfc .dk{display:block;font-family:Barlow,sans-serif;font-weight:700;font-size:11px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
 .dsfc b{display:block;font:400 21px/1.15 "Lilita One",sans-serif;color:#fff;margin-top:2px}
 .dsfc small{display:block;font:500 13px Barlow,sans-serif;color:var(--tiza2);margin-top:2px}
+.dsfc .dtb{display:block;margin-top:6px;padding:0;border:0;background:none;color:var(--ac);font:700 13px Barlow,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .dsfc .drc{display:inline-block;margin-top:5px;font:700 12px Barlow,sans-serif;color:var(--tiza);background:#ffffff14;border-radius:999px;padding:2px 9px}
 .dsfc .dpl{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:400 17px "Lilita One",sans-serif;background:linear-gradient(135deg,var(--p1),var(--p2));color:var(--pt);cursor:pointer}.dsfc .dpl svg{width:16px;height:16px}
 .dsfc .dok{flex:none;display:inline-flex;align-items:center;gap:5px;font:700 13px Barlow,sans-serif;color:var(--tiza)}.dsfc .dok svg{width:16px;height:16px;color:var(--ac)}
@@ -828,7 +829,7 @@ button.lgc{display:flex;flex-direction:column;align-items:center;gap:4px;width:a
 <div class="rkt ranking-main-tabs" id="rankingTabs">
 <button id="rankclubs" class="on" data-ranking="clubes"><svg class="iic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> CLUBES</button>
 <button id="ranktech" data-ranking="tecnicos"><svg class="iic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M8.5 3h7l-2 6.5M10.5 9.5L8.5 3"/></svg> TÉCNICOS</button>
-<button id="rankfans" data-ranking="hinchas"><svg class="iic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.7.2 5 2.4 5 5.8"/></svg> HINCHAS</button><button id="rankmano" data-ranking="mano"><svg class="iic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 14 8M14 8l2-4 4 4-4 2M20 18 10 8M10 8 8 4 4 8l4 2"/></svg> MANO A MANO</button>
+<button id="rankfans" data-ranking="hinchas"><svg class="iic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.7.2 5 2.4 5 5.8"/></svg> HINCHAS</button><button id="rankmano" data-ranking="mano"><svg class="iic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 14 8M14 8l2-4 4 4-4 2M20 18 10 8M10 8 8 4 4 8l4 2"/></svg> MANO A MANO</button><button id="rankdsf" data-ranking="desafio"><svg class="iic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg> DESAFÍO</button>
 </div>
 <div id="rankclubspanel" class="ranking-panel">
 <div class="rkseg" id="rkt"><button data-rt="online" class="on">Online</button><button data-rt="offline">Offline</button></div>
@@ -848,6 +849,11 @@ button.lgc{display:flex;flex-direction:column;align-items:center;gap:4px;width:a
 <input class="in ranking-search" id="mmsearch" placeholder="Buscar técnico" maxlength="24" autocomplete="off">
 <div class="rkb ranking-results" id="mmlist"><span class="mu">Cargando ranking…</span></div>
 <p class="lb rkinfo" id="mminfo">Mano a mano online: entran las cuentas con al menos 5 jugados.</p>
+</div>
+<div id="rankdsfpanel" class="ranking-panel" hidden>
+<div class="rkseg" id="dsfdia" role="tablist"><button data-dd="hoy" class="on" role="tab">Hoy</button><button data-dd="ayer" role="tab">Ayer</button></div>
+<div class="rkb ranking-results" id="dsflist"><span class="mu">Cargando tabla…</span></div>
+<p class="lb rkinfo" id="dsfinfo">Cuenta solo el primer intento terminado de cada cuenta. Ordena por resultado y, si empatan, por puntos, diferencia de gol y goles a favor. Con todo igual se comparte el puesto y aparece primero quien terminó antes.</p>
 </div>
 <div id="rankfanspanel" class="ranking-panel" hidden>
 <input class="in ranking-search" id="fansearch" placeholder="Buscar club" maxlength="30" autocomplete="off">
@@ -1607,7 +1613,7 @@ const rkAv=(club,s,txt)=>club&&TM[club]?cr(club,s):`<span class=rkav0 style="wid
 const rkPodio=its=>`<div class=rkpod2>${[[its[1],2],[its[0],1],[its[2],3]].map(([x,k])=>x?`<div class="rkpd p${k}${x.me?' me':''}" ${x.attr||''}>${x.av}<b class=rkpn>${esc(x.n)}</b><span class=rkpv>${RK_TROF}${x.v} <small>${x.u}</small></span><div class=rkbl>${x.pos}</div></div>`:'<div></div>').join('')}</div>`;
 const rkFila=x=>`<div class="rkr${x.me?' me':''}" ${x.attr||''}><span class=rkpos>${x.pos}${x.tie?'<i>=</i>':''}</span>${x.av}<div class=rkrn><b>${esc(x.n)}</b>${x.sub?`<small>${x.sub}</small>`:''}</div><span class=rkrv>${x.v}<small>${x.u}</small></span></div>`;
 // Lista completa: podio (si no hay búsqueda) + filas desde el 4.º + fila fija «tu club»/«vos» si quedó más abajo.
-function rkLista(its,o){const pod=!o.q&&its.length>0,rows=pod?its.slice(3):its,mi=its.findIndex(x=>x.me);
+function rkLista(its,o){const pod=!o.q&&!o.sinPodio&&its.length>0,rows=pod?its.slice(3):its,mi=its.findIndex(x=>x.me);
  return(o.head?`<div class=rkph><b>${o.head}</b><span>${o.cnt||''}</span></div>`:'')+(pod?rkPodio(its):'')+(rows.length?`<div class=rkrows>${rows.map(rkFila).join('')}</div>`:'')+(mi>=(pod?8:6)&&its.length>12?`<div class=rkmine><small>${o.mine}</small>${rkFila({...its[mi],attr:its[mi].attr})}</div>`:'')}
 async function rkLoad(){const n=++RKN,o=$('#rkb');o.innerHTML='<span class=mu>Cargando…</span>';
  const p=new URLSearchParams({mod:$('#rkm').value,comp:$('#rkc').value,fmt:$('#rkf').value,country:window.RK_COUNTRY||''});if($('#rkperiod').value=='temporada')p.set('year',String(new Date().getFullYear()));
@@ -1821,7 +1827,7 @@ async function perfilLoad(){admLoad();const o=$('#pfb');$('#pfn').textContent=AU
 // Carreras offline: se juegan en el celular; al terminar, si hay sesión, se informan al servidor. Si no hay conexión quedan pendientes (en este dispositivo, ligadas a esa cuenta) y se reenvían después.
 const PC_K='pendCar',pcGet=()=>{try{return JSON.parse(localStorage[PC_K]||'[]')}catch(e){return[]}},pcSet=a=>{try{localStorage[PC_K]=JSON.stringify(a.slice(-30))}catch(e){}};
 const sendCar=rec=>apiFetch('/api/auth/carrera',{method:'POST',headers:authH(),body:JSON.stringify(rec)}).then(r=>r.json().then(j=>({s:r.status,j}))).then(({s,j})=>{if(s==200)return j;const e=new Error(j.error||'error '+s);e.perm=s==400||s==401;throw e});
-ENG.CFG.onCareer=recs=>{recs.forEach(rec=>{const f=dsfDe(rec);if(f){rec.desafio=f;if(rec.campeon)dsfMark(f,rec.club)}});if(!AUTH)return;const u=AUTH.usuario;recs.forEach(rec=>{delete rec.uid;sendCar(rec).catch(e=>{if(!e.perm)pcSet([...pcGet().filter(x=>x.tid!=rec.tid),{...rec,u}])})})};
+ENG.CFG.onCareer=recs=>{recs.forEach(rec=>{const f=dsfDe(rec);if(f){rec.desafio=f;if(rec.fmt=='copa'&&rec.g==null)dsfCopaRec(rec);if(rec.campeon)dsfMark(f,rec.club)}});if(!AUTH)return;const u=AUTH.usuario;recs.forEach(rec=>{delete rec.uid;sendCar(rec).catch(e=>{if(!e.perm)pcSet([...pcGet().filter(x=>x.tid!=rec.tid),{...rec,u}])})})};
 /* ===== Desafío del día (desafio.js): un torneo con nombre propio por día, el mismo para todos. Lo cumple quien sale campeón.
    Se guarda en este dispositivo (localStorage.desafios: fecha → club) para la racha; con cuenta, el servidor lo valida y suma los logros. ===== */
 // clave por cuenta: el invitado usa «desafios» y cada cuenta «desafios:<usuario>», así no se mezclan en un mismo celular
@@ -1834,13 +1840,14 @@ let DSFSYNC=0;
 async function dsfSync(force){if(!AUTH||!window.DESAFIO||(!force&&Date.now()-DSFSYNC<6e5))return;DSFSYNC=Date.now();const u=AUTH.usuario;
  try{const r=await apiFetch('/api/auth/desafios',{headers:authH()});if(!r.ok)return;const j=await r.json();if(!AUTH||AUTH.usuario!=u)return;const o=dsfDone();let n=0;
   for(const[f,c]of Object.entries((j&&j.desafios)||{}))if(DESAFIO.valida(f)&&!o[f]){o[f]=String(c||'');n++}if(n)dsfSave(o);dsfDraw()}catch(e){}}
+function dsfCopaRec(rec){try{const r=ENG.rooms&&ENG.rooms[room];if(!r||r.tid!=rec.tid)return;const o={pj:0,g:0,e:0,p:0,gf:0,gc:0};(r.hist||[]).forEach(rd=>(rd||[]).forEach(x=>{if(!x||(x.a!=rec.club&&x.b!=rec.club))return;const h=x.a==rec.club,gf=h?x.ga:x.gb,gc=h?x.gb:x.ga;o.pj++;o.gf+=gf;o.gc+=gc;if(gf>gc)o.g++;else if(gf<gc)o.p++;else o.e++}));Object.assign(rec,o)}catch(e){}}
 const dsfRacha=()=>window.DESAFIO?DESAFIO.racha(Object.keys(dsfDone())):0;
 const dsfDe=r=>{if(!window.DESAFIO||!r)return null;const h=DESAFIO.hoyAR();return[h,DESAFIO.sumar(h,-1)].find(f=>DESAFIO.coincide(r,f,DATA))||null};
 const dsfHoy=()=>window.DESAFIO?DESAFIO.desafioDe(DESAFIO.hoyAR(),DATA):null;
 const dsfFmt=d=>(d.fmt=='copa'?'Mata-mata':'Liga a 1 rueda')+' · '+d.n+' clubes';
 function dsfDraw(){const o=$('#dsf'),d=dsfHoy();if(!o)return;if(!d){o.hidden=true;return}const hecho=!!dsfDone()[d.fecha],r=dsfRacha();o.hidden=false;
- o.innerHTML=`<div class="dsfc${hecho?' ok':''}"><span class=dsi>${ico('calendario')}</span><span class=dtx><span class=dk>Desafío del día</span><b>${esc(d.nombre)}</b><small>${dsfFmt(d)} · Salí campeón</small><small>Planteles parejos: gana la táctica</small>${r?`<span class=drc>Racha: ${r} ${r==1?'día':'días'}</span>`:''}</span>${hecho?`<span class=dok>${ico('check')} Cumplido hoy</span>`:`<button type=button class=dpl id=dsfgo>${ico('play')} Jugar</button>`}</div>`;
- const b=$('#dsfgo');if(b)b.onclick=dsfPlay}
+ o.innerHTML=`<div class="dsfc${hecho?' ok':''}"><span class=dsi>${ico('calendario')}</span><span class=dtx><span class=dk>Desafío del día</span><b>${esc(d.nombre)}</b><small>${dsfFmt(d)} · Salí campeón</small><small>Planteles parejos: gana la táctica</small>${r?`<span class=drc>Racha: ${r} ${r==1?'día':'días'}</span>`:''}<button type=button class=dtb id=dsftab>Ver tabla del día ›</button></span>${hecho?`<span class=dok>${ico('check')} Cumplido hoy</span>`:`<button type=button class=dpl id=dsfgo>${ico('play')} Jugar</button>`}</div>`;
+ const b=$('#dsfgo');if(b)b.onclick=dsfPlay;$('#dsftab').onclick=dsfTablaOpen}
 // arranca el torneo del día contra la IA con planteles parejos (mix, como el online: gana la táctica); se elige el club y los rivales salen al azar
 let DSFAUTO='';
 // encabezado de la elección en offline: los demás son la IA, así que en vez de la lista de jugadores del lobby van los pasos
@@ -2073,6 +2080,7 @@ function rankingMode(mode,track=true){
  $('#ranktechpanel').hidden=mode!=='tecnicos';
  $('#rankfanspanel').hidden=mode!=='hinchas';
  $('#rankmanopanel').hidden=mode!=='mano';
+ $('#rankdsf').classList.toggle('on',mode==='desafio');$('#rankdsfpanel').hidden=mode!=='desafio';if(mode==='desafio')dsfTablaLoad();
  if(mode==='clubes')rkSetup('online');
  if(mode==='tecnicos')tecnicoRankLoad(TR_PERIODO);
  if(mode==='hinchas')hinchasRankLoad();
@@ -2111,6 +2119,27 @@ async function manoRankLoad(){$('#mmlist').innerHTML='<span class=mu>Cargando ra
   MM_ROWS=d.rows||[];$('#mminfo').textContent='Mano a mano online con cuenta: entran los técnicos con al menos '+(d.minimo||5)+' jugados. Ordena por ganados y, si empatan, por porcentaje.';renderMano();
  }catch(e){$('#mmlist').innerHTML='<span class=mu>No hay conexión con el servidor.</span>'}}
 $('#mmsearch').oninput=renderMano;
+/* ===== Tabla del Desafío del día (GET /api/desafio/tabla, shared/ranking.js): primer intento por cuenta, con el club que usó. Hoy y ayer. ===== */
+let DSFT='hoy',DSFTN=0;
+const dsfNum=f=>Math.round((Date.parse(f+'T00:00:00Z')-Date.UTC(2026,0,1))/864e5);   // N del desafío: días desde el 01/01/2026 (diaN de desafio.js)
+const dsfFecha=()=>DSFT=='ayer'?DESAFIO.sumar(DESAFIO.hoyAR(),-1):DESAFIO.hoyAR();
+const dsfTabla=(f,yo)=>apiFetch('/api/desafio/tabla?fecha='+f+(yo?'&yo='+encodeURIComponent(yo):'')).then(r=>r.json().then(d=>{if(!r.ok||d.error)throw new Error(d.error||'error');return d}));
+const dsfEtapa=x=>{if(x.campeon)return'Campeón';if(x.formato!='copa')return x.posicion?x.posicion+'.º':'—';const r=String(x.resultado||'').toLowerCase();return x.campeon?'Campeón':r.includes('finalista')?'Final':r.includes('semifinal')?'Semis':r.includes('cuartos')?'Cuartos':r.includes('octavos')?'Octavos':r.includes('dieciseisavos')?'16avos':r.includes('32avos')?'32avos':'—'};
+function dsfItem(x,yo){const liga=x.formato!='copa',sub=esc(x.clubNombre||'')+(liga&&x.g!=null?' · '+x.g+'G '+x.e+'E '+x.p+'P · '+(x.pts||0)+' pts':!x.campeon&&x.resultado?' · '+esc(x.resultado):'');
+ return{pos:x.pos,tie:x.empate,av:rkAv(x.club,44,x.clubNombre),n:x.usuario,v:dsfEtapa(x),u:'',sub,attr:`data-tecnico="${esc(x.usuario)}" role="button" tabindex="0"`,me:!!yo&&x.usuario.toLowerCase()==yo.toLowerCase()}}
+async function dsfTablaLoad(){const n=++DSFTN,o=$('#dsflist');document.querySelectorAll('#dsfdia [data-dd]').forEach(b=>b.classList.toggle('on',b.dataset.dd==DSFT));
+ if(!window.DESAFIO){o.innerHTML='<span class=mu>El desafío no está disponible.</span>';return}
+ const f=dsfFecha(),d0=DESAFIO.desafioDe(f,DATA),yo=AUTH&&AUTH.usuario,inv=AUTH?'':'<div class=nt>Iniciá sesión para aparecer en la tabla: los intentos sin cuenta no se suben.</div>';o.innerHTML='<span class=mu>Cargando tabla…</span>';
+ try{const d=await dsfTabla(f,yo);if(n!=DSFTN)return;
+  if(!d.enabled){o.innerHTML='<span class=mu>La tabla no está disponible: este servidor no tiene base de datos conectada.</span>';return}
+  const head=`Desafío #${dsfNum(f)}${d0?' · '+esc(d0.nombre):''}`,cnt=d.jugaron?d.jugaron+(d.jugaron==1?' jugó':' jugaron')+' · '+Math.round(100*d.campeones/d.jugaron)+' % campeones':'';
+  if(!d.rows.length){o.innerHTML=`<div class=rkph><b>${head}</b><span></span></div><span class=mu>${DSFT=='hoy'?'Todavía nadie terminó el desafío de hoy. ¡Sé el primero!':'Nadie terminó el desafío de ayer.'}</span>${inv}`;return}
+  const its=d.rows.map(x=>dsfItem(x,yo)),fuera=d.yo&&!its.some(x=>x.me);
+  o.innerHTML=rkLista(its,{head,cnt,mine:'Tu puesto',sinPodio:1})+(fuera?`<div class=rkmine><small>Tu puesto</small>${rkFila(dsfItem(d.yo,yo))}</div>`:'')+(d.rows.some(x=>x.empate)?'<div class=nt>«=» indica puesto compartido (mismo resultado).</div>':'')+inv;
+ }catch(e){if(n==DSFTN)o.innerHTML='<span class=mu>No se pudo cargar la tabla (sin conexión con el servidor).</span>'}}
+$('#rankdsf').onclick=()=>rankingMode('desafio');
+$('#dsfdia').onclick=e=>{const b=e.target.closest('[data-dd]');if(b&&b.dataset.dd!=DSFT){DSFT=b.dataset.dd;dsfTablaLoad()}};
+const dsfTablaOpen=()=>{DSFT='hoy';RANK_TAB_HISTORY=[];goM('m10');rankingMode('desafio',false)};
 $('#fansearch').oninput=renderFans;
 let TECH_ROWS=[];
 function renderTech(){
@@ -2731,7 +2760,9 @@ function champInfo(v){if(!v||v.phase!='end'||!v.champ||v.sp||!v.me||v.me.team!=v
   if(CAR.po&&CAR.po.in){const n=CAR.po.cur||0;return{...base,key:chCarKey(v.champ,CAR.season)+':tor'+n,cid:CAR.cid,comp:CAR.cats[CAR.me.cat].name,title:ENG.titleName(null,'tor'+n),season:CAR.season,kind:'copa'}}
   return null}   // la liga de una carrera se festeja al cerrar la temporada (recién ahí el campeón es oficial)
  const comp=v.cfg.cup||ENG.compName(v.cfg);return{...base,key:'t:'+(v.ct||v.code+'|'+v.champ),comp,title:ENG.titleName(v.cfg,null,comp),season:v.cfg.season||v.cfg.sy||new Date().getFullYear(),kind:(v.cfg.displayFmt||v.cfg.fmt)=='liga1'||(v.cfg.displayFmt||v.cfg.fmt)=='liga2'?'liga':'copa',tid:v.tit&&v.tit.tid||null,dsf:v.off?dsfDe({comp:String(v.cfg.div||'').replace(/^cup:/,''),fmt:v.cfg.displayFmt||v.cfg.fmt,n:v.cfg.n,mix:v.cfg.mix}):null}}
-function champHook(v){const i=champInfo(v);if(i){if(i.dsf){dsfMark(i.dsf,i.club);i.racha=dsfRacha();i.rec=dsfRec(v,i.club)}champPush(i)}}
+function champHook(v){const i=champInfo(v);if(i){if(i.dsf){dsfMark(i.dsf,i.club);i.racha=dsfRacha();i.rec=dsfRec(v,i.club);dsfPuesto(i)}champPush(i)}}
+// «Puesto X.º de N» en el cartel del desafío: la carrera se sube en paralelo, por eso se consulta unas veces con espera
+function dsfPuesto(i,k=0){if(!AUTH||!i.dsf||k>3)return;const yo=AUTH.usuario;setTimeout(()=>dsfTabla(i.dsf,yo).then(d=>{if(!d.yo)return dsfPuesto(i,k+1);i.puesto={pos:d.yo.pos,de:d.jugaron};const dd=$('#chdsf');if(CHS&&CHS.i===i&&dd&&!dd.hidden&&!dd.querySelector('.dpu'))dd.insertAdjacentHTML('beforeend','<span class=dpu> · Puesto '+d.yo.pos+'.º de '+d.jugaron+'</span>')}).catch(()=>dsfPuesto(i,k+1)),k?3000:1500)}
 /* Desafío del día en texto, sin spoilers (estilo Wordle): número del día, competición, resultado, G/E/P (empate con penales cuenta como E) y racha */
 function dsfRec(v,club){const r={g:0,e:0,p:0};((v&&v.fh)||[]).forEach(rd=>(rd||[]).forEach(x=>{if(x[0]!=club&&x[1]!=club)return;const gf=x[0]==club?x[2]:x[3],gc=x[0]==club?x[3]:x[2];if(gf>gc)r.g++;else if(gf<gc)r.p++;else r.e++}));return r}
 function dsfTexto(i){const d=window.DESAFIO&&DESAFIO.desafioDe(i.dsf,DATA),n=Math.round((Date.parse(i.dsf+'T00:00:00Z')-Date.UTC(2026,0,1))/864e5),r=i.rec||{g:0,e:0,p:0};   // N = días desde el 01/01/2026 (diaN de desafio.js)
@@ -2745,7 +2776,7 @@ function champFromSummary(sum,tac){const m=sum&&sum.me;if(!m||!m.club||!TM[m.clu
  if(m.champ){const pr=cat.div=='ar1'&&CAR.mode=='real',uy=cat.div=='uy1';out.push({...base,key:k0+':liga',comp:cat.name,title:pr?ENG.titleName(null,'anual'):uy?'Campeón Uruguayo':ENG.titleName(null,null,cat.name),kind:'liga'})}
  return out}
 function champNext(){const i=CHQ.shift();if(!i){champEnd();return}chMark(i.key);chCardSave(i);
- if(!CHH)CHH={p:cv.parentNode,n:cv.nextSibling};$('#chc').appendChild(cv);$('#chm').hidden=false;{const dd=$('#chdsf');dd.hidden=!i.dsf;if(i.dsf)dd.innerHTML=ico('calendario')+' Desafío del día cumplido'+(i.racha?' · Racha: '+i.racha+(i.racha==1?' día':' días'):'');const db=$('#chdsh');db.hidden=!i.dsf;db.textContent='Compartir desafío'}$('#cha').hidden=true;$('#chskip').hidden=false;
+ if(!CHH)CHH={p:cv.parentNode,n:cv.nextSibling};$('#chc').appendChild(cv);$('#chm').hidden=false;{const dd=$('#chdsf');dd.hidden=!i.dsf;if(i.dsf)dd.innerHTML=ico('calendario')+' Desafío del día cumplido'+(i.racha?' · Racha: '+i.racha+(i.racha==1?' día':' días'):'');if(i.dsf&&i.puesto)dd.insertAdjacentHTML('beforeend','<span class=dpu> · Puesto '+i.puesto.pos+'.º de '+i.puesto.de+'</span>');const db=$('#chdsh');db.hidden=!i.dsf;db.textContent='Compartir desafío'}$('#cha').hidden=true;$('#chskip').hidden=false;
  const sq=DATA.squad(i.club)||[],xi=(i.xi&&i.xi.length>=11&&i.xi.every(x=>sq[x])?i.xi:chXI(sq)).slice(0,11);while(xi.length<11)xi.push(-1);
  let cap=-1,best=-1;xi.forEach((x,j)=>{if(j==0||x<0)return;const p=sq[x]||{},sc=(Number(p.age)||0)*100+(p.r||0);if(sc>best){best=sc;cap=j}});if(cap<0)cap=1;
  const red=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})(),N=(()=>{try{return matchMedia('(max-width:700px)').matches?90:160}catch(e){return 120}})(),G=PR*2+1;

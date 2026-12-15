@@ -431,6 +431,13 @@ async function routeRequest(request, env) {
       try { return json(await Careers.rankingMano(env)); }
       catch (error) { console.error("Mano ranking failed:", error?.message || error); return json({ error: "Ranking de mano a mano no disponible" }, 503); }
     }
+    // tabla del Desafío del día: ?fecha=AAAA-MM-DD (hoy por defecto, nunca una fecha futura) y ?yo=usuario para devolver su fila aunque quede fuera del top
+    if (request.method === "GET" && url.pathname === "/api/desafio/tabla") {
+      const hoy = Desafio.hoyAR(), fecha = url.searchParams.get("fecha") || hoy;
+      if (!Desafio.valida(fecha) || fecha > hoy) return json({ error: "Fecha inválida" }, 400);
+      try { return json(await Careers.desafioTabla(env, fecha, String(url.searchParams.get("yo") || "").slice(0, 24))); }
+      catch (error) { console.error("Challenge table failed:", error?.message || error); return json({ error: "Tabla del día no disponible" }, 503); }
+    }
     if (request.method === "GET" && url.pathname === "/api/ranking-hinchas") {
       try { return json(await Careers.rankingFans(env)); }
       catch (error) { console.error("Fan ranking failed:", error?.message || error); return json({ error: "Ranking de hinchas no disponible" }, 503); }
