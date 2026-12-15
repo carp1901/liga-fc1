@@ -76,4 +76,6 @@ export async function rankingCoaches(env,period="historico",tipo="online"){
 }
 // Ranking de mano a mano (online de 2): cuentas con al menos Ranking.MANO_MIN jugados.
 export async function rankingMano(env){return rkCache(env).get("rk|mano",async()=>{const r=await dbQuery(env,Ranking.MANO_SQL_RANK,[]);return {enabled:true,minimo:Ranking.MANO_MIN,rows:Ranking.ordenarMano(r.rows)};});}
+// Tabla del Desafío del día (shared/ranking.js: primer intento por cuenta); las filas se guardan 30 s en caché, «yo» se calcula por pedido.
+export async function desafioTabla(env,fecha,yo){const rows=await rkCache(env).get("dsf|"+fecha,async()=>(await dbQuery(env,Ranking.DESAFIO_SQL,["desafio:"+fecha])).rows);return {enabled:true,fecha,...Ranking.tablaDesafio(rows,yo)};}
 export async function rankingFans(env){const r=await dbQuery(env,"SELECT p.club_favorito AS club,COUNT(*)::int AS puntos FROM perfiles p JOIN usuarios u ON u.id=p.usuario_id WHERE p.club_favorito IS NOT NULL AND p.club_favorito<>'' GROUP BY p.club_favorito ORDER BY puntos DESC,p.club_favorito ASC",[]),rows=r.rows.map((x,i)=>({...x,pos:i+1,hinchas:Number(x.puntos)}));return {enabled:true,totalCuentas:rows.reduce((n,x)=>n+x.hinchas,0),rows};}

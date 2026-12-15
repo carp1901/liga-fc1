@@ -53,6 +53,11 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
     ok(/Desafío del día cumplido · Racha: 1 día/.test(cd), 'cartel de campeón: «' + cd + '»');
     ok(await p.evaluate(() => Object.keys(JSON.parse(localStorage.desafios || '{}')).includes(DESAFIO.hoyAR())), 'queda guardado en el dispositivo (racha de invitado)');
     await foto(p, 'campeon');
+    // «Compartir desafío»: texto sin spoilers (sin navigator.share en la prueba → se copia al portapapeles)
+    ok(await p.evaluate(() => !document.querySelector('#chdsh').hidden), 'campeón del desafío: aparece «Compartir desafío»');
+    const txt = await p.evaluate(async () => { let t = ''; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async x => { t = x; } }, configurable: true }); document.querySelector('#chdsh').click(); await new Promise(r => setTimeout(r, 200)); return { t, b: document.querySelector('#chdsh').textContent }; });
+    const nDia = Math.round((Date.parse(hoy.fecha + 'T00:00:00Z') - Date.UTC(2026, 0, 1)) / 864e5);
+    ok(txt.t.split('\n')[0] === 'Desafío #' + nDia + ' · ' + hoy.nombre + ' 🏆 Campeón' && /^\d+G \d+E \d+P · Racha 1 🔥$/.test(txt.t.split('\n')[1]) && txt.t.split('\n')[2] === 'clash-futbol.pages.dev' && txt.b === 'Copiado', 'texto del desafío copiado («' + txt.t.replace(/\n/g, ' / ') + '») y aviso «' + txt.b + '»');
     await p.click('#chsh');
     await p.waitForFunction(() => { const i = document.querySelector('#shi img'); return i && i.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
     ok(await p.evaluate(() => { const i = document.querySelector('#shi img'); return !!i && i.naturalWidth === 1080; }), 'la tarjeta para compartir se genera');
@@ -65,6 +70,16 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
       const t = await q.evaluate(() => document.querySelector('#hd').textContent);
       ok(/Paso 1 de 2 · Elegí tu club/.test(t) && !/esperando jugador|Desafío del día/.test(t) && /Primera División/.test(t), 'torneo suelto: «Paso 1 de 2 · Elegí tu club», sin lista del lobby ni chip del desafío');
       if (SHOTS) await q.screenshot({ path: path.join(SHOTS, 'desafio-eleccion-comun.png') }); await q.close(); }
+    // tabla del día (respuesta del servidor simulada): «Ver tabla del día» abre Rankings › Desafío con hoy y ayer
+    { const q = await ctx.newPage(); q.on('pageerror', e => errs.push(String(e)));
+      await q.route('**/api/desafio/tabla*', r => { const f = new URL(r.request().url()).searchParams.get('fecha'); r.fulfill({ contentType: 'application/json', body: JSON.stringify(f === hoy.fecha ? { enabled: true, fecha: f, jugaron: 2, campeones: 1, rows: [{ usuario: 'Ana', club: 'boca', clubNombre: 'Boca Juniors', formato: hoy.fmt, resultado: 'Campeón', campeon: true, posicion: 1, g: 7, e: 1, p: 1, pts: 22, pos: 1, empate: false }, { usuario: 'Beto', club: 'river', clubNombre: 'River Plate', formato: hoy.fmt, resultado: hoy.fmt == 'copa' ? 'Finalista' : '2.º de ' + hoy.n, campeon: false, posicion: 2, pos: 2, empate: false }], yo: null } : { enabled: true, fecha: f, jugaron: 0, campeones: 0, rows: [], yo: null }) }); });
+      await q.goto(URL0); await q.evaluate(() => CSTORE.whenReady); await q.waitForSelector('#dsftab', { state: 'visible', timeout: 6000 }); await q.click('#dsftab');
+      await q.waitForFunction(() => /Ana/.test(document.querySelector('#dsflist').textContent), null, { timeout: 6000 }).catch(() => {});
+      const t = await q.evaluate(() => document.querySelector('#dsflist').textContent);
+      ok(!(await q.evaluate(() => document.querySelector('#m10').hidden)) && t.includes('Desafío #') && t.includes(hoy.nombre) && /2 jugaron · 50 % campeones/.test(t) && /Ana.*Boca Juniors.*Campeón/.test(t) && /Beto.*River Plate/.test(t) && /Iniciá sesión para aparecer/.test(t), 'tabla del día: encabezado, cuenta, usuario con su club y aviso para invitados');
+      await q.click('#dsfdia [data-dd=ayer]'); await q.waitForFunction(() => /Nadie terminó el desafío de ayer/.test(document.querySelector('#dsflist').textContent), null, { timeout: 5000 }).catch(() => {});
+      ok(/Nadie terminó el desafío de ayer/.test(await q.evaluate(() => document.querySelector('#dsflist').textContent)), 'pestaña «Ayer»');
+      if (SHOTS) await q.screenshot({ path: path.join(SHOTS, 'desafio-tabla.png') }); await q.close(); }
     // vuelta al inicio (otra pestaña del mismo dispositivo)
     await p.close(); p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await sleep(600);
