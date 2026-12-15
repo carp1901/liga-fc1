@@ -364,7 +364,7 @@ async function routeRequest(request, env) {
           ...record, uid: user.id, origen: Desafio.coincide({ ...record, mix: body.mix }, body.desafio, Data) ? "desafio:" + body.desafio : "offline", pos,   // desafío del día: misma competición, formato y tamaño que el de esa fecha (hoy o ayer)
           resultado: String(body.resultado || "").replace(/[<>&"]/g, "").slice(0, 40) || null,
           campeon: !!body.campeon, pj: num(body.pj), g: num(body.g), e: num(body.e),
-          p: num(body.p), gf: num(body.gf), gc: num(body.gc), pts: num(body.pts)
+          p: num(body.p), gf: num(body.gf), gc: num(body.gc), pts: num(body.pts), clw: body.clw
         }]);
         return json({ ok: 1 });
       } catch (error) {

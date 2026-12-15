@@ -630,7 +630,7 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
 });
 
-test("logros: el perfil propio y el público traen los 28 logros calculadas desde todas las carreras", async () => {
+test("logros: el perfil propio y el público traen los 29 logros calculadas desde todas las carreras", async () => {
   const { env, carreras } = mockSocialDatabase();
   const account = await createAccount(env, "Medallas");
   const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
@@ -639,7 +639,7 @@ test("logros: el perfil propio y el público traen los 28 logros calculadas desd
   carreras.set(1, [fila({ filosofia: "lirica" }), fila({ campeon: false, posicion: 4, resultado: "4.º", p: 5, pts: 30 })]);
 
   const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
-  assert.equal(own.logros.length, 28);
+  assert.equal(own.logros.length, 29);
   const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
   for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "puntaje", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
   for (const id of ["copero", "rustica", "ofensiva", "bicampeon", "dinastia", "verificado", "maraton"]) assert.ok(!ok.has(id), "bloqueado: " + id);
@@ -986,6 +986,10 @@ test("career writes are idempotent and bind the authenticated account ID", async
   assert.match(calls[0].sql, /ON CONFLICT\(usuario_id,torneo_id\) DO NOTHING/);
   assert.equal(calls[0].params[0], 7);
   assert.equal(calls[0].params[1], "career-1");
+  assert.equal(calls[0].params[24], 0, "sin clásicos ganados guarda 0");
+  await addCareers(env, [{ uid: 7, tid: "career-2", club: "ar_boca", mod: "offline", pj: 4, clw: 50 }, { uid: 7, tid: "career-3", club: "ar_boca", mod: "offline", clw: "x" }]);
+  assert.equal(calls[1].params[24], 4, "no más clásicos ganados que partidos jugados");
+  assert.equal(calls[2].params[24], 0, "un valor inválido queda en 0");
 });
 
 test("club title inserts are idempotent", async () => {
@@ -1042,7 +1046,7 @@ test("authenticated career endpoint accepts only validated offline career record
   const club = Data.DIVS.find(div => div.id === "ar1").teams[0].id;
   const response = await worker.fetch(post("https://game.test/api/auth/carrera", {
     tok: token, tid: "career001", comp: "ar1", club, fmt: "liga1", n: 8,
-    pos: 1, resultado: "Campeón", campeon: true, origen: "clasico", mod: "clasico"
+    pos: 1, resultado: "Campeón", campeon: true, origen: "clasico", mod: "clasico", pj: 7, clw: 3
   }), env);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: 1 });
@@ -1051,7 +1055,8 @@ test("authenticated career endpoint accepts only validated offline career record
   assert.equal(inserts[0].params[4], "offline");
   assert.equal(inserts[0].params[5], "offline");
   assert.equal(inserts[0].params[23], null, "una carrera offline no guarda filosofía");
-  assert.match(inserts[0].sql, /finalizado,filosofia\)/);
+  assert.match(inserts[0].sql, /finalizado,filosofia,clasicos_ganados\)/);
+  assert.equal(inserts[0].params[24], 3, "guarda los clásicos ganados");
 });
 
 
