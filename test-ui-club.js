@@ -56,8 +56,8 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     const baja = await p.evaluate(() => { CAR.hin.conf = 60; const fh = [[['racing', 'independiente', 0, 3, '', 'l']]]; hinTick({ ...S, fh, phase: 'lobby' }); return CAR.hin.conf; });
     ok(baja === 60 - 15 - 2, 'perder el clásico de local baja la hinchada 17 puntos (' + baja + ')');
     await p.evaluate(() => { CAR.hin.conf = 20; CAR.hin.bk = ''; BARRA = null; const v = { ...S, next: { o: 'independiente', h: 1 } }; barraTick(v); if (BARRA) barraUI(); });
-    const br = await p.evaluate(() => ({ vis: !document.querySelector('#rnd').hidden, txt: document.querySelector('#rnd').textContent }));
-    ok(br.vis && /La barra te fue a ver/.test(br.txt) && /clásico/.test(br.txt) && /te vas/.test(br.txt), 'con el clásico cerca y la hinchada baja, la barra aprieta');
+    const br = await p.evaluate(() => ({ vis: !document.querySelector('#rnd').hidden, txt: document.querySelector('#rnd').textContent, duro: !!document.querySelector('#barra.duro'), kit: !!document.querySelector('#club .clh svg.kitj') }));
+    ok(br.vis && /La barra te apretó/.test(br.txt) && br.duro && br.kit && /clásico/.test(br.txt) && /te vas/.test(br.txt), 'con el clásico cerca y la hinchada baja, la barra aprieta');
     await foto(p, '4-barra');
     await p.click('[data-barra]');
     ok(await p.evaluate(() => !BARRA && document.querySelector('#rnd').hidden), '«Entendido» cierra el cartel');

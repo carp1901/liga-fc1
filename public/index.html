@@ -538,7 +538,7 @@ main:has(#gm:not([hidden])){max-width:1000px}
 #fsb{width:40px;height:40px;padding:0;border:none;background:none;border-radius:50%;display:grid;place-items:center;color:var(--tz)}#fsb:hover,#fsb:focus-visible{background:#ffffff14}.clubq{display:none}@media(min-width:1280px){.clubq{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:20px;font-weight:700}#hd{padding-right:190px}#gtop{display:none}
  #pgs>.pg[data-p="3"]{display:none}#pgs.cw{grid-template-columns:minmax(0,1fr)!important}#pgs.cw>.pg:not([data-p="3"]){display:none}#pgs.cw>.pg[data-p="3"]{display:block;max-width:980px;margin:0 auto;width:100%}}
 .clbk{display:none}@media(min-width:1280px){.clbk{display:inline-flex}}
-#club .clh{display:flex;align-items:center;gap:12px}#club .clh .kit{width:54px;height:54px;border-radius:50%;border:2px solid var(--borde);flex:0 0 auto}
+#club .clh{display:flex;align-items:center;gap:12px}#club .clh .kitj{flex:0 0 auto;filter:drop-shadow(0 2px 4px #0008)}
 #club .clh b{font-size:20px}#club .sec{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:6px}
 .hinb i{background:var(--ac)}.hinb.baja i{background:#d6453a}
 .kitf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.kitf button.on{background:#ffffff1f;border-color:var(--ac);color:var(--tiza);font-weight:700}
@@ -553,7 +553,7 @@ main:has(#gm:not([hidden])){max-width:1000px}
 .h2hb{display:flex;height:6px;border-radius:3px;overflow:hidden;min-width:60px}.h2hb i:nth-child(1){background:#3a9a4a}.h2hb i:nth-child(2){background:#8a948e}.h2hb i:nth-child(3){background:#c0453a}
 .trf{display:flex;flex-wrap:wrap;gap:8px}.trf>div{flex:1 1 140px;border:1px solid var(--borde);border-radius:10px;padding:8px;text-align:center}.trf b{display:block;font-size:22px}
 .idl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idl ol{margin:4px 0 0;padding-left:20px}.idl li{margin:2px 0}
-#barra .box{border-color:#d6453a}
+#barra .box{border-color:#d6453a}#barra .bes{margin:0 0 10px;font-size:14px;color:var(--mu);font-style:italic}#barra .bfr{font-size:19px;font-weight:700;line-height:1.35}#barra.duro .box{border-width:3px;background:linear-gradient(180deg,#3a1512,#1d2b22 70%)}#barra.duro h2{color:#ff6b5e}#barra.duro .bfr{font-size:21px}
 .dirb{height:8px;border-radius:5px;background:var(--borde);overflow:hidden;margin:6px 0 2px}.dirb i{display:block;height:100%;background:var(--ac);border-radius:5px}
 .dirof{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;padding:8px 10px;border:1px solid var(--borde);border-radius:10px;background:none;color:var(--tiza);font:600 15px Barlow,sans-serif;text-align:left;cursor:pointer}.dirof:hover,.dirof:focus-visible{border-color:var(--ac)}.dirof small{display:block;font-weight:400;color:var(--mu)}
 .pzbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;border:1px solid var(--borde);border-radius:10px;background:none;color:var(--tiza);font:600 14px Barlow,sans-serif;padding:7px 12px;cursor:pointer}.pzl{margin:4px 0}.pzl.mio b{color:var(--ac)}.pzh{margin:6px 0;font-size:14px}
@@ -1344,11 +1344,18 @@ function barraTick(v){if(!(CAR&&OFF&&!CAR.single&&CAR.hin&&v&&v.me&&v.me.team)||
  if(h.conf<=0&&liga){h.of=ENG.hinchaOffers(CAR,v.me.team);careerSave();BARRA={of:h.of};return}
  if(h.conf>=25)return;const k=CAR.season+'|'+room+'|'+v.round;if(h.bk==k)return;h.bk=k;
  const o=v.next&&v.next.o,nv=o&&ENG.nivel?ENG.nivel(v.me.team,o):null,imp=nv=='c'||nv=='p'||v.cfg.fmt=='copa'||!String(room).startsWith('cls');
- if(!imp&&Math.random()>=.35)return;const F=['«Así no, eh. Acá se viene a ganar.»','«Te estamos mirando. El domingo queremos ver huevo.»','«Con esto no alcanza. O cambia la cosa o te vas.»','«La paciencia se terminó, profe.»'];
- BARRA={txt:F[Math.floor(Math.random()*F.length)],imp:nv=='c'?'Se viene el clásico.':nv=='p'?'Se viene un partido con pica.':imp?'Se viene un partido importante.':''}}
+ if(!imp&&Math.random()>=.35)return;
+ // cuanto más baja la confianza, más pesado el apriete (escena + frase); en el clásico, frases propias
+ const E1=['Te esperaron a la salida del entrenamiento.','Aparecieron en el predio en medio de la práctica.','Te pararon en el estacionamiento del club.','Colgaron una bandera frente a la sede.'],
+  E2=['Te rodearon el auto a la salida del predio y no te dejaban irte.','Entraron al vestuario a los gritos y patearon la puerta.','Pintaron la fachada de la sede con tu nombre tachado.','Le tiraron piedras al micro del plantel a la vuelta del partido.','Te encararon en la puerta de tu casa, de madrugada.'],
+  F1=['«Así no, eh. Acá se viene a ganar.»','«Te estamos mirando. El domingo queremos ver huevo.»','«Con esto no alcanza. O cambia la cosa o te vas.»','«La paciencia se terminó, profe.»','«Esta camiseta se transpira o se deja.»'],
+  F2=['«Escuchame bien: si perdés el domingo, no salís caminando de la cancha.»','«Ya te lo dijimos por las buenas. La próxima no venimos a charlar.»','«O ganás o agarrás tus cosas y te vas esta misma noche. No hay tercera opción.»','«Vos no entendés dónde estás. Acá el que no gana no duerme tranquilo.»','«Te quedan noventa minutos. Después te venimos a buscar.»'],
+  FC=['«Perder el clásico no se perdona. Si perdés, mejor ni vuelvas al barrio.»','«El clásico se gana como sea. Si no, te vamos a ir a buscar nosotros.»','«Esta semana no existe otro partido. Si nos pasan por arriba, te vas escoltado.»'],
+  pk=A=>A[Math.floor(Math.random()*A.length)],duro=h.conf<15||nv=='c';
+ BARRA={esc:pk(duro?E2:E1),txt:pk(nv=='c'?FC:duro?F2:F1),duro,imp:nv=='c'?'Se viene el clásico.':nv=='p'?'Se viene un partido con pica.':imp?'Se viene un partido importante.':''}}
 function barraUI(){$('#gm').classList.add('rq');if(!barraUI.p){barraUI.p=1;post({a:'pause',v:1})}const b=BARRA;
  set('#rnd',b.of?'<h2>'+ico('alerta')+' La hinchada te echó</h2><div class=box><p>La confianza de la hinchada llegó a 0 y la directiva decidió despedirte. La temporada sigue: elegí tu nuevo club.</p>'+b.of.map(id=>'<button type=button class=dirof data-hof="'+esc(id)+'">'+cr(id,34)+'<span>'+esc(TM[id].name)+'<small>'+esc(CAR.cats[CAR.me.cat].name)+'</small></span></button>').join('')+'</div>'
-  :'<div id=barra><h2>'+ico('alerta')+' La barra te fue a ver</h2><div class=box><p style="font-size:18px">'+esc(b.txt)+'</p><p class=mu>'+(b.imp?esc(b.imp)+' ':'')+'La confianza de la hinchada está en '+CAR.hin.conf+' %. Si no sumás puntos, te vas.</p><button class=go data-barra=1>Entendido</button></div></div>');$('#rnd').hidden=false}
+  :'<div id=barra'+(b.duro?' class=duro':'')+'><h2>'+ico('alerta')+(b.duro?' La barra te apretó':' La barra te fue a ver')+'</h2><div class=box>'+(b.esc?'<p class=bes>'+esc(b.esc)+'</p>':'')+'<p class=bfr>'+esc(b.txt)+'</p><p class=mu>'+(b.imp?esc(b.imp)+' ':'')+'La confianza de la hinchada está en '+CAR.hin.conf+' %. Si no sumás puntos, te vas.</p><button class=go data-barra=1>Entendido</button></div></div>');$('#rnd').hidden=false}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-barra],[data-hof]');if(!t||!CAR)return;
  if(t.dataset.barra){BARRA=null;barraUI.p=0;post({a:'pause',v:0});if(S)render();return}
  const id=t.dataset.hof,old=CAR.me.club,err=ENG.swapTeam(room,pid,id);if(err){uiAlert(err);return}
@@ -1372,7 +1379,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  else if(t.dataset.cld)CLD=t.dataset.cld;else if(t.dataset.kits&&S&&S.me&&S.me.team)return kitSet(S.me.team,{s:t.dataset.kits});else if(t.dataset.kitr&&S&&S.me&&S.me.team)return kitSet(S.me.team,null);cache['#club']='';if(S)render()});
 document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-kitc]');if(!t||!S||!S.me||!S.me.team)return;kitSet(S.me.team,{[t.dataset.kitc]:t.value})});
 function clubHTML(v,me){if(!me||!me.team||!TM[me.team])return'<div class=box><h2>Club</h2><span class=mu>Elegí tu club para ver esta sección.</span></div>';const id=me.team,car=CAR&&OFF&&!CAR.single,nC='<small class=mu>Disponible en el modo carrera.</small>',K=kitCur(id);
- let h='<div class=box><div class=clh><span class=kit style="background:'+kitBg(id)+'"></span><div><b>'+esc(TM[id].name)+'</b><br><small class=mu>'+esc(CAR?CAR.cats[CAR.me.cat].name+' · Temporada '+CAR.season:ENG.compName(v.cfg)||'')+'</small></div></div><button type=button class="clbk" data-pg=1 style="margin-top:8px">'+ico('play')+' Volver al partido</button></div>';
+ let h='<div class=box><div class=clh>'+kitSvg(id,64)+'<div><b>'+esc(TM[id].name)+'</b><br><small class=mu>'+esc(CAR?CAR.cats[CAR.me.cat].name+' · Temporada '+CAR.season:ENG.compName(v.cfg)||'')+'</small></div></div><button type=button class="clbk" data-pg=1 style="margin-top:8px">'+ico('play')+' Volver al partido</button></div>';
  const d=car?ENG.dirEnsure(CAR):null;h+='<div class=box id=cldir><h2 class=sec>'+ico('objetivo')+' La directiva</h2>'+(d&&d.obj?'<p style="margin:4px 0">Objetivo: <b>'+esc(d.obj.txt)+'</b></p>'+pct(d.conf,'','Confianza de la directiva')+(d.strikes?'<p class=mu style="margin:4px 0 0">'+ico('alerta')+' Ya tenés una advertencia: si no cumplís esta temporada, te despiden.</p>':''):nC)+'</div>';
  const hc=car?(CAR.hin?CAR.hin.conf:60):null;h+='<div class=box><h2 class=sec>'+ico('banderin')+' La hinchada</h2>'+(hc!=null?'<p style="margin:4px 0">'+esc(hinTxt(hc))+'</p>'+pct(hc,'hinb'+(hc<25?' baja':''),'Confianza de la hinchada')+'<small class=mu style="display:block;margin-top:4px">Ganar suma, perder resta; los clásicos y las picas pesan más. Si llega a 0, te vas.</small>':nC)+'</div>';
  h+='<div class=box><h2 class=sec>'+ico('calendario')+' Calendario</h2>'+calHTML(v,me)+'</div>';
@@ -2997,6 +3004,15 @@ const ICO_PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" strok
  ICO_CUP='<svg class="iic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>';
 const pfMes=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('es-AR',{month:'long',year:'numeric'})};
 // fondo con el diseño de la camiseta del club (mismos estilos que las fichas del partido: KIT_STYLES / kitDisc)
+// Camiseta dibujada (cabecera de Club): forma de camiseta con el diseño, el cuello y el número del club
+function kitSvg(id,sz){const k=TM[id]?dispKit(id):['#2b6b3f','#173d25'],c=KIT_STYLES[id]||{},a=esc(c.c1||k[0]),b=esc(c.c2||k[1]),t=esc(c.c3||thirdOf(id,k)),n=esc(c.n||(c.s=='plain'||!c.s?b:'#fff')),u='kt'+(++kitSvg.n);
+ const P={stripes:[0,1,2,3,4].map(i=>`<rect x="${14+i*16}" y="0" width="8" height="100" fill="${b}"/>`).join(''),hstripes:[0,1,2,3,4,5].map(i=>`<rect x="0" y="${18+i*14}" width="100" height="7" fill="${b}"/>`).join(''),
+  sash:`<polygon points="22,10 40,10 88,100 70,100" fill="${b}"/>`,sash2:`<polygon points="18,10 30,10 80,100 68,100" fill="${b}"/><polygon points="36,10 48,10 98,100 86,100" fill="${t}"/>`,
+  sash3:`<polygon points="22,10 40,10 88,100 70,100" fill="${t}"/>`,half:`<rect x="50" y="0" width="50" height="100" fill="${b}"/>`,diagHalf:`<polygon points="0,0 100,0 0,100" fill="${b}"/>`,
+  hband:`<rect x="0" y="38" width="100" height="20" fill="${b}"/>`,v:`<polygon points="22,12 50,46 78,12 66,12 50,32 34,12" fill="${b}"/>`}[c.s]||'';
+ const F='M34 10L20 14L4 30L14 44L24 38V94H76V38L86 44L96 30L80 14L66 10Q58 20 50 20Q42 20 34 10Z';
+ return`<svg class=kitj width="${sz}" height="${sz}" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${u}"><path d="${F}"/></clipPath></defs><g clip-path="url(#${u})"><rect width="100" height="100" fill="${a}"/>${P}</g><path d="M34 10Q42 20 50 20Q58 20 66 10" fill="none" stroke="${n}" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="${n}" stroke="#000b" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-family="system-ui,sans-serif">10</text><path d="${F}" fill="none" stroke="#0009" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
+kitSvg.n=0;
 function kitBg(id){const k=TM[id]?dispKit(id):['#2b6b3f','#173d25'],c=KIT_STYLES[id]||{},a=c.c1||k[0],b=c.c2||k[1],t=c.c3||thirdOf(id,k),u=c.c4||t;
  switch(c.s){case'sash':return`linear-gradient(135deg,${a} 0 40%,${b} 40% 58%,${a} 58%)`;case'sash2':return`linear-gradient(135deg,${a} 0 36%,${b} 36% 46%,${a} 46% 52%,${t} 52% 62%,${a} 62%)`;
   case'sash3':return`linear-gradient(135deg,${a} 0 40%,${t} 40% 56%,${b} 56%)`;case'hband':return`linear-gradient(180deg,${a} 0 36%,${b} 36% 64%,${a} 64%)`;
