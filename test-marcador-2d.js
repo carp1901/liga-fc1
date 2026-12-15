@@ -14,7 +14,7 @@ class Sim2 extends Sim { constructor() { super(); sims.push(this); this._g = [];
 const st0 = Sim.prototype.step;
 Sim.prototype.step = function (...a) { const r = st0.apply(this, a), g = !!(this.sc && this.sc.ph == 'g' && this.sc.in); if (g && !this._ing && this._g) this._g.push({ n: this.n, side: this.sc.side, k: this.sc.k, used: 0 }); this._ing = g; return r; };
 E.CFG.Sim = Sim2;
-const lastSim = new Map(), recs = [], dados = [], atras = [], mins = new Map();
+const lastSim = new Map(), recs = [], dados = [], atras = [], guardar = [], mins = new Map();
 for (let sala = 0; sala < 5; sala++) {
   const room = 'mc' + sala, pids = ['p1', 'p2', 'p3', 'p4'], teams = ['boca', 'river', 'racing', 'independiente'];
   E.act({ a: 'create', pid: 'p1', name: 'J1', room, uid: 'u1', cfg: { div: 'ar1', fmt: 'liga1', n: 4 } });
@@ -30,6 +30,7 @@ for (let sala = 0; sala < 5; sala++) {
       const sm = m.sim || lastSim.get(m); while (n < m.gl.length) { const g = m.gl[n++]; recs.push({ m, g, at: sm ? { sim: sm, n: sm.n } : null }); } seen.set(m, n);
     }
     for (const m of r.ms || []) if (m.sim) lastSim.set(m, m.sim);   // el gol que entra justo al cierre: el motor suelta el 2D en el mismo tick
+    if ((r.ms || []).some(m => m.spg && Object.keys(m.spg).length)) { try { JSON.stringify(E.saveRoom(room)) } catch (er) { guardar.push(String(er.message).slice(0, 60)) } }   // un gol de pelota parada en camino no impide guardar la sala
     E.tickRoom(room); if ((r.ms || []).length && r.ms.every(m => m.finished)) break;
   }
 }
@@ -47,6 +48,7 @@ ok(recs.length >= 10, 'hay goles para revisar (' + recs.length + ')');
 ok(recs.some(x => ['pen', 'fk', 'cor'].includes(x.g.k)), 'incluye goles de pelota parada');
 ok(bad.length === 0, 'cada gol del marcador se ve en el 2D y cada festejo suma en el marcador (' + bad.length + ')');
 ok(dados.length === 0, 'el relato no tiene jugadas de dados con el 2D al mando (' + dados.length + ')');
+ok(guardar.length === 0, 'la sala se puede guardar con un gol de pelota parada en camino (' + guardar.length + ')' + (guardar.length ? ' ' + guardar[0] : ''));
 ok(atras.length === 0, 'los minutos del relato no retroceden (' + atras.length + ')' + (atras.length ? ' ' + JSON.stringify(atras.slice(0, 3)) : ''));
 ok(lead.length === 0, 'el marcador nunca se adelanta a la pelota que entra (' + lead.length + ')');
 console.log(fails ? 'FALLAS: ' + fails : 'Todo OK');
