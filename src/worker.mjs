@@ -844,6 +844,16 @@ export class LobbyCoordinator {
 }
 
 const SAVE_EVERY_MS = 5000;
+// Límite de acciones por jugador dentro de una sala: cada acción guarda el estado, así que un cliente que manda
+// pedidos sin parar gastaría escrituras. 60 cada 30 s alcanza de sobra (la pizarra avisa cada ~1,5 s y el chat
+// tiene su propia pausa). Por encima: 429, sin tocar el motor ni guardar.
+const ACT_MAX = 60, ACT_WINDOW_MS = 30000;
+function actAllowed(map, key, now = Date.now()) {
+  if (map.size > 2000) for (const [k, v] of map) if (now - v.t > ACT_WINDOW_MS) map.delete(k);
+  const e = map.get(key);
+  if (!e || now - e.t > ACT_WINDOW_MS) { map.set(key, { t: now, n: 1 }); return true; }
+  return ++e.n <= ACT_MAX;
+}
 const alarmDelay = room => Math.max(250, Math.round(1000 / Math.max(0.5, Math.min(5, Number(room && room.spd) || 1))));
 // Programa la próxima alarma del reloj. Desde el tick siempre (la alarma ya se consumió). Desde una acción de un jugador solo si no hay
 // una alarma antes: si cada acción la corriera hacia adelante, con varios jugadores mandando avisos (la pizarra avisa cada ~1,5 s) el reloj
@@ -971,6 +981,7 @@ export class RoomCoordinator {
       if (String(body.room || "").toLowerCase() !== code) return json({ error: "La sala no coincide" }, 400);
       // Only the outer Worker can set this internal header after validating a session in Neon.
       const { uid: clientUid, tok: clientToken, ...safeBody } = body;
+      if (!actAllowed(this.acts || (this.acts = new Map()), String(body.pid || "").slice(0, 40))) return json({ error: "Demasiadas acciones; esperá unos segundos" }, 429);
       const trustedUid = Number(request.headers.get("x-clash-auth-user-id"));
       const action = { ...safeBody, room: code };
       if (Number.isSafeInteger(trustedUid) && trustedUid > 0) action.uid = trustedUid;
@@ -1202,6 +1213,7 @@ export class RandomCoordinator {
       if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
       if (String(body.room || "").toLowerCase() !== code) return json({ error: "La sala no coincide" }, 400);
       const { uid: ignoredUid, tok: ignoredToken, ...safeBody } = body;
+      if (!actAllowed(this.acts || (this.acts = new Map()), code + "|" + String(body.pid || "").slice(0, 40))) return json({ error: "Demasiadas acciones; esperá unos segundos" }, 429);
       const trustedUid = Number(request.headers.get("x-clash-auth-user-id"));
       const actionBody = { ...safeBody, room: code };
       if (Number.isSafeInteger(trustedUid) && trustedUid > 0) actionBody.uid = trustedUid;

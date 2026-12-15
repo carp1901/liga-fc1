@@ -144,6 +144,26 @@ test("player actions use the original engine and survive persistence", async () 
   assert.equal(data.snapshot.phase, "pick");
 });
 
+test("a player who floods a room with actions gets 429 and nothing more is saved", async () => {
+  const { env, storages } = mockEnv();
+  await worker.fetch(post("https://game.test/act", {
+    a: "create", room: "flood1", pid: "player1", name: "DT", cfg: { div: "ar1", fmt: "liga1", n: 8 }
+  }), env);
+  const storage = storages.get("flood1");
+  let puts = 0; const put = storage.put.bind(storage); storage.put = (...a) => { puts++; return put(...a); };
+  const codes = [];
+  for (let i = 0; i < 70; i++) {
+    const r = await worker.fetch(post("https://game.test/act", { a: "chat", room: "flood1", pid: "player1", text: "hola " + i }), env);
+    codes.push(r.status);
+  }
+  assert.equal(codes.filter(c => c === 429).length, 70 - 59, "after 60 actions in 30 s the rest are rejected");
+  const before = puts;
+  const other = await worker.fetch(post("https://game.test/act", { a: "chat", room: "flood1", pid: "player2", text: "otro" }), env);
+  assert.notEqual(other.status, 429, "the limit is per player");
+  assert.ok(puts >= before, "other players keep saving");
+  assert.ok(puts <= 62, "flooding does not keep writing the room state (" + puts + " writes)");
+});
+
 test("room state survives recreation of the Durable Object instance", async () => {
   const { env, storages } = mockEnv();
   await worker.fetch(post("https://game.test/act", {

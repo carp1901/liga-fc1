@@ -20,18 +20,33 @@ const MANO_SQL = (a = '') => `NOT (${a}modalidad<>'offline' AND ${a}participante
 // La filosofía solo se guarda en carreras online (las arma el servidor); las offline no la traen.
 const FILOS = ['rustica', 'lirica', 'ofensiva'];
 const filosofiaValida = c => (c && c.mod !== 'offline' && FILOS.includes(c.fil) ? c.fil : null);
-// Clásicos ganados en un torneo (lo cuenta el motor; offline lo manda el cliente): entero de 0 a 99, acotado a los partidos jugados si se conocen.
+// Clásicos ganados en un torneo (lo cuenta el motor; offline lo manda el cliente): entero de 0 a 6, acotado a los partidos jugados si se conocen.
+// Tope 6: un club tiene a lo sumo un clásico (rivales principales mutuos) y lo cruza como mucho en las dos ruedas, la fecha interzonal y los playoffs.
 // Rival de un mano a mano: cuenta (id > 0 y distinta de la propia) y club (id corto del juego). Sin dato, null.
 const rivalValido = c => { const r = Number(c && c.rivalUid); return c && esManoAMano({ participantes: c.n, modalidad: c.mod }) && Number.isSafeInteger(r) && r > 0 && r !== Number(c.uid) ? r : null; };
 const rivalClubValido = c => c && esManoAMano({ participantes: c.n, modalidad: c.mod }) && typeof c.rivalClub === 'string' && /^[a-z0-9_]{1,40}$/.test(c.rivalClub) ? c.rivalClub : null;
-const clasicosValidos = c => { const n = Math.max(0, Math.min(99, Math.floor(Number(c && c.clw) || 0))); return c && c.pj != null && Number(c.pj) >= 0 ? Math.min(n, Math.floor(Number(c.pj))) : n; };
+const clasicosValidos = c => { const n = Math.max(0, Math.min(6, Math.floor(Number(c && c.clw) || 0))); return c && c.pj != null && Number(c.pj) >= 0 ? Math.min(n, Math.floor(Number(c.pj))) : n; };
 const conFilo = (tit, f) => tit.some(c => !esOffline(c) && c.filosofia === f);
 
 // Mejor racha de victorias seguidas en los mano a mano, en orden de fecha (finalizado).
+// Mano a mano que cuentan para los logros de cantidad y racha (y el ranking, ver shared/ranking.js): solo contra otra cuenta
+// (rival_id) y como mucho MANO_TOPE_DIA victorias por día (hora argentina) contra el mismo rival. Las victorias de más se ignoran:
+// no suman ni cortan la racha. Así no rinde jugar contra uno mismo en dos pestañas ni repetir revanchas con la misma cuenta.
+const MANO_TOPE_DIA = 3;
+const diaAR = f => { const t = new Date(f || 0).getTime(); return new Date((Number.isFinite(t) ? t : 0) - 3 * 3600e3).toISOString().slice(0, 10); };
+function manoComputables(MM) {
+  const cnt = new Map();
+  return (MM || []).filter(c => c.rival_id != null).sort((a, b) => new Date(a.finalizado || 0) - new Date(b.finalizado || 0)).filter(c => {
+    if (c.campeon !== true) return true;
+    const k = c.rival_id + '|' + diaAR(c.finalizado), n = cnt.get(k) || 0;
+    if (n >= MANO_TOPE_DIA) return false;
+    cnt.set(k, n + 1); return true;
+  });
+}
 const rachaMax = MM => { let m = 0, c = 0; MM.slice().sort((a, b) => new Date(a.finalizado || 0) - new Date(b.finalizado || 0)).forEach(x => { c = x.campeon === true ? c + 1 : 0; m = Math.max(m, c); }); return m; };
 function calcular(rows, opts) {
   const todas = Array.isArray(rows) ? rows : [], o = opts || {}, fav = o.favorito || null;
-  const R = todas.filter(c => !esManoAMano(c)), MM = todas.filter(esManoAMano);   // R: torneos · MM: mano a mano
+  const R = todas.filter(c => !esManoAMano(c)), MM = todas.filter(esManoAMano), MMc = manoComputables(MM);   // R: torneos · MM: mano a mano · MMc: los que cuentan para cantidad y racha
   const tier = typeof o.tier === 'function' ? o.tier : () => 0;
   const tit = R.filter(c => c.campeon === true), camp = campanas(R);
   const porClub = {};
@@ -68,8 +83,8 @@ function calcular(rows, opts) {
     // Online y trayectoria
     ['verificado', 'Campeón verificado', 'Ganá un torneo online competitivo (8 personas con cuenta o más).', 'oro', 'tilde', si(tit.some(verificada)), 1],
     ['manoamano', 'Mano a mano', 'Ganá un mano a mano online.', 'bronce', 'vs', si(MM.some(c => c.campeon === true)), 1],
-    ['mano10', 'Rey del mano a mano', 'Ganá 10 mano a mano online.', 'plata', 'vs', Math.min(MM.filter(c => c.campeon === true).length, 10), 10],
-    ['manoracha', 'Imparable', 'Ganá 3 mano a mano online seguidos.', 'oro', 'fuego', Math.min(rachaMax(MM), 3), 3],
+    ['mano10', 'Rey del mano a mano', 'Ganá 10 mano a mano online contra otras cuentas.', 'plata', 'vs', Math.min(MMc.filter(c => c.campeon === true).length, 10), 10],
+    ['manoracha', 'Imparable', 'Ganá 3 mano a mano online seguidos contra otras cuentas.', 'oro', 'fuego', Math.min(rachaMax(MMc), 3), 3],
     // Filosofías (online)
     ['rustica', 'Rústico', 'Salí campeón online jugando con filosofía rústica.', 'plata', 'micro', si(conFilo(tit, 'rustica')), 1],
     ['lirica', 'Lírico', 'Salí campeón online jugando con filosofía lírica.', 'plata', 'galera', si(conFilo(tit, 'lirica')), 1],
@@ -89,7 +104,7 @@ function calcular(rows, opts) {
 // tier del club en su división real: si la competición no es una división (copa barrial, 'all', 'custom'), se usa la división del club.
 const tierDesde = Data => (club, comp) => (Data && Data.DIVS && Data.DIVS.some(t => t.teams.some(x => x.id === club))
   ? Data.teamTier(club, Data.DIVS.some(d => d.id === comp && d.teams.some(x => x.id === club)) ? comp : undefined) : 0);
-const COLUMNAS = 'club,finalizado,modalidad,origen,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia,clasicos_ganados';
+const COLUMNAS = 'club,finalizado,modalidad,origen,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia,clasicos_ganados,rival_id';
 
 // Desafíos cumplidos de una cuenta, para la racha en cualquier dispositivo: { 'AAAA-MM-DD': club } (solo campeón y origen válido)
 const DESAFIOS_SQL = "SELECT origen, club FROM carreras WHERE usuario_id=$1 AND campeon AND origen LIKE 'desafio:%' ORDER BY finalizado DESC LIMIT 400";
@@ -110,4 +125,4 @@ function resumenMano(rows) {
   const conRival = R.some(x => x.rival_id != null || x.rival_club);
   return { racha: t ? { t, n } : null, mejor, rivales: conRival ? [...M.values()].sort((a, b) => b.pj - a.pj || b.g - a.g).slice(0, 5) : [] };
 }
-module.exports = { resumenMano, calcular, clasicosValidos, rivalValido, rivalClubValido, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL, DESAFIOS_SQL, desafiosDe };
+module.exports = { MANO_TOPE_DIA, manoComputables, resumenMano, calcular, clasicosValidos, rivalValido, rivalClubValido, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL, DESAFIOS_SQL, desafiosDe };

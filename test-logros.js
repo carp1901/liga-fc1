@@ -29,7 +29,7 @@ ok(!calc([camp(), camp()]).todoterreno.ok && calc([camp(), camp({ modalidad: 'of
 const cl = calc([C({ clasicos_ganados: 2 }), C({ clasicos_ganados: 2 })]), cl5 = calc([C({ clasicos_ganados: 3 }), camp({ clasicos_ganados: 2, formato: 'copa', pj: null })]);
 ok(!cl.clasicos.ok && cl.clasicos.prog === 4 && cl5.clasicos.ok && cl5.clasicos.icono === 'clasico', 'Ganador de clásicos: suma entre carreras y se cumple con 5 (progreso 4/5)');
 ok(!calc([C({ modalidad: 'clasico', participantes: 2, clasicos_ganados: 9 })]).clasicos.ok, 'Ganador de clásicos: el mano a mano no cuenta');
-ok(L.clasicosValidos({ clw: 7, pj: 3 }) === 3 && L.clasicosValidos({ clw: 500 }) === 99 && L.clasicosValidos({ clw: -2 }) === 0 && L.clasicosValidos({}) === 0, 'clásicos ganados: entero de 0 a 99 y no más que los partidos');
+ok(L.clasicosValidos({ clw: 7, pj: 3 }) === 3 && L.clasicosValidos({ clw: 500 }) === 6 && L.clasicosValidos({ clw: -2 }) === 0 && L.clasicosValidos({}) === 0, 'clásicos ganados: entero de 0 a 6 (un torneo no tiene más clásicos) y no más que los partidos');
 const liga = o => C({ formato: 'liga2', pj: 10, ...o });
 ok(calc([liga({ p: 0 })]).invicto.ok && !calc([liga({ p: 0, pj: 9 })]).invicto.ok && !calc([liga({ p: 0, formato: 'copa' })]).invicto.ok, 'Invicto: liga de 10 partidos o más sin perder (9 no alcanza; copa no cuenta)');
 ok(calc([liga({ gc: 5 })]).muralla.ok && !calc([liga({ gc: 6 })]).muralla.ok, 'Muralla: menos de 0,6 goles en contra por partido');
