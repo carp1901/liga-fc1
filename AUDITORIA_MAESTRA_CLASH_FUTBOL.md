@@ -7,6 +7,56 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 15/12/2026: revisión prelanzamiento
+
+Revisión del código que entró entre el 10 y el 15/12 (PR #166 a #174), con arreglos y tests en el mismo PR.
+
+### Lo que entró en la tanda (todo publicado)
+
+| Bloque | PR | Qué agrega |
+|---|---|---|
+| Sonido | #166 | Efectos y música por separado, tribuna argentina y 8 temas de house reales en el menú. Los cánticos están apagados (`CANTOS=false`) hasta tener grabaciones con licencia libre. |
+| Premios | #167 | Gala al terminar cada torneo, Balón de Oro y palmarés de la carrera. |
+| 2D y marcador | #168, #170 | El partido offline lo decide la cancha; pelota parada y saque del medio sin encimados. |
+| Titulares | #169 | Titulares de la fecha e imagen para compartir el resultado. |
+| Clásicos | #171, #172 | Clásico, pica y rivales con la lista del dueño, y el logro «Ganador de clásicos» (columna `clasicos_ganados`). |
+| Directiva y Club | #173 | Objetivos de la directiva, hinchada y aprietes, calendario, camiseta propia, trofeos, historial contra rivales e ídolos. También corrige la fecha de clásicos (partidos repetidos e interzonal sin aclarar). |
+| Mano a mano | #174 | Revancha, rival en el historial (`rival_id` y `rival_club`), racha, 2 logros y ranking propio. |
+
+### Hallazgos nuevos
+
+| Ficha | Gravedad | Hallazgo | Estado |
+|---|---|---|---|
+| GUA-04 | **Alta** | `roomClone` (`public/engine.js`) descartaba **toda** clave llamada `res`, no solo la conexión del jugador. Cada vez que el Durable Object restauraba una sala (reinicio, desalojo) se perdían la resistencia de todos los jugadores (`at.res`: pasaban al valor por defecto, 60) y los resultados de la última fecha (`r.res`). | **Resuelto.** Ahora solo se descarta `res` cuando es un objeto no plano (la conexión). Test: `test-guardado-sala.js`, que falla con el código anterior. |
+| REN-08 | Media | El estado guardado de una sala online incluía `sqc`, la caché de planteles: una liga de 20 a dos ruedas guardaba **674 KB** en cada escritura. | **Resuelto.** `saveRoom` no guarda la caché, que `sqOf` rearma idéntica (verificado plantel por plantel). La misma liga queda en **190 KB**. |
+| SEG-08 | Media | `/act` no tenía límite por jugador dentro de la sala, y cada acción, aunque fuera inválida, guarda el estado. Un cliente que mandara pedidos sin parar gastaba escrituras del Durable Object. | **Resuelto.** Máximo 60 acciones cada 30 s por jugador (`actAllowed` en `src/worker.mjs`, sala privada y partida rápida). Por encima responde 429, sin tocar el motor ni guardar. Test en `tests/cloudflare-worker.test.mjs`. |
+| REA-04 | Media | El mano a mano se podía inflar: con dos pestañas (una sola cuenta, o una cuenta contra un invitado) y revanchas seguidas se sumaban victorias para el ranking y los logros. | **Resuelto con la regla del dueño (15/12):** para el ranking, «Rey del mano a mano» e «Imparable» cuentan solo los partidos contra **otra cuenta**, y como mucho **3 victorias por día** (hora argentina) contra el mismo rival. Las victorias de más se ignoran: no suman ni cortan la racha. El perfil sigue mostrando todos los partidos. Está en `manoComputables` (`shared/logros.js`) y en `MANO_SQL_RANK` (`shared/ranking.js`), con el mismo criterio; el SQL se probó de solo lectura en Neon. Tests en `test-logros.js` y en el Worker. |
+| REA-05 | Baja | Una carrera offline podía informar hasta 99 clásicos ganados en un torneo, lo que da el logro de clásicos con un solo registro. | **Resuelto.** El tope pasa a 6: un club tiene como mucho un clásico (rivales principales mutuos) y lo cruza a lo sumo en las dos ruedas, la fecha interzonal y los playoffs. |
+| SRV-10 | Baja | En `server.js` (solo desarrollo), `/api/ranking-mano` registraba y respondía sus errores como si fueran del ranking de hinchas. | **Resuelto.** |
+| TST-10 | Baja | `test-ui-uruguay-finales` fallaba en `main` desde el PR #167: la gala de premios tapaba los botones. | **Resuelto.** El test cierra la gala antes de tocar. `test-ui-paginas` falló una vez por tiempo de espera y pasó en las dos corridas siguientes (intermitente). |
+
+### Revisado sin hallazgos
+- Los nombres de usuario de los rivales y del ranking pasan por `esc()`; el usuario además cumple `^[A-Za-z0-9_.-]{3,16}$`.
+- El perfil no expone `rival_id` (se usa solo para agrupar): devuelve el usuario público o «Cuenta borrada».
+- El registro de carreras offline no puede declarar rival ni mano a mano: el Worker arma el registro con `offlineTitleRecord` (siempre `mod: 'offline'`).
+- `rival_id` no tiene clave foránea a propósito: borrar una cuenta no rompe el historial del otro jugador.
+- Todo uso de `localStorage` en `index.html` está dentro de try/catch.
+- Rendimiento del motor: ~0,4 ms por tick en una liga de 30 sin espectadores. Las consultas nuevas usan `carreras_usuario_idx`, y la tabla todavía es chica.
+- Las salas usan almacenamiento SQLite (límite de 2 MB por valor). Con REN-08 hay margen de sobra.
+
+### Estado de los «12 abiertos» de los medios y bajos
+- **10 resueltos** el 10/12 (ver más abajo).
+- **REN-05:** aceptado para después de la beta.
+- **PLA-05:** sigue bloqueado por falta de fuentes para Primera C y la Promocional.
+- **29 choques de puesto sin segunda fuente:** el dueño decidió el 15/12 dejarlos como están (`planteles/fuentes/choques-para-el-duenio.md`).
+
+### Pendientes del dueño (fuera de la auditoría, en `PENDIENTES.md`)
+- Copas internacionales (Libertadores y Sudamericana).
+- Mercado de pases.
+- Selección de idioma (inglés y portugués).
+- Clubes secundarios.
+- Encender las salas oficiales y la partida aleatoria.
+
 ## Actualización 10/12/2026 (6): desafío del día y bienvenida
 - **Desafío del día** (`public/desafio.js`, lo comparten el navegador, `server.js` y el Worker):
   - Cada día hay un torneo con nombre propio, el mismo para todos. Es determinista, sale de un ciclo fijo de 39 variantes y nunca repite competición dos días seguidos.

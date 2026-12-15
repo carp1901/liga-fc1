@@ -12,3 +12,13 @@ Desactivados hasta nuevo aviso del dueño, porque el lanzamiento todavía no tie
 - Se ven en el perfil.
 - Se pueden cambiar, pero tienen que pasar 7 días entre un cambio y el siguiente.
 - Cada club secundario suma al ranking de hinchas de su país.
+
+## Idiomas (pedido del 15/12)
+- Selector de idioma en Ajustes: Español / English / Português. Por ahora, inglés y portugués.
+- Los textos de la interfaz pasan a un diccionario por idioma.
+- No se traducen los nombres de clubes, jugadores y competiciones.
+- Se hace en una tanda propia cuando el dueño lo pida.
+
+## Copas internacionales y mercado de pases (pedido original, sin empezar)
+- Copa Libertadores y Copa Sudamericana dentro de la carrera, con clasificación por la posición en la tabla.
+- Mercado de pases en la carrera offline: precios, ofertas de la IA, presupuesto y ventanas.

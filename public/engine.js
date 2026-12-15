@@ -887,7 +887,8 @@ function realSingleClose(car,table,segT,winner){if(!car||!car.single)return{erro
 function roomClone(v){
  if(v instanceof Set)return{__cfRoomSet:[...v].map(roomClone)};
  if(Array.isArray(v))return v.map(roomClone);
- if(v&&typeof v==='object'){const o={};for(const[k,x]of Object.entries(v)){if(k==='timer'||k==='cb'||k==='res'||typeof x==='function')continue;o[k]=roomClone(x)}return o}
+ // 'res' solo se descarta si es la conexión del jugador (objeto no plano). Es también la resistencia (at.res) y los resultados de la fecha (r.res).
+ if(v&&typeof v==='object'){const o={};for(const[k,x]of Object.entries(v)){if(k==='timer'||k==='cb'||typeof x==='function'||(k==='res'&&x&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)!==Object.prototype))continue;o[k]=roomClone(x)}return o}
  return v
 }
 function roomRevive(v){
@@ -895,7 +896,8 @@ function roomRevive(v){
  if(v&&typeof v==='object'){if(Array.isArray(v.__cfRoomSet))return new Set(v.__cfRoomSet.map(roomRevive));const o={};for(const[k,x]of Object.entries(v))o[k]=roomRevive(x);return o}
  return v
 }
-function saveRoom(code){const r=rooms[String(code||'').toLowerCase()];return r?roomClone(r):null}
+// sqc es una caché de planteles que sqOf rearma igual (test-guardado-sala): no se guarda, así el estado pesa un 70 % menos.
+function saveRoom(code){const r=rooms[String(code||'').toLowerCase()];if(!r)return null;const{sqc,...rest}=r;return roomClone(rest)}
 function loadRoom(code,snapshot){if(!snapshot||typeof snapshot!=='object')return false;const r=roomRevive(snapshot);r.code=String(code||r.code||'').toLowerCase();r.timer=null;r.touched=Number(r.touched)||Date.now();rooms[r.code]=r;return true}
 function tickRoom(code){const r=rooms[String(code||'').toLowerCase()];if(!r||r.broken)return false;setMix(!!(r.cfg&&r.cfg.mix)||r.offline===false);safeTick(r);return true}
 function removeRoom(code){const key=String(code||'').toLowerCase(),r=rooms[key];if(!r)return false;if(r.timer)clearInterval(r.timer);delete rooms[key];return true}

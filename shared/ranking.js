@@ -59,8 +59,14 @@ function cacheCorto(ttl = RANKING_TTL_MS) {
   };
 }
 // Ranking de mano a mano: filas {usuario, club, pj, g} (cuentas con al menos MANO_MIN jugados). Orden: ganados, porcentaje y nombre; los empatados comparten puesto.
+// Mismo criterio que los logros (shared/logros.js, manoComputables): solo contra otra cuenta y hasta 3 victorias por día (hora argentina)
+// contra el mismo rival; las victorias de más no cuentan ni como jugadas.
 const MANO_MIN = 5;
-const MANO_SQL_RANK = "SELECT u.usuario,p.club_favorito AS club,count(*)::int AS pj,count(*) FILTER (WHERE c.campeon)::int AS g FROM carreras c JOIN usuarios u ON u.id=c.usuario_id LEFT JOIN perfiles p ON p.usuario_id=u.id WHERE c.modalidad<>'offline' AND c.participantes=2 GROUP BY u.usuario,p.club_favorito HAVING count(*)>=" + MANO_MIN;
+const MANO_SQL_RANK = "SELECT usuario,club,count(*)::int AS pj,count(*) FILTER (WHERE campeon)::int AS g FROM (" +
+  "SELECT u.usuario,p.club_favorito AS club,c.campeon,row_number() OVER (PARTITION BY c.usuario_id,c.rival_id,c.campeon,(c.finalizado AT TIME ZONE 'America/Argentina/Buenos_Aires')::date ORDER BY c.finalizado,c.id) AS n " +
+  "FROM carreras c JOIN usuarios u ON u.id=c.usuario_id LEFT JOIN perfiles p ON p.usuario_id=u.id " +
+  "WHERE c.modalidad<>'offline' AND c.participantes=2 AND c.rival_id IS NOT NULL AND c.rival_id<>c.usuario_id) t " +
+  "WHERE NOT campeon OR n<=3 GROUP BY usuario,club HAVING count(*)>=" + MANO_MIN;
 function ordenarMano(rows) {
   const R = (rows || []).map(x => { const pj = Number(x.pj) || 0, g = Number(x.g) || 0; return { usuario: x.usuario, club: x.club || null, pj, g, p: pj - g, pct: pj ? Math.round(g / pj * 1000) / 10 : 0 }; })
     .filter(x => x.pj >= MANO_MIN).sort((a, b) => b.g - a.g || b.pct - a.pct || String(a.usuario).localeCompare(String(b.usuario), 'es'));

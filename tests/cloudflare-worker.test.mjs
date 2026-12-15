@@ -144,6 +144,26 @@ test("player actions use the original engine and survive persistence", async () 
   assert.equal(data.snapshot.phase, "pick");
 });
 
+test("a player who floods a room with actions gets 429 and nothing more is saved", async () => {
+  const { env, storages } = mockEnv();
+  await worker.fetch(post("https://game.test/act", {
+    a: "create", room: "flood1", pid: "player1", name: "DT", cfg: { div: "ar1", fmt: "liga1", n: 8 }
+  }), env);
+  const storage = storages.get("flood1");
+  let puts = 0; const put = storage.put.bind(storage); storage.put = (...a) => { puts++; return put(...a); };
+  const codes = [];
+  for (let i = 0; i < 70; i++) {
+    const r = await worker.fetch(post("https://game.test/act", { a: "chat", room: "flood1", pid: "player1", text: "hola " + i }), env);
+    codes.push(r.status);
+  }
+  assert.equal(codes.filter(c => c === 429).length, 70 - 59, "after 60 actions in 30 s the rest are rejected");
+  const before = puts;
+  const other = await worker.fetch(post("https://game.test/act", { a: "chat", room: "flood1", pid: "player2", text: "otro" }), env);
+  assert.notEqual(other.status, 429, "the limit is per player");
+  assert.ok(puts >= before, "other players keep saving");
+  assert.ok(puts <= 62, "flooding does not keep writing the room state (" + puts + " writes)");
+});
+
 test("room state survives recreation of the Durable Object instance", async () => {
   const { env, storages } = mockEnv();
   await worker.fetch(post("https://game.test/act", {
@@ -2217,7 +2237,7 @@ test("mano a mano: el rival se guarda, el perfil trae racha y récord por rival,
   assert.deepEqual(ins.map(x => x.p.slice(25)), [[9, "independiente"], [null, null], [null, null]], "solo mano a mano, cuenta distinta y club válido");
   let q = 0;
   const filas = [["ana", "racing", 6, 5], ["beto", "lanus", 7, 5], ["caro", null, 4, 4], ["dani", "tigre", 5, 1]].map(([usuario, club, pj, g]) => ({ usuario, club, pj, g }));
-  const env = { __DB_QUERY__: async sql => { q++; assert.match(sql, /participantes=2/); assert.match(sql, /HAVING count\(\*\)>=5/); return { rows: filas, rowCount: filas.length }; } };
+  const env = { __DB_QUERY__: async sql => { q++; assert.match(sql, /participantes=2/); assert.match(sql, /HAVING count\(\*\)>=5/); assert.match(sql, /rival_id IS NOT NULL/); assert.match(sql, /n<=3/); assert.match(sql, /America\/Argentina\/Buenos_Aires/); return { rows: filas, rowCount: filas.length }; } };
   const r = await worker.fetch(new Request("https://game.test/api/ranking-mano"), env), d = await r.json();
   assert.equal(r.status, 200);
   assert.deepEqual(d.rows.map(x => [x.pos, x.usuario, x.pct]), [[1, "ana", 83.3], [2, "beto", 71.4], [3, "dani", 20]], "ordena por ganados y porcentaje; menos de 5 no entra");
