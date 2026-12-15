@@ -8,7 +8,7 @@ const el=()=>new Proxy({style:{},dataset:{},classList:cls(),childNodes:[],firstC
 const ctx={console,setInterval,setTimeout,clearInterval,Math,Date,JSON,Object,Array,Set,Number,String,Promise,localStorage:{},performance:{now:()=>Date.now()},requestAnimationFrame:()=>{},location:{reload(){}},fetch:()=>Promise.reject('x'),
  document:{querySelector:s=>els[s]||(els[s]=el()),getElementById:id=>els['#'+id]||(els['#'+id]=el()),body:el(),documentElement:el(),createElement:tag=>tag=='template'?{set innerHTML(h){this.content={childNodes:[{nodeType:1,nodeName:'#html',__h:h,cloneNode(){return this}}]}}}:el(),querySelectorAll:()=>[],addEventListener:()=>{}}};ctx.window=ctx;ctx.addEventListener=()=>{};vm.createContext(ctx);
 const html=fs.readFileSync('public/index.html','utf8'),sc=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
-for(const f of ['data.js','engine.js'])vm.runInContext(fs.readFileSync('public/'+f,'utf8'),ctx);vm.runInContext('ENG.CFG.fastWaits=true',ctx);vm.runInContext(fs.readFileSync('public/sim2d.js','utf8'),ctx);vm.runInContext(sc,ctx);
+for(const f of ['data.js','engine.js'])vm.runInContext(fs.readFileSync('public/'+f,'utf8'),ctx);vm.runInContext('ENG.CFG.fastWaits=true',ctx);vm.runInContext(fs.readFileSync('public/sim2d.js','utf8'),ctx);vm.runInContext(fs.readFileSync('public/iconos.js','utf8'),ctx);vm.runInContext(sc,ctx);
 ctx.__o=null;const ver=(car,oc,ot)=>{ctx.__o={car,oc,ot};return vm.runInContext('CAR=__o.car;OC=__o.oc;OZ=0;OT=__o.ot||"a";ovHtml("o")',ctx)};
 const nombres=(car,ix)=>car.cats[ix].teams.map(id=>vm.runInContext('TM',ctx)[id].name);
 let ok=0;const caso=(n,f)=>{f();ok++;console.log('OK',n)};

@@ -7,6 +7,40 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 10/12/2026 (6): desafío del día y bienvenida
+- **Desafío del día** (`public/desafio.js`, lo comparten el navegador, `server.js` y el Worker):
+  - Cada día hay un torneo con nombre propio, el mismo para todos. Es determinista, sale de un ciclo fijo de 39 variantes y nunca repite competición dos días seguidos.
+  - El día se cuenta en hora argentina (UTC−3).
+  - Lo cumple quien sale campeón.
+- **Servidor:**
+  - Si la carrera informada coincide con el desafío de hoy o de ayer (misma competición, formato y cantidad de equipos), se guarda con `origen='desafio:AAAA-MM-DD'`. Si no coincide, queda como offline común.
+  - No hace falta migrar la base, y el ranking no cambia.
+- **Logros:** pasan de 25 a 28 con «Desafío cumplido», «Semana perfecta» (7 días seguidos) y «Coleccionista» (30 desafíos).
+- **Inicio:**
+  - La tarjeta muestra el desafío y la racha. Al cumplirlo pasa a «Cumplido hoy».
+  - El cartel de campeón y la tarjeta para compartir dicen «Desafío del día cumplido».
+  - La racha se guarda en el dispositivo, así que también la tienen los invitados.
+- **Bienvenida y marcas guía:**
+  - La bienvenida son 3 tarjetas que aparecen la primera vez.
+  - Las marcas guía aparecen una sola vez cada una: menú de abajo, pausa, decisión de penal e «Ir a mi cruce».
+  - En Ajustes, «Ver de nuevo» reabre la bienvenida.
+- **Planteles parejos:**
+  - El desafío se juega con el mismo equilibrio que el online: cada once queda cerca de 78, con rango de 70 a 85. Gana la táctica, no el plantel.
+  - Los rivales salen al azar, sin pantalla para elegirlos.
+  - El servidor solo lo cuenta como desafío si la carrera llega con `mix = 1`.
+  - En offline, el encabezado de la elección ya no muestra la lista del lobby online.
+- **Datos:**
+  - El dueño decidió sacar a `estudiantessl` (sin ficha en `TM`) de la Copa de Cuyo, que queda con 9 clubes.
+  - Cuyo entra al desafío desde el 13/12. El ciclo tiene fecha de inicio, así que los desafíos ya anunciados no cambian.
+- **Racha por cuenta:**
+  - `GET /api/auth/desafios` devuelve los desafíos cumplidos y validados de la cuenta.
+  - El inicio los une con los del dispositivo, guardados aparte por cuenta (`desafios:<usuario>`), así que la racha se suma entre celulares.
+  - Córdoba no ofrece mata-mata, así que en el desafío va en liga.
+- **Tests nuevos:** `test-desafio.js` (rápido) y `test-ui-desafio.js` (largo). También se sumaron casos a `test-logros.js`, `test-servidor.js` y `tests/cloudflare-worker.test.mjs`.
+- **Fallas que ya estaban en main:**
+  - `test-ui-ajustes.js` («desde la partida se cambia la paleta…») también falla en main sin estos cambios.
+  - `test-ui-campeon.js` falló una vez por tiempo de espera y después pasó dos veces seguidas.
+
 ## Actualización 10/12/2026 (5): pie al azar para quien no tiene dato
 
 Decisión del dueño: el pie pesa poco en el juego, así que quien no tiene pie en las fuentes recibe uno al azar, con mayoría diestra, salvo por la banda izquierda, donde la mayoría es zurda. Es una regla del juego, `asegurarPies` en `public/player-regens.js`, y se aplica en los mismos lugares que la de laterales: al importar y en cada cierre de temporada (juveniles y regens incluidos). Los CSV no se tocan.

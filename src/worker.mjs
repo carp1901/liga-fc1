@@ -1,5 +1,7 @@
 import Engine from "../public/engine.js";
 import Data from "../public/data.js";
+import Desafio from "../public/desafio.js";
+import Logros from "../shared/logros.js";
 import Sim2D from "../public/sim2d.js";
 import * as Auth from "./auth.mjs";
 import { dbQuery } from "./db.mjs";
@@ -331,6 +333,19 @@ async function routeRequest(request, env) {
       }
     }
 
+    // desafíos del día cumplidos por la cuenta: la racha se suma entre los dispositivos de la misma cuenta
+    if (request.method === "GET" && url.pathname === "/api/auth/desafios") {
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request));
+        if (!user) return json({ error: "Sesión inválida o vencida" }, 401);
+        const result = await dbQuery(env, Logros.DESAFIOS_SQL, [user.id]);
+        return json({ desafios: Logros.desafiosDe(result.rows) });
+      } catch (error) {
+        console.error("Challenge lookup failed:", error?.message || error);
+        return json({ error: "No disponible" }, 503);
+      }
+    }
+
     if (request.method === "POST" && url.pathname === "/api/auth/carrera") {
       const body = await readJson(request.clone());
       if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
@@ -346,7 +361,7 @@ async function routeRequest(request, env) {
         if (pos != null && !(pos >= 1 && pos <= record.n)) return json({ error: "Posición inválida" }, 400);
         const num = value => value == null ? null : Math.max(0, Math.min(999, Math.floor(Number(value) || 0)));
         await Careers.addCareers(env, [{
-          ...record, uid: user.id, origen: "offline", pos,
+          ...record, uid: user.id, origen: Desafio.coincide({ ...record, mix: body.mix }, body.desafio, Data) ? "desafio:" + body.desafio : "offline", pos,   // desafío del día: misma competición, formato y tamaño que el de esa fecha (hoy o ayer)
           resultado: String(body.resultado || "").replace(/[<>&"]/g, "").slice(0, 40) || null,
           campeon: !!body.campeon, pj: num(body.pj), g: num(body.g), e: num(body.e),
           p: num(body.p), gf: num(body.gf), gc: num(body.gc), pts: num(body.pts)
