@@ -427,6 +427,10 @@ async function routeRequest(request, env) {
       try { return json(await Careers.rankingCoaches(env, period, tipo)); }
       catch (error) { console.error("Coach ranking failed:", error?.message || error); return json({ error: "Ranking no disponible" }, 503); }
     }
+    if (request.method === "GET" && url.pathname === "/api/ranking-mano") {
+      try { return json(await Careers.rankingMano(env)); }
+      catch (error) { console.error("Mano ranking failed:", error?.message || error); return json({ error: "Ranking de mano a mano no disponible" }, 503); }
+    }
     if (request.method === "GET" && url.pathname === "/api/ranking-hinchas") {
       try { return json(await Careers.rankingFans(env)); }
       catch (error) { console.error("Fan ranking failed:", error?.message || error); return json({ error: "Ranking de hinchas no disponible" }, 503); }

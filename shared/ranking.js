@@ -58,4 +58,13 @@ function cacheCorto(ttl = RANKING_TTL_MS) {
     clear() { m.clear(); },
   };
 }
-module.exports = { TIPOS, tipoRanking, eligibleCareerSql, tipoDeCarrera, puntosTecnico, esPodio, agruparTecnicos, resumenDe, resumenVacio, cacheCorto, RANKING_TTL_MS };
+// Ranking de mano a mano: filas {usuario, club, pj, g} (cuentas con al menos MANO_MIN jugados). Orden: ganados, porcentaje y nombre; los empatados comparten puesto.
+const MANO_MIN = 5;
+const MANO_SQL_RANK = "SELECT u.usuario,p.club_favorito AS club,count(*)::int AS pj,count(*) FILTER (WHERE c.campeon)::int AS g FROM carreras c JOIN usuarios u ON u.id=c.usuario_id LEFT JOIN perfiles p ON p.usuario_id=u.id WHERE c.modalidad<>'offline' AND c.participantes=2 GROUP BY u.usuario,p.club_favorito HAVING count(*)>=" + MANO_MIN;
+function ordenarMano(rows) {
+  const R = (rows || []).map(x => { const pj = Number(x.pj) || 0, g = Number(x.g) || 0; return { usuario: x.usuario, club: x.club || null, pj, g, p: pj - g, pct: pj ? Math.round(g / pj * 1000) / 10 : 0 }; })
+    .filter(x => x.pj >= MANO_MIN).sort((a, b) => b.g - a.g || b.pct - a.pct || String(a.usuario).localeCompare(String(b.usuario), 'es'));
+  R.forEach((x, i) => { const q = R[i - 1]; x.pos = q && q.g === x.g && q.pct === x.pct ? q.pos : i + 1; x.empate = !!(q && q.pos === x.pos) || !!(R[i + 1] && R[i + 1].g === x.g && R[i + 1].pct === x.pct); });
+  return R.slice(0, 50);
+}
+module.exports = { MANO_MIN, MANO_SQL_RANK, ordenarMano, TIPOS, tipoRanking, eligibleCareerSql, tipoDeCarrera, puntosTecnico, esPodio, agruparTecnicos, resumenDe, resumenVacio, cacheCorto, RANKING_TTL_MS };

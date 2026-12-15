@@ -7,15 +7,15 @@ import Data from "../public/data.js";
 const USER_RE = /^[A-Za-z0-9_.-]{3,16}$/;
 const TIER = Logros.tierDesde(Data);
 const NO_MM = Logros.MANO_SQL();   // los mano a mano (online de 2) van aparte: no cuentan como torneo
-const MM_SQL = `modalidad<>'offline' AND participantes=2`;
 // Récord de mano a mano de una cuenta: jugados, ganados, perdidos y los últimos 5.
 async function manoAManoDe(env, uid) {
+  const W = `c.usuario_id=$1 AND c.modalidad<>'offline' AND c.participantes=2`;
   const [t, u] = await Promise.all([
-    dbQuery(env, `SELECT count(*)::int AS jugados, count(*) FILTER (WHERE campeon)::int AS ganados FROM carreras WHERE usuario_id=$1 AND ${MM_SQL}`, [uid]),
-    dbQuery(env, `SELECT club,club_nombre,competicion_nombre,campeon,gf,gc,finalizado FROM carreras WHERE usuario_id=$1 AND ${MM_SQL} ORDER BY finalizado DESC, id DESC LIMIT 5`, [uid])
+    dbQuery(env, `SELECT count(*)::int AS jugados, count(*) FILTER (WHERE campeon)::int AS ganados FROM carreras c WHERE ${W}`, [uid]),
+    dbQuery(env, `SELECT c.club,c.club_nombre,c.competicion_nombre,c.campeon,c.gf,c.gc,c.finalizado,c.rival_id,c.rival_club,r.usuario AS rival FROM carreras c LEFT JOIN usuarios r ON r.id=c.rival_id WHERE ${W} ORDER BY c.finalizado DESC, c.id DESC LIMIT 200`, [uid])
   ]);
   const jugados = Number(t.rows[0]?.jugados || 0), ganados = Number(t.rows[0]?.ganados || 0);
-  return { jugados, ganados, perdidos: jugados - ganados, ultimos: u.rows };
+  return { jugados, ganados, perdidos: jugados - ganados, ultimos: u.rows.slice(0, 5).map(({ rival_id, ...x }) => ({ ...x, borrada: rival_id != null && !x.rival })), ...Logros.resumenMano(u.rows) };
 }
 // Logros: se calculan con TODAS las carreras de la cuenta (ver shared/logros.js).
 async function logrosDe(env, uid, favorito) {
