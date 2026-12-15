@@ -56,7 +56,8 @@ ok(Object.values(R.ptp).every(n => n === TEAMS.length - 1), 'cada club jugó ' +
   ok(dt && dt.t === c.R.champ && !dt.v, 'en copa el DT del torneo es el del campeón') }
 
 // ---- DT y revelación con datos armados ----
-{ const ids = TEAMS.slice(0, 6), adj = undefined, fuerza = ids.slice().sort((a, b) => E.preRate(b, adj) - E.preRate(a, adj) || a.localeCompare(b));
+ok(E.awards.toString().includes('preNum(b,adj)-preNum(a,adj)') && typeof E.preNum('boca') === 'number', 'DT: el puesto esperado se ordena por fuerza numérica (preRate devuelve {a,m,d})');
+{ const ids = TEAMS.slice(0, 6), adj = undefined, fuerza = ids.slice().sort((a, b) => E.preNum(b, adj) - E.preNum(a, adj) || a.localeCompare(b));
   const tabla = (orden) => Object.fromEntries(orden.map((id, i) => [id, { pj: 5, gf: 10 - i, ga: 5, pts: 15 - i * 2, g: 5 - i, e: 0, p: i }]));
   const sala = (orden, champ) => ({ cfg: { fmt: 'liga1' }, table: tabla(orden), champ, order: ['p0'], pl: { p0: { name: 'Lucía', team: fuerza[5], bot: false } }, pst: {}, ptp: {}, sc: {} });
   // el favorito sale campeón y el más débil termina 2.º → DT para el más débil (de una persona: lleva su nombre)

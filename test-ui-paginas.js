@@ -28,7 +28,7 @@ const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].m
       p.on('pageerror', e => errs.push(String(e)));
       await partido(p);
       let r = await rects(p);
-      ok(r.length === 3 && r.every(x => x.w > 200) && r[0].x < r[1].x && r[1].x < r[2].x && r[2].x + r[2].w <= 1440, 'tres páginas visibles, una al lado de la otra (' + r.map(x => x.w).join(' / ') + ' px)');
+      const club = r[3]; r = r.slice(0, 3); ok(r.length === 3 && club && club.w === 0 && r.every(x => x.w > 200) && r[0].x < r[1].x && r[1].x < r[2].x && r[2].x + r[2].w <= 1440, 'tres páginas visibles (Club aparte), una al lado de la otra (' + r.map(x => x.w).join(' / ') + ' px)');
       ok(r[1].w > r[0].w && r[1].w > r[2].w, 'el centro (partido) es la más ancha');
       if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'escritorio.png') });
       await p.click('[data-fold="0"]'); await sleep(200); r = await rects(p);
@@ -42,7 +42,7 @@ const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].m
       await p.keyboard.press('Escape'); ok(await p.evaluate(() => document.querySelector('#gearm').hidden), 'Escape cierra el menú');
       ok(!(await p.evaluate(() => [...document.querySelectorAll('#hd button')].some(b => /Salir/.test(b.textContent)))), 'Salir ya no está duplicado en la cabecera');
       ok(await p.evaluate(() => !document.querySelector('#gol').hidden && /Goleadores|Asistencias/.test(document.querySelector('#gol').textContent)), 'goleadores y asistencias en un box de Competición');
-      ok(await p.evaluate(() => !document.querySelector('#cal').hidden && !!document.querySelector('#cal [data-calf]')), 'el calendario está en Competición, con selector de fecha');
+      ok(await p.evaluate(() => !document.querySelector('#cal') && !!document.querySelector('#club .calg [data-cld]') && !!document.querySelector('#club [data-clm]')), 'el calendario está en Club, por mes y con días tocables');
       ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
       await ctx.close();
     }
@@ -53,11 +53,13 @@ const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].m
       await partido(p);
       const vis = async () => (await rects(p)).findIndex(x => x.x >= -5 && x.x < 450);
       ok(await vis() === 1, 'arranca en la página del partido');
-      ok(await p.isVisible('#gtop .pga[data-pgo="1"]') && await p.isVisible('#gtop .pga[data-pgo="-1"]'), 'flechas de navegación visibles');
+      ok(await p.evaluate(() => [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()).join('|')) === 'Plantel|Partido|Competición|Club', 'barra de abajo con Plantel, Partido, Competición y Club');
       if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'tablet.png') });
-      await p.click('#gtop .pga[data-pgo="1"]'); await sleep(700);
-      ok(await vis() === 2, 'la flecha › lleva a Competición');
-      await p.click('#gtop [data-pg="0"]'); await sleep(700);
+      await p.click('#gtop [data-pg="2"]'); await sleep(700);
+      ok(await vis() === 2, 'el botón «Competición» lleva a Competición');
+      await p.click('#gtop [data-pg="3"]'); await sleep(700);
+      ok(await vis() === 3 && /Calendario/.test(await p.evaluate(() => document.querySelector('#club').textContent)), 'el botón «Club» lleva a Club, con el calendario');
+      await p.click('#gtop [data-pg="0"]'); for (let i = 0; i < 15 && await vis() !== 0; i++) await sleep(200);   // desde Club el desplazamiento es más largo
       ok(await vis() === 0, 'el botón «Plantel» lleva a Plantel y tácticas');
       ok(await p.evaluate(() => { const r = document.querySelector('#tp').getBoundingClientRect(); return r.width > 0 && r.left >= 0; }), 'Titulares y cambios se ve en Plantel');
       if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'tablet-plantel.png') });
