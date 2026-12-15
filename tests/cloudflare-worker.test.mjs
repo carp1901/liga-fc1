@@ -463,13 +463,14 @@ function mockSocialDatabase() {
         const mm = (carreras.get(Number(params[0])) || []).filter(c => c.modalidad !== "offline" && Number(c.participantes) === 2);
         return { rows: [{ jugados: mm.length, ganados: mm.filter(c => c.campeon).length }], rowCount: 1 };
       }
-      if (sql.startsWith("SELECT club,club_nombre,competicion_nombre,campeon")) {
+      if (sql.startsWith("SELECT c.club,c.club_nombre,c.competicion_nombre,c.campeon")) {
+        assert.match(sql, /LEFT JOIN usuarios r ON r\.id=c\.rival_id/);
         const mm = (carreras.get(Number(params[0])) || []).filter(c => c.modalidad !== "offline" && Number(c.participantes) === 2);
-        return { rows: mm.slice(0, 5), rowCount: Math.min(5, mm.length) };
+        return { rows: mm.slice(0, 200), rowCount: Math.min(200, mm.length) };
       }
       if (sql.startsWith("SELECT torneo_id,club,club_nombre")) return { rows: [], rowCount: 0 };
       if (sql.startsWith("SELECT club, max(club_nombre)")) return { rows: [], rowCount: 0 };
-      if (sql.startsWith("SELECT club,modalidad,origen,competicion,formato")) {
+      if (sql.startsWith("SELECT club,finalizado,modalidad,origen,competicion,formato")) {
         const rows = carreras.get(Number(params[0])) || [];
         return { rows, rowCount: rows.length };
       }
@@ -630,7 +631,7 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
 });
 
-test("logros: el perfil propio y el público traen los 29 logros calculadas desde todas las carreras", async () => {
+test("logros: el perfil propio y el público traen los 31 logros calculadas desde todas las carreras", async () => {
   const { env, carreras } = mockSocialDatabase();
   const account = await createAccount(env, "Medallas");
   const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
@@ -639,7 +640,7 @@ test("logros: el perfil propio y el público traen los 29 logros calculadas desd
   carreras.set(1, [fila({ filosofia: "lirica" }), fila({ campeon: false, posicion: 4, resultado: "4.º", p: 5, pts: 30 })]);
 
   const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
-  assert.equal(own.logros.length, 29);
+  assert.equal(own.logros.length, 31);
   const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
   for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "puntaje", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
   for (const id of ["copero", "rustica", "ofensiva", "bicampeon", "dinastia", "verificado", "maraton"]) assert.ok(!ok.has(id), "bloqueado: " + id);
@@ -1055,8 +1056,10 @@ test("authenticated career endpoint accepts only validated offline career record
   assert.equal(inserts[0].params[4], "offline");
   assert.equal(inserts[0].params[5], "offline");
   assert.equal(inserts[0].params[23], null, "una carrera offline no guarda filosofía");
-  assert.match(inserts[0].sql, /finalizado,filosofia,clasicos_ganados\)/);
+  assert.match(inserts[0].sql, /finalizado,filosofia,clasicos_ganados,rival_id,rival_club\)/);
   assert.equal(inserts[0].params[24], 3, "guarda los clásicos ganados");
+  assert.equal(inserts[0].params[25], null, "una carrera offline no guarda rival");
+  assert.equal(inserts[0].params[26], null);
 });
 
 
@@ -2201,4 +2204,23 @@ test("REN-07: el caché de sesiones del Worker tiene tope y no crece sin límite
   assert.equal(consultas, 0);
   await Auth.userByToken(env2, "tok-0");
   assert.equal(consultas, 1);
+});
+
+test("mano a mano: el rival se guarda, el perfil trae racha y récord por rival, y el ranking pide 5 jugados", async () => {
+  const Careers = await import("../src/careers.mjs");
+  const ins = [];
+  await Careers.addCareers({ __DB_QUERY__: async (sql, p) => { ins.push({ sql, p }); return { rows: [], rowCount: 1 }; } }, [
+    { uid: 3, tid: "mmA", club: "racing", mod: "clasico", n: 2, campeon: true, rivalUid: 9, rivalClub: "independiente" },
+    { uid: 3, tid: "mmB", club: "racing", mod: "clasico", n: 8, campeon: true, rivalUid: 9, rivalClub: "independiente" },
+    { uid: 3, tid: "mmC", club: "racing", mod: "clasico", n: 2, campeon: false, rivalUid: 3, rivalClub: "x';--" }
+  ]);
+  assert.deepEqual(ins.map(x => x.p.slice(25)), [[9, "independiente"], [null, null], [null, null]], "solo mano a mano, cuenta distinta y club válido");
+  let q = 0;
+  const filas = [["ana", "racing", 6, 5], ["beto", "lanus", 7, 5], ["caro", null, 4, 4], ["dani", "tigre", 5, 1]].map(([usuario, club, pj, g]) => ({ usuario, club, pj, g }));
+  const env = { __DB_QUERY__: async sql => { q++; assert.match(sql, /participantes=2/); assert.match(sql, /HAVING count\(\*\)>=5/); return { rows: filas, rowCount: filas.length }; } };
+  const r = await worker.fetch(new Request("https://game.test/api/ranking-mano"), env), d = await r.json();
+  assert.equal(r.status, 200);
+  assert.deepEqual(d.rows.map(x => [x.pos, x.usuario, x.pct]), [[1, "ana", 83.3], [2, "beto", 71.4], [3, "dani", 20]], "ordena por ganados y porcentaje; menos de 5 no entra");
+  await worker.fetch(new Request("https://game.test/api/ranking-mano"), env);
+  assert.equal(q, 1, "usa el caché corto del ranking");
 });

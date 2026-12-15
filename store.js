@@ -60,6 +60,8 @@ ALTER TABLE carreras ADD COLUMN IF NOT EXISTS competitivo BOOLEAN NOT NULL DEFAU
 ALTER TABLE carreras ADD COLUMN IF NOT EXISTS participantes_reales INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE carreras ADD COLUMN IF NOT EXISTS filosofia TEXT;
 ALTER TABLE carreras ADD COLUMN IF NOT EXISTS clasicos_ganados INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE carreras ADD COLUMN IF NOT EXISTS rival_id INTEGER;
+ALTER TABLE carreras ADD COLUMN IF NOT EXISTS rival_club TEXT;
 CREATE TABLE IF NOT EXISTS amistades(
  id SERIAL PRIMARY KEY,
  de_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
@@ -260,9 +262,9 @@ async function logout(tok){if(!configured||!tok||typeof tok!='string')return;con
 async function addCareers(recs,att){att=att||0;if(!configured)return;const fail=[];
   try{await ensure()}catch(e){if(att<6)setTimeout(()=>addCareers(recs,att+1),5000).unref();return}
   for(const c of recs){if(!c.uid)continue;
-    try{await pool.query(`INSERT INTO carreras(usuario_id,torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,participantes_reales,finalizado,filosofia,clasicos_ganados)
-      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25) ON CONFLICT (usuario_id,torneo_id) DO NOTHING`,
-      [c.uid,c.tid,c.club,c.clubNombre??null,c.mod,c.origen??null,c.comp??null,c.compNombre??null,c.fmt??null,c.n??null,c.pos??null,c.resultado??null,!!c.campeon,c.pj??null,c.g??null,c.e??null,c.p??null,c.gf??null,c.gc??null,c.pts??null,!!c.competitivo,Math.max(0,Math.floor(+c.humanos||0)),new Date(c.at||Date.now()).toISOString(),Logros.filosofiaValida(c),Logros.clasicosValidos(c)])}
+    try{await pool.query(`INSERT INTO carreras(usuario_id,torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,participantes_reales,finalizado,filosofia,clasicos_ganados,rival_id,rival_club)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27) ON CONFLICT (usuario_id,torneo_id) DO NOTHING`,
+      [c.uid,c.tid,c.club,c.clubNombre??null,c.mod,c.origen??null,c.comp??null,c.compNombre??null,c.fmt??null,c.n??null,c.pos??null,c.resultado??null,!!c.campeon,c.pj??null,c.g??null,c.e??null,c.p??null,c.gf??null,c.gc??null,c.pts??null,!!c.competitivo,Math.max(0,Math.floor(+c.humanos||0)),new Date(c.at||Date.now()).toISOString(),Logros.filosofiaValida(c),Logros.clasicosValidos(c),Logros.rivalValido(c),Logros.rivalClubValido(c)])}
     catch(e){console.error('carrera no guardada:',e.message);fail.push(c)}}
   if(fail.length&&att<6)setTimeout(()=>addCareers(fail,att+1),5000).unref()}
 async function perfil(uid){
@@ -272,7 +274,7 @@ async function perfil(uid){
     pool.query(`SELECT count(*)::int AS carreras, count(*) FILTER (WHERE campeon)::int AS campeonatos, count(*) FILTER (WHERE modalidad<>'offline')::int AS online, count(DISTINCT club)::int AS clubes, ${PF_TOT} FROM carreras WHERE usuario_id=$1 AND ${Logros.MANO_SQL()}`,[uid]),pool.query(PF_CLUBS,[uid]),pool.query(PF_BEST,[uid]),pool.query(`SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`,[uid]),manoAManoDe(uid)]);
   const x=a.rows[0]||{},pf=p.rows[0]||null;return{enabled:true,usuario:u.rows[0].usuario,creado:u.rows[0].creado,perfilCompleto:!!pf,clubFavorito:pf?pf.club_favorito:null,descripcion:pf?pf.descripcion:'',resumen:{carreras:x.carreras||0,campeonatos:x.campeonatos||0,online:x.online||0,offline:(x.carreras||0)-(x.online||0),clubes:x.clubes||0,...Object.fromEntries(['pj','g','e','p','gf','gc','pts'].map(k=>[k,Number(x[k]||0)]))},clubes:cl.rows.map(r=>({club:r.club,nombre:r.nombre||r.club,carreras:Number(r.n||0),titulos:Number(r.t||0)})),mejor:bs.rows[0]||null,historial:h.rows,manoAMano:mm,logros:Logros.calcular(lg.rows,{favorito:pf?pf.club_favorito:null,tier:LTIER})}}
 // Mano a mano (online de 2): va aparte, igual que en el Worker (src/social.mjs).
-async function manoAManoDe(uid,idSql){const W=`usuario_id=${idSql||'$1'} AND modalidad<>'offline' AND participantes=2`,[t,u]=await Promise.all([pool.query(`SELECT count(*)::int AS jugados, count(*) FILTER (WHERE campeon)::int AS ganados FROM carreras WHERE ${W}`,[uid]),pool.query(`SELECT club,club_nombre,competicion_nombre,campeon,gf,gc,finalizado FROM carreras WHERE ${W} ORDER BY finalizado DESC, id DESC LIMIT 5`,[uid])]);const j=Number(t.rows[0]&&t.rows[0].jugados||0),g=Number(t.rows[0]&&t.rows[0].ganados||0);return{jugados:j,ganados:g,perdidos:j-g,ultimos:u.rows}}
+async function manoAManoDe(uid,idSql){const W=`c.usuario_id=${idSql||'$1'} AND c.modalidad<>'offline' AND c.participantes=2`,[t,u]=await Promise.all([pool.query(`SELECT count(*)::int AS jugados, count(*) FILTER (WHERE campeon)::int AS ganados FROM carreras c WHERE ${W}`,[uid]),pool.query(`SELECT c.club,c.club_nombre,c.competicion_nombre,c.campeon,c.gf,c.gc,c.finalizado,c.rival_id,c.rival_club,r.usuario AS rival FROM carreras c LEFT JOIN usuarios r ON r.id=c.rival_id WHERE ${W} ORDER BY c.finalizado DESC, c.id DESC LIMIT 200`,[uid])]);const j=Number(t.rows[0]&&t.rows[0].jugados||0),g=Number(t.rows[0]&&t.rows[0].ganados||0);return{jugados:j,ganados:g,perdidos:j-g,ultimos:u.rows.slice(0,5).map(({rival_id,...x})=>({...x,borrada:rival_id!=null&&!x.rival})),...Logros.resumenMano(u.rows)}}
 // Mismas consultas que el Worker (src/social.mjs): totales, clubes dirigidos y mejor campaña
 const PF_TOT='coalesce(sum(pj),0)::int AS pj, coalesce(sum(g),0)::int AS g, coalesce(sum(e),0)::int AS e, coalesce(sum(p),0)::int AS p, coalesce(sum(gf),0)::int AS gf, coalesce(sum(gc),0)::int AS gc, coalesce(sum(pts),0)::int AS pts',
  PF_CLUBS='SELECT club, max(club_nombre) AS nombre, count(*)::int AS n, count(*) FILTER (WHERE campeon)::int AS t FROM carreras WHERE usuario_id=$1 AND '+Logros.MANO_SQL()+' GROUP BY club ORDER BY t DESC, n DESC, max(finalizado) DESC LIMIT 40',
@@ -390,6 +392,7 @@ async function rankingTecnicos(periodo,tipo){
   return{enabled:true,tipo:t,periodo:season?'temporada':'historico',temporada:year,rows:Ranking.agruparTecnicos(r.rows)};
  });
 }
+async function rankingMano(){if(!configured)return{enabled:false,rows:[]};await ensure();const r=await pool.query(Ranking.MANO_SQL_RANK);return{enabled:true,minimo:Ranking.MANO_MIN,rows:Ranking.ordenarMano(r.rows)}}
 async function rankingHinchas(){
  if(!configured)return{enabled:false,rows:[]};await ensure();
  const r=await pool.query(`SELECT p.club_favorito AS club,COUNT(*)::int AS puntos
@@ -449,4 +452,4 @@ async function quitarAmigo(uid,otro){
   const r=await pool.query(`DELETE FROM amistades WHERE estado='aceptada' AND ((de_id=$1 AND a_id=$2) OR (de_id=$2 AND a_id=$1))`,[uid,otro]);return r.rowCount?{ok:1}:{error:'Ya no son amigos'}}
 // desafíos del día cumplidos por la cuenta (racha compartida entre dispositivos)
 async function desafios(uid){if(!configured)return{};await ensure();return Logros.desafiosDe((await pool.query(Logros.DESAFIOS_SQL,[uid])).rows)}
-module.exports={desafios,definirDescripcion,cleanDesc,perfilPublico,rankingTecnicos,rankingHinchas,puntosTecnico,chatHistorial,chatEliminar,chatVotar,chatReaccionUsuarios,chatEnviar,chatEsModerador,chatModeracion,chatModeracionNombre,definirFavorito,amigos,solicitar,responder,cancelarSol,quitarAmigo,AMG_MAX,AMG_PEND,registrar,login,userByToken,logout,addCareers,perfil,USER_RE,init,register,insert,list,ranking,rankRows,club,clubStats,titulo,tituloInfo,status,SCHEMA,INSERT,LIST,COUNT,ALL};
+module.exports={desafios,definirDescripcion,cleanDesc,perfilPublico,rankingTecnicos,rankingHinchas,rankingMano,puntosTecnico,chatHistorial,chatEliminar,chatVotar,chatReaccionUsuarios,chatEnviar,chatEsModerador,chatModeracion,chatModeracionNombre,definirFavorito,amigos,solicitar,responder,cancelarSol,quitarAmigo,AMG_MAX,AMG_PEND,registrar,login,userByToken,logout,addCareers,perfil,USER_RE,init,register,insert,list,ranking,rankRows,club,clubStats,titulo,tituloInfo,status,SCHEMA,INSERT,LIST,COUNT,ALL};
