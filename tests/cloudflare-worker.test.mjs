@@ -2237,7 +2237,7 @@ test("mano a mano: el rival se guarda, el perfil trae racha y récord por rival,
   assert.deepEqual(ins.map(x => x.p.slice(25)), [[9, "independiente"], [null, null], [null, null]], "solo mano a mano, cuenta distinta y club válido");
   let q = 0;
   const filas = [["ana", "racing", 6, 5], ["beto", "lanus", 7, 5], ["caro", null, 4, 4], ["dani", "tigre", 5, 1]].map(([usuario, club, pj, g]) => ({ usuario, club, pj, g }));
-  const env = { __DB_QUERY__: async sql => { q++; assert.match(sql, /participantes=2/); assert.match(sql, /HAVING count\(\*\)>=5/); return { rows: filas, rowCount: filas.length }; } };
+  const env = { __DB_QUERY__: async sql => { q++; assert.match(sql, /participantes=2/); assert.match(sql, /HAVING count\(\*\)>=5/); assert.match(sql, /rival_id IS NOT NULL/); assert.match(sql, /n<=3/); assert.match(sql, /America\/Argentina\/Buenos_Aires/); return { rows: filas, rowCount: filas.length }; } };
   const r = await worker.fetch(new Request("https://game.test/api/ranking-mano"), env), d = await r.json();
   assert.equal(r.status, 200);
   assert.deepEqual(d.rows.map(x => [x.pos, x.usuario, x.pct]), [[1, "ana", 83.3], [2, "beto", 71.4], [3, "dani", 20]], "ordena por ganados y porcentaje; menos de 5 no entra");

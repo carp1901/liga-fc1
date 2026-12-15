@@ -2107,7 +2107,7 @@ function renderMano(){const q=($('#mmsearch').value||'').trim().toLocaleLowerCas
  $('#mmlist').innerHTML=rkLista(its,{q,head:'Los que más ganaron',cnt:MM_ROWS.length+' técnicos',mine:'Tu puesto'})}
 async function manoRankLoad(){$('#mmlist').innerHTML='<span class=mu>Cargando ranking…</span>';
  try{const r=await apiFetch('/api/ranking-mano'),d=await r.json();if(!r.ok||!d.enabled){$('#mmlist').textContent=d.error||'El ranking de mano a mano no está disponible.';return}
-  MM_ROWS=d.rows||[];$('#mminfo').textContent='Mano a mano online con cuenta: entran los técnicos con al menos '+(d.minimo||5)+' jugados. Ordena por ganados y, si empatan, por porcentaje.';renderMano();
+  MM_ROWS=d.rows||[];$('#mminfo').textContent='Mano a mano online contra otras cuentas: entran los técnicos con al menos '+(d.minimo||5)+' jugados. Contra el mismo rival cuentan hasta 3 victorias por día. Ordena por ganados y, si empatan, por porcentaje.';renderMano();
  }catch(e){$('#mmlist').innerHTML='<span class=mu>No hay conexión con el servidor.</span>'}}
 $('#mmsearch').oninput=renderMano;
 $('#fansearch').oninput=renderFans;
