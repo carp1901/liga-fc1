@@ -55,6 +55,8 @@ const fecha = p => p.evaluate(() => {
       await p.waitForFunction(() => { const i = document.querySelector('#shi img'); return i && i.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
       const img = await p.evaluate(() => { const i = document.querySelector('#shi img'); return { vis: !document.querySelector('#shm').hidden, w: i ? i.naturalWidth : 0, h: i ? i.naturalHeight : 0, dl: !document.querySelector('#shd').hidden, alt: i ? i.alt : '' } });
       ok(img.vis && img.w === 1080 && img.h === 1350 && img.dl && img.alt === 'Resultado del partido', 'la imagen del resultado es de 1080×1350 y se puede descargar');
+      const tb = await p.evaluate(() => { const t = mdTabla(S), c = mdTabla({ ...S, cfg: { ...S.cfg, fmt: 'copa' } }), g = mdTabla({ ...S, cfg: { ...S.cfg, fmt: 'grupos' } }); return { n: t ? t.length : 0, ord: !!t && t.every((q, j) => !j || t[j - 1].pts >= q.pts), fmt: S.cfg.fmt, c, g }; });
+      ok(tb.n === 5 && tb.ord && tb.c === null && tb.g === null, 'en liga la imagen lleva la mini tabla con los 5 primeros ordenados; en copa y grupos no (formato ' + tb.fmt + ')');
       if (SHOTS && nom == 'escritorio') { const b64 = await p.evaluate(() => document.querySelector('#shi img').src.split(',')[1]); require('fs').writeFileSync(path.join(SHOTS, 'tarjeta-resultado.png'), Buffer.from(b64, 'base64')); }
       ok(await p.evaluate(() => document.querySelector('#mcard').hidden), 'al compartir se cierra la carta, así la ventana de compartir queda a la vista');
       await p.click('#shx'); await sleep(300);

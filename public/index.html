@@ -1586,6 +1586,8 @@ async function shareTitle(tid){
  }catch(e){SHB=null;shMsg('No se pudo generar la tarjeta ahora. Probá de nuevo más tarde.')}}
 /* ===== Resultado para compartir: titular (ENG.titRound/titText, igual para toda la sala) e imagen 1080×1350 con escudos, marcador, titular y goles ===== */
 function mdTit(md){if(!md||!window.ENG||!ENG.titText)return'';try{const H=(S&&S.fh)||[];if(md.k>=0&&H[md.k]){const o=ENG.titRound(H[md.k],md.k).find(x=>x.i==md.i);if(o)return o.t}return ENG.titText([md.a,md.b,md.ga,md.gb,md.pen,ENG.titCode(md.ga,md.gb,md.pen,md.d&&md.d.ev)],H.length)}catch(e){return''}}
+function mdTabla(v){try{if(!v||!v.cfg||['copa','grupos'].includes(v.cfg.fmt)||v.cfg.zones||!Array.isArray(v.table)||v.table.length<5)return null;   // solo formato liga: los 5 primeros con el mismo orden de la tabla
+ return[...v.table].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||(v.cfg.zl?b.g-a.g:0)).slice(0,5).map(q=>({id:q.id,pts:q.pts}))}catch(e){return null}}
 function mdLbl(md){try{const R=fxRounds(S),k=md.k>=0?md.k:fxCur(S);return R[k]?R[k].lbl:''}catch(e){return''}}
 function drawMatchCard(c,i,ca,cb){var W=1080,H=1350,PAP='#efe6d0',INK='#1b1712',ROJ='#a3191c',SER='"Playfair Display",Georgia,serif',k,g,t,s,L,sd=7,rn=function(){sd=(sd*1103515245+12345)&0x7fffffff;return sd/0x7fffffff};
   /* papel: tono avejentado, grano fijo (mismo partido, misma imagen) y bordes más oscuros */
@@ -1614,14 +1616,17 @@ function drawMatchCard(c,i,ca,cb){var W=1080,H=1350,PAP='#efe6d0',INK='#1b1712',
   /* epígrafe */
   var A=(TM[i.a]&&TM[i.a].name)||'',B=(TM[i.b]&&TM[i.b].name)||'';t=A+' '+i.ga+', '+B+' '+i.gb+(i.pen&&TM[i.pen]?'. Ganó '+TM[i.pen].name+' por penales.':'.');fit(t,'italic 400',28,18,960);c.fillText(t,W/2,1036);rule(1058,2);
   /* los goles, en dos columnas */
-  var gl=(i.ev||[]).filter(function(e){return e&&(e[2]=='g'||e[2]=='p'||e[2]=='og')});c.fillRect(W/2-1,1074,2,200);
-  [0,1].forEach(function(sd2){var Lg=gl.filter(function(e){return(e[1]?1:0)==sd2}),x0=sd2?W/2+30:60,cw=W/2-90,n=sd2?B:A;c.textAlign='left';c.fillStyle=INK;c.font='700 28px '+SER;var hn=n.toUpperCase();while(c.measureText(hn).width>cw&&hn.length>4)hn=hn.slice(0,-2);c.fillText(hn,x0,1098);
+  var gl=(i.ev||[]).filter(function(e){return e&&(e[2]=='g'||e[2]=='p'||e[2]=='og')}),gR=i.tb?640:W-60,mid=(60+gR)/2;c.fillRect(mid-1,1074,2,200);
+  /* mini tabla (solo liga): los 5 primeros, abajo a la derecha */
+  if(i.tb){var bx=672,by=1072,bw=W-60-bx;c.fillStyle='#e2d6ba';c.fillRect(bx,by,bw,206);c.strokeStyle=INK;c.lineWidth=2;c.strokeRect(bx,by,bw,206);c.fillStyle=INK;c.textAlign='center';c.font='700 22px '+SER;c.fillText('POSICIONES',bx+bw/2,by+30);c.fillRect(bx+14,by+40,bw-28,1.5);
+    i.tb.forEach(function(q,j){var y=by+70+j*30,yo=q.id==i.a||q.id==i.b,n=String((TM[q.id]&&TM[q.id].name)||'');c.font=(yo?'700 ':'400 ')+'22px Georgia,serif';c.textAlign='left';c.fillText((j+1)+'.',bx+14,y);while(c.measureText(n).width>bw-110&&n.length>4)n=n.slice(0,-2);c.fillText(n,bx+46,y);c.textAlign='right';c.fillText(String(q.pts),bx+bw-14,y)})}
+  [0,1].forEach(function(sd2){var Lg=gl.filter(function(e){return(e[1]?1:0)==sd2}),x0=sd2?mid+24:60,cw=(gR-60)/2-40,n=sd2?B:A;c.textAlign='left';c.fillStyle=INK;c.font='700 28px '+SER;var hn=n.toUpperCase();while(c.measureText(hn).width>cw&&hn.length>4)hn=hn.slice(0,-2);c.fillText(hn,x0,1098);
     c.font='400 26px Georgia,serif';if(!Lg.length){c.font='italic 400 26px '+SER;c.fillText('Sin goles.',x0,1138)}
     Lg.slice(0,4).forEach(function(e,j){var tx=(e[0]|0)+"'  "+String(e[3]||'')+(e[2]=='p'?' (p)':e[2]=='og'?' (e/c)':'');while(c.measureText(tx).width>cw&&tx.length>8)tx=tx.slice(0,-2);c.fillText(tx,x0,1138+j*34)});
     if(Lg.length>4)c.fillText('y '+(Lg.length-4)+' más',x0,1138+4*34)});
   rule(1290,2);c.textAlign='center';c.font='600 24px Barlow,Arial,sans-serif';c.fillText('clash-futbol.pages.dev',W/2,1326)}
 async function shareMatch(md){if(!md||!TM[md.a]||!TM[md.b])return;MCQ=null;$('#mcard').hidden=true;shOpen();   // la carta del partido está por encima de la ventana de compartir: se cierra
- try{await cardFont();const i={a:md.a,b:md.b,ga:md.ga,gb:md.gb,pen:md.pen,tit:mdTit(md),comp:S&&S.cfg?(S.cfg.cup||ENG.compName(S.cfg)):'',lbl:mdLbl(md),ev:md.d&&md.d.ev};
+ try{await cardFont();const i={a:md.a,b:md.b,ga:md.ga,gb:md.gb,pen:md.pen,tit:mdTit(md),comp:S&&S.cfg?(S.cfg.cup||ENG.compName(S.cfg)):'',lbl:mdLbl(md),ev:md.d&&md.d.ev,tb:mdTabla(S)};
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const[ca,cb]=await Promise.all([loadCrestImg(md.a),loadCrestImg(md.b)]);drawMatchCard(cv.getContext('2d'),i,ca,cb);
   await shShow(cv,'clash-futbol-'+md.a+'-'+md.b+'-'+md.ga+'-'+md.gb+'.png',(i.tit?i.tit+' · ':'')+TM[md.a].name+' '+md.ga+'-'+md.gb+' '+TM[md.b].name+' en CLASH FUTBOL','Resultado del partido')
  }catch(e){SHB=null;shMsg('No se pudo generar la imagen ahora. Probá de nuevo más tarde.')}}
