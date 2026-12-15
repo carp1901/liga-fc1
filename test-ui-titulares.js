@@ -64,7 +64,32 @@ const fecha = p => p.evaluate(() => {
       await p.evaluate(() => { SHB = null; }); await p.click('#fxt [data-shm]');
       await p.waitForFunction(() => { const i = document.querySelector('#shi img'); return !document.querySelector('#shm').hidden && i && i.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
       ok(await p.evaluate(() => { const i = document.querySelector('#shi img'); return !!i && i.naturalWidth === 1080 && !!SHB; }), '«Compartir mi resultado» genera la imagen sin abrir la carta a mano');
-      await p.click('#shx');
+      await p.click('#shx'); await sleep(200);
+      // rivalidades: en la fecha que viene juego contra mi rival principal; hay un clásico ajeno y un cruce sin rivalidad
+      const rv = await p.evaluate(() => {
+        const r = ENG.rooms[room], yo = S.me.team, mi = ENG.RIV[yo][0][0], k = r.round, prs = r.fx[k], im = prs.findIndex(x => x.includes(yo));
+        const cl = [['boca', 'river'], ['rosario', 'newells'], ['colon', 'union']].find(x => !x.includes(yo) && !x.includes(mi));
+        const nada = [['velez', 'tigre'], ['lanus', 'olimpo'], ['aldosivi', 'madryn']].find(x => !ENG.rival(x[0], x[1]) && !x.includes(yo) && !x.includes(mi));
+        prs[im] = prs[im][0] == yo ? [yo, mi] : [mi, yo]; const o = [0, 1, 2].filter(j => j != im); prs[o[0]] = cl; prs[o[1]] = nada;
+        post({ a: 'pause', v: 1 }); return { yo, mi, tipo: ENG.rival(yo, mi), cl, nada, nmi: TM[mi].name, ncl: TM[cl[0]].name, nn: TM[nada[0]].name };
+      });
+      await p.waitForFunction(m => S && S.next && S.next.o === m, rv.mi, { timeout: 5000 }).catch(() => {}); await p.evaluate(() => render()); await sleep(300);
+      const mk = await p.evaluate(rv => { const rows = [...document.querySelectorAll('#fxt .fxr')], fila = n => rows.find(x => x.textContent.includes(n)), b = x => x && x.querySelector('[data-rv]');
+        const c = b(fila(rv.ncl)), m = b(fila(rv.nmi)), nx = document.querySelector('.nxc [data-rv]'), st = c ? getComputedStyle(c) : null;
+        const pp = [...document.querySelectorAll('.m1.vx')].find(x => x.textContent.includes(rv.ncl)), pb = pp && pp.querySelector('[data-rv]');
+        return { pc: pb && pb.dataset.rv, c: c && c.dataset.rv, ct: c && c.title, ctx: c && c.textContent, bc: st && st.borderTopColor, ac: getComputedStyle(document.documentElement).getPropertyValue('--ac').trim(), m: m && m.dataset.rv, n: !!b(fila(rv.nn)), nx: nx && nx.dataset.rv, nxt: nx && nx.textContent };
+      }, rv);
+      ok(mk.c === 'c' && mk.ctx === 'Clásico' && !!mk.ct && mk.ct !== 'Clásico', 'el fixture marca el clásico ajeno con «Clásico» y su nombre en el título («' + mk.ct + '»)');
+      ok(mk.m === (rv.tipo === 'c' ? 'c' : 'r') && mk.nx === mk.m && mk.nxt === (rv.tipo === 'c' ? 'Clásico' : 'Rival'), 'mi partido contra ' + rv.nmi + ' lleva «' + mk.nxt + '» en el fixture y en «Próximo rival»');
+      ok(mk.pc === 'c', 'en «Próximos partidos» el clásico también lleva la marca');
+      ok(!mk.n, 'un cruce sin rivalidad (' + rv.nn + ') no lleva marca');
+      ok(!/rgb\(242, 183, 5\)|rgb\(117, 170, 219\)/.test(mk.bc || ''), 'el borde del «Clásico» usa el acento del tema, sin amarillo ni celeste (' + mk.bc + ')');
+      if (SHOTS) { await p.evaluate(() => { const x = document.querySelector('.nxc') || document.querySelector('#fxt'); x.scrollIntoView({ block: 'start' }); }); await sleep(200); await p.screenshot({ path: path.join(SHOTS, nom + '-3-clasicos.png') }); }
+      if (SHOTS && nom == 'escritorio') {
+        await p.evaluate(() => { SHB = null; shareMatch({ a: 'boca', b: 'river', ga: 2, gb: 1, pen: '', k: 0, i: 99, d: { ev: [[23, 1, 'g', 'Delantero (RIV)', ''], [61, 0, 'g', 'Volante (BOC)', ''], [88, 0, 'g', 'Delantero (BOC)', '']] } }); });
+        await p.waitForFunction(() => { const i = document.querySelector('#shi img'); return i && i.naturalWidth > 0 && !!SHB; }, null, { timeout: 8000 }).catch(() => {});
+        const b64 = await p.evaluate(() => document.querySelector('#shi img').src.split(',')[1]); require('fs').writeFileSync(path.join(SHOTS, 'tarjeta-clasico.png'), Buffer.from(b64, 'base64')); await p.click('#shx');
+      }
       ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
       await ctx.close();
     }
