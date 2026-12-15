@@ -1,6 +1,6 @@
 // Logros del técnico: UNA sola definición para el servidor Node (store.js) y el Worker (src/social.mjs).
 // Se calculan desde TODAS las filas de `carreras` de la cuenta (no hace falta guardar nada nuevo).
-// calcular(rows, { favorito, tier }) → 28 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
+// calcular(rows, { favorito, tier }) → 29 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
 //   tier(club, competicion): 0 = tercio más fuerte de su división, 2 = tercio más débil (Data.teamTier).
 'use strict';
 const Ranking = require('./ranking.js');
@@ -20,6 +20,8 @@ const MANO_SQL = (a = '') => `NOT (${a}modalidad<>'offline' AND ${a}participante
 // La filosofía solo se guarda en carreras online (las arma el servidor); las offline no la traen.
 const FILOS = ['rustica', 'lirica', 'ofensiva'];
 const filosofiaValida = c => (c && c.mod !== 'offline' && FILOS.includes(c.fil) ? c.fil : null);
+// Clásicos ganados en un torneo (lo cuenta el motor; offline lo manda el cliente): entero de 0 a 99, acotado a los partidos jugados si se conocen.
+const clasicosValidos = c => { const n = Math.max(0, Math.min(99, Math.floor(Number(c && c.clw) || 0))); return c && c.pj != null && Number(c.pj) >= 0 ? Math.min(n, Math.floor(Number(c.pj))) : n; };
 const conFilo = (tit, f) => tit.some(c => !esOffline(c) && c.filosofia === f);
 
 function calcular(rows, opts) {
@@ -35,6 +37,7 @@ function calcular(rows, opts) {
   const pj = todas.reduce((a, c) => a + num(c.pj), 0);   // Maratón: los partidos de los mano a mano también se jugaron
   const conFav = fav ? R.filter(c => c.club === fav).length : 0;
   const batacazo = tit.some(c => { try { return tier(c.club, c.competicion) === 2; } catch (e) { return false; } });
+  const clasicos = R.reduce((a, c) => a + num(c.clasicos_ganados), 0);
   const si = b => (b ? 1 : 0);
   // Desafío del día: carreras guardadas con origen 'desafio:AAAA-MM-DD' (el servidor valida que coincidan con el desafío de esa fecha)
   const desafios = [...new Set(tit.map(c => /^desafio:(\d{4}-\d{2}-\d{2})$/.exec(String(c.origen || ''))).filter(Boolean).map(m => m[1]))];
@@ -67,6 +70,7 @@ function calcular(rows, opts) {
     ['podio', 'Habitué del podio', 'Llegá 5 veces al podio en torneos online competitivos.', 'plata', 'podio', Math.min(podios, 5), 5],
     ['trotamundos', 'Trotamundos', 'Dirigí 10 clubes distintos.', 'bronce', 'valija', Math.min(clubes, 10), 10],
     ['fiel', 'Hincha fiel', 'Jugá 10 carreras con tu club favorito.', 'bronce', 'bandera', Math.min(conFav, 10), 10],
+    ['clasicos', 'Ganador de clásicos', 'Ganá 5 clásicos.', 'plata', 'clasico', Math.min(clasicos, 5), 5],
     ['maraton', 'Maratón', 'Dirigí 250 partidos.', 'oro', 'reloj', Math.min(pj, 250), 250],
     // Desafío del día
     ['desafio', 'Desafío cumplido', 'Salí campeón del desafío del día.', 'bronce', 'calendario', Math.min(desafios.length, 1), 1],
@@ -78,7 +82,7 @@ function calcular(rows, opts) {
 // tier del club en su división real: si la competición no es una división (copa barrial, 'all', 'custom'), se usa la división del club.
 const tierDesde = Data => (club, comp) => (Data && Data.DIVS && Data.DIVS.some(t => t.teams.some(x => x.id === club))
   ? Data.teamTier(club, Data.DIVS.some(d => d.id === comp && d.teams.some(x => x.id === club)) ? comp : undefined) : 0);
-const COLUMNAS = 'club,modalidad,origen,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia';
+const COLUMNAS = 'club,modalidad,origen,competicion,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,filosofia,clasicos_ganados';
 
 // Desafíos cumplidos de una cuenta, para la racha en cualquier dispositivo: { 'AAAA-MM-DD': club } (solo campeón y origen válido)
 const DESAFIOS_SQL = "SELECT origen, club FROM carreras WHERE usuario_id=$1 AND campeon AND origen LIKE 'desafio:%' ORDER BY finalizado DESC LIMIT 400";
@@ -87,4 +91,4 @@ function desafiosDe(rows) {
   for (const r of rows || []) { const m = /^desafio:(\d{4}-\d{2}-\d{2})$/.exec(String(r.origen || '')); if (m && r.campeon !== false && Desafio.valida(m[1]) && !out[m[1]]) out[m[1]] = String(r.club || ''); }
   return out;
 }
-module.exports = { calcular, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL, DESAFIOS_SQL, desafiosDe };
+module.exports = { calcular, clasicosValidos, tierDesde, COLUMNAS, filosofiaValida, esManoAMano, MANO_SQL, DESAFIOS_SQL, desafiosDe };

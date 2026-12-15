@@ -41,4 +41,11 @@ ok(!pend, 'ningún titular de las rivalidades deja {} sin completar');
 const tr = E.titRound([['velez', 'tigre', 5, 0, '', 'g'], ['boca', 'sanlorenzo', 1, 0, '', 'l'], ['river', 'boca', 1, 0, '', 'l']], 0);
 ok(tr.map(o => o.i).join() === '2,1,0', 'en la fecha va primero el clásico, después la pica y después el resto');
 
+// clásicos ganados en el registro de carrera (logro «Ganador de clásicos»)
+{ const m = (a, b, ga, gb, pen) => ({ a, b, ga, gb, pen: pen || '' });
+  const r = { hist: [[m('boca', 'river', 2, 1)], [m('river', 'boca', 1, 1)], [m('river', 'boca', 3, 0)], [m('boca', 'river', 1, 1, 'boca'), m('independiente', 'racing', 1, 0)], [m('boca', 'sanlorenzo', 4, 0)]] };
+  const n = E.clasicosGanados(r, 'boca');
+  ok(n === 2 && E.clasicosGanados(r, 'river') === 1 && E.clasicosGanados(r, 'racing') === 0 && E.clasicosGanados({}, 'boca') === 0, 'clásicos ganados: cuenta el triunfo y el de penales; no el empate, la derrota ni la pica (' + n + ')');
+  ok(/clw:clasicosGanados\(r,t\)/.test(require('fs').readFileSync(__dirname + '/public/engine.js', 'utf8')), 'el registro de carrera lleva clw'); }
+
 console.log(fails ? `\n${fails} FALLA(S)` : '\nTodo OK'); process.exit(fails ? 1 : 0);
