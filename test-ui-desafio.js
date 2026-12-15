@@ -53,6 +53,11 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
     ok(/Desafío del día cumplido · Racha: 1 día/.test(cd), 'cartel de campeón: «' + cd + '»');
     ok(await p.evaluate(() => Object.keys(JSON.parse(localStorage.desafios || '{}')).includes(DESAFIO.hoyAR())), 'queda guardado en el dispositivo (racha de invitado)');
     await foto(p, 'campeon');
+    // «Compartir desafío»: texto sin spoilers (sin navigator.share en la prueba → se copia al portapapeles)
+    ok(await p.evaluate(() => !document.querySelector('#chdsh').hidden), 'campeón del desafío: aparece «Compartir desafío»');
+    const txt = await p.evaluate(async () => { let t = ''; Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: async x => { t = x; } }, configurable: true }); document.querySelector('#chdsh').click(); await new Promise(r => setTimeout(r, 200)); return { t, b: document.querySelector('#chdsh').textContent }; });
+    const nDia = Math.round((Date.parse(hoy.fecha + 'T00:00:00Z') - Date.UTC(2026, 0, 1)) / 864e5);
+    ok(txt.t.split('\n')[0] === 'Desafío #' + nDia + ' · ' + hoy.nombre + ' 🏆 Campeón' && /^\d+G \d+E \d+P · Racha 1 🔥$/.test(txt.t.split('\n')[1]) && txt.t.split('\n')[2] === 'clash-futbol.pages.dev' && txt.b === 'Copiado', 'texto del desafío copiado («' + txt.t.replace(/\n/g, ' / ') + '») y aviso «' + txt.b + '»');
     await p.click('#chsh');
     await p.waitForFunction(() => { const i = document.querySelector('#shi img'); return i && i.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
     ok(await p.evaluate(() => { const i = document.querySelector('#shi img'); return !!i && i.naturalWidth === 1080; }), 'la tarjeta para compartir se genera');
