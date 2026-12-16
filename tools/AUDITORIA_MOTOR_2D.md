@@ -797,3 +797,31 @@ Reporte del dueño, a x5:
 - *Ajuste:* `test-pelotas-paradas-2d` cuenta al pateador en la secuencia del corto (antes medía mal).
 
 **Relato mezclando tiempos.** El primer tiempo puede terminar en 45+3 (eventos en el minuto 48) y el segundo arranca en 45. El relato ordenaba solo por minuto, así que podía meter una jugada del 45' del 2.º tiempo antes que el descuento del 1.º. Ahora cada evento lleva su tiempo (`e.h`, puesto en la vista del motor) y el relato ordena por tiempo y minuto. El descuento se muestra como «45+3'» y «90+2'». `test-marcador-2d` compara los minutos dentro de cada tiempo.
+
+### 18.14 Anuncio de gol, red, nombres, sombras y cancha
+
+**Anuncio de gol.** Antes: una caja fija en el centro con «¡GOOOL!», el escudo y el goleador entre paréntesis, sin minuto ni resultado, que tapaba el festejo.
+- **Ahora:** una banda tipo TV de lado a lado (93 % del ancho, para no tapar los arcos):
+  - bordes y franjas diagonales con los colores de la camiseta del que hizo el gol;
+  - escudo, «¡GOOOL!», goleador con el minuto (el descuento se muestra como «45+3'»);
+  - tipo de gol: de penal, de tiro libre, tras córner o en contra;
+  - el resultado nuevo con los dos escudos, con el número que cambió resaltado.
+- **Animación:** entra 0,3 s después del gol, desde el lado del arco, con un rebote y un brillo que la cruza; se va con un fundido. Respeta `prefers-reduced-motion`.
+- **Datos:** `gotGoal(side,name,e)` guarda el evento y el resultado del momento (cola `GBQ` incluida). El gol que llega sin animarse (`flushGoals`) también lleva su resultado.
+
+**Red que se sacude.** `NETF` marca el momento y el lugar en que entra la pelota (`SIM.onGoal`). Durante ~0,5 s, la red de ese arco se ondula desde el punto del impacto (franjas de 2 px desplazadas por una onda amortiguada) y tiene un brillo breve.
+
+**Nombres sin encimarse.**
+- Los nombres se juntan (`NML`) y se dibujan al final, arriba de las fichas, en este orden: primero el que tiene la pelota, después los más cercanos a ella.
+- Un nombre no se dibuja si pisa a otro nombre o a la ficha de otro jugador; el dorsal sigue visible. El que tiene la pelota siempre muestra su nombre.
+- El ancho de cada texto se cachea (`NMW`).
+
+**Mini-sombra de las fichas.** Una sombra de contacto en 2 capas (halo suave y núcleo), apenas corrida hacia abajo. Al saltar se achica y se aclara: reemplaza la sombra de salto aparte que había antes.
+
+**REPETICIÓN.** Blanco sobre cápsula oscura, como el letrero de pelota parada, sin amarillo.
+
+**Cancha.** Se mantiene el sistema de pasto por estadio, con estos retoques:
+- verde más profundo (−4 de luz, +8 de saturación);
+- luz de estadio apenas más fuerte en el centro;
+- viñeta de 0,26 a 0,34;
+- líneas de cal al 60 % y 1,8 px (antes 67 % y 2 px), para que la vista vaya a las fichas.
