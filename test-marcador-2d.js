@@ -20,12 +20,12 @@ for (let sala = 0; sala < 5; sala++) {
   E.act({ a: 'create', pid: 'p1', name: 'J1', room, uid: 'u1', cfg: { div: 'ar1', fmt: 'liga1', n: 4 } });
   for (let i = 1; i < 4; i++) E.act({ a: 'join', pid: pids[i], name: 'J' + (i + 1), room, uid: 'u' + (i + 1) });
   pids.forEach(p => E.listen(room, p, () => {})); pids.forEach((p, i) => E.act({ a: 'pick', room, pid: p, team: teams[(i + sala) % 4] }));
-  const seen = new Map(), evs = new Set(); let t = 0;
+  const seen = new Map(), evs = new Set(), seg = new Map(); let t = 0;
   while (t++ < 4000) {
     const r = E.rooms[room]; if (['pre', 'lobby'].includes(r.phase)) pids.forEach(p => E.act({ a: 'ready', room, pid: p, v: true })); r.spd = [1, 5, 0.5, 3, 1][sala];   // velocidades del marcador: x1, x5, x0,5, x3
     for (const m of r.ms || []) {
       const p = m.pend; if (p && p.id != null) { if (p.sh == null) p.sh = p.kind ? '-' : 'C'; if (p.dv == null) p.dv = p.kind ? '-' : 'L'; }
-      for (const e of (m.evs || []).concat(m.late || [])) { if (!e || evs.has(e)) continue; evs.add(e); if (e.k == 'att' && !e.fr && m.hosted) dados.push([e.m, e.x]); const lm = mins.get(m) || 0; if (e.m != null && e.x != 'g' && e.m < lm - 2) atras.push([lm, e.m, e.k]); mins.set(m, Math.max(lm, e.m || 0)); }
+      for (const e of (m.evs || []).concat(m.late || [])) { if (!e || evs.has(e)) continue; evs.add(e); if (e.k == 'att' && !e.fr && m.hosted) dados.push([e.m, e.x]); const mk = (r.phase == 'm2' || r.phase == 'fin') ? (seg.get(m) || (seg.set(m, {}), seg.get(m))) : m; /* cada tiempo por separado: el 1.º puede terminar en 45+3 y el 2.º arranca en 45 */ const lm = mins.get(mk) || 0; if (e.m != null && e.x != 'g' && e.m < lm - 2) atras.push([lm, e.m, e.k]); mins.set(mk, Math.max(lm, e.m || 0)); }
       if (!seen.has(m)) seen.set(m, 0); let n = seen.get(m);
       const sm = m.sim || lastSim.get(m); while (n < m.gl.length) { const g = m.gl[n++]; recs.push({ m, g, at: sm ? { sim: sm, n: sm.n } : null }); } seen.set(m, n);
     }
