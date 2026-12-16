@@ -714,3 +714,31 @@ Errores reportados en un tiempo: un jugador empujando al compañero en el saque 
 - **Tests:**
   - `test-marcador-2d.js` (nuevo, en `npm test`): cada gol del marcador tiene su festejo en el 2D y al revés, y el marcador nunca se adelanta. Con el código anterior falla: 5 adelantados y 2 sin pareja.
   - `test-pelota-parada-libre-2d.js` suma la revisión del compañero encimado al que saca del medio. Con el código anterior: 2 de 28.
+
+### 18.12 Todas las velocidades: relato, marcador, estadísticas y pelotas paradas
+
+Reporte del dueño, a x5:
+- el relato no iba con el 2D («Ataque, pierde la pelota» varias veces);
+- un gol de penal anotado a los 6' que en pantalla fue a los 20';
+- en otro partido, 5-2 en el primer tiempo y 5-1 al entretiempo.
+
+- **Herramienta nueva:** `tools/verificar-velocidades.js` (Playwright). Juega la carrera realista en la página a la velocidad real del partido. Simula al humano: responde el cartel algunas veces y otras lo deja vencer. Controla:
+  - que el 2D aloje el partido en modo libre;
+  - que el relato no tenga dados y que sus minutos no retrocedan;
+  - que el marcador de arriba sea el del motor y nunca baje;
+  - el minuto de cada gol;
+  - las estadísticas contra lo que avisó el 2D;
+  - el cartel de **toda** pelota parada (a favor y en contra) y que se respete la elección;
+  - el minuto de arriba contra el del 2D;
+  - las pausas del reloj, el cierre de cada tiempo y el saque del 2.º tiempo.
+  - Se puede apuntar a producción (`node tools/verificar-velocidades.js 5 1 https://clash-futbol.pages.dev/`).
+- **«Ataque, pierde la pelota» solo sale de los dados** (`simMin`). Con el 2D al mando no aparece nunca: medido en todas las velocidades. Los interruptores `?free2d=0`/`?auth2d=0` quedaban guardados para siempre en el dispositivo; con uno en '0', el partido seguía con dados aunque el 2D se viera igual. Eso explica el relato y el penal anotado al sortearse. Ahora valen solo para esa carga de la página y se borra lo guardado.
+- **Marcador de arriba:** la página sumaba por su cuenta cada gol que veía en el 2D (`SH`) y en el entretiempo lo pisaba con el del motor. Con el 2D al mando, ahora copia el del motor, que anota en el mismo paso en que entra la pelota.
+- **Cierre del tiempo:** `hostDetach` apagaba el modo libre del 2D, pero el 2D seguía hasta la fase 'ht' y podía reproducir de su cola una jugada vieja (por ejemplo, un gol de pelota parada que el motor ya no contaba). Ahora, con el tiempo cerrado, se vacía la cola del 2D y no se remata más. El tiempo no se cierra mientras haya un gol de pelota parada en pantalla (tope 12 veces el margen).
+- **Minuto de las pelotas paradas:** el resultado de penal, tiro libre o córner llevaba el minuto de la falta. El cartel puede llevar un par de minutos, y el relato mostraba la jugada «en el pasado». Ahora lleva el minuto en que se patea.
+- **Elección del que defiende:** el motor la espeja a propósito (arquero y pateador se miran de frente). La herramienta lo tiene en cuenta.
+- **Tests:** `test-marcador-2d.js` corre las salas a x1, x5, x0,5 y x3. Suma que no haya dados y que los minutos del relato no retrocedan, y empareja también el gol que entra justo al cierre (30 semillas sin goles sin pareja).
+- **Penal con tarjeta:** si el resultado del penal llegaba mientras el árbitro mostraba la tarjeta, `penRes` pisaba la duración de la tarjeta (`sc.sd`) con el lado del pateador. La tarjeta no terminaba nunca, la escena vencía a los 520 pasos y el penal no se pateaba en pantalla: el gol se descartaba, el relato quedaba con minutos atrasados y un tiro libre con tarjeta se resolvía sin cartel. Ahora la duración de la tarjeta va en su propio campo (`sc.cdu`) y el resultado solo se copia a la escena del penal. Test nuevo: `test-tarjeta-penal-2d.js` (en `npm test`); con el código anterior, 0 de 8.
+- **Espera de pelota parada en pantalla, por velocidad:** el plazo para que el 2D arme la jugada (`CFG.spReach`, `CFG.spDl`) se mide en tiempo real, y a x0,25 el 2D tarda cuatro veces más en llegar. Ahora, solo cuando la escena está en pantalla (`spLive`), se multiplica por 1/velocidad del humano (`spK`, nunca menos de 1). Sin la escena en pantalla no cambia nada, para no alargar las ligas simuladas.
+
+- **Guardar la sala con un gol de pelota parada en camino:** la entrada de `m.spg` (de 18.11) guardaba la sala misma, y el guardado nuevo de salas (`roomClone`, PR #175) la recorría sin fin («Maximum call stack size exceeded», `test-reinicio-2d` intermitente). En el servidor, una sala con un gol de pelota parada en el aire no se podía guardar. Ahora la sala va oculta (no enumerable) y, si se restauró, se busca de nuevo al cerrar. `test-marcador-2d.js` guarda la sala cada vez que hay un gol en camino; con el código anterior, 12 fallas.
