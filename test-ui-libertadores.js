@@ -62,6 +62,13 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     const aviso = await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); return b && b.closest('#cxend') && b.closest('#cxend').textContent });
     ok(turno.phase === 'lobby' && turno.round >= turno.thr && /Copa Libertadores 2026 · fecha 1 de 13/.test(aviso || '') && /Jugar la Libertadores/.test(aviso || ''), 'en la fecha ' + turno.round + ' de la liga aparece «Jugar la Libertadores · fecha 1 de 13»');
     await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); if (b) b.scrollIntoView({ block: 'center' }) }); await foto(q, '6-carrera-aviso');
+    const lock = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Primero jugá/.test(x.textContent)); const r0 = S.me.ready; if (b) b.click();
+      return { dis: !!(b && b.disabled), txt: b && b.textContent.trim(), dr: !!document.querySelector('#hd [data-r="1"]'), ready: r0 };
+    });
+    await q.waitForTimeout(300);
+    ok(lock.dis && /Primero jugá el partido de copa/.test(lock.txt || '') && !lock.dr && !(await q.evaluate(() => S.me.ready)), 'con la copa pendiente, «Estoy listo» de la liga está deshabilitado («' + lock.txt + '») y no se puede marcar');
+    await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Primero jugá/.test(x.textContent)); if (b) b.scrollIntoView({ block: 'center' }) }); await foto(q, '6b-carrera-listo-bloqueado');
+    await q.evaluate(() => ENG.ftSet(room, pid, {}));
     const liga0 = await q.evaluate(() => JSON.stringify({ r: S.round, t: S.table, c: S.cfg.div }));
     await q.click('[data-lib=go]');
     await q.waitForFunction(() => S && S.cfg && S.cfg.div === 'cup:libertadores', null, { timeout: 15000 }).catch(() => {});
@@ -78,8 +85,13 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     const vuelta = await q.evaluate(() => { const b = document.querySelector('[data-lib=back]'); return b && b.closest('#cxend').textContent });
     ok(/Terminó la fecha 1 de 13/.test(vuelta || ''), 'al terminar la fecha 1 aparece «Volver a la liga»');
     await q.evaluate(() => { goPg(1, true); const b = document.querySelector('[data-lib=back]'); if (b) b.scrollIntoView({ block: 'center' }) }); await q.waitForTimeout(300); await foto(q, '8-carrera-vuelta');
+    const enCopa = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Volvé a la liga/.test(x.textContent)); return { xi: S.me.tac.xi.slice(), cf: ENG.ftGet(room, pid), dis: !!(b && b.disabled), txt: b && b.textContent.trim() } });
+    ok(enCopa.dis && /Volvé a la liga/.test(enCopa.txt || ''), 'en la sala de la copa, terminada la fecha, «Estoy listo» queda deshabilitado hasta volver a la liga');
     await q.click('[data-lib=back]');
     await q.waitForFunction(() => S && S.cfg && S.cfg.div !== 'cup:libertadores', null, { timeout: 15000 }).catch(() => {});
+    const ftL = await q.evaluate(() => ENG.ftGet(room, pid)), sq = await q.evaluate(() => S.me.sq.length);
+    const jug = [...Array(sq).keys()].filter(i => (enCopa.cf[i] || 0) > 0), nojug = [...Array(sq).keys()].filter(i => !jug.includes(i));
+    ok(jug.length >= 11 && jug.every(i => ftL[i] === 5) && nojug.every(i => !ftL[i]), 'cansancio entre semana: los ' + jug.length + ' que jugaron la copa vuelven a la liga con +5 y los demás sin cambios' + (jug.every(i => ftL[i] === 5) ? '' : ': ' + JSON.stringify({ xi: jug, cf: enCopa.cf, l: ftL })));
     const liga1 = await q.evaluate(() => ({ s: JSON.stringify({ r: S.round, t: S.table, c: S.cfg.div }), rd: CAR.lib.rd, snap: !!CAR.lib.snap, lin: CAR.lib.in, aviso: !!document.querySelector('[data-lib=go]') }));
     ok(liga1.s === liga0 && liga1.rd === 1 && liga1.snap && liga1.lin === 0, 'de vuelta en la liga: la tabla y la fecha quedan intactas y la copa guarda la fecha 1 jugada');
     ok(!liga1.aviso, 'la fecha 2 de la copa no se pide enseguida');
@@ -87,8 +99,8 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     const cal = await q.evaluate(() => { post({ a: 'pause', v: 1 }); render(); goPg(3, true); const lib = CLROWS.filter(x => /^Libertadores/.test(x.cup || ''));
       for (let i = 0; i < 12 && !document.querySelector('#club [data-cld][aria-label^="Libertadores"]'); i++) { document.querySelector('#club [data-clm="1"]').click() }
       const d = document.querySelector('#club [data-cld][aria-label^="Libertadores"]'); if (d) d.click();
-      return { n: lib.length, p: lib[0] && lib[0].cup, det: document.querySelector('#club .caldet') && document.querySelector('#club .caldet').textContent, dia: document.querySelector('#club .caldet small') && document.querySelector('#club .caldet small').textContent } });
-    ok(cal.n === 12 && /^Libertadores · Grupo [A-H] · fecha 2$/.test(cal.p) && /Libertadores · Grupo/.test(cal.det || '') && /^Martes/.test(cal.dia || ''), 'el calendario de Club muestra las 12 fechas que quedan de la Libertadores, con el detalle del día, los martes');
+      const dias = {}; CLROWS.filter(x => x.cup).forEach(x => { const w = Math.floor((Date.parse(ENG.calDia(CAR.season, x.r, 1)) - Date.parse('2026-01-05')) / 6048e5); dias[w] = (dias[w] || 0) + 1 }); return { dos: Object.values(dias).filter(n => n > 1).length, n: lib.length, p: lib[0] && lib[0].cup, det: document.querySelector('#club .caldet') && document.querySelector('#club .caldet').textContent, dia: document.querySelector('#club .caldet small') && document.querySelector('#club .caldet small').textContent } });
+    ok(cal.dos === 0 && cal.n === 12 && /^Libertadores · Grupo [A-H] · fecha 2$/.test(cal.p) && /Libertadores · Grupo/.test(cal.det || '') && /^Martes/.test(cal.dia || ''), 'el calendario de Club muestra las 12 fechas que quedan de la Libertadores, con el detalle del día, los martes, sin semanas con dos copas');
     await q.waitForTimeout(300); await q.evaluate(() => { const c = document.querySelector('#club .calh'); if (c) c.scrollIntoView({ block: 'start' }) }); await foto(q, '9-carrera-calendario');
     // cierre de la temporada: el resumen muestra el campeón, tu resultado y la clasificación a la edición siguiente
     const fin = await q.evaluate(() => { Object.assign(CAR.lib, { st: 'done', rd: 13, res: 'Cuartos de final', champ: 'br_palmeiras', snap: null }); if (CAR.cp) CAR.cp.st = 'done';

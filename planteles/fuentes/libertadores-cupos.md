@@ -26,4 +26,6 @@ Consultado el 16/12/2026. Se usa desde la segunda temporada de la carrera; la pr
 - **Libertadores ganada en la carrera:** si el campeón es del mismo país que la liga de la carrera, ocupa una de esas plazas y el resto se corre. Así la cantidad de clubes por país no cambia.
 - **Clubes extranjeros:** son siempre los 24 de la edición 2026.
 - **Argentinos y uruguayos fuera de la carrera:** los de la otra liga (los uruguayos en una carrera argentina, y al revés) también se mantienen como en 2026.
-- **Grupos:** los nuevos clasificados ocupan los lugares de los clubes de su país en los grupos de 2026, con un sorteo fijo por temporada.
+- **Grupos:** en 2026, los grupos reales. Desde 2027, un sorteo parecido al real: 4 bombos de 8 clubes, un club de cada bombo por grupo y, cuando se puede, sin dos clubes del mismo país en un grupo. El campeón vigente va al bombo 1. Los bombos reales usan el ranking de clubes de la CONMEBOL, que no está en el juego: se ordenan por la fuerza del club en el juego. La semilla del sorteo es la temporada, así que el resultado es el mismo al recargar la partida.
+- **Calendario:** la Libertadores reparte sus 13 fechas parejo en la temporada. Si una ronda de la Copa Argentina cae en la misma semana, se corre a la semana libre más cercana.
+- **Cansancio:** quien juega la copa entre semana llega a la liga con la mitad del cansancio de un partido de liga.

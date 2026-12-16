@@ -78,6 +78,16 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     ok(/Historial contra rivales/.test(ex) && /Racing Club/.test(ex) && /Ídolo Uno/.test(ex) && /15 goles/.test(ex) && /40 PJ/.test(ex), 'historial contra rivales e ídolos');
     await p.locator('#club .h2h').scrollIntoViewIfNeeded(); await foto(p, '6-abajo');
 
+    // secciones desplegables: se pliegan tocando el título, siguen plegadas al redibujar y se vuelven a abrir
+    await p.evaluate(() => goPg(3, true)); await p.waitForTimeout(200);
+    const secs = await p.evaluate(() => [...document.querySelectorAll('#club .box.cl')].map(b => b.id));
+    ok(['cldir', 'clhin', 'clcal', 'clkit'].every(id => secs.includes(id)), 'las secciones de Club son desplegables (' + secs.join(', ') + ')');
+    await p.click('#clkit > h2');
+    const pl = await p.evaluate(async () => { const a = document.querySelector('#clkit').classList.contains('col') && getComputedStyle(document.querySelector('#clkit .kitf')).display === 'none'; cache['#club'] = ''; render(); await new Promise(r => setTimeout(r, 300)); return { a, b: document.querySelector('#clkit').classList.contains('col') } });
+    ok(pl.a && pl.b, 'tocar el título pliega «Camiseta» y sigue plegada al redibujar');
+    await p.locator('#clkit').scrollIntoViewIfNeeded(); await foto(p, '9-plegado');
+    await p.click('#clkit > h2');
+    ok(await p.evaluate(() => !document.querySelector('#clkit').classList.contains('col') && getComputedStyle(document.querySelector('#clkit .kitf')).display !== 'none'), 'tocarlo de nuevo la despliega');
     // fixture de Primera con zonas: cada partido una sola vez y el interzonal aclarado
     const fz = await p.evaluate(() => {
       const [a, b, c, d, e, f] = Object.keys(TM), Z = [[a, b, e], [c, d, f]], cuenta = (h, n) => (h.match(new RegExp(TM[n].name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length;
