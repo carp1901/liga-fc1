@@ -1,0 +1,249 @@
+{
+ "competicion": "Copa Libertadores 2026",
+ "consultado": "2026-12-15",
+ "fuentes": "planteles/fuentes/libertadores-2026.md",
+ "grupos": {
+  "A": [
+   "br_flamengo",
+   "estudiantes",
+   "co_medellin",
+   "pe_cusco"
+  ],
+  "B": [
+   "cl_coquimbo",
+   "co_tolima",
+   "uy_nacional",
+   "pe_universitario"
+  ],
+  "C": [
+   "rivadavia",
+   "br_fluminense",
+   "bo_bolivar",
+   "ve_laguaira"
+  ],
+  "D": [
+   "cl_ucatolica",
+   "br_cruzeiro",
+   "boca",
+   "ec_barcelona"
+  ],
+  "E": [
+   "br_corinthians",
+   "platense",
+   "co_santafe",
+   "uy_penarol"
+  ],
+  "F": [
+   "py_cerro",
+   "br_palmeiras",
+   "pe_cristal",
+   "co_junior"
+  ],
+  "G": [
+   "ec_ldu",
+   "br_mirassol",
+   "lanus",
+   "bo_alwaysready"
+  ],
+  "H": [
+   "ec_idv",
+   "rosario",
+   "ve_ucv",
+   "py_libertad"
+  ]
+ },
+ "extranjeros": {
+  "br_flamengo": {
+   "nombre": "Flamengo",
+   "pais": "Brasil",
+   "tm": "/flamengo-rio-de-janeiro/startseite/verein/614",
+   "espn": "819",
+   "promiedos": "/team/x/bcbf",
+   "wiki": "Clube de Regatas do Flamengo"
+  },
+  "co_medellin": {
+   "nombre": "Indep. Medellín",
+   "pais": "Colombia",
+   "tm": "/independiente-medellin/startseite/verein/10093",
+   "espn": "2690",
+   "promiedos": "/team/x/iged",
+   "wiki": "Deportivo Independiente Medellín"
+  },
+  "pe_cusco": {
+   "nombre": "Cusco",
+   "pais": "Perú",
+   "tm": "/cusco-fc/startseite/verein/28999",
+   "espn": "11995",
+   "promiedos": null,
+   "wiki": "Cusco Fútbol Club"
+  },
+  "cl_coquimbo": {
+   "nombre": "Coquimbo Unido",
+   "pais": "Chile",
+   "tm": "/coquimbo-unido/startseite/verein/11004",
+   "espn": "8186",
+   "promiedos": "/team/x/igcf",
+   "wiki": "Coquimbo Unido"
+  },
+  "co_tolima": {
+   "nombre": "Tolima",
+   "pais": "Colombia",
+   "tm": "/deportes-tolima/startseite/verein/10503",
+   "espn": "5489",
+   "promiedos": "/team/x/hgdf",
+   "wiki": "Deportes Tolima"
+  },
+  "pe_universitario": {
+   "nombre": "Universitario",
+   "pais": "Perú",
+   "tm": "/universitario-de-deportes/startseite/verein/6593",
+   "espn": "2685",
+   "promiedos": null,
+   "wiki": "Club Universitario de Deportes"
+  },
+  "br_fluminense": {
+   "nombre": "Fluminense",
+   "pais": "Brasil",
+   "tm": "/fluminense-rio-de-janeiro/startseite/verein/2462",
+   "espn": "3445",
+   "promiedos": "/team/x/bcbg",
+   "wiki": "Fluminense Football Club"
+  },
+  "bo_bolivar": {
+   "nombre": "Bolívar",
+   "pais": "Bolivia",
+   "tm": "/bolivar-la-paz/startseite/verein/6878",
+   "espn": "2681",
+   "promiedos": null,
+   "wiki": "Club Bolívar"
+  },
+  "ve_laguaira": {
+   "nombre": "La Guaira",
+   "pais": "Venezuela",
+   "tm": "/deportivo-la-guaira/startseite/verein/26468",
+   "espn": "17090",
+   "promiedos": null,
+   "wiki": "Deportivo La Guaira Fútbol Club"
+  },
+  "cl_ucatolica": {
+   "nombre": "U. Católica",
+   "pais": "Chile",
+   "tm": "/cd-universidad-catolica/startseite/verein/3277",
+   "espn": "885",
+   "promiedos": "/team/x/bcef",
+   "wiki": "Club Deportivo Universidad Católica (fútbol)"
+  },
+  "br_cruzeiro": {
+   "nombre": "Cruzeiro",
+   "pais": "Brasil",
+   "tm": "/ec-cruzeiro-belo-horizonte/startseite/verein/609",
+   "espn": "2022",
+   "promiedos": "/team/x/bcbd",
+   "wiki": "Cruzeiro Esporte Clube"
+  },
+  "ec_barcelona": {
+   "nombre": "Barcelona SC",
+   "pais": "Ecuador",
+   "tm": "/barcelona-sc-guayaquil/startseite/verein/3523",
+   "espn": "2686",
+   "promiedos": null,
+   "wiki": "Barcelona Sporting Club"
+  },
+  "br_corinthians": {
+   "nombre": "Corinthians",
+   "pais": "Brasil",
+   "tm": "/corinthians-sao-paulo/startseite/verein/199",
+   "espn": "874",
+   "promiedos": "/team/x/bcgh",
+   "wiki": "Sport Club Corinthians Paulista"
+  },
+  "co_santafe": {
+   "nombre": "Santa Fe",
+   "pais": "Colombia",
+   "tm": "/independiente-santa-fe/startseite/verein/11648",
+   "espn": "5488",
+   "promiedos": "/team/x/hgee",
+   "wiki": "Club Independiente Santa Fe"
+  },
+  "py_cerro": {
+   "nombre": "Cerro Porteño",
+   "pais": "Paraguay",
+   "tm": "/club-cerro-porteno/startseite/verein/1214",
+   "espn": "2671",
+   "promiedos": "/team/x/bcje",
+   "wiki": "Club Cerro Porteño"
+  },
+  "br_palmeiras": {
+   "nombre": "Palmeiras",
+   "pais": "Brasil",
+   "tm": "/se-palmeiras-sao-paulo/startseite/verein/1023",
+   "espn": "2029",
+   "promiedos": "/team/x/bccc",
+   "wiki": "Sociedade Esportiva Palmeiras"
+  },
+  "pe_cristal": {
+   "nombre": "Sporting Cristal",
+   "pais": "Perú",
+   "tm": "/club-sporting-cristal/startseite/verein/1450",
+   "espn": "2673",
+   "promiedos": null,
+   "wiki": "Club Sporting Cristal"
+  },
+  "co_junior": {
+   "nombre": "Junior",
+   "pais": "Colombia",
+   "tm": "/junior-fc/startseite/verein/11854",
+   "espn": "4815",
+   "promiedos": "/team/x/hcae",
+   "wiki": "Junior de Barranquilla"
+  },
+  "ec_ldu": {
+   "nombre": "LDU Quito",
+   "pais": "Ecuador",
+   "tm": "/ldu-quito/startseite/verein/9855",
+   "espn": "4816",
+   "promiedos": null,
+   "wiki": "Liga Deportiva Universitaria de Quito"
+  },
+  "br_mirassol": {
+   "nombre": "Mirassol",
+   "pais": "Brasil",
+   "tm": "/mirassol-futebol-clube-sp-/startseite/verein/3876",
+   "espn": "9169",
+   "promiedos": "/team/x/bcgj",
+   "wiki": "Mirassol Futebol Clube"
+  },
+  "bo_alwaysready": {
+   "nombre": "Always Ready",
+   "pais": "Bolivia",
+   "tm": "/club-always-ready/startseite/verein/42208",
+   "espn": "19425",
+   "promiedos": null,
+   "wiki": "Club Always Ready"
+  },
+  "ec_idv": {
+   "nombre": "Indep. del Valle",
+   "pais": "Ecuador",
+   "tm": "/independiente-del-valle/startseite/verein/19309",
+   "espn": "17086",
+   "promiedos": null,
+   "wiki": "Independiente del Valle"
+  },
+  "ve_ucv": {
+   "nombre": "UCV",
+   "pais": "Venezuela",
+   "tm": "/universidad-central-de-venezuela/startseite/verein/43146",
+   "espn": "10094",
+   "promiedos": null,
+   "wiki": "Universidad Central de Venezuela Fútbol Club"
+  },
+  "py_libertad": {
+   "nombre": "Libertad",
+   "pais": "Paraguay",
+   "tm": "/club-libertad-asuncion/startseite/verein/9875",
+   "espn": "2670",
+   "promiedos": "/team/x/bcig",
+   "wiki": "Club Libertad"
+  }
+ }
+}

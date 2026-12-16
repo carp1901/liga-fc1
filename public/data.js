@@ -217,6 +217,38 @@ const teams=DIVS.flatMap(x=>x.teams);
 const TM={};teams.forEach(t=>TM[t.id]=t);
 // Clubes que ya no juegan en ninguna división cargada (p. ej. descendidos fuera de Segunda uruguaya): siguen en TM, ocultos, para que las carreras guardadas que los nombran no se rompan.
 mk(RX).forEach(t=>{if(!TM[t.id]){t.hid=1;TM[t.id]=t}});
+// Copas internacionales (PR 9a, 15/12/2026): los 24 clubes extranjeros de la fase de grupos de la Copa Libertadores 2026.
+// No juegan ninguna liga del juego (no están en DIVS): van en TM ocultos (hid, fuera de carreras y del club favorito), marcados
+// intl y con su país. Colores: uniforme titular de la ficha del club en Wikipedia; r: mediana de los 5 clubes argentinos con la
+// media del XI más parecida. Participantes y grupos con dos fuentes: planteles/fuentes/libertadores-2026.md.
+const RI=`br_flamengo|Flamengo|#d1001f|#111111|77|Brasil
+co_medellin|Indep. Medellín|#de0c11|#02376a|70|Colombia
+pe_cusco|Cusco|#edbe52|#000000|69|Perú
+cl_coquimbo|Coquimbo Unido|#ffdf00|#000000|68|Chile
+co_tolima|Tolima|#92000a|#cda434|69|Colombia
+pe_universitario|Universitario|#fefcf3|#8c1619|70|Perú
+br_fluminense|Fluminense|#990000|#006600|75|Brasil
+bo_bolivar|Bolívar|#79c3ff|#80afff|69|Bolivia
+ve_laguaira|La Guaira|#ff7400|#ffffff|66|Venezuela
+cl_ucatolica|U. Católica|#ffffff|#0b3d91|71|Chile
+br_cruzeiro|Cruzeiro|#2f529e|#ffffff|75|Brasil
+ec_barcelona|Barcelona SC|#fff200|#000000|67|Ecuador
+br_corinthians|Corinthians|#ffffff|#111111|75|Brasil
+co_santafe|Santa Fe|#ed161f|#ffffff|70|Colombia
+py_cerro|Cerro Porteño|#9b1b30|#0b3d91|70|Paraguay
+br_palmeiras|Palmeiras|#155428|#ffffff|75|Brasil
+pe_cristal|Sporting Cristal|#6ab5ff|#ffffff|68|Perú
+co_junior|Junior|#ed161f|#002fa7|68|Colombia
+ec_ldu|LDU Quito|#ffffff|#0b3d91|71|Ecuador
+br_mirassol|Mirassol|#ffee00|#0a7d3b|72|Brasil
+bo_alwaysready|Always Ready|#e2211c|#ffffff|69|Bolivia
+ec_idv|Indep. del Valle|#111111|#0b3d91|70|Ecuador
+ve_ucv|UCV|#0000ff|#d1001f|69|Venezuela
+py_libertad|Libertad|#ffffff|#111111|68|Paraguay`;
+RI.split('\n').forEach(l=>{const[id,name,c1,c2,r,country]=l.split('|');TM[id]={id,name,c1,c2,r:+r,country,intl:1,hid:1}});
+// Copa internacional: mismo prefijo 'cup:' que las copas regionales; grupos reales (A–H, en orden) y formato fijo en el motor.
+const INTL=[{id:'libertadores',intl:1,title:'Copa Libertadores 2026',name:'Libertadores 2026',desc:'Los 32 de la fase de grupos 2026, con sus grupos reales. Grupos a ida y vuelta, playoffs a ida y vuelta y final única.',grupos:[["br_flamengo", "estudiantes", "co_medellin", "pe_cusco"], ["cl_coquimbo", "co_tolima", "uy_nacional", "pe_universitario"], ["rivadavia", "br_fluminense", "bo_bolivar", "ve_laguaira"], ["cl_ucatolica", "br_cruzeiro", "boca", "ec_barcelona"], ["br_corinthians", "platense", "co_santafe", "uy_penarol"], ["py_cerro", "br_palmeiras", "pe_cristal", "co_junior"], ["ec_ldu", "br_mirassol", "lanus", "bo_alwaysready"], ["ec_idv", "rosario", "ve_ucv", "py_libertad"]]}];
+INTL.forEach(c=>c.clubs=c.grupos.flat());
 const FM=[[4,4,2],[4,3,3],[3,5,2],[4,5,1],[5,3,2],[4,5,1],[4,4,2],[3,4,3],[5,4,1],[4,4,2],[4,5,1],[4,5,1],[3,6,1],[5,2,3]];
 const FN=['4-4-2','4-3-3','3-5-2','4-5-1','5-3-2','4-2-3-1','4-2-2-2','3-4-3','5-4-1','4-3-1-2','4-1-4-1','4-4-1-1','3-4-2-1','5-2-3'];
 const slots=f=>{const[d,m,a]=FM[f];return['POR',...Array(d).fill('DEF'),...Array(m).fill('MED'),...Array(a).fill('DEL')]};
@@ -395,6 +427,6 @@ function venueFor(kind,year,key){if(kind==='uy:copa'){const o=vYear(VENUES.uycop
 // Tabla Anual de la Primera uruguaya 2025 (orden final; Wikipedia «Campeonato Uruguayo de Primera División 2025», fuente AUF, actualizado al 08/11/2025).
 // Define los 2 pases libres de la Copa AUF Uruguay 2026 (los 2 mejores de la temporada anterior). Desde la 2.ª temporada de una carrera se usa la tabla de la carrera.
 const UY_ANUAL_2025=['uy_nacional','uy_penarol','uy_liverpool','uy_juventud','uy_defensor','uy_boston','uy_racing','uy_torque','uy_cerrolargo','uy_cerro','uy_danubio','uy_progreso','uy_plaza','uy_wanderers','uy_riverplate','uy_miramar'];
-const API={UY_ANUAL_2025,VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,fmtAzar,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
+const API={INTL,UY_ANUAL_2025,VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,fmtAzar,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
 
 })();

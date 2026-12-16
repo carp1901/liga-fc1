@@ -34,7 +34,7 @@ export function offlineTitleRecord(b,D) {
   const tid=String(b.tid||""),comp=String(b.comp||""),club=String(b.club||""),fmt=String(b.fmt||""),n=Math.floor(Number(b.n));
   if(!/^[a-z0-9]{8,60}$/.test(tid))return "ID de torneo inválido";
   if(!["liga1","liga2","copa","mixto","grupos"].includes(fmt))return "Formato inválido";
-  const cup=(D.CUPS||[]).find(x=>x.id===comp),dv=cup?null:(D.DIVS||[]).find(x=>x.id===comp&&x.ok),all=comp==="all",custom=comp==="custom",pers=["pers","real","custom"].includes(comp),real=comp==="real",arg=comp==="copaarg";
+  const cup=(D.CUPS||[]).find(x=>x.id===comp)||(D.INTL||[]).find(x=>x.id===comp),dv=cup?null:(D.DIVS||[]).find(x=>x.id===comp&&x.ok),all=comp==="all",custom=comp==="custom",pers=["pers","real","custom"].includes(comp),real=comp==="real",arg=comp==="copaarg";
   const clubs=cup?cup.clubs:dv?dv.teams.map(x=>x.id):all?(D.DIVS||[]).flatMap(x=>x.teams.map(t=>t.id)):arg?(D.DIVS||[]).filter(x=>/^ar\d+$/.test(x.id)).flatMap(x=>x.teams.map(t=>t.id)):pers?Object.keys(D.TM||{}):null;   // REA-03: la Copa Argentina solo tiene clubes de divisiones argentinas
   if(!clubs)return "Competición inválida"; if(!clubs.includes(club)||!D.TM?.[club])return "El club no pertenece a esa competición";
   if(!(n>=4&&n<=clubs.length))return "Cantidad de equipos inválida";
@@ -42,7 +42,9 @@ export function offlineTitleRecord(b,D) {
   if(arg&&!(fmt==="copa"&&n===64))return "Cantidad de equipos inválida";
   return {tid,club,clubNombre:D.TM[club].name,dt:String(b.dt||"").replace(/[<>&"]/g,"").slice(0,16)||null,mod:"offline",comp:cup?cup.id:comp,compNombre:cup?cup.title:dv?dv.name:arg?"Copa Argentina":real?"Clásico realista":custom?(String(b.compNombre||"").trim()&&String(b.compNombre).trim()!=="custom"?String(b.compNombre).replace(/[<>&"]/g,"").slice(0,60):"Carrera personalizada"):pers?"Clásico personalizado":"Todas las divisiones",fmt,n,competitivo:n>=MIN_EQUIPOS,at:Date.now(),ver:"offline-informado"};
 }
-function country(r){const c=String(r.competicion||"").toLowerCase(),club=String(r.club||"").toLowerCase();if(club.startsWith("uy_"))return "Uruguay";if(club.startsWith("br_"))return "Brasil";if(c==="uy"||c.startsWith("uy1")||c.startsWith("uy2"))return "Uruguay";if(c==="br"||c.startsWith("br1")||c.startsWith("br2"))return "Brasil";return "Argentina";}
+// País del club por su prefijo: uy_ Uruguay y los clubes de las copas internacionales (br_, cl_, co_, pe_, ec_, py_, bo_, ve_).
+const PREF_PAIS={uy:"Uruguay",br:"Brasil",cl:"Chile",co:"Colombia",pe:"Perú",ec:"Ecuador",py:"Paraguay",bo:"Bolivia",ve:"Venezuela"};
+function country(r){const c=String(r.competicion||"").toLowerCase(),club=String(r.club||"").toLowerCase(),pf=(club.match(/^([a-z]{2})_/)||[])[1];if(pf&&PREF_PAIS[pf])return PREF_PAIS[pf];if(c==="uy"||c.startsWith("uy1")||c.startsWith("uy2"))return "Uruguay";if(c==="br"||c.startsWith("br1")||c.startsWith("br2"))return "Brasil";return "Argentina";}
 export function rankRows(rows,f={}) {
   const mod=f.mod||"online",pass=r=>(mod==="online"?(r.modalidad==="clasico"||r.modalidad==="barrial"):r.modalidad===mod)&&(!f.comp||(f.comp==="all"?/^(ar|uy|br)\d+$/i.test(String(r.competicion||"")):r.competicion===f.comp))&&(!f.country||country(r)===f.country)&&(!f.fmt||(f.fmt==="copa"?r.formato==="copa":f.fmt==="mixto"?r.formato==="mixto":f.fmt==="grupos"?r.formato==="grupos":String(r.formato).startsWith("liga")));
   const by=new Map();let total=0;for(const r of rows){if(!pass(r))continue;total++;const t=new Date(r.finalizado).getTime()||0,x=by.get(r.club);if(x){x.titulos++;if(t>=x.t){x.t=t;x.nombre=r.club_nombre;}}else by.set(r.club,{club:r.club,nombre:r.club_nombre,titulos:1,t});}

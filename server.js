@@ -22,7 +22,7 @@ const TRUST_PROXY=process.env.TRUST_PROXY==='1',ipOf=req=>{if(TRUST_PROXY){const
 function offlineRec(b){
  const tid=String(b.tid||''),comp=String(b.comp||''),club=String(b.club||''),fmt=String(b.fmt||''),n=Math.floor(+b.n);
  if(!/^[a-z0-9]{8,60}$/.test(tid))return'ID de torneo inválido';if(!['liga1','liga2','copa','mixto','grupos'].includes(fmt))return'Formato inválido';
- const cup=CUPS.find(c=>c.id==comp),dv=cup?null:DIVS.find(d=>d.id==comp&&d.ok),all=comp=='all',custom=comp=='custom',pers=comp=='pers'||comp=='real'||custom,real=comp=='real',arg=comp=='copaarg';
+ const cup=CUPS.find(c=>c.id==comp)||(require('./public/data').INTL||[]).find(c=>c.id==comp),dv=cup?null:DIVS.find(d=>d.id==comp&&d.ok),all=comp=='all',custom=comp=='custom',pers=comp=='pers'||comp=='real'||custom,real=comp=='real',arg=comp=='copaarg';
  const clubs=cup?cup.clubs:dv?dv.teams.map(t=>t.id):all?DIVS.flatMap(d=>d.teams.map(t=>t.id)):arg?DIVS.filter(d=>/^ar\d+$/.test(d.id)).flatMap(d=>d.teams.map(t=>t.id)):pers?Object.keys(TM):null;   // REA-03: la Copa Argentina solo tiene clubes de divisiones argentinas
  if(!clubs)return'Competición inválida';if(!clubs.includes(club)||!TM[club])return'El club no pertenece a esa competición';
  if(!(n>=4&&n<=clubs.length))return'Cantidad de equipos inválida';if(pers&&!((real||custom?n<=40:n<=20&&n%2==0)&&fmt!='copa'))return'Cantidad de equipos inválida';if(arg&&!(fmt=='copa'&&n==64))return'Cantidad de equipos inválida';
