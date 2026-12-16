@@ -96,6 +96,38 @@ Uniforme titular de la ficha del club en Wikipedia en español (colores de la fi
 - América de Cali y O'Higgins: un solo color en la ficha (rojo escarlata y celeste); el segundo es el blanco de su uniforme alternativo (`body2`) y de sus colores fundacionales, respectivamente.
 - El resto: los dos primeros colores de la ficha.
 
+## Escudos de los clubes extranjeros
+
+- Convertidos a PNG de 256 px en `public/crests/`.
+- Primero, el archivo de la ficha del club en Wikipedia (miniatura de 250 px; en español desde Wikimedia Commons o, si la ficha en español no tiene escudo, el archivo local de la ficha en inglés, «Fair use», igual que en la Libertadores).
+- Wikimedia limitó las descargas (HTTP 429) durante horas; los que no se pudieron bajar se tomaron del logo del club que publica ESPN Deportes (la misma fuente de las posiciones y los planteles), servido desde `a.espncdn.com`.
+
+| Club | Escudo |
+|---|---|
+| Academia Puerto Cabello | https://en.wikipedia.org/wiki/File:Academia_Puerto_Cabello.svg (Wikipedia en inglés, Fair use) |
+| Alianza Atlético | https://commons.wikimedia.org/wiki/File:Logo_del_Club_Alianza_Atl%C3%A9tico_de_Sullana.svg (Wikipedia en español, Public domain) |
+| América de Cali | https://en.wikipedia.org/wiki/File:Am%C3%A9rica_de_Cali_logo.svg (Wikipedia en inglés, Fair use) |
+| Atlético Mineiro | https://commons.wikimedia.org/wiki/File:Clube_Atl%C3%A9tico_Mineiro_logo.svg (Wikipedia en español, Public domain) |
+| Audax Italiano | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/4138.png) |
+| Blooming | https://commons.wikimedia.org/wiki/File:Club_blooming.png (Wikipedia en español, CC BY-SA 4.0) |
+| Botafogo | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/6086.png) |
+| Bragantino | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/6079.png) |
+| Carabobo | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/6037.png) |
+| Caracas | https://en.wikipedia.org/wiki/File:Caracas_F.C.svg (Wikipedia en inglés, Fair use) |
+| Cienciano | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/3372.png) |
+| Deportivo Cuenca | https://en.wikipedia.org/wiki/File:Deportivo_Cuenca.svg (Wikipedia en inglés, Fair use) |
+| Grêmio | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/6273.png) |
+| Independiente Petrolero | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/20889.png) |
+| Macará | https://commons.wikimedia.org/wiki/File:Macara_6.png (Wikipedia en español, Public domain) |
+| Millonarios | https://commons.wikimedia.org/wiki/File:Millonarios_F%C3%BAtbol_Club_logo.svg (Wikipedia en español, Public domain) |
+| O'Higgins | https://en.wikipedia.org/wiki/File:O%27Higgins_F.C.svg (Wikipedia en inglés, Fair use) |
+| Olimpia | https://commons.wikimedia.org/wiki/File:Escudo_original_de_Olimpia.png (Wikipedia en español, CC BY-SA 4.0) |
+| Palestino | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/4422.png) |
+| Recoleta | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/22517.png) |
+| Santos | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/2674.png) |
+| São Paulo | https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Futebol_Clube_logo_(2022).svg (Wikipedia en español, Public domain) |
+| Vasco da Gama | ESPN Deportes (https://a.espncdn.com/i/teamlogos/soccer/500/3454.png) |
+
 ## Planteles de los extranjeros de la Sudamericana 2026 · 2026-12-16
 
 Fuente 1: Transfermarkt. Fuente 2: ESPN Deportes, Promiedos o la plantilla de Wikipedia en español (si está al día). Media estimada por valor de mercado y edad.
