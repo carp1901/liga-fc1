@@ -45,7 +45,7 @@ class SimMedida extends Sim {
   }
 }
 // Contadores internos del 2D que se suman por partido (los que existan en la instancia).
-const C2D = ['passes', 'badN', 'thrN', 'thrOk', 'thrBad', 'crossN', 'directN', 'clrN', 'switchN', 'socN', 'ovN', 'thirdN', 'nopass', 'freeRun', 'runN', 'sprN', 'dribT', 'dribN', 'slideN', 'slideW', 'slideF', 'tackles', 'icp', 'ctlF', 'offN', 'outN', 'throwN', 'gkN', 'cornerN', 'postN', 'rbN', 'counterN', 'trN', 'diveN'];
+const C2D = ['psN', 'passes', 'badN', 'thrN', 'thrOk', 'thrBad', 'crossN', 'directN', 'clrN', 'switchN', 'socN', 'ovN', 'thirdN', 'nopass', 'freeRun', 'runN', 'sprN', 'dribT', 'dribN', 'slideN', 'slideW', 'slideF', 'tackles', 'icp', 'ctlF', 'offN', 'outN', 'throwN', 'gkN', 'cornerN', 'postN', 'rbN', 'counterN', 'trN', 'diveN'];
 
 const PRIMERA = D.DIVS.find(d => d.id === 'ar1').teams.map(t => t.id);
 const pick4 = () => { const a = PRIMERA.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(lcg() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 4); };

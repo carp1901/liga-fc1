@@ -26,7 +26,7 @@ async function main() {
     const p = await (await b.newContext({ viewport: { width: 1280, height: 900 } })).newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e)));
     await p.goto(url); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => goHome());
-    await p.evaluate(async () => { CUR = { slot: 0 }; LG = 'ar'; await cxGoReal('sanmartinburzaco'); });
+    await p.evaluate(async c => { CUR = { slot: 0 }; LG = 'ar'; await cxGoReal(c); }, process.env.VER_CLUB || 'sanmartinburzaco');
     await p.evaluate(instalar, V);
     let lastPh = '', jugados = 0, t0 = Date.now();
     const tope = Date.now() + 1000 * (60 + PARTIDOS * 260 / Math.min(V, 2) + (V < 1 ? 900 / V : 0));
@@ -136,6 +136,7 @@ function instalar(v) {
       if (of[t] !== cnt.off[t]) d.push('offsides ' + t + ': motor ' + of[t] + ' / 2D ' + cnt.off[t]);
     }
     if (d.length) L.est.push({ tiempo: fase, dif: d });
+    C.vol = C.vol || []; C.vol.push({ tiempo: fase, rem: [st[0][1], st[1][1]], arco: [st[0][2], st[1][2]], cor: [st[0][3], st[1][3]], faltas: [st[0][4], st[1][4]], div: rr && rr.cfg && rr.cfg.div });   // volumen de juego por tiempo (acumulado del partido)
   }
   window.__V = { informe: () => ({ C, L }) };
 }
@@ -158,6 +159,7 @@ main().then(({ R, errs, jugados }) => {
     ['sin errores en la página', errs],
   ];
   console.log('\nVelocidad x' + V + ' · partidos jugados ' + jugados + ' · tiempos revisados ' + C.tiempos + ' · goles (2D/motor) ' + C.goles2d + '/' + C.golesMotor + ' · pelotas paradas ' + C.pp + ' (cartel ' + C.ppCartel + ', respondidas ' + C.ppRespondidas + ')');
+  for (const x of C.vol || []) console.log('  volumen ' + x.tiempo + (x.div ? ' (' + x.div + ')' : '') + ' · remates ' + x.rem.join('-') + ' · al arco ' + x.arco.join('-') + ' · córners ' + x.cor.join('-') + ' · faltas ' + x.faltas.join('-'));
   let f = 0; for (const [n, a] of reglas) { console.log((a.length ? 'FALLA ' : 'OK    ') + n + (a.length ? ' (' + a.length + ')' : '')); a.slice(0, 5).forEach(x => console.log('        ' + JSON.stringify(x))); if (a.length) f++; }
   if (!C.tiempos) { console.log('FALLA no se completó ningún tiempo'); f++; }
   process.exitCode = f ? 1 : 0;
