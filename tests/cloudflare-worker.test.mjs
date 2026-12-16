@@ -651,7 +651,7 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
 });
 
-test("logros: el perfil propio y el público traen los 31 logros calculadas desde todas las carreras", async () => {
+test("logros: el perfil propio y el público traen los 32 logros calculadas desde todas las carreras", async () => {
   const { env, carreras } = mockSocialDatabase();
   const account = await createAccount(env, "Medallas");
   const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
@@ -660,7 +660,7 @@ test("logros: el perfil propio y el público traen los 31 logros calculadas desd
   carreras.set(1, [fila({ filosofia: "lirica" }), fila({ campeon: false, posicion: 4, resultado: "4.º", p: 5, pts: 30 })]);
 
   const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
-  assert.equal(own.logros.length, 31);
+  assert.equal(own.logros.length, 32);
   const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
   for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "puntaje", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
   for (const id of ["copero", "rustica", "ofensiva", "bicampeon", "dinastia", "verificado", "maraton"]) assert.ok(!ok.has(id), "bloqueado: " + id);
