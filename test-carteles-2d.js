@@ -43,4 +43,20 @@ const n1 = palo('1'), f2 = palo('2');
 ck(cP.v >= c1.v + 1, 'córner, «Presionar»: salen a tapar al que patea (' + cP.v.toFixed(1) + ' contra ' + c1.v.toFixed(1) + ')');
 ck(n1.n >= 6 && f2.n >= 6 && n1.v >= .9 && f2.v >= .9, 'córner: los que mueve la elección quedan en el palo elegido (1.º ' + Math.round(n1.v * 100) + '% de ' + n1.n + ', 2.º ' + Math.round(f2.v * 100) + '% de ' + f2.n + ')');
 ck([Z, P, cP].every(x => x.lleg >= .8), 'los que se mueven por la elección llegan antes del saque (' + [Z, P, cP].map(x => Math.round(x.lleg * 100) + '%').join(' ') + ')');
+// 3) lateral a favor en campo de ataque (pruebas del dueño): el rival no se amontona contra la línea de fondo ni se queda quieto
+{
+  let junto = 0, fondo = 0, quietos = 0, n = 0;
+  for (let it = 0; it < 8; it++) {
+    const S = nuevo(40 + it), as = it % 2, { gx, dir } = S.geo(as), top = it % 4 < 2;
+    S.B.x = gx - dir * (60 + (it * 23) % 90); S.B.y = top ? Y0 + 2 : Y0 + FH - 2; S.B.own = null; S.B.vx = S.B.vy = 0; S.prev = S.P.find(p => p.s != as && p.k == 5);
+    S.latSc({ k: 'lat' }, as); let f = 0; while (S.sc && S.sc.k == 'lat' && S.sc.ph == 'set' && f < 600) { S.step(); f++; }
+    const df = S.P.filter(p => p.s != as && !p.off && p.k > 0);
+    fondo += df.filter(p => Math.abs(p.x - gx) < 45).length;
+    junto = Math.max(junto, ...df.map(p => df.filter(q => dist(p, q) < 34).length));
+    quietos += df.filter(p => !p.tg).length; n++;
+  }
+  ck(fondo / n <= 2, 'lateral en ataque: pocos rivales pegados a la línea de fondo (' + (fondo / n).toFixed(1) + ' por lateral)');
+  ck(junto <= 4, 'lateral en ataque: el rival no se amontona (máximo ' + junto + ' en un mismo lugar)');
+  ck(quietos == 0, 'lateral en ataque: todos los rivales tienen dónde pararse (' + quietos + ' sin destino)');
+}
 console.log(fail ? 'Hay fallas' : 'Todo OK'); process.exit(fail ? 1 : 0);

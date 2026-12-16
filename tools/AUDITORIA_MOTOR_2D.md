@@ -825,3 +825,33 @@ Reporte del dueño, a x5:
 - luz de estadio apenas más fuerte en el centro;
 - viñeta de 0,26 a 0,34;
 - líneas de cal al 60 % y 1,8 px (antes 67 % y 2 px), para que la vista vaya a las fichas.
+
+### 18.15 Lateral en ataque, decisiones opcionales, entretiempo/final y Copa Libertadores
+
+- **Lateral en ataque (prueba del dueño: los rivales «congelados» contra el fondo).**
+  - Causa: `latSc` mandaba a los 10 rivales a solo 3 puntos, 70–140 px adelante del que saca. Con el lateral cerca del área quedaban amontonados en la línea de fondo y se abría el gol.
+  - Ahora:
+    - un defensor marca a cada una de las 3 opciones del pase;
+    - el resto mantiene su formación corrida hacia la pelota;
+    - la línea no se mete más allá del área chica (58 px).
+  - `test-carteles-2d` sección 3: antes había hasta 5 juntos en el fondo, ahora 2 como máximo; nadie queda sin destino.
+- **Decisiones en pelota parada opcionales.**
+  - Ajustes → «Decisiones en pelota parada: Decido yo / Solo simulación». Offline se cambia en cualquier momento, también a mitad de partido; las jugadas en espera se resuelven solas.
+  - Online se elige en el formulario de crear torneo (`cfg.nodec`). Después de arrancar, el motor lo rechaza («Las decisiones se eligen antes de arrancar el torneo»).
+  - El motor usa `decH(r,p)` en `spStart`/`penStart`. Lo cubre `test-decisiones`.
+- **«45+47».**
+  - Causa: el evento de gol del 2D (`m.gl`) no tenía el tiempo (`h`), así que un gol en el 92' se mostraba como descuento del 1.º tiempo.
+  - Arreglo: `view` etiqueta también `m.gl`, `gotGoal` guarda el tiempo y `mxMin` deduce el tiempo por la fase si falta. El 92' ahora se ve «90+2'».
+- **Entretiempo y final con el estilo nuevo (tarjeta `.ht`).**
+  - Contenido: franja con los colores de las camisetas, resultado con escudos, goleadores con minuto y barras de posesión, remates, al arco y córners.
+  - Final: resultado como VICTORIA/DERROTA/EMPATE, sin amarillo.
+  - Equipo de la fecha, campeón y tanda de penales usan la misma tarjeta.
+  - En el teléfono se compacta y va arriba para no tapar «Saltar entretiempo».
+- **Copa Libertadores.**
+  - Sorteo:
+    - la sede mostraba código (`<svg…>`) porque el ícono iba dentro de un texto escapado;
+    - con «Saltar animaciones» o el movimiento reducido del teléfono el sorteo se resolvía al instante y quedaba el bombo vacío («Equipos 0»). Ahora siempre arranca en pausa y tiene su propio «Saltar».
+  - Cuadro: las tarjetas de ida y vuelta eran más altas que la fila de la grilla y se encimaban. Con ida y vuelta la fila pasa a 44 px (`.kobl`). Verificado a 412 px: 31 tarjetas sin superposición.
+- **`test-pelotas-paradas-2d`.**
+  - Se cambió el control del centro de tiro libre lateral: exigía que el centro saliera a más de 150 px del arco. El que patea puede conducir unos metros antes de tirarlo, y el lugar depende del sorteo.
+  - Ahora exige que el centro salga de afuera del área (más de 115 px) y caiga al menos 40 px más cerca del arco, adentro del área.

@@ -33,7 +33,7 @@ for(const as of[0,1])for(const[sd,dd,x]of[['L','R','g'],['R','L','g'],['L','L','
  for(let i=0;i<10;i++){const as=i%2;
   for(const cc of['1','2']){const o=go({k:'cor'},{x:'c',cc,dc:'P',sd:cc,dd:'P'},as);(info[cc]=info[cc]||[]).push(o)}
   const c=go({k:'cor'},{x:'c',cc:'S',dc:'1',sd:'S',dd:'1'},as);nearCover+=c.cov;nearN++;
-  const l=go({k:'fk',ft:'l'},{x:'c',cc:'C',dc:'-',sd:'C',dd:'-'},as);ck(l.zone!=null&&Math.abs(l.x0-l.gx)>150&&l.landX!=null&&Math.abs(l.landX-l.gx)<205,'centro lateral: no llegó al área (salió de x='+Math.round(l.x0||0)+', recibió en x='+Math.round(l.landX||0)+')');
+  const l=go({k:'fk',ft:'l'},{x:'c',cc:'C',dc:'-',sd:'C',dd:'-'},as);/* el centro sale de afuera del área (16,5 m = 107 px) y cae bastante más cerca del arco: el que patea puede conducir unos metros antes de tirarlo, así que no se exige una distancia fija desde la falta */ck(l.zone!=null&&Math.abs(l.x0-l.gx)>115&&l.landX!=null&&Math.abs(l.landX-l.gx)<205&&Math.abs(l.landX-l.gx)<Math.abs(l.x0-l.gx)-40,'centro lateral: no llegó al área (salió de x='+Math.round(l.x0||0)+', recibió en x='+Math.round(l.landX||0)+')');
   const p=go({k:'fk',ft:'l'},{x:'c',cc:'P',dc:'-',sd:'P',dd:'-'},as);p.lbl.forEach(x=>labels.add(x))}
  const m=a=>a.reduce((x,y)=>x+y,0)/a.length,z1=info['1'].filter(o=>o.zone).map(o=>o.zone),z2=info['2'].filter(o=>o.zone).map(o=>o.zone);
  ck(z1.every(z=>z=='n')&&z1.length>=8&&z2.every(z=>z=='f')&&z2.length>=8,'1º y 2º palo deben tener zonas distintas');
