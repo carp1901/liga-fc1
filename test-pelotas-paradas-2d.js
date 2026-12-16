@@ -4,7 +4,7 @@ const S=new Sim();S.setup(0,1,'k');S.frozen=false;S.onGoal=()=>goals++;
 function run(base,res,as,fn){S.kickoff(0);for(let i=0;i<40;i++)S.step();const e={...base,id:id++,ask:1,n:'T. Test',t:as,ch:[]};S.event({...e},as);
  let f=0;while(!(S.sc&&S.sc.ph=='wait'&&S.sc.e&&S.sc.e.id==e.id&&S.sc.x==null)&&f<2500){S.step();f++}
  const waited=S.sc&&S.sc.ph=='wait'&&S.sc.x==null;let hold=0;if(waited){for(let i=0;i<300;i++){S.step();if(S.sc&&S.sc.e&&S.sc.e.id==e.id&&S.sc.ph=='wait')hold++}}
- const g0=goals,seq=new Set();S.event({...e,...res,ak:e.id,ask:0},as);let w=0;while((S.sc||S.q.length)&&w<2500){S.step();if(S.B.own)seq.add(S.B.own.k+'/'+S.B.own.s);w++}
+ const g0=goals,seq=new Set();if(S.sc&&S.sc.taker)seq.add(S.sc.taker.k+'/'+S.sc.taker.s);S.event({...e,...res,ak:e.id,ask:0},as);/* el que patea cuenta aunque le pegue parado (sin «tener» la pelota): pase corto y centro del receptor son dos toques */let w=0;while((S.sc||S.q.length)&&w<2500){S.step();if(S.B.own)seq.add(S.B.own.k+'/'+S.B.own.s);w++}
  return{waited,held:hold>=290,done:w<2500,goal:goals>g0,seq,sc:fn&&fn()}}
 for(const as of[0,1])for(const[cc,dc]of[['S','P'],['S','1'],['1','1'],['1','2'],['2','2'],['2','1']])for(const x of['g','c']){n++;
  const r=run({k:'cor'},{x,cc,dc,sd:cc,dd:dc},as);ck(r.waited,'córner '+cc+dc+' no esperó la decisión');ck(r.held,'córner '+cc+dc+' siguió sin resultado');ck(r.done,'córner '+cc+dc+x+' no terminó');

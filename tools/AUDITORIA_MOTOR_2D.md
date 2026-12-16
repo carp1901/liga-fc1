@@ -742,3 +742,58 @@ Reporte del dueño, a x5:
 - **Espera de pelota parada en pantalla, por velocidad:** el plazo para que el 2D arme la jugada (`CFG.spReach`, `CFG.spDl`) se mide en tiempo real, y a x0,25 el 2D tarda cuatro veces más en llegar. Ahora, solo cuando la escena está en pantalla (`spLive`), se multiplica por 1/velocidad del humano (`spK`, nunca menos de 1). Sin la escena en pantalla no cambia nada, para no alargar las ligas simuladas.
 
 - **Guardar la sala con un gol de pelota parada en camino:** la entrada de `m.spg` (de 18.11) guardaba la sala misma, y el guardado nuevo de salas (`roomClone`, PR #175) la recorría sin fin («Maximum call stack size exceeded», `test-reinicio-2d` intermitente). En el servidor, una sala con un gol de pelota parada en el aire no se podía guardar. Ahora la sala va oculta (no enumerable) y, si se restauró, se busca de nuevo al cerrar. `test-marcador-2d.js` guarda la sala cada vez que hay un gol en camino; con el código anterior, 12 fallas.
+
+### 18.13 Tarjeta de arriba, volumen de llegadas y carteles de pelota parada (tercera prueba del dueño)
+
+**Tarjeta de arriba descentrada.** `#hd{padding-right:100px}` (190 px desde 1280 px) dejaba lugar para los botones flotantes en toda la tarjeta. El escudo, con `margin-left:auto`, quedaba a mitad de camino y la ficha del próximo rival se cortaba. Ahora el margen va solo en la primera fila (`#hd>.row:first-child`: 90 px, y 180 px desde 1280 px). Revisado a 360, 412 y 1366 px.
+
+**Partido pobre en Primera (3 remates al 85').**
+- *Diagnóstico:*
+  - En la página, el juego abierto ocupaba ~55 % del reloj. Armar un córner gastaba de 1 a 2,6 minutos de partido.
+  - Banco, modelo B, Primera: 11,2 remates por partido, ~0,8 córners y 11,6 % del tiempo en el último tercio.
+  - Embudo de posesión: unas 29 llegadas al último tercio; 53 de cada 58 pérdidas fueron pases cortados, sobre todo a 25–40 m.
+  - Subir el umbral de remate (`shK`) no movía nada: faltaban llegadas, no ganas de patear.
+- *Arreglos:*
+  - **Reloj de pelota parada:** con la pelota parada (fuera, tarjeta, falta o armado de la jugada), el reloj avanza al 40 % (`dbK`, constante `DBP` en `clockStep`). Así el armado no se come los minutos de juego. No aplica a penales del desempate.
+  - **Remate bajo presión** (`pressShot`): si el jugador iba a dar un pase dentro de los 24 m (`psD`), con una calidad de remate mínima (`psV`), patea con probabilidad `psP` (0,5). Contador `psN` en el banco.
+- *Resultados:*
+
+  | | Remates | Goles | Córners | 0-0 | Pasos por partido |
+  |---|---|---|---|---|---|
+  | Antes | 11,2 | 2,1 | 0,83 | 15 % | 11.672 |
+  | Reloj al 40 % | 14,2 | 2,6 | 1,48 | 3,3 % | 13.704 |
+  | + remate bajo presión | ~14,0 | 2,6–2,8 | | | |
+
+  - En la página (River, x5): de ~10,7 a ~12 remates, con mucha variación entre partidos.
+  - Costo: el partido dura ~17 % más de tiempo real. La velocidad de las fichas no cambió.
+
+**Auditoría de carteles.**
+- *Eficacia en los dados:* ninguna elección es decoración.
+
+  | Jugada | Efecto de la elección |
+  |---|---|
+  | Penal | adivinar el lado → ~58 % atajado; no adivinar → ~3 % |
+  | Tiro libre directo | adivinar → gol ×0,05; no adivinar → ×0,40 |
+  | Tiro libre lateral | `dk` 0,7 contra 1,2 |
+  | Córner | misma zona 0,75 · presionar 1,05 · otra zona 1,2 · corto contra presión 0,8 |
+
+- *Lo que no se veía en la cancha, y ahora sí:*
+  - **Tiro libre lateral, defensa:**
+    - «Cerrar el área» mete en el área a los defensores que estaban afuera (8,0 contra 5,0 en el área).
+    - «Presionar» manda a los 2 más cercanos encima de la pelota o de la opción corta, y adelanta 14 px la línea.
+  - **Córner, defensa:**
+    - «1.º palo» y «2.º palo» llevan 2 defensores al palo real elegido (antes, 1 a una zona vaga).
+    - «Presionar» manda 2 al pateador o a la opción corta (1,7 contra 0,1).
+  - **Llegan antes del saque:** el saque espera a los que se movieron (`sc.mv`, hasta 110 pasos; llegan entre 88 y 100 %). El plazo de la escena suma 90 pasos.
+  - **Receptor del corto:** el cartel no aparece hasta que el receptor está en su lugar. Antes, a veces aparecía mientras cruzaba el área.
+  - **Tiro libre «directo» desde el banderín:** antes se cobraba con la barrera sobre la línea de fondo. Ahora el directo exige ángulo de remate (`dy<=dg*1.05+34`, y de cerca `dy<=min(48,dg*1.3)`); si no, es lateral.
+- *Diseño:*
+  - Panel de vidrio oscuro, sin amarillo, con un círculo de cuenta regresiva que se pone rojo al final.
+  - Botones blancos translúcidos con una ayuda corta («al área», «jugada corta», «cerrás ahí»…).
+  - Textos claros: «¿A qué palo le pegás?» / «¿Hacia dónde se tira el arquero?».
+  - El panel sube arriba si la jugada es en la mitad de abajo, para no tapar al pateador.
+  - El letrero de la cancha va en blanco, sobre una cápsula oscura.
+- *Test nuevo:* `test-carteles-2d.js` verifica cada una de estas posiciones.
+- *Ajuste:* `test-pelotas-paradas-2d` cuenta al pateador en la secuencia del corto (antes medía mal).
+
+**Relato mezclando tiempos.** El primer tiempo puede terminar en 45+3 (eventos en el minuto 48) y el segundo arranca en 45. El relato ordenaba solo por minuto, así que podía meter una jugada del 45' del 2.º tiempo antes que el descuento del 1.º. Ahora cada evento lleva su tiempo (`e.h`, puesto en la vista del motor) y el relato ordena por tiempo y minuto. El descuento se muestra como «45+3'» y «90+2'». `test-marcador-2d` compara los minutos dentro de cada tiempo.
