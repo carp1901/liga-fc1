@@ -1,0 +1,61 @@
+{
+  "formula": "media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², edad acotada a 17–38, resultado acotado a 45–88",
+  "calibrado": "2026-12-15",
+  "fuente_media": "planteles/primera-2026.csv (solo rating_source fcscoutdb o EA)",
+  "fuente_valor": "Transfermarkt, plantel temporada 2026 (saison_id 2025, vista plus/1)",
+  "cruce": {
+    "conMedia": 804,
+    "sinTM": 15,
+    "sinValor": 12
+  },
+  "lineas": {
+    "POR": {
+      "coef": [
+        42.6308,
+        5.9766,
+        0.6115,
+        0.0112
+      ],
+      "n": 61,
+      "mae": 1.7,
+      "r2": 0.75,
+      "dentro3": 84
+    },
+    "DEF": {
+      "coef": [
+        52.1096,
+        4.3798,
+        0.6992,
+        -0.0108
+      ],
+      "n": 271,
+      "mae": 2.23,
+      "r2": 0.6,
+      "dentro3": 74
+    },
+    "MED": {
+      "coef": [
+        48.0202,
+        5.0937,
+        0.7103,
+        -0.0044
+      ],
+      "n": 252,
+      "mae": 2.16,
+      "r2": 0.65,
+      "dentro3": 75
+    },
+    "DEL": {
+      "coef": [
+        48.1315,
+        5.0613,
+        0.6639,
+        -0.0094
+      ],
+      "n": 193,
+      "mae": 2.11,
+      "r2": 0.7,
+      "dentro3": 80
+    }
+  }
+}
