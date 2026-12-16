@@ -243,7 +243,7 @@ ec_ldu|LDU Quito|#ffffff|#0b3d91|71|Ecuador
 br_mirassol|Mirassol|#ffee00|#0a7d3b|72|Brasil
 bo_alwaysready|Always Ready|#e2211c|#ffffff|69|Bolivia
 ec_idv|Indep. del Valle|#111111|#0b3d91|70|Ecuador
-ve_ucv|UCV|#0000ff|#d1001f|66|Venezuela
+ve_ucv|UCV|#0000ff|#d1001f|69|Venezuela
 py_libertad|Libertad|#ffffff|#111111|68|Paraguay`;
 RI.split('\n').forEach(l=>{const[id,name,c1,c2,r,country]=l.split('|');TM[id]={id,name,c1,c2,r:+r,country,intl:1,hid:1}});
 // Copa internacional: mismo prefijo 'cup:' que las copas regionales; grupos reales (A–H, en orden) y formato fijo en el motor.

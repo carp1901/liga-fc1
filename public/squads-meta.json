@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-15T06:24:00.000Z",
+  "updatedAt": "2026-12-16T05:41:29.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "2187 medias con fuente individual + 4115 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "2204 medias con fuente individual + 4115 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 32,
     "boca": 32,
@@ -219,15 +219,15 @@
     "co_santafe": 28,
     "co_junior": 27,
     "ec_barcelona": 32,
-    "ec_ldu": 28,
+    "ec_ldu": 30,
     "ec_idv": 29,
     "py_cerro": 32,
     "py_libertad": 30,
     "pe_cusco": 26,
     "pe_universitario": 26,
     "pe_cristal": 32,
-    "ve_laguaira": 26,
-    "ve_ucv": 13
+    "ve_laguaira": 27,
+    "ve_ucv": 27
   },
   "sources": {
     "sanlorenzo": {
@@ -9248,11 +9248,7 @@
         "https://www.transfermarkt.com.ar/barcelona-sc-guayaquil/kader/verein/3523/saison_id/2025/plus/1",
         "https://espndeportes.espn.com/futbol/equipo/plantel/_/id/2686"
       ],
-      "ratingSource": [
-        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
-        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)",
-        "Estimación propia: mediana de la línea DEL en el club (TM no publica su valor de mercado)"
-      ],
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
       "roleSource": "https://www.transfermarkt.com.ar/barcelona-sc-guayaquil/kader/verein/3523/saison_id/2025/plus/1",
       "natSource": "https://www.transfermarkt.com.ar/barcelona-sc-guayaquil/kader/verein/3523/saison_id/2025/plus/1"
     },
@@ -9354,10 +9350,12 @@
       "ageSource": "https://www.transfermarkt.com.ar/universidad-central-de-venezuela/kader/verein/43146/saison_id/2025/plus/1",
       "numberSource": [
         "https://espndeportes.espn.com/futbol/equipo/plantel/_/id/10094",
-        "https://www.transfermarkt.com.ar/universidad-central-de-venezuela/kader/verein/43146/saison_id/2025/plus/1"
+        "https://www.transfermarkt.com.ar/universidad-central-de-venezuela/kader/verein/43146/saison_id/2025/plus/1",
+        "https://es.wikipedia.org/w/index.php?action=raw&title=Universidad_Central_de_Venezuela_F%C3%BAtbol_Club"
       ],
       "ratingSource": [
         "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea DEF en el club (TM no publica su valor de mercado)",
         "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)",
         "Estimación propia: mediana de la línea DEL en el club (TM no publica su valor de mercado)"
       ],
@@ -9370,9 +9368,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 5767,
-    "missing": 535,
-    "total": 6302,
+    "assigned": 5780,
+    "missing": 539,
+    "total": 6319,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -10446,13 +10444,13 @@
       },
       "ec_barcelona": {
         "total": 32,
-        "assigned": 30,
-        "missing": 2
+        "assigned": 31,
+        "missing": 1
       },
       "ec_ldu": {
-        "total": 28,
-        "assigned": 28,
-        "missing": 0
+        "total": 30,
+        "assigned": 29,
+        "missing": 1
       },
       "ec_idv": {
         "total": 29,
@@ -10485,23 +10483,23 @@
         "missing": 0
       },
       "ve_laguaira": {
-        "total": 26,
-        "assigned": 22,
+        "total": 27,
+        "assigned": 23,
         "missing": 4
       },
       "ve_ucv": {
-        "total": 13,
-        "assigned": 13,
-        "missing": 0
+        "total": 27,
+        "assigned": 23,
+        "missing": 4
       }
     }
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 4693,
+    "assigned": 4710,
     "missing": 1609,
-    "birthDates": 3488,
-    "total": 6302,
+    "birthDates": 3505,
+    "total": 6319,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -11579,8 +11577,8 @@
         "missing": 0
       },
       "ec_ldu": {
-        "total": 28,
-        "assigned": 28,
+        "total": 30,
+        "assigned": 30,
         "missing": 0
       },
       "ec_idv": {
@@ -11614,21 +11612,21 @@
         "missing": 0
       },
       "ve_laguaira": {
-        "total": 26,
-        "assigned": 26,
+        "total": 27,
+        "assigned": 27,
         "missing": 0
       },
       "ve_ucv": {
-        "total": 13,
-        "assigned": 13,
+        "total": 27,
+        "assigned": 27,
         "missing": 0
       }
     }
   },
   "nationalityCoverage": {
-    "assigned": 5816,
+    "assigned": 5833,
     "missing": 486,
-    "total": 6302,
+    "total": 6319,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -12491,8 +12489,8 @@
         "assigned": 32
       },
       "ec_ldu": {
-        "total": 28,
-        "assigned": 28
+        "total": 30,
+        "assigned": 30
       },
       "ec_idv": {
         "total": 29,
@@ -12519,19 +12517,19 @@
         "assigned": 32
       },
       "ve_laguaira": {
-        "total": 26,
-        "assigned": 26
+        "total": 27,
+        "assigned": 27
       },
       "ve_ucv": {
-        "total": 13,
-        "assigned": 13
+        "total": 27,
+        "assigned": 27
       }
     }
   },
   "specificRoleCoverage": {
-    "assigned": 5245,
+    "assigned": 5262,
     "missing": 1057,
-    "total": 6302,
+    "total": 6319,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -13394,8 +13392,8 @@
         "specific": 32
       },
       "ec_ldu": {
-        "total": 28,
-        "specific": 28
+        "total": 30,
+        "specific": 30
       },
       "ec_idv": {
         "total": 29,
@@ -13422,19 +13420,19 @@
         "specific": 32
       },
       "ve_laguaira": {
-        "total": 26,
-        "specific": 26
+        "total": 27,
+        "specific": 27
       },
       "ve_ucv": {
-        "total": 13,
-        "specific": 13
+        "total": 27,
+        "specific": 27
       }
     }
   },
   "ratingCoverage": {
-    "rated": 2187,
+    "rated": 2204,
     "estimated": 4115,
-    "total": 6302,
+    "total": 6319,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -14723,13 +14721,13 @@
       },
       "ec_barcelona": {
         "total": 32,
-        "verified": 30,
-        "estimated": 2,
+        "verified": 32,
+        "estimated": 0,
         "provisional": 0
       },
       "ec_ldu": {
-        "total": 28,
-        "verified": 27,
+        "total": 30,
+        "verified": 29,
         "estimated": 1,
         "provisional": 0
       },
@@ -14770,15 +14768,15 @@
         "provisional": 0
       },
       "ve_laguaira": {
-        "total": 26,
-        "verified": 25,
+        "total": 27,
+        "verified": 26,
         "estimated": 1,
         "provisional": 0
       },
       "ve_ucv": {
-        "total": 13,
-        "verified": 11,
-        "estimated": 2,
+        "total": 27,
+        "verified": 23,
+        "estimated": 4,
         "provisional": 0
       }
     },
@@ -14787,22 +14785,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1060,
-    "derivedPlayers": 5242,
+    "derivedPlayers": 5259,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
     "clubs": 224,
-    "players": 6302,
+    "players": 6319,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1609,
-    "playersMissingDorsal": 535,
-    "verifiedRatings": 2187,
+    "playersMissingDorsal": 539,
+    "verifiedRatings": 2204,
     "estimatedRatings": 4115,
     "provisionalRatings": 0,
     "playersMissingNationality": 486,
     "playersMissingFoot": 0,
     "playersMissingSpecificRole": 1057,
-    "playersWithoutManualAttributes": 5242
+    "playersWithoutManualAttributes": 5259
   }
 }

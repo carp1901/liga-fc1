@@ -22,11 +22,9 @@ ok(L.clubs.filter(id => !ext.includes(id)).every(id => enDivs.has(id)), 'los 8 a
 const malos = [];
 for (const id of ext) {
   const s = SQ[id] || [], arq = s.filter(p => p.p === 'POR').length;
-  if (!(s.length >= 11 && s.length <= 32 && arq >= 2 && s.every(p => p.ratingSource && p.r >= 45 && p.r <= 88))) malos.push(id + ' (' + s.length + ' jug., ' + arq + ' arq.)');
+  if (!(s.length >= 20 && s.length <= 32 && arq >= 2 && s.every(p => p.ratingSource && p.r >= 45 && p.r <= 88))) malos.push(id + ' (' + s.length + ' jug., ' + arq + ' arq.)');
 }
-ok(!malos.length, 'cada extranjero: 11–32 jugadores, ≥2 arqueros, media 45–88 con rating_source' + (malos.length ? ': ' + malos.join(', ') : ''));
-const cortos = ext.filter(id => (SQ[id] || []).length < 20);
-console.log('     planteles con menos de 20 jugadores (falta segunda fuente): ' + (cortos.join(', ') || 'ninguno'));
+ok(!malos.length, 'cada extranjero: 20–32 jugadores, ≥2 arqueros, media 45–88 con rating_source' + (malos.length ? ': ' + malos.join(', ') : ''));
 ok(ext.every(id => (SQ[id] || []).every(p => /valor de mercado|mediana de la línea/.test(p.ratingSource))), 'todas las medias rotuladas como estimadas');
 
 // ---- Motor ----

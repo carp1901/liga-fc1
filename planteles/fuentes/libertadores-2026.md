@@ -47,33 +47,36 @@ Las dos fuentes coinciden en los 32 equipos y en el grupo de cada uno. Los 8 arg
 
 ## Colores y escudos de los clubes extranjeros
 
-- **Colores:** uniforme titular de la ficha del club en Wikipedia en español (plantilla de uniforme). Mirassol (`#ffee00`/`#0a7d3b`) queda a confirmar.
-- **Escudos:** archivo original de Wikimedia Commons indicado en la ficha del club, convertido a PNG de 256 px en `public/crests/`.
+- **Colores:** uniforme titular de la ficha del club en Wikipedia en español (plantilla de uniforme).
+  - Mirassol (`#ffee00` amarillo / `#0a7d3b` verde): la misma ficha cuenta que en 1982 el club «regresó a sus colores originales», verde y amarillo, y su tabla de plantel usa verde sobre amarillo.
+- **Escudos:** el archivo de la ficha del club en Wikipedia, convertido a PNG de 256 px en `public/crests/`.
+  - En español, desde Wikimedia Commons. Cuando Commons limitó las descargas (429), se usó la miniatura estándar que el propio Wikimedia indica en su aviso.
+  - Corinthians, Coquimbo, Cusco, La Guaira y UCV no tienen escudo en la ficha en español: se tomó el de la ficha en inglés (archivo local de en.wikipedia, «Fair use»), igual que los escudos de los demás clubes del juego.
 - Sin escudo en el juego, el club se dibuja con sus colores.
 
 | Club | Escudo |
 |---|---|
 | Always Ready | https://commons.wikimedia.org/wiki/File:Always_Ready_Oficial_2027.png |
-| Bolívar | Sin escudo (se dibuja con los colores) |
-| Corinthians | Sin escudo (se dibuja con los colores) |
+| Bolívar | https://commons.wikimedia.org/wiki/File:Emblem_bolivar.png |
+| Corinthians | https://en.wikipedia.org/wiki/File:Sport_Club_Corinthians_Paulista_crest.svg (Wikipedia en inglés, Fair use) |
 | Cruzeiro | https://commons.wikimedia.org/wiki/File:Cruzeiro_Esporte_Clube_%28logo%29.svg |
 | Flamengo | https://commons.wikimedia.org/wiki/File:Clube_de_Regatas_do_Flamengo_logo.svg |
 | Fluminense | https://commons.wikimedia.org/wiki/File:Fluminense_FC_escudo.png |
 | Mirassol | https://commons.wikimedia.org/wiki/File:Mirassol_FC_logo.png |
 | Palmeiras | https://commons.wikimedia.org/wiki/File:Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg |
-| Coquimbo Unido | Sin escudo (se dibuja con los colores) |
+| Coquimbo Unido | https://en.wikipedia.org/wiki/File:Coquimbo_Unido.svg (Wikipedia en inglés, Fair use) |
 | U. Católica | https://commons.wikimedia.org/wiki/File:Escudo_Club_Deportivo_Universidad_Cat%C3%B3lica.svg |
 | Junior | https://commons.wikimedia.org/wiki/File:Junior_Barranquilla_logo.svg |
-| Indep. Medellín | Sin escudo (se dibuja con los colores) |
+| Indep. Medellín | https://commons.wikimedia.org/wiki/File:Deportivo_Independiente_Medell%C3%ADn_logo_%282026%2C_official%29.svg |
 | Santa Fe | https://commons.wikimedia.org/wiki/File:Independiente_Santa_Fe_logo.svg |
 | Tolima | https://commons.wikimedia.org/wiki/File:Escudo_del_Deportes_Tolima.svg |
 | Barcelona SC | https://commons.wikimedia.org/wiki/File:Barcelona_Sporting_Club_%28Guayaquil%2C_Ecuador%29_logo.svg |
 | Indep. del Valle | https://commons.wikimedia.org/wiki/File:Club_de_Alto_Rendimiento_Especializado_Independiente_del_Valle_logo.svg |
 | LDU Quito | https://commons.wikimedia.org/wiki/File:Liga_Deportiva_Universitaria_%28Ecuador%29_logo_%285_stars%29.svg |
 | Sporting Cristal | https://commons.wikimedia.org/wiki/File:Escudo_de_Sporting_Cristal_2025.svg |
-| Cusco | Sin escudo (se dibuja con los colores) |
+| Cusco | https://en.wikipedia.org/wiki/File:Cusco_FC_logo.svg (Wikipedia en inglés, Fair use) |
 | Universitario | https://commons.wikimedia.org/wiki/File:Logo_oficial_de_Universitario.png |
-| Cerro Porteño | Sin escudo (se dibuja con los colores) |
+| Cerro Porteño | https://commons.wikimedia.org/wiki/File:Escudo_Club_Cerro_Porte%C3%B1o_2023-Actual.svg |
 | Libertad | https://commons.wikimedia.org/wiki/File:Club_Libertad.png |
-| La Guaira | Sin escudo (se dibuja con los colores) |
-| UCV | Sin escudo (se dibuja con los colores) |
+| La Guaira | https://en.wikipedia.org/wiki/File:Deportivo_La_Guaira.svg (Wikipedia en inglés, Fair use) |
+| UCV | https://en.wikipedia.org/wiki/File:Universidad_Central_de_Venezuela_F.C.svg (Wikipedia en inglés, Fair use) |
