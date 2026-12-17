@@ -24,7 +24,7 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     });
     // menú y caja del torneo
     const nav = await p.evaluate(() => ({ tabs: [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()), gear: !!document.querySelector('#hdw #gear'), gtopGear: !!document.querySelector('#gtop #gear'), fs: !!document.querySelector('#hdw #fsb') }));
-    ok(nav.tabs.join('|') === 'Plantel|Partido|Competición|Club', 'menú de páginas: ' + nav.tabs.join(' · '));
+    ok(nav.tabs.join('|') === 'Club|Plantel|Partido|Competición|Extras', 'menú de páginas: ' + nav.tabs.join(' · '));
     ok(nav.gear && !nav.gtopGear, 'Opciones está en la caja del torneo y ya no en el menú');
     ok(nav.fs, 'botón de pantalla completa junto a Opciones');
     await p.click('#hdw #gear');

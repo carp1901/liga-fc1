@@ -842,8 +842,23 @@ function dirClose(car,nc,m){if(car.single)return null;const d=car.dir&&car.dir.o
 // Despedido: el DT elige una de las ofertas. Cambia el club (y la categoría si la oferta es de una abajo) antes de empezar la temporada.
 function careerMove(car,club){const d=car&&car.dir;if(!d||!Array.isArray(d.ofertas)||!d.ofertas.includes(club))return{error:'Oferta inválida'};const cat=car.cats.findIndex(c=>c.teams.includes(club));if(cat<0)return{error:'Oferta inválida'};
  car.me={club,cat};d.ofertas=null;d.obj=null;const h=car.hist&&car.hist[car.hist.length-1];if(h)h.desp=club;car.pre=preGen(car);if(car.cp&&!car.cp.rd&&!car.cp.in)car.cp=copaInit(car);if(car.lib&&!car.lib.rd&&!car.lib.in)car.lib=libInit(car,car.lib.grupos);if(car.sud&&!car.sud.rd&&!car.sud.in)car.sud=sudInit(car,car.sud.grupos,car.lib);dirEnsure(car);return{car}}
+// Extras de la carrera: tabla histórica por división (car.ht) y todos los títulos del mundo simulado (car.tit).
+// ht[div] = {n: nombre, t: {club: [temporadas, pj, g, e, p, gf, gc, pts]}}; tit = [[año, competición, club, tipo]] con tipo liga | torneo | copa | intl.
+function xtClose(car,nc,o){const ht={},tit=(car.tit||[]).slice(),y=car.season;
+ for(const[k,v]of Object.entries(car.ht||{}))ht[k]={n:v.n,t:{...v.t},r:v.r};
+ const add=(c,rows)=>{const k=c.div||c.name,H=(ht[k]=ht[k]||{n:c.name,t:{}});H.n=c.name;rows.forEach(q=>{if(!q||!TM[q.id]||!q.pj)return;const r=(H.t[q.id]=(H.t[q.id]||[0,0,0,0,0,0,0,0]).slice());r[0]++;r[1]+=q.pj|0;r[2]+=q.g|0;r[3]+=q.e|0;r[4]+=q.p|0;r[5]+=q.gf|0;r[6]+=q.ga|0;r[7]+=q.pts|0;H.t[q.id]=r;if(!H.r||(q.pts|0)>H.r[2])H.r=[car.season,q.id,q.pts|0,q.pj|0]})};   // r: récord de puntos en una temporada [año, club, pts, pj]
+ car.cats.forEach((c,i)=>{try{if(i==o.mc){add(c,Array.isArray(o.table)?o.table:[]);return}const p=car.pre&&car.pre[i];if(!p)return;const fx=[...(p.a||[]),...(p.c||[]),...(p.z||[])].flat(1);if(fx.length)add(c,preTab(fx,c.teams))}catch(e){}});
+ const T=(comp,id,tp)=>{if(id&&TM[id])tit.push([y,comp,id,tp])};
+ car.cats.forEach((c,i)=>{const z=o.zr&&o.zr[i];if(c.div=='ar1'&&z&&z.rep&&z.rep.tor){z.rep.tor.forEach(t=>T(c.name+' · '+t.n,t.champ,'torneo'));T(c.name+' · Tabla Anual',o.champs[i],'liga');return}
+  if(i==0&&o.uyr){const I=o.uyr.info||{};T(c.name+' · Apertura',I.ap,'torneo');T(c.name+' · Intermedio',I.int,'torneo');T(c.name+' · Clausura',I.cl,'torneo');T('Campeonato Uruguayo',o.champs[i],'liga');return}
+  T(c.name,o.champs[i],'liga')});
+ if(car.cp&&car.cp.champ)T(car.lg=='uy'?'Copa AUF Uruguay':'Copa Argentina',car.cp.champ,'copa');
+ if(car.lib&&car.lib.y==y&&car.lib.champ)T('Copa Libertadores',car.lib.champ,'intl');
+ if(car.sud&&car.sud.y==y&&car.sud.champ)T('Copa Sudamericana',car.sud.champ,'intl');
+ nc.ht=ht;nc.tit=tit}
 function careerClose(car,table,segT,winner){
  if(!car||!Array.isArray(car.cats)||!car.cats.length||!CXKS.includes(car.cats.length))return{error:'Carrera inválida'};
+ if(!car.pre)car={...car,pre:preGen(car)};   // las otras divisiones se simulan partido a partido (sus puntos van a la tabla histórica)
  const adj=careerTeamAdj(car);
  const k=car.cats.length,ud=k>1?car.ud:0,cp=car.cup||[ud,ud,ud,ud],sz=car.cats.map(c=>c.teams.length),mc=car.me.cat,club=car.me.club,zc=car.zones&&car.zones[car.cats[mc].div],zi=zc?zc.findIndex(a=>a.includes(club)):-1;
  const mine=(Array.isArray(table)?table:[]).slice().sort(cmpT).map(q=>q.id);
@@ -875,6 +890,7 @@ function careerClose(car,table,segT,winner){
    if(tb.every(Boolean)){const a=tb[0].map(q=>q.id),b=tb[1].map(q=>q.id),o=[];for(let i=0;i<7;i++)o.push(a[i],b[i]);o.push(...(cmpT(tb[0][7],tb[1][7])<=0?[a[7],b[7]]:[b[7],a[7]]));for(let i=8;i<a.length;i++)o.push(a[i],b[i]);L.ar2=o.filter(Boolean)}}
   nc.cq=copaQual(teams[0],L);nc.cp=copaInit(nc)}
  {const oq={uyr,tor:zr[0]&&zr[0].rep&&zr[0].rep.tor,anual:st[0],prim:teams[0]},lq=libQual(car,oq);nc.lib=libInit(nc,libGrupos(nc,lq,car.lib&&car.lib.champ));nc.sud=sudInit(nc,intlGrupos(nc,'sudamericana',sudQual(car,oq,lq),car.sud&&car.sud.champ),nc.lib)}if(car.sud&&car.sud.y==car.season&&nc.hist.length){const h=nc.hist[nc.hist.length-1];h.sud={res:car.sud.res||null,champ:car.sud.champ||null}}if(car.lib&&car.lib.y==car.season&&nc.hist.length){const h=nc.hist[nc.hist.length-1];h.lib={res:car.lib.res||null,champ:car.lib.champ||null}}
+ xtClose(car,nc,{table,mc,champs:careerChamps,zr,uyr});
  const dirR=dirClose(car,nc,{club,pos,champ,res});
  return{car:nc,summary:{uy:uyr?uyr.info:undefined,uy2:uy2r?uy2r.info:undefined,season:car.season,cats:car.cats.map((c,i)=>({name:c.name,champ:careerChamps[i],up:up[i],down:down[i],po:zr[i]?{...zr[i].rep,promo:zr[i].promo}:undefined})),me:{club,from:mc,to,pos,champ,res,zone:zi>=0&&car.cats[mc].div!='ar1'?'ABCD'[zi]:undefined,tor:car.cats[mc].div=='ar1'&&zr[mc]?zr[mc].rep.tor.filter(t=>t.champ==club).map(t=>t.n):undefined,n:car.cats[mc].teams.length,dir:dirR||undefined}}}}
 function careerTitle(sum,dt){if(!CFG.onTitle||!sum||!sum.me||!TM[sum.me.club])return;const m=sum.me,w=[];if(m.champ&&(m.zone||m.tor))w.push('liga2');if(m.champ&&sum.uy&&sum.uy.played)w.push('liga1');/* Uruguay: la definición jugada ya no la registra la sala de la liga */(m.tor||[]).forEach(()=>w.push('liga1'));w.forEach(fmt=>{const rec={tid:newTid(),club:m.club,clubNombre:TM[m.club].name,dt:String(dt||'DT').replace(/[<>&"]/g,'').slice(0,16)||'DT',mod:'offline',comp:'real',compNombre:'Clásico realista',fmt,n:m.n,at:Date.now()};try{Promise.resolve(CFG.onTitle(rec)).catch(()=>{})}catch(e){}})}
