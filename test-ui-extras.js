@@ -32,7 +32,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(900);
     ok(await vis() === 4 && await p.evaluate(() => PGN.cur) === 4, 'el botón «Extras» lleva a Extras, a la derecha de todo');
     const home = await p.evaluate(() => [...document.querySelectorAll('#extras .exc')].map(b => ({ k: b.dataset.ex, d: b.disabled, t: b.textContent })));
-    ok(home.length === 5 && home.map(x => x.k).join() === 'mer,tro,dt,h2h,ht' && home.filter(x => !x.d).map(x => x.k).join() === 'tro,ht', 'Extras con 5 tarjetas; ya andan la sala de trofeos y la tabla histórica');
+    ok(home.length === 5 && home.map(x => x.k).join() === 'mer,tro,dt,h2h,ht' && home.filter(x => !x.d).map(x => x.k).join() === 'tro,h2h,ht', 'Extras con 5 tarjetas; ya andan la sala de trofeos, el historial y la tabla histórica');
     await foto(p, '1-extras');
     await p.evaluate(() => { const b = document.querySelector('#gtop .pga[data-pgo="-1"]'); if (b) b.click() }); await p.waitForTimeout(900);
     ok(await p.evaluate(() => PGN.cur) === 2, 'la flecha ‹ desde Extras va a Competición');
@@ -58,6 +58,39 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     await p.selectOption('#extras [data-exf=comp]', ''); await p.selectOption('#extras [data-exf=pais]', 'uy'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => [...document.querySelectorAll('#extras .extro summary b')].every(b => /\(UY\)|Peñarol|Defensor|Danubio|Wanderers|Cerro|Liverpool|Boston|Torque|Albion|Juventud|Progreso|Maldonado|Racing \(UY\)|Español|Nacional/.test(b.textContent))), 'filtro Uruguay: solo clubes uruguayos');
     await p.selectOption('#extras [data-exf=pais]', '');
+    // historial entre clubes: se cuenta cada partido una sola vez, aunque se vaya y vuelva entre salas
+    const hh = await p.evaluate(() => {
+      const r0 = room, me = CAR.me.club, vw = fh => ({ cfg: { n: 30, div: 'ar1' }, fh });
+      CAR.hh = {}; CAR.hhn = {};
+      const f1 = [[me, 'river', 2, 1], ['independiente', 'sanlorenzo', 0, 0]], f2 = [['river', me, 1, 1, 'river'], ['velez', 'huracan', 3, 2]];
+      room = 'liga1'; hhTick(vw([f1])); hhTick(vw([f1]));             // la misma fecha dos veces: cuenta una
+      const cp0 = CAR.cp; CAR.cp = { ...(cp0 || {}), in: 1 }; room = 'copa1'; hhTick(vw([[['estudiantes', me, 0, 3]]])); CAR.cp = cp0;      // una copa en otra sala
+      room = 'liga1'; hhTick(vw([f1, f2]));                           // vuelve a la liga: solo suma la fecha nueva
+      room = r0; CAR.hh = { ...CAR.hh }; const k = [me, 'river'].sort().join('|');
+      return { r: CAR.hh[k], k, n: Object.keys(CAR.hh).length };
+    });
+    const rv = hh.r, meFirst = hh.k.startsWith('racing');
+    ok(rv && rv[0] === 2 && rv[2] === 0 && rv[1] + rv[3] === 2 && rv[4] + rv[5] === 5 && rv[6].split(',').length === 2 && /pb|pa/.test(rv[6]) && hh.n === 4, 'historial: cada partido se cuenta una vez, los penales definen y queda el detalle de los últimos (' + JSON.stringify(rv) + ')');
+    await p.click('#extras [data-ex=""]').catch(() => {}); await p.evaluate(() => { EXV = 'h2h'; EXF.ca = CAR.me.club; EXF.cb = ''; goPg(4, true); extrasUI(S, 1) }); await p.waitForTimeout(300);
+    const qv = k => p.evaluate(k => document.querySelector('#extras [data-exq="' + k + '"]').value, k);
+    const busca = async (k, txt) => { await p.fill('#extras [data-exq="' + k + '"]', txt); await p.press('#extras [data-exq="' + k + '"]', 'Enter'); await p.waitForTimeout(300); };
+    const hv = await p.evaluate(() => ({ n: [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent), u: document.querySelectorAll('#extras .exhl li').length, t: document.querySelector('#extras .exhh').textContent, dl: document.querySelectorAll('#extras #exlca option').length }));
+    ok(await qv('ca') === 'Racing Club' && await qv('cb') === 'River Plate' && hv.n.join() === '1,0,1' && hv.u === 2 && /penales: River/.test(hv.t) && hv.dl === 7, 'Historial Racing contra River: 1 ganado, 0 empates, 1 perdido (por penales), con los últimos partidos y buscador de clubes');
+    await busca('cb', 'estud');
+    ok(await qv('cb') === 'Estudiantes (LP)' && await p.evaluate(() => /Copa Argentina/.test(document.querySelector('#extras .exhl').textContent) && [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent).join() === '1,0,0'), 'el buscador de «Contra» encuentra a Estudiantes escribiendo «estud» y muestra el partido de copa');
+    await busca('ca', 'Vélez');
+    ok(await qv('ca') === 'Vélez' && await qv('cb') === 'Huracán' && await p.evaluate(() => document.querySelectorAll('#extras #exlcb option').length) === 1, 'al buscar otro club, «Contra» lista solo sus rivales (Vélez: Huracán)');
+    // datos curiosos: paternidad y racha
+    await p.evaluate(() => { CAR.hh['independiente|racing'] = [3, 0, 0, 3, 1, 7, '28L0-2,28L1-3,28L0-2']; HHV++; EXF.ca = 'racing'; EXF.cb = 'independiente'; extrasUI(S, 1) }); await p.waitForTimeout(300);
+    const dt = await p.evaluate(() => [...document.querySelectorAll('#extras .exhd li')].map(x => x.textContent));
+    ok(dt.includes('¡Racing Club tiene de hijo a Independiente!') && dt.some(t => /Racing Club lleva 3 partidos sin perder contra Independiente/.test(t)), 'datos del cruce: ' + dt.join(' | '));
+    await p.evaluate(() => scrollTo(0, 0)); await foto(p, '4-historial');
+    // tarjeta para compartir
+    await p.click('#extras [data-hhsh]'); await p.waitForTimeout(1500);
+    const sh = await p.evaluate(() => ({ b: !!SHB, n: SHN }));
+    ok(sh.b && sh.n === 'clash-futbol-historial-racing-independiente.png', 'el botón Compartir arma la tarjeta del historial (' + sh.n + ')');
+    if (SHOTS) { const png = await p.evaluate(async () => { const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const [a, b] = await Promise.all([loadCrestImg('racing'), loadCrestImg('independiente')]); drawHHCard(cv.getContext('2d'), 'racing', 'independiente', CAR.hh['independiente|racing'], false, a, b); return cv.toDataURL('image/png') }); require('fs').writeFileSync(path.join(SHOTS, 'extras-5-tarjeta.png'), Buffer.from(png.split(',')[1], 'base64')); }
+    await p.keyboard.press('Escape'); await p.evaluate(() => { const c = document.querySelector('#shx,[data-shx]'); if (c) c.click() });
     // enlace desde Club
     await p.click('#gtop [data-pg="3"]'); await p.waitForTimeout(900);
     await p.evaluate(() => document.querySelector('#club [data-exgo=tro]').click()); await p.waitForTimeout(900);
