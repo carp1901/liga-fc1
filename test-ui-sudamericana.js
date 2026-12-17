@@ -58,7 +58,9 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     const t1 = await avanza("R.phase == 'lobby' && R.round >= thr");
     await q.waitForSelector('[data-lib=go]', { timeout: 10000 }).catch(() => {});
     const aviso = await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); return b && b.closest('#cxend') && b.closest('#cxend').textContent });
-    ok(/Sudamericana/.test(aviso || '') && /fecha 1 de 15/.test(aviso || ''), 'en la fecha ' + t1.round + ' aparece el aviso para jugar la Sudamericana (fecha 1 de 15)' + (aviso ? '' : ': sin aviso'));
+    ok(/Sudamericana/.test(aviso || '') && /Fase de grupos · fecha 1 de 6/.test(aviso || ''), 'en la fecha ' + t1.round + ' aparece el aviso para jugar la Sudamericana (Fase de grupos · fecha 1 de 6)' + (aviso ? '' : ': sin aviso'));
+    const fases = await q.evaluate(() => [[15, 5], [15, 6], [15, 7], [15, 8], [15, 13], [15, 14], [13, 6], [13, 11], [13, 12]].map(([R, rd]) => copaFase({ R }, rd)));
+    ok(JSON.stringify(fases) === JSON.stringify(['Fase de grupos · fecha 6 de 6', 'Playoffs · ida', 'Playoffs · vuelta', 'Octavos de final · ida', 'Semifinales · vuelta', 'Final', 'Octavos de final · ida', 'Semifinales · vuelta', 'Final']), 'el aviso nombra la fase en juego: ' + fases.join(' | '));
     await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); if (b) b.scrollIntoView({ block: 'center' }) }); await foto(q, '7-carrera-aviso');
     const lock = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Primero jugá/.test(x.textContent)); if (b) b.click(); return { dis: !!(b && b.disabled), txt: b && b.textContent.trim(), r: S.me.ready } });
     ok(lock.dis && /Primero jugá el partido de copa/.test(lock.txt || '') && !lock.r, 'con la Sudamericana pendiente, «Estoy listo» de la liga está bloqueado');
@@ -70,7 +72,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     await avanza("R.phase == 'lobby' && (R.hist || []).length >= 1");
     await q.waitForSelector('[data-lib=back]', { timeout: 10000 }).catch(() => {});
     const vuelta = await q.evaluate(() => { const b = document.querySelector('[data-lib=back]'); return b && b.closest('#cxend').textContent });
-    ok(/Terminó la fecha 1 de 15/.test(vuelta || ''), 'al terminar la fecha 1 aparece «Volver a la liga»');
+    ok(/Terminó: Fase de grupos · fecha 1 de 6/.test(vuelta || ''), 'al terminar la fecha 1 aparece «Volver a la liga»');
     await q.click('[data-lib=back]');
     await q.waitForFunction(() => S && S.cfg && S.cfg.div !== 'cup:sudamericana', null, { timeout: 15000 }).catch(() => {});
     const liga1 = await q.evaluate(() => ({ s: JSON.stringify({ r: S.round, t: S.table, c: S.cfg.div }), rd: CAR.sud.rd, snap: !!CAR.sud.snap, in: CAR.sud.in }));

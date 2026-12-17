@@ -60,7 +60,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     });
     await q.waitForSelector('[data-lib=go]', { timeout: 10000 }).catch(() => {});
     const aviso = await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); return b && b.closest('#cxend') && b.closest('#cxend').textContent });
-    ok(turno.phase === 'lobby' && turno.round >= turno.thr && /Copa Libertadores 2026 · fecha 1 de 13/.test(aviso || '') && /Jugar la Libertadores/.test(aviso || ''), 'en la fecha ' + turno.round + ' de la liga aparece «Jugar la Libertadores · fecha 1 de 13»');
+    ok(turno.phase === 'lobby' && turno.round >= turno.thr && /Copa Libertadores 2026 · Fase de grupos · fecha 1 de 6/.test(aviso || '') && /Jugar la Libertadores/.test(aviso || ''), 'en la fecha ' + turno.round + ' de la liga aparece «Jugar la Libertadores · fecha 1 de 13»');
     await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); if (b) b.scrollIntoView({ block: 'center' }) }); await foto(q, '6-carrera-aviso');
     const lock = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Primero jugá/.test(x.textContent)); const r0 = S.me.ready; if (b) b.click();
       return { dis: !!(b && b.disabled), txt: b && b.textContent.trim(), dr: !!document.querySelector('#hd [data-r="1"]'), ready: r0 };
@@ -83,7 +83,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
       await new Promise(r => setTimeout(r, 600)); render(); });
     await q.waitForSelector('[data-lib=back]', { timeout: 10000 }).catch(() => {});
     const vuelta = await q.evaluate(() => { const b = document.querySelector('[data-lib=back]'); return b && b.closest('#cxend').textContent });
-    ok(/Terminó la fecha 1 de 13/.test(vuelta || ''), 'al terminar la fecha 1 aparece «Volver a la liga»');
+    ok(/Terminó: Fase de grupos · fecha 1 de 6/.test(vuelta || ''), 'al terminar la fecha 1 aparece «Volver a la liga»');
     await q.evaluate(() => { goPg(1, true); const b = document.querySelector('[data-lib=back]'); if (b) b.scrollIntoView({ block: 'center' }) }); await q.waitForTimeout(300); await foto(q, '8-carrera-vuelta');
     const enCopa = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Volvé a la liga/.test(x.textContent)); return { xi: S.me.tac.xi.slice(), cf: ENG.ftGet(room, pid), dis: !!(b && b.disabled), txt: b && b.textContent.trim() } });
     ok(enCopa.dis && /Volvé a la liga/.test(enCopa.txt || ''), 'en la sala de la copa, terminada la fecha, «Estoy listo» queda deshabilitado hasta volver a la liga');
