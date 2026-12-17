@@ -72,13 +72,25 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     const rv = hh.r, meFirst = hh.k.startsWith('racing');
     ok(rv && rv[0] === 2 && rv[2] === 0 && rv[1] + rv[3] === 2 && rv[4] + rv[5] === 5 && rv[6].split(',').length === 2 && /pb|pa/.test(rv[6]) && hh.n === 4, 'historial: cada partido se cuenta una vez, los penales definen y queda el detalle de los últimos (' + JSON.stringify(rv) + ')');
     await p.click('#extras [data-ex=""]').catch(() => {}); await p.evaluate(() => { EXV = 'h2h'; EXF.ca = CAR.me.club; EXF.cb = ''; goPg(4, true); extrasUI(S, 1) }); await p.waitForTimeout(300);
-    const hv = await p.evaluate(() => ({ a: document.querySelector('#extras [data-exf=ca]').value, b: document.querySelector('#extras [data-exf=cb]').value, n: [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent), u: document.querySelectorAll('#extras .exhl li').length, t: document.querySelector('#extras .exhh').textContent }));
-    ok(hv.a === 'racing' && hv.b === 'river' && hv.n.join() === '1,0,1' && hv.u === 2 && /penales: River/.test(hv.t), 'Historial Racing contra River: 1 ganado, 0 empates, 1 perdido (por penales), con los últimos partidos');
+    const qv = k => p.evaluate(k => document.querySelector('#extras [data-exq="' + k + '"]').value, k);
+    const busca = async (k, txt) => { await p.fill('#extras [data-exq="' + k + '"]', txt); await p.press('#extras [data-exq="' + k + '"]', 'Enter'); await p.waitForTimeout(300); };
+    const hv = await p.evaluate(() => ({ n: [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent), u: document.querySelectorAll('#extras .exhl li').length, t: document.querySelector('#extras .exhh').textContent, dl: document.querySelectorAll('#extras #exlca option').length }));
+    ok(await qv('ca') === 'Racing Club' && await qv('cb') === 'River Plate' && hv.n.join() === '1,0,1' && hv.u === 2 && /penales: River/.test(hv.t) && hv.dl === 7, 'Historial Racing contra River: 1 ganado, 0 empates, 1 perdido (por penales), con los últimos partidos y buscador de clubes');
+    await busca('cb', 'estud');
+    ok(await qv('cb') === 'Estudiantes (LP)' && await p.evaluate(() => /Copa Argentina/.test(document.querySelector('#extras .exhl').textContent) && [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent).join() === '1,0,0'), 'el buscador de «Contra» encuentra a Estudiantes escribiendo «estud» y muestra el partido de copa');
+    await busca('ca', 'Vélez');
+    ok(await qv('ca') === 'Vélez' && await qv('cb') === 'Huracán' && await p.evaluate(() => document.querySelectorAll('#extras #exlcb option').length) === 1, 'al buscar otro club, «Contra» lista solo sus rivales (Vélez: Huracán)');
+    // datos curiosos: paternidad y racha
+    await p.evaluate(() => { CAR.hh['independiente|racing'] = [3, 0, 0, 3, 1, 7, '28L0-2,28L1-3,28L0-2']; HHV++; EXF.ca = 'racing'; EXF.cb = 'independiente'; extrasUI(S, 1) }); await p.waitForTimeout(300);
+    const dt = await p.evaluate(() => [...document.querySelectorAll('#extras .exhd li')].map(x => x.textContent));
+    ok(dt.includes('¡Racing Club tiene de hijo a Independiente!') && dt.some(t => /Racing Club lleva 3 partidos sin perder contra Independiente/.test(t)), 'datos del cruce: ' + dt.join(' | '));
     await p.evaluate(() => scrollTo(0, 0)); await foto(p, '4-historial');
-    await p.selectOption('#extras [data-exf=cb]', 'estudiantes'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => /Copa Argentina/.test(document.querySelector('#extras .exhl').textContent) && [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent).join() === '1,0,0'), 'contra Estudiantes muestra el partido de copa');
-    await p.selectOption('#extras [data-exf=ca]', 'velez'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => document.querySelector('#extras [data-exf=cb]').value === 'huracan' && document.querySelectorAll('#extras [data-exf=cb] option').length === 1), 'al cambiar de club, «Contra» lista solo sus rivales (Vélez: Huracán)');
+    // tarjeta para compartir
+    await p.click('#extras [data-hhsh]'); await p.waitForTimeout(1500);
+    const sh = await p.evaluate(() => ({ b: !!SHB, n: SHN }));
+    ok(sh.b && sh.n === 'clash-futbol-historial-racing-independiente.png', 'el botón Compartir arma la tarjeta del historial (' + sh.n + ')');
+    if (SHOTS) { const png = await p.evaluate(async () => { const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const [a, b] = await Promise.all([loadCrestImg('racing'), loadCrestImg('independiente')]); drawHHCard(cv.getContext('2d'), 'racing', 'independiente', CAR.hh['independiente|racing'], false, a, b); return cv.toDataURL('image/png') }); require('fs').writeFileSync(path.join(SHOTS, 'extras-5-tarjeta.png'), Buffer.from(png.split(',')[1], 'base64')); }
+    await p.keyboard.press('Escape'); await p.evaluate(() => { const c = document.querySelector('#shx,[data-shx]'); if (c) c.click() });
     // enlace desde Club
     await p.click('#gtop [data-pg="3"]'); await p.waitForTimeout(900);
     await p.evaluate(() => document.querySelector('#club [data-exgo=tro]').click()); await p.waitForTimeout(900);
