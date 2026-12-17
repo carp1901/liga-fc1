@@ -73,13 +73,26 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     ok(rv && rv[0] === 2 && rv[2] === 0 && rv[1] + rv[3] === 2 && rv[4] + rv[5] === 5 && rv[6].split(',').length === 2 && /pb|pa/.test(rv[6]) && hh.n === 4, 'historial: cada partido se cuenta una vez, los penales definen y queda el detalle de los últimos (' + JSON.stringify(rv) + ')');
     await p.click('#extras [data-ex=""]').catch(() => {}); await p.evaluate(() => { EXV = 'h2h'; EXF.ca = CAR.me.club; EXF.cb = ''; goPg(4, true); extrasUI(S, 1) }); await p.waitForTimeout(300);
     const qv = k => p.evaluate(k => document.querySelector('#extras [data-exq="' + k + '"]').value, k);
-    const busca = async (k, txt) => { await p.fill('#extras [data-exq="' + k + '"]', txt); await p.press('#extras [data-exq="' + k + '"]', 'Enter'); await p.waitForTimeout(300); };
-    const hv = await p.evaluate(() => ({ n: [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent), u: document.querySelectorAll('#extras .exhl li').length, t: document.querySelector('#extras .exhh').textContent, dl: document.querySelectorAll('#extras #exlca option').length }));
-    ok(await qv('ca') === 'Racing Club' && await qv('cb') === 'River Plate' && hv.n.join() === '1,0,1' && hv.u === 2 && /penales: River/.test(hv.t) && hv.dl === 7, 'Historial Racing contra River: 1 ganado, 0 empates, 1 perdido (por penales), con los últimos partidos y buscador de clubes');
-    await busca('cb', 'estud');
-    ok(await qv('cb') === 'Estudiantes (LP)' && await p.evaluate(() => /Copa Argentina/.test(document.querySelector('#extras .exhl').textContent) && [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent).join() === '1,0,0'), 'el buscador de «Contra» encuentra a Estudiantes escribiendo «estud» y muestra el partido de copa');
-    await busca('ca', 'Vélez');
-    ok(await qv('ca') === 'Vélez' && await qv('cb') === 'Huracán' && await p.evaluate(() => document.querySelectorAll('#extras #exlcb option').length) === 1, 'al buscar otro club, «Contra» lista solo sus rivales (Vélez: Huracán)');
+    const abrir = async k => { await p.tap('#extras [data-exq="' + k + '"]'); await p.waitForTimeout(300); return p.evaluate(k => { const d = document.querySelector('#extras .exqw[data-k="' + k + '"] .exqd'); return { vis: !!d && !d.hidden, n: d ? d.querySelectorAll('[data-exo]').length : 0, t: d ? [...d.querySelectorAll('[data-exo] .exqn')].map(x => x.textContent) : [] } }, k); };
+    const tocar = async (k, id) => { await p.tap('#extras .exqw[data-k="' + k + '"] [data-exo="' + id + '"]'); await p.waitForTimeout(400); };
+    const hv = await p.evaluate(() => ({ n: [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent), u: document.querySelectorAll('#extras .exhl li').length, t: document.querySelector('#extras .exhh').textContent, dl: document.querySelectorAll('#extras datalist').length }));
+    ok(await qv('ca') === 'Racing Club' && await qv('cb') === 'River Plate' && hv.n.join() === '1,0,1' && hv.u === 2 && /penales: River/.test(hv.t) && hv.dl === 0, 'Historial Racing contra River: 1 ganado, 0 empates, 1 perdido (por penales), con los últimos partidos');
+    // desplegable con buscador, con toques como en el celular
+    const ab = await abrir('ca');
+    ok(ab.vis && ab.n === 7, 'tocar «Club» abre la lista con todos los clubes (' + ab.n + ')');
+    if (SHOTS) await foto(p, '4a-desplegable');
+    await p.tap('#extras h2.sec'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => document.querySelector('#extras .exqw[data-k="ca"] .exqd').hidden) && await qv('ca') === 'Racing Club', 'tocar afuera cierra la lista y deja el club como estaba');
+    await abrir('cb'); await p.keyboard.type('estu'); await p.waitForTimeout(300);
+    const fl = await p.evaluate(() => [...document.querySelectorAll('#extras .exqw[data-k="cb"] [data-exo]')].map(b => b.dataset.exo));
+    ok(fl.join() === 'estudiantes', 'escribir «estu» en «Contra» deja solo a Estudiantes (' + fl.join() + ')');
+    await tocar('cb', 'estudiantes');
+    ok(await qv('cb') === 'Estudiantes (LP)' && await p.evaluate(() => /Copa Argentina/.test(document.querySelector('#extras .exhl').textContent) && [...document.querySelectorAll('#extras .exhn b')].map(x => +x.textContent).join() === '1,0,0'), 'tocar Estudiantes cambia el cruce y muestra el partido de copa');
+    await abrir('ca'); await p.keyboard.type('velez'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => [...document.querySelectorAll('#extras .exqw[data-k="ca"] [data-exo]')].map(b => b.dataset.exo).join()) === 'velez', 'escribir «velez» sin acento encuentra a Vélez');
+    await tocar('ca', 'velez');
+    ok(await qv('ca') === 'Vélez' && await qv('cb') === 'Huracán' && (await abrir('cb')).n === 1, 'al elegir Vélez, «Contra» pasa a Huracán y solo lista sus rivales');
+    await p.tap('#extras h2.sec'); await p.waitForTimeout(300);
     // datos curiosos: paternidad y racha
     await p.evaluate(() => { CAR.hh['independiente|racing'] = [3, 0, 0, 3, 1, 7, '28L0-2,28L1-3,28L0-2']; HHV++; EXF.ca = 'racing'; EXF.cb = 'independiente'; extrasUI(S, 1) }); await p.waitForTimeout(300);
     const dt = await p.evaluate(() => [...document.querySelectorAll('#extras .exhd li')].map(x => x.textContent));
