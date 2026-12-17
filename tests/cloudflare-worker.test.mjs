@@ -651,7 +651,7 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
 });
 
-test("logros: el perfil propio y el público traen los 32 logros calculadas desde todas las carreras", async () => {
+test("logros: el perfil propio y el público traen los 33 logros calculadas desde todas las carreras", async () => {
   const { env, carreras } = mockSocialDatabase();
   const account = await createAccount(env, "Medallas");
   const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
@@ -660,7 +660,7 @@ test("logros: el perfil propio y el público traen los 32 logros calculadas desd
   carreras.set(1, [fila({ filosofia: "lirica" }), fila({ campeon: false, posicion: 4, resultado: "4.º", p: 5, pts: 30 })]);
 
   const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
-  assert.equal(own.logros.length, 32);
+  assert.equal(own.logros.length, 33);
   const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
   for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "puntaje", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
   for (const id of ["copero", "rustica", "ofensiva", "bicampeon", "dinastia", "verificado", "maraton"]) assert.ok(!ok.has(id), "bloqueado: " + id);
@@ -987,6 +987,14 @@ test("offline title validation keeps the existing club, format and participant c
   assert.equal(valid.competitivo, true);
   assert.equal(offlineTitleRecord({ tid: "torneo123456", comp: "ar1", club: "no-existe", fmt: "liga1", n: 8 }, Data), "El club no pertenece a esa competición");
   assert.equal(offlineTitleRecord({ tid: "torneo123456", comp: "ar1", club: validClub, fmt: "liga1", n: 3 }, Data), "Cantidad de equipos inválida");
+});
+
+test("Sudamericana: el registro offline acepta la llave de 40 (con los terceros de la Libertadores) y nada más", () => {
+  assert.equal(typeof offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "racing", fmt: "grupos", n: 40 }, Data), "object");
+  assert.equal(typeof offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "rosario", fmt: "grupos", n: 40 }, Data), "object");   // 3.º de la Libertadores que jugó el playoff
+  assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "racing", fmt: "grupos", n: 41 }, Data), "Cantidad de equipos inválida");
+  assert.equal(offlineTitleRecord({ tid: "lib123456789", comp: "libertadores", club: "rosario", fmt: "grupos", n: 40 }, Data), "Cantidad de equipos inválida");
+  assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "huracan", fmt: "grupos", n: 40 }, Data), "El club no pertenece a esa competición");
 });
 
 test("REA-03: la Copa Argentina solo acepta clubes de divisiones argentinas", () => {

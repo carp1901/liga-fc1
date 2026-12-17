@@ -46,6 +46,58 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     await p.waitForTimeout(600); const dr = await p.evaluate(() => { const t = document.body.innerText; return /SORTEO|Sorteo/.test(t) && /Equipos/.test(t) });
     if (dr) { await foto(p, '4-sorteo'); await p.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /Sortear todo/.test(x.textContent)); if (b) b.click() }); await p.waitForTimeout(800); await foto(p, '5-sorteo-fin'); await p.evaluate(() => { if (typeof drawClose === 'function') drawClose() }) }
     await p.waitForTimeout(400); await p.evaluate(() => { const k = document.querySelector('.kolg'); if (k) k.scrollIntoView({ block: 'center' }) }); await foto(p, '6-llave');
+    // ---- la Sudamericana dentro de la carrera realista (Racing, temporada 2026) ----
+    const q = await ctx.newPage(); q.on('pageerror', e => errs.push(String(e)));
+    await q.goto(URL0); await q.evaluate(() => CSTORE.whenReady);
+    const avanza = (cond) => q.evaluate(async (cond) => { post({ a: 'pause', v: 0 }); const R = ENG.rooms[room], me = R.order[0], f = new Function('R', 'thr', 'return ' + cond), thr = libThr({ total: R.total || 0 });
+      for (let t = 0; t < 3e6 && !f(R, thr); t++) { if (R.phase == 'pre' || (R.phase == 'lobby' && !f(R, thr))) ENG.act({ a: 'ready', room, pid: me, v: true }); for (const m of R.ms || []) { const x = m.pend; if (x && x.id != null) { x.sh = x.sh || 'C'; x.dv = x.dv || 'L' } } ENG.tickRoom(room) }
+      post({ a: 'pause', v: 1 }); await new Promise(r => setTimeout(r, 600)); render(); return { round: R.round, phase: R.phase, thr } }, cond);
+    const ini = await q.evaluate(async () => { ENG.CFG.fastWaits = true; CUR = { slot: 1 }; CAR = ENG.realNew({ me: { club: 'racing' } }); await cxSeason(); post({ a: 'pause', v: 1 }); render();
+      return { st: CAR.sud && CAR.sud.st, lib: CAR.lib && CAR.lib.st, n: CAR.sud && CAR.sud.grupos.flat().length, k: IK(), aviso: !!document.querySelector('[data-lib=go]') } });
+    ok(ini.st === 'live' && ini.lib === 'done' && ini.n === 32 && ini.k === 'sud' && !ini.aviso, 'la carrera con Racing arranca con la Sudamericana 2026 en juego (y la Libertadores simulada), sin aviso antes de su turno');
+    const t1 = await avanza("R.phase == 'lobby' && R.round >= thr");
+    await q.waitForSelector('[data-lib=go]', { timeout: 10000 }).catch(() => {});
+    const aviso = await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); return b && b.closest('#cxend') && b.closest('#cxend').textContent });
+    ok(/Sudamericana/.test(aviso || '') && /Fase de grupos · fecha 1 de 6/.test(aviso || ''), 'en la fecha ' + t1.round + ' aparece el aviso para jugar la Sudamericana (Fase de grupos · fecha 1 de 6)' + (aviso ? '' : ': sin aviso'));
+    const fases = await q.evaluate(() => [[15, 5], [15, 6], [15, 7], [15, 8], [15, 13], [15, 14], [13, 6], [13, 11], [13, 12]].map(([R, rd]) => copaFase({ R }, rd)));
+    ok(JSON.stringify(fases) === JSON.stringify(['Fase de grupos · fecha 6 de 6', 'Playoffs · ida', 'Playoffs · vuelta', 'Octavos de final · ida', 'Semifinales · vuelta', 'Final', 'Octavos de final · ida', 'Semifinales · vuelta', 'Final']), 'el aviso nombra la fase en juego: ' + fases.join(' | '));
+    await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); if (b) b.scrollIntoView({ block: 'center' }) }); await foto(q, '7-carrera-aviso');
+    const lock = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Primero jugá/.test(x.textContent)); if (b) b.click(); return { dis: !!(b && b.disabled), txt: b && b.textContent.trim(), r: S.me.ready } });
+    ok(lock.dis && /Primero jugá el partido de copa/.test(lock.txt || '') && !lock.r, 'con la Sudamericana pendiente, «Estoy listo» de la liga está bloqueado');
+    const liga0 = await q.evaluate(() => JSON.stringify({ r: S.round, t: S.table, c: S.cfg.div }));
+    await q.click('[data-lib=go]');
+    await q.waitForFunction(() => S && S.cfg && S.cfg.div === 'cup:sudamericana', null, { timeout: 15000 }).catch(() => {});
+    const sala = await q.evaluate(() => S && S.cfg && { div: S.cfg.div, cup: S.cfg.cup, me: S.me && S.me.team, l3: Array.isArray(S.cfg.l3) && S.cfg.l3.length, grp: JSON.stringify(S.cfg.grp) === JSON.stringify(CAR.sud.grupos) });
+    ok(sala && sala.cup === 'Copa Sudamericana 2026' && sala.me === 'racing' && sala.l3 === 8 && sala.grp, 'la sala se llama «Copa Sudamericana 2026», con Racing, los grupos de la carrera y los 8 terceros de la Libertadores');
+    await avanza("R.phase == 'lobby' && (R.hist || []).length >= 1");
+    await q.waitForSelector('[data-lib=back]', { timeout: 10000 }).catch(() => {});
+    const vuelta = await q.evaluate(() => { const b = document.querySelector('[data-lib=back]'); return b && b.closest('#cxend').textContent });
+    ok(/Terminó: Fase de grupos · fecha 1 de 6/.test(vuelta || ''), 'al terminar la fecha 1 aparece «Volver a la liga»');
+    await q.click('[data-lib=back]');
+    await q.waitForFunction(() => S && S.cfg && S.cfg.div !== 'cup:sudamericana', null, { timeout: 15000 }).catch(() => {});
+    const liga1 = await q.evaluate(() => ({ s: JSON.stringify({ r: S.round, t: S.table, c: S.cfg.div }), rd: CAR.sud.rd, snap: !!CAR.sud.snap, in: CAR.sud.in }));
+    ok(liga1.s === liga0 && liga1.rd === 1 && liga1.snap && !liga1.in, 'de vuelta en la liga: tabla y fecha intactas, la copa guarda la fecha 1');
+    // calendario: las fechas de la Sudamericana van los jueves
+    const cal = await q.evaluate(() => { post({ a: 'pause', v: 1 }); render(); goPg(3, true); const su = CLROWS.filter(x => /^Sudamericana/.test(x.cup || ''));
+      for (let i = 0; i < 12 && !document.querySelector('#club [data-cld][aria-label^="Sudamericana"]'); i++) document.querySelector('#club [data-clm="1"]').click();
+      const d = document.querySelector('#club [data-cld][aria-label^="Sudamericana"]'); if (d) d.click();
+      const dia = document.querySelector('#club .caldet small') && document.querySelector('#club .caldet small').textContent, em = [...document.querySelectorAll('#club [data-cld] em')].map(e => e.textContent);
+      return { em, n: su.length, p: su[0] && su[0].cup, dia } });
+    ok(cal.n === 14 && /^Sudamericana · Grupo [A-H] · fecha 2$/.test(cal.p || '') && /^Jueves/.test(cal.dia || ''), 'el calendario de Club muestra las 14 fechas que quedan de la Sudamericana, los jueves (' + cal.n + ', ' + cal.p + ', ' + cal.dia + ')');
+    ok(cal.em.includes('Sudam.') && cal.em.includes('C. Arg.') && !cal.em.includes('Copa'), 'cada día de copa dice cuál es: «Sudam.» o «C. Arg.»');
+    await q.evaluate(() => { const c = document.querySelector('#club .calh'); if (c) c.scrollIntoView({ block: 'start' }) }); await foto(q, '8-carrera-calendario');
+    // tabla anual de Primera con las clasificaciones
+    const an = await q.evaluate(() => { ZV = 'y'; cache['#tb'] = ''; render(); goPg(2, true); const t = document.querySelector('#tb'), z = [...t.querySelectorAll('tr[data-z]')].map(x => x.dataset.z).join('');
+      const leg = t.querySelector('.cqn'); if (leg) leg.scrollIntoView({ block: 'center' }); return { z, L: (z.match(/L/g) || []).length, S: (z.match(/S/g) || []).length, leg: [...t.querySelectorAll('.zleg span')].map(x => x.textContent.trim()), nota: leg && leg.textContent,
+        col: [...t.querySelectorAll('tr[data-z=L],tr[data-z=S]')].map(x => getComputedStyle(x).getPropertyValue('--zc').trim()) } });
+    ok(an.L === 6 && an.S === 6 && an.leg.includes('Copa Libertadores') && an.leg.includes('Copa Sudamericana') && /Provisorio/.test(an.nota || ''), 'tabla anual de Primera: 6 a la Libertadores y 6 a la Sudamericana, con su leyenda y la aclaración de que es provisorio (' + an.z + ')');
+    ok(an.col.every(c => !/#f2b705|#4aa3ff|yellow|gold/i.test(c)), 'las franjas de copa no son amarillas ni celestes');
+    await q.waitForTimeout(300); await foto(q, '9-carrera-tabla-anual');
+    // carrera uruguaya: la Tabla Anual con 2 a la Libertadores y 3 a la Sudamericana
+    const uy = await q.evaluate(async () => { CAR = ENG.realNew({ lg: 'uy', me: { club: 'uy_boston' } }); await cxSeason(); post({ a: 'pause', v: 1 }); UVV = 'y'; cache['#tb'] = ''; render(); goPg(2, true);
+      const t = document.querySelector('#tb'), z = [...t.querySelectorAll('tr[data-z]')].map(x => x.dataset.z).join(''); t.querySelector('table').scrollIntoView({ block: 'start' }); return { z, nota: (t.querySelector('.cqn') || {}).textContent } });
+    ok((uy.z.match(/L/g) || []).length === 3 && (uy.z.match(/S/g) || []).length === 3 && /vicecampeón uruguayos/.test(uy.nota || '') && /el mejor de la Anual/.test(uy.nota || ''), 'Tabla Anual uruguaya: 3 a la Libertadores y 3 a la Sudamericana, con la aclaración (' + uy.z + ')');
+    await q.waitForTimeout(300); await foto(q, '10-carrera-anual-uy');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.join(' | ') : ''));
   } catch (e) { ok(false, 'error: ' + e.message); }
   await browser.close(); srv.kill();

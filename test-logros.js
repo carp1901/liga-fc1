@@ -8,7 +8,7 @@ const C = o => ({ club: 'boca', modalidad: 'clasico', competicion: 'ar1', format
 const camp = o => C({ campeon: true, posicion: 1, resultado: 'Campeón', ...o });
 
 const vacio = calc([]);
-ok(Object.keys(vacio).length === 32, '32 logros');
+ok(Object.keys(vacio).length === 33, '33 logros');
 ok(Object.values(vacio).every(x => !x.ok && x.prog === 0 && x.meta > 0 && x.nombre && x.desc && ['bronce', 'plata', 'oro'].includes(x.rango) && x.icono), 'sin carreras: todos bloqueados, con nombre, descripción, rango e ícono');
 
 ok(calc([camp()]).primera.ok, 'Primera vuelta olímpica: un título');
@@ -24,6 +24,7 @@ ok(!calc([camp({ club: 'boca' })]).batacazo.ok && calc([camp({ club: debil })]).
 ok(!calc([camp({ club: 'boca', modalidad: 'barrial', competicion: 'caba' })]).batacazo.ok, 'Batacazo: una copa barrial usa la división real del club (Boca no cuenta)');
 ok(calc([camp({ modalidad: 'barrial', competicion: 'sur', club: 'banfield' })]).barrio.ok && !calc([camp()]).barrio.ok, 'Del barrio: título barrial');
 ok(calc([camp({ club: 'rosario', competicion: 'libertadores', formato: 'grupos', participantes: 32 })]).gloria.ok && !calc([camp({ competicion: 'libertadores', participantes: 8 })]).gloria.ok && !calc([C({ competicion: 'libertadores', participantes: 32 })]).gloria.ok, 'Gloria eterna: campeón de la Libertadores de 32 (no con 8 ni sin el título)');
+ok(calc([camp({ club: 'racing', competicion: 'sudamericana', formato: 'grupos', participantes: 40 })]).gloriasud.ok && !calc([camp({ competicion: 'sudamericana', participantes: 8 })]).gloriasud.ok && !calc([C({ competicion: 'sudamericana', participantes: 40 })]).gloriasud.ok && !calc([camp({ competicion: 'libertadores', participantes: 32 })]).gloriasud.ok, 'Gloria sudamericana: campeón de la Sudamericana (32 o más), no un 2.º puesto ni la Libertadores');
 ok(calc([camp({ club: 'uy_penarol', competicion: 'uy1' })]).charrua.ok && !calc([camp()]).charrua.ok, 'Charrúa: título en el fútbol uruguayo');
 ok(!calc([camp(), camp()]).todoterreno.ok && calc([camp(), camp({ modalidad: 'offline' })]).todoterreno.ok, 'Todoterreno: un título online y uno offline');
 

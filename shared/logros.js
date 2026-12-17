@@ -1,6 +1,6 @@
 // Logros del técnico: UNA sola definición para el servidor Node (store.js) y el Worker (src/social.mjs).
 // Se calculan desde TODAS las filas de `carreras` de la cuenta (no hace falta guardar nada nuevo).
-// calcular(rows, { favorito, tier }) → 32 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
+// calcular(rows, { favorito, tier }) → 33 logros { id, nombre, desc, rango, icono, ok, prog, meta }.
 //   tier(club, competicion): 0 = tercio más fuerte de su división, 2 = tercio más débil (Data.teamTier).
 'use strict';
 const Ranking = require('./ranking.js');
@@ -66,6 +66,7 @@ function calcular(rows, opts) {
     ['primera', 'Primera vuelta olímpica', 'Ganá tu primer título.', 'bronce', 'trofeo', Math.min(tit.length, 1), 1],
     ['copero', 'Copero', 'Ganá un mata-mata de 16 equipos o más.', 'plata', 'copa', si(tit.some(c => c.formato === 'copa' && num(c.participantes) >= 16)), 1],
     ['gloria', 'Gloria eterna', 'Ganá la Copa Libertadores.', 'oro', 'copa', si(tit.some(c => c.competicion === 'libertadores' && num(c.participantes) === 32)), 1],
+    ['gloriasud', 'Gloria sudamericana', 'Ganá la Copa Sudamericana.', 'oro', 'copa', si(tit.some(c => c.competicion === 'sudamericana' && num(c.participantes) >= 32)), 1],
     ['liguero', 'Liguero', 'Ganá una liga de 2 ruedas con 10 equipos o más.', 'plata', 'tabla', si(tit.some(c => c.formato === 'liga2' && num(c.participantes) >= 10)), 1],
     ['bicampeon', 'Bicampeón', 'Ganá 2 títulos con el mismo club.', 'plata', 'estrellas', Math.min(maxClub, 2), 2],
     ['dinastia', 'Dinastía', 'Ganá 5 títulos.', 'oro', 'corona', Math.min(tit.length, 5), 5],

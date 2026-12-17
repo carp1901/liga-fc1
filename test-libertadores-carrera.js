@@ -32,12 +32,12 @@ ok(!q.includes('velez') && q.length === 6, 'un campeón que desciende no juega: 
 q = E.libQual({ ...base, lib: { champ: 'estudiantes' } }, { tor: [{ champ: 'velez' }, { champ: 'talleres' }], anual, prim: [...prim] });
 ok(q[0] === 'estudiantes' && q.length === 6, 'el campeón de la Libertadores (argentino) ocupa una plaza y el resto se corre');
 
-console.log('\n== cupos de Uruguay (campeón y vicecampeón)');
+console.log('\n== cupos de Uruguay (campeón, vicecampeón y Uruguay 3)');
 const uyO = { uyr: { order: ['uy_penarol', 'uy_defensor', 'uy_nacional'], info: { def: { rds: [{ n: 'Final', a: 'uy_nacional', b: 'uy_penarol', w: 'uy_penarol' }] } } }, prim: ['uy_penarol', 'uy_nacional', 'uy_defensor'] };
 q = E.libQual({ lg: 'uy', season: 2026 }, uyO);
-ok(JSON.stringify(q) === JSON.stringify(['uy_penarol', 'uy_nacional']), 'el campeón y el perdedor de la final: ' + q.join(', '));
+ok(JSON.stringify(q) === JSON.stringify(['uy_penarol', 'uy_nacional', 'uy_defensor']), 'el campeón, el perdedor de la final y el mejor de la anual después de ellos: ' + q.join(', '));
 q = E.libQual({ lg: 'uy', season: 2026 }, { ...uyO, uyr: { order: uyO.uyr.order, info: { def: { rds: [] } } } });
-ok(JSON.stringify(q) === JSON.stringify(['uy_penarol', 'uy_defensor']), 'sin final: el vice es el mejor de la tabla anual sin el campeón');
+ok(JSON.stringify(q) === JSON.stringify(['uy_penarol', 'uy_defensor', 'uy_nacional']), 'sin final: el vice es el mejor de la tabla anual sin el campeón');
 
 console.log('\n== grupos desde 2027');
 const q6 = ['velez', 'talleres', 'huracan', 'boca', 'river', 'racing'], G = E.libGrupos({ season: 2027 }, q6);
@@ -48,6 +48,10 @@ const fz = id => D.TM[id].r || 0, ordF = G.flat().slice().sort((a, b) => fz(b) -
 ok(G.every(z => z.length === 4 && [0, 1, 2, 3].every(b => z.filter(id => bombo(id) === b).length === 1)), 'sorteo por bombos: un club de cada bombo (por fuerza) en cada grupo');
 ok(G.every(z => new Set(z.map(PD)).size === 4), 'ningún grupo repite país');
 ok(JSON.stringify(G.map(z => z.slice().sort())) !== JSON.stringify(LIB.grupos.map(z => z.slice().sort())), 'los grupos 2027 no son los de 2026');
+// carrera uruguaya 2027: entran 3 uruguayos y sale el extranjero más flojo
+const q3 = ['uy_defensor', 'uy_liverpool', 'uy_danubio'], GU = E.libGrupos({ season: 2027, lg: 'uy' }, q3), flojo = ext.slice().sort((a, b) => fz(a) - fz(b) || (a < b ? -1 : 1))[0];
+ok(GU && GU.flat().length === 32 && new Set(GU.flat()).size === 32 && q3.every(id => GU.flat().includes(id)) && !GU.flat().includes(flojo) && ext.filter(id => id !== flojo).every(id => GU.flat().includes(id)), 'Uruguay con 3 cupos: 32 clubes, los 3 uruguayos adentro y sale solo el extranjero más flojo (' + flojo + ')');
+ok(!E.libGrupos({ season: 2027, lg: 'uy' }, q3, flojo).flat().includes(ext.slice().sort((a, b) => fz(a) - fz(b) || (a < b ? -1 : 1))[1]) && E.libGrupos({ season: 2027, lg: 'uy' }, q3, flojo).flat().includes(flojo), 'el campeón vigente nunca sale: si es el más flojo, sale el siguiente');
 const Gc = E.libGrupos({ season: 2027 }, q6, 'pe_cusco');
 ok(Gc && Gc.some(z => z.includes('pe_cusco') && z.every(id => id === 'pe_cusco' || fz(id) <= 1e3)) && Gc.flat().slice().sort((a, b) => (b === 'pe_cusco' ? 1e3 : 0) + fz(b) - ((a === 'pe_cusco' ? 1e3 : 0) + fz(a)) || (a < b ? -1 : 1)).slice(0, 8).includes('pe_cusco'), 'el campeón vigente va al bombo 1');
 ok(Gc.every(z => z.filter(id => ['pe_cusco', ...ordF.slice(0, 7).filter(x => x !== 'pe_cusco')].includes(id)).length === 1), 'con el campeón en el bombo 1 sigue habiendo un cabeza de serie por grupo');
