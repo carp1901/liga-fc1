@@ -1,0 +1,218 @@
+{
+  "competicion": "Copa Sudamericana 2026",
+  "consultado": "2026-12-16",
+  "fuentes": "planteles/fuentes/sudamericana-2026.md",
+  "grupos": {
+    "A": [
+      "ec_macara",
+      "tigre",
+      "co_america",
+      "pe_alianza"
+    ],
+    "B": [
+      "br_atleticomg",
+      "pe_cienciano",
+      "uy_juventud",
+      "ve_puertocabello"
+    ],
+    "C": [
+      "br_saopaulo",
+      "cl_ohiggins",
+      "co_millonarios",
+      "uy_boston"
+    ],
+    "D": [
+      "py_recoleta",
+      "br_santos",
+      "sanlorenzo",
+      "ec_cuenca"
+    ],
+    "E": [
+      "br_botafogo",
+      "ve_caracas",
+      "racing",
+      "bo_petrolero"
+    ],
+    "F": [
+      "uy_torque",
+      "br_gremio",
+      "riestra",
+      "cl_palestino"
+    ],
+    "G": [
+      "py_olimpia",
+      "br_vasco",
+      "cl_audax",
+      "barracas"
+    ],
+    "H": [
+      "river",
+      "br_bragantino",
+      "ve_carabobo",
+      "bo_blooming"
+    ]
+  },
+  "extranjeros": {
+    "ec_macara": {
+      "nombre": "Macará",
+      "pais": "Ecuador",
+      "tm": "/cd-macara/startseite/verein/17426",
+      "espn": "18439",
+      "wiki": "Club Deportivo Macará"
+    },
+    "co_america": {
+      "nombre": "América de Cali",
+      "pais": "Colombia",
+      "tm": "/cd-america-de-cali/startseite/verein/2352",
+      "espn": "8109",
+      "wiki": "América de Cali"
+    },
+    "pe_alianza": {
+      "nombre": "Alianza Atlético",
+      "pais": "Perú",
+      "tm": "/alianza-atletico-sullana/startseite/verein/17479",
+      "espn": "5267",
+      "wiki": "Club Alianza Atlético Sullana"
+    },
+    "br_atleticomg": {
+      "nombre": "Atlético Mineiro",
+      "pais": "Brasil",
+      "tm": "/clube-atletico-mineiro/startseite/verein/330",
+      "espn": "7632",
+      "wiki": "Clube Atlético Mineiro"
+    },
+    "pe_cienciano": {
+      "nombre": "Cienciano",
+      "pais": "Perú",
+      "tm": "/club-cienciano/startseite/verein/2729",
+      "espn": "3372",
+      "wiki": "Club Cienciano"
+    },
+    "ve_puertocabello": {
+      "nombre": "Academia Puerto Cabello",
+      "pais": "Venezuela",
+      "tm": "/academia-puerto-cabello/startseite/verein/45193",
+      "espn": "18995",
+      "wiki": "Academia Puerto Cabello Club de Fútbol"
+    },
+    "br_saopaulo": {
+      "nombre": "São Paulo",
+      "pais": "Brasil",
+      "tm": "/fc-sao-paulo/startseite/verein/585",
+      "espn": "2026",
+      "wiki": "São Paulo Futebol Clube"
+    },
+    "cl_ohiggins": {
+      "nombre": "O'Higgins",
+      "pais": "Chile",
+      "tm": "/cd-ohiggins/startseite/verein/11470",
+      "espn": "6072",
+      "wiki": "Club Deportivo O'Higgins"
+    },
+    "co_millonarios": {
+      "nombre": "Millonarios",
+      "pais": "Colombia",
+      "tm": "/millonarios-fc/startseite/verein/2350",
+      "espn": "5484",
+      "wiki": "Millonarios Fútbol Club"
+    },
+    "py_recoleta": {
+      "nombre": "Recoleta",
+      "pais": "Paraguay",
+      "tm": "/club-deportivo-recoleta/startseite/verein/14545",
+      "espn": "22517",
+      "wiki": "Recoleta Football Club"
+    },
+    "br_santos": {
+      "nombre": "Santos",
+      "pais": "Brasil",
+      "tm": "/fc-santos/startseite/verein/221",
+      "espn": "2674",
+      "wiki": "Santos Futebol Clube"
+    },
+    "ec_cuenca": {
+      "nombre": "Deportivo Cuenca",
+      "pais": "Ecuador",
+      "tm": "/deportivo-cuenca/startseite/verein/8781",
+      "espn": "4812",
+      "wiki": "Club Deportivo Cuenca (Ecuador)"
+    },
+    "br_botafogo": {
+      "nombre": "Botafogo",
+      "pais": "Brasil",
+      "tm": "/botafogo-rio-de-janeiro/startseite/verein/537",
+      "espn": "6086",
+      "wiki": "Botafogo de Futebol e Regatas"
+    },
+    "ve_caracas": {
+      "nombre": "Caracas",
+      "pais": "Venezuela",
+      "tm": "/caracas-fc/startseite/verein/531",
+      "espn": "4811",
+      "wiki": "Caracas Fútbol Club"
+    },
+    "bo_petrolero": {
+      "nombre": "Independiente Petrolero",
+      "pais": "Bolivia",
+      "tm": "/club-independiente-petrolero/startseite/verein/30854",
+      "espn": "20889",
+      "wiki": "Club Independiente Petrolero"
+    },
+    "br_gremio": {
+      "nombre": "Grêmio",
+      "pais": "Brasil",
+      "tm": "/gremio-porto-alegre/startseite/verein/210",
+      "espn": "6273",
+      "wiki": "Grêmio Foot-Ball Porto Alegrense"
+    },
+    "cl_palestino": {
+      "nombre": "Palestino",
+      "pais": "Chile",
+      "tm": "/cd-palestino/startseite/verein/6536",
+      "espn": "4422",
+      "wiki": "Club Deportivo Palestino"
+    },
+    "py_olimpia": {
+      "nombre": "Olimpia",
+      "pais": "Paraguay",
+      "tm": "/olimpia-asuncion/startseite/verein/629",
+      "espn": "2675",
+      "wiki": "Club Olimpia"
+    },
+    "br_vasco": {
+      "nombre": "Vasco da Gama",
+      "pais": "Brasil",
+      "tm": "/vasco-da-gama-rio-de-janeiro/startseite/verein/978",
+      "espn": "3454",
+      "wiki": "Club de Regatas Vasco da Gama"
+    },
+    "cl_audax": {
+      "nombre": "Audax Italiano",
+      "pais": "Chile",
+      "tm": "/audax-italiano/startseite/verein/6363",
+      "espn": "4138",
+      "wiki": "Audax Italiano"
+    },
+    "br_bragantino": {
+      "nombre": "Bragantino",
+      "pais": "Brasil",
+      "tm": "/red-bull-bragantino/startseite/verein/8793",
+      "espn": "6079",
+      "wiki": "Red Bull Bragantino"
+    },
+    "ve_carabobo": {
+      "nombre": "Carabobo",
+      "pais": "Venezuela",
+      "tm": "/carabobo-fc/startseite/verein/14682",
+      "espn": "6037",
+      "wiki": "Carabobo Fútbol Club"
+    },
+    "bo_blooming": {
+      "nombre": "Blooming",
+      "pais": "Bolivia",
+      "tm": "/blooming-santa-cruz/startseite/verein/8056",
+      "espn": "6047",
+      "wiki": "Club Blooming"
+    }
+  }
+}

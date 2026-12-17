@@ -246,8 +246,36 @@ ec_idv|Indep. del Valle|#111111|#0b3d91|70|Ecuador
 ve_ucv|UCV|#0000ff|#d1001f|69|Venezuela
 py_libertad|Libertad|#ffffff|#111111|68|Paraguay`;
 RI.split('\n').forEach(l=>{const[id,name,c1,c2,r,country]=l.split('|');TM[id]={id,name,c1,c2,r:+r,country,intl:1,hid:1}});
+// Copa Sudamericana 2026 (PR 9c, 16/12/2026): los 23 clubes extranjeros de su fase de grupos, con el mismo criterio que los
+// de la Libertadores (colores de la ficha del club en Wikipedia; r por los 5 clubes argentinos de media del XI más parecida).
+// Participantes y grupos con dos fuentes: planteles/fuentes/sudamericana-2026.md.
+const RS=`ec_macara|Macará|#87cefa|#0000ff|69|Ecuador
+co_america|América de Cali|#d22630|#ffffff|68|Colombia
+pe_alianza|Alianza Atlético|#00539f|#ffffff|66|Perú
+br_atleticomg|Atlético Mineiro|#111111|#ffffff|75|Brasil
+pe_cienciano|Cienciano|#ed0011|#ffffff|69|Perú
+ve_puertocabello|Acad. Puerto Cabello|#ff6013|#0306a8|69|Venezuela
+br_saopaulo|São Paulo|#ffffff|#ff0000|75|Brasil
+cl_ohiggins|O'Higgins|#83ccf9|#ffffff|69|Chile
+co_millonarios|Millonarios|#0743bf|#ffffff|72|Colombia
+py_recoleta|Recoleta|#ffff00|#000000|66|Paraguay
+br_santos|Santos|#ffffff|#111111|75|Brasil
+ec_cuenca|Dep. Cuenca|#ff001a|#ffff00|69|Ecuador
+br_botafogo|Botafogo|#111111|#ffffff|75|Brasil
+ve_caracas|Caracas|#f00012|#000000|66|Venezuela
+bo_petrolero|Indep. Petrolero|#b60000|#ffffff|66|Bolivia
+br_gremio|Grêmio|#87ceeb|#000000|75|Brasil
+cl_palestino|Palestino|#007a3d|#ce1126|68|Chile
+py_olimpia|Olimpia|#ffffff|#111111|68|Paraguay
+br_vasco|Vasco da Gama|#000000|#ffffff|75|Brasil
+cl_audax|Audax Italiano|#009966|#ffffff|69|Chile
+br_bragantino|Bragantino|#ffffff|#ff0000|72|Brasil
+ve_carabobo|Carabobo|#571a24|#ffffff|69|Venezuela
+bo_blooming|Blooming|#069fff|#ffffff|69|Bolivia`;
+RS.split('\n').forEach(l=>{const[id,name,c1,c2,r,country]=l.split('|');TM[id]={id,name,c1,c2,r:+r,country,intl:1,hid:1}});
 // Copa internacional: mismo prefijo 'cup:' que las copas regionales; grupos reales (A–H, en orden) y formato fijo en el motor.
-const INTL=[{id:'libertadores',intl:1,title:'Copa Libertadores 2026',name:'Libertadores 2026',desc:'Los 32 de la fase de grupos 2026, con sus grupos reales. Grupos a ida y vuelta, playoffs a ida y vuelta y final única.',grupos:[["br_flamengo", "estudiantes", "co_medellin", "pe_cusco"], ["cl_coquimbo", "co_tolima", "uy_nacional", "pe_universitario"], ["rivadavia", "br_fluminense", "bo_bolivar", "ve_laguaira"], ["cl_ucatolica", "br_cruzeiro", "boca", "ec_barcelona"], ["br_corinthians", "platense", "co_santafe", "uy_penarol"], ["py_cerro", "br_palmeiras", "pe_cristal", "co_junior"], ["ec_ldu", "br_mirassol", "lanus", "bo_alwaysready"], ["ec_idv", "rosario", "ve_ucv", "py_libertad"]]}];
+const INTL=[{id:'libertadores',intl:1,title:'Copa Libertadores 2026',name:'Libertadores 2026',desc:'Los 32 de la fase de grupos 2026, con sus grupos reales. Grupos a ida y vuelta, playoffs a ida y vuelta y final única.',grupos:[["br_flamengo", "estudiantes", "co_medellin", "pe_cusco"], ["cl_coquimbo", "co_tolima", "uy_nacional", "pe_universitario"], ["rivadavia", "br_fluminense", "bo_bolivar", "ve_laguaira"], ["cl_ucatolica", "br_cruzeiro", "boca", "ec_barcelona"], ["br_corinthians", "platense", "co_santafe", "uy_penarol"], ["py_cerro", "br_palmeiras", "pe_cristal", "co_junior"], ["ec_ldu", "br_mirassol", "lanus", "bo_alwaysready"], ["ec_idv", "rosario", "ve_ucv", "py_libertad"]]},
+ {id:'sudamericana',intl:1,l3:1,title:'Copa Sudamericana 2026',name:'Sudamericana 2026',desc:'Los 32 de la fase de grupos 2026, con sus grupos reales. Los primeros van a octavos; los segundos juegan un playoff contra los terceros de la Libertadores. Todo a ida y vuelta, final única.',grupos:[["ec_macara", "tigre", "co_america", "pe_alianza"], ["br_atleticomg", "pe_cienciano", "uy_juventud", "ve_puertocabello"], ["br_saopaulo", "cl_ohiggins", "co_millonarios", "uy_boston"], ["py_recoleta", "br_santos", "sanlorenzo", "ec_cuenca"], ["br_botafogo", "ve_caracas", "racing", "bo_petrolero"], ["uy_torque", "br_gremio", "riestra", "cl_palestino"], ["py_olimpia", "br_vasco", "cl_audax", "barracas"], ["river", "br_bragantino", "ve_carabobo", "bo_blooming"]]}];
 INTL.forEach(c=>c.clubs=c.grupos.flat());
 const FM=[[4,4,2],[4,3,3],[3,5,2],[4,5,1],[5,3,2],[4,5,1],[4,4,2],[3,4,3],[5,4,1],[4,4,2],[4,5,1],[4,5,1],[3,6,1],[5,2,3]];
 const FN=['4-4-2','4-3-3','3-5-2','4-5-1','5-3-2','4-2-3-1','4-2-2-2','3-4-3','5-4-1','4-3-1-2','4-1-4-1','4-4-1-1','3-4-2-1','5-2-3'];
