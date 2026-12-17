@@ -967,3 +967,15 @@ Reporte del dueño, a x5:
   - los goles del 2D coinciden con los del motor;
   - no se pierden penales;
   - el festejo de un gol va a 2 px por paso como máximo.
+
+### 18.19 Reloj un poco más rápido y falso fallo de `test-marcador-2d`
+- **Reloj («quedó un poco lento»).**
+  - **Medición** (juego libre, 6 partidos): los armados más largos de córners, tiros libres y laterales (perfilado y carrera) alargaron el partido un 4% en pasos del 2D.
+  - **Cambio:** en el partido alojado, el 2D avanza un 10% más rápido a cada velocidad (`HSPD=1.1`). El reloj del motor sigue al minuto del 2D, así que los minutos pasan antes sin cambiar cuánto juego entra en cada uno: mismas llegadas, goles y estadísticas.
+  - Se descartó bajar los pasos por minuto o acelerar el reloj en los armados, porque los dos sacan juego a cada minuto (era el problema del «partido pobre»).
+  - El festejo de la tanda sigue a x1 real.
+- **`test-marcador-2d` fallaba 1 de cada 20 corridas** con «festejo del 2D sin gol en el marcador».
+  - **Causa:** una pelota parada que se resuelve en el mismo tick del pitazo final. El motor suma el gol, pero el test cortaba el bucle sin leer ese último gol.
+  - El azar venía de los plazos de reloj real de la pelota parada.
+  - **Corrección:** el test hace una última pasada después del final. Antes fallaba 2 de 40 corridas; ahora pasa 40 de 40.
+  - El marcador del juego estaba bien.
