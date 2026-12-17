@@ -896,3 +896,36 @@ Reporte del dueño, a x5:
   - que haya cortes, divididas y protección;
   - sin NaN;
   - determinismo.
+
+### 18.17 Perfilado antes de patear y carrera en pelota parada (pruebas del dueño)
+
+- **Pelota «teletransportada» al costado o para atrás.**
+  - **Causa:** el que iba a pasar giraba sobre la pelota (`S.pend`), pero el rumbo de conducción lo tironeaba de vuelta hacia el arco cada paso. Además, a los 15 pasos pateaba igual, todavía sin estar detrás de la pelota. Los remates no tenían perfilado.
+  - **Cambios:**
+    - mientras se perfila, el rumbo lo maneja `S.pend`;
+    - gira al ritmo en que puede rodear la pelota y patea recién con la pelota adelante y el cuerpo hacia el destino (diferencia menor a 0,5 rad);
+    - si a los 28 pasos no llegó a acomodarse, no patea de costado: la protege y vuelve a elegir;
+    - el remate (`shootT`) sale directo si el arco está a menos de unos 60° de su frente (remate cruzado) y, si no, primero se acomoda.
+  - **Resultado:** las patadas de costado o para atrás sin perfilarse pasan de unas 9 a 2 por partido (`test-perfilado-2d`).
+- **Córner y centro de tiro libre («hacía un giro y tiraba el centro»).**
+  - **Causa:** se paraba al lado de la pelota, caminaba hacia atrás y después corría hasta la pelota frenando, porque el destino era la pelota misma. Le pegaba casi parado y con otro ángulo.
+  - **Ahora:**
+    - se para en diagonal detrás de la pelota, del lado de su pie hábil (`rup`);
+    - hace una pausa;
+    - arranca con un primer paso hacia la pelota y entra en la línea del centro, pasando por la pelota sin frenar (al menos 6 pasos de carrera).
+  - En el córner, el juez de línea de ese lado se corre por la raya para no tapar la carrera.
+- **Tiro libre directo:** lugar en diagonal y carrera que pasa por la pelota.
+- **Medición** (`test-perfilado-2d`, 12 casos de cada uno):
+
+| Jugada | Ángulo medio entre carrera y salida | Antes |
+|---|---|---|
+| Córner | 16°, siempre corriendo | llegaba casi parado |
+| Centro de tiro libre | 19° | |
+| Tiro libre directo | 6° | |
+
+- **Calibración:** se comparó contra la versión publicada (420 partidos de juego libre con la publicada, 480 con esta).
+  - Goles: 2,82 → 2,64 (−6%).
+  - Remates: 14,3 → 14,0 (−2%).
+  - Al arco: 8,0 → 7,6.
+  - Pases: 150 → 145.
+  - Queda dentro de la tolerancia: perfilarse lleva un instante y a veces el rival llega a cerrar.
