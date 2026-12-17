@@ -12,9 +12,13 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
   try {
     const ctx = await browser.newContext({ ...devices['Pixel 5'] }), errs = [], p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
+    // pantalla completa también en el menú principal, al lado de Ajustes
+    const fs0 = await p.evaluate(() => ({ en: !!document.fullscreenEnabled, b: !!document.querySelector('#htop .hset #bset + #fsb0 svg') }));
+    ok(fs0.en && fs0.b, 'botón de pantalla completa en el menú principal, al lado de Ajustes');
+    if (SHOTS) await p.locator('#htop').screenshot({ path: path.join(SHOTS, 'extras-0-menu-principal.png') });
     // carrera con dos temporadas ya cerradas (Racing)
     await p.evaluate(async () => {
-      ENG.CFG.fastWaits = true; CUR = { slot: 1 }; let car = ENG.realNew({ me: { club: 'racing' } });
+      ENG.CFG.fastWaits = true; CUR = { slot: 1 }; let car = ENG.realNew({ me: { club: 'racing' } }); car.dtn = 'Profe Test';
       const sg1 = ids => Object.fromEntries(ids.map((id, i) => [id, { pj: 15, gf: 20, ga: 10, pts: 30 - (i % 10), g: 9, e: 3, p: 3 }]));
       for (let k = 0; k < 2; k++) { const t = ENG.careerCfg(car).teams.slice().sort(() => Math.random() - .5); const r = ENG.careerClose(car, t.map((id, i) => ({ id, pj: 29, gf: 60 - i, ga: 10 + i, pts: 80 - i * 2, g: 25 - i, e: 5, p: i })), [sg1(t), sg1(t)]); car = r.car; }
       CAR = car; await cxSeason(); post({ a: 'pause', v: 1 }); render();
@@ -32,7 +36,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(900);
     ok(await vis() === 4 && await p.evaluate(() => PGN.cur) === 4, 'el botón «Extras» lleva a Extras, a la derecha de todo');
     const home = await p.evaluate(() => [...document.querySelectorAll('#extras .exc')].map(b => ({ k: b.dataset.ex, d: b.disabled, t: b.textContent })));
-    ok(home.length === 5 && home.map(x => x.k).join() === 'mer,tro,dt,h2h,ht' && home.filter(x => !x.d).map(x => x.k).join() === 'tro,h2h,ht', 'Extras con 5 tarjetas; ya andan la sala de trofeos, el historial y la tabla histórica');
+    ok(home.length === 5 && home.map(x => x.k).join() === 'mer,tro,dt,h2h,ht' && home.filter(x => !x.d).map(x => x.k).join() === 'tro,dt,h2h,ht', 'Extras con 5 tarjetas; andan todas menos el mercado');
     await foto(p, '1-extras');
     await p.evaluate(() => { const b = document.querySelector('#gtop .pga[data-pgo="-1"]'); if (b) b.click() }); await p.waitForTimeout(900);
     ok(await p.evaluate(() => PGN.cur) === 2, 'la flecha ‹ desde Extras va a Competición');
@@ -108,6 +112,16 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     await p.click('#gtop [data-pg="3"]'); await p.waitForTimeout(900);
     await p.evaluate(() => document.querySelector('#club [data-exgo=tro]').click()); await p.waitForTimeout(900);
     ok(await p.evaluate(() => PGN.cur === 4 && !!document.querySelector('#extras .extro')), 'desde la sala de trofeos de Club se abre la general');
+    // ranking de técnicos
+    await p.evaluate(() => { EXV = 'dt'; EXF.dtp = ''; EXA = 0; extrasUI(S, 1); scrollTo(0, 0) }); await p.waitForTimeout(300);
+    const rk = await p.evaluate(() => { const f = [...document.querySelectorAll('#extras .exdt tr')].slice(1); const me = document.querySelector('#extras .exdt tr.me'); return { n: f.length, me: me && me.textContent, mov: document.querySelectorAll('#extras .exmv li').length, sel: !!document.querySelector('#extras [data-exf="dtp"]') }; });
+    ok(rk.n === 60 && /Profe Test/.test(rk.me || '') && /Racing/.test(rk.me || '') && rk.mov > 0 && rk.sel, 'ranking de técnicos: 60 filas, tu fila marcada (' + (rk.me || '').replace(/\s+/g, ' ').trim() + ') y ' + rk.mov + ' movimientos');
+    await foto(p, '6-tecnicos');
+    await p.selectOption('#extras [data-exf="dtp"]', 'u'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => /Temporada 2027/.test(document.querySelector('#extras [data-exf="dtp"]').selectedOptions[0].textContent) && document.querySelectorAll('#extras .exdt tr').length > 1), 'el filtro muestra la última temporada (2027)');
+    // antes del primer cierre: los DT de tu división
+    await p.evaluate(() => { const c = CAR; CAR = { ...c, dt: undefined, dtr: undefined, dtm: undefined }; EXF.dtp = ''; extrasUI(S, 1); window.__dt0 = document.querySelector('#extras').textContent; CAR = c; EXK = ''; extrasUI(S, 1) });
+    ok(await p.evaluate(() => /arranca al terminar la temporada/.test(window.__dt0) && /Sin DT|[A-Z][a-z]+ [A-Z]/.test(window.__dt0)), 'antes del primer cierre muestra los DT de tu división');
     // fuera de la carrera
     await p.evaluate(() => { CAR = null; EXV = ''; extrasUI(S) });
     ok(await p.evaluate(() => /Disponible en el modo carrera/.test(document.querySelector('#extras').textContent) && [...document.querySelectorAll('#extras .exc')].every(b => b.disabled)), 'fuera de la carrera: aviso y tarjetas deshabilitadas');
