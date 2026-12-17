@@ -31,7 +31,7 @@ for (let i = 0; i < 6; i++) {
     }
     if (c && c.in && c.k == 'pen' && !(c.e && c.e.fin)) { R.celN++; if (c.taker) R.celV = Math.max(R.celV, Math.hypot(c.taker.vx, c.taker.vy)) }
     if (c && c.fc) fcIn = 1;
-    if (c && c.fc) { lastFc = c; if (S.n - c.t2 >= 200 && !c.done1) { c.done1 = 1; const sp = c.fc.sp; c.fc.m.forEach(p => { R.fcTot++; if (Math.hypot(p.x - sp.x, p.y - sp.y) < 60) R.fcCerca++ }); S.P.forEach(p => { if (p.off || p.k == 0 || p === sp || c.fc.m.includes(p) || p === c.taker) return; R.perd++; if (Math.abs(p.x - W / 2) > 6) R.perdFuera++ }) } }
+    if (c && c.fc) { lastFc = c; if (S.n - c.t2 >= 200 && !c.done1) { c.done1 = 1; const sp = c.fc.sp; c.fc.m.forEach(p => { R.fcTot++; if (Math.hypot(p.x - sp.x, p.y - sp.y) < 60) R.fcCerca++ }); } if (c.cdone && !c.chk) { c.chk = 1; (c.fc.L || []).forEach(p => { R.perd++; if (p.vg && p.y > 420) R.perdFuera++ }) } }
   }
   if (lastFc && lastFc.cdone) R.fc++;
   R.goles += gl;
@@ -39,14 +39,14 @@ for (let i = 0; i < 6; i++) {
   ck(!S.sc && !S.q.length, 'partido ' + i + ': la tanda no terminó');
   ck(fcIn, 'partido ' + i + ': no hubo festejo final');
 }
-console.log('muestras de fila', R.fila, '· fuera de la columna', R.filaMala, '· equipos mezclados', R.sep, '· hueco máx. entre vecinos', R.maxGap.toFixed(1), '· festejos finales', R.fc, '· cerca del festejado', R.fcCerca + '/' + R.fcTot, '· goles 2D/motor', R.goles + '/' + R.golesMot, '· vel. máx. festejo', R.celV.toFixed(2));
+console.log('muestras de fila', R.fila, '· fuera de la columna', R.filaMala, '· equipos mezclados', R.sep, '· hueco máx. entre vecinos', R.maxGap.toFixed(1), '· festejos finales', R.fc, '· cerca del festejado', R.fcCerca + '/' + R.fcTot, '· al vestuario', R.perdFuera + '/' + R.perd, '· goles 2D/motor', R.goles + '/' + R.golesMot, '· vel. máx. festejo', R.celV.toFixed(2));
 ck(R.fila > 100, 'pocas muestras de la fila: ' + R.fila);
 ck(R.filaMala / R.fila < .03, 'la fila no está en una sola columna: ' + R.filaMala + '/' + R.fila);
 ck(R.sep === 0, 'un equipo se mezcla con el otro en la fila: ' + R.sep);
 ck(R.maxGap <= 42, 'la fila tiene huecos (más de 42 px: solo puede faltar el que patea entre vecinos): ' + R.maxGap.toFixed(1));
 ck(R.fc === 6, 'el festejo final no terminó en todas las tandas: ' + R.fc);
 ck(R.fcCerca / R.fcTot > .8, 'el festejo final no reúne a los compañeros: ' + R.fcCerca + '/' + R.fcTot);
-ck(R.perdFuera === 0, 'los que no festejan se van de la fila: ' + R.perdFuera + '/' + R.perd);
+ck(R.perd > 0 && R.perdFuera === R.perd, 'los que perdieron no llegan al vestuario: ' + R.perdFuera + '/' + R.perd);
 ck(R.goles === R.golesMot, 'goles de la tanda 2D ' + R.goles + ' ≠ motor ' + R.golesMot);
 ck(R.sinJugar === 0, 'penales sin jugar en el 2D: ' + R.sinJugar);
 ck(R.celV <= 2, 'el festejo de un gol de la tanda va muy rápido: ' + R.celV.toFixed(2) + ' px por paso');
