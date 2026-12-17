@@ -27,6 +27,8 @@ const ETAPAS = [
   { csv: 'planteles/borradores/uruguay-segunda-2026/completo.csv' },   // Uruguay: Segunda 2026, solo los clubes con fuente 2026 (River Plate, Fénix, Rentistas)
   // Copa Libertadores 2026: los 24 extranjeros (TM + ESPN/Promiedos, media por valor de mercado; tools/plantel-libertadores.js)
   ...['bolivia', 'brasil', 'chile', 'colombia', 'ecuador', 'paraguay', 'peru', 'venezuela'].map(p => ({ csv: `planteles/libertadores/${p}.csv` })),
+  // Copa Sudamericana 2026: los 23 extranjeros, mismo método (TM + ESPN/Wikipedia; tools/plantel-libertadores.js --copa sudamericana)
+  ...['bolivia', 'brasil', 'chile', 'colombia', 'ecuador', 'paraguay', 'peru', 'venezuela'].map(p => ({ csv: `planteles/sudamericana/${p}.csv` })),
 ];
 
 // Todos los CSV que alimentan el juego, en orden de publicación (los usa también test-planteles-sync.js).
