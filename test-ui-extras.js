@@ -23,6 +23,10 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     const nav = await p.evaluate(() => ({ t: [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()), cur: PGN.cur, x: [...document.querySelectorAll('#pgs>.pg')].map(s => s.dataset.p) }));
     ok(nav.t.join('|') === 'Club|Plantel|Partido|Competición|Extras' && nav.x.join('') === '30124' && nav.cur === 1, 'menú: ' + nav.t.join(' · ') + ', y arranca en Partido');
     await foto(p, '0-menu');
+    // optimización: mientras Extras no se ve, no se arma su HTML en cada redibujo
+    const nx = await p.evaluate(() => { let n = 0; const o = extrasHTML; window.extrasHTML = extrasHTML = (...a) => (n++, o(...a)); for (let i = 0; i < 20; i++) render(); const fuera = n; goPg(4); const llegar = n - fuera; for (let i = 0; i < 20; i++) render(); const quieto = n - fuera - llegar; extrasHTML = window.extrasHTML = o; goPg(1); return { fuera, llegar, quieto }; });
+    ok(nx.fuera === 0 && nx.llegar >= 1 && nx.quieto === 0, 'Extras se arma solo al estar a la vista y no se rearma si nada cambió (' + JSON.stringify(nx) + ')');
+    await p.waitForTimeout(900);
     // flechas y deslizar siguen el orden nuevo
     const vis = () => p.evaluate(() => { const w = document.querySelector('#pgs'); return PGORD[Math.round(w.scrollLeft / w.clientWidth)]; });
     await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(900);
