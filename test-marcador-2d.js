@@ -33,6 +33,7 @@ for (let sala = 0; sala < 5; sala++) {
     if ((r.ms || []).some(m => m.spg && Object.keys(m.spg).length)) { try { JSON.stringify(E.saveRoom(room)) } catch (er) { guardar.push(String(er.message).slice(0, 60)) } }   // un gol de pelota parada en camino no impide guardar la sala
     E.tickRoom(room); if ((r.ms || []).length && r.ms.every(m => m.finished)) break;
   }
+  for (const m of E.rooms[room].ms || []) { let n = seen.get(m) || 0; const sm = m.sim || lastSim.get(m); while (n < m.gl.length) { const g = m.gl[n++]; recs.push({ m, g, at: sm ? { sim: sm, n: sm.n } : null }); } seen.set(m, n); }   // el gol que entra en el mismo tick del pitazo final (pelota parada que se resuelve al cierre): el motor lo suma, pero el bucle ya cortaba sin anotarlo
 }
 const bad = [], lead = [];
 for (const x of recs) {
