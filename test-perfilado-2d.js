@@ -20,7 +20,7 @@ class S2 extends Sim {
 }
 E.CFG.Sim = S2;
 const T = ['boca', 'river', 'racing', 'independiente', 'sanlorenzo', 'huracan', 'velez', 'estudiantes'];
-for (let sala = 0; sala < 3; sala++) {
+for (let sala = 0; sala < 8; sala++) {   // 16 partidos: con menos, el promedio variaba entre corridas y rozaba el límite
   const room = 'pr' + sala, pids = ['p1', 'p2', 'p3', 'p4'];
   E.act({ a: 'create', pid: 'p1', name: 'J1', room, uid: 'u1', cfg: { div: 'ar1', fmt: 'liga1', n: 4 } });
   for (let i = 1; i < 4; i++) E.act({ a: 'join', pid: pids[i], name: 'J' + (i + 1), room, uid: 'u' + (i + 1) });

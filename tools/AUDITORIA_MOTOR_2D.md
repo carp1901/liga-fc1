@@ -943,7 +943,12 @@ Reporte del dueño, a x5:
   - **Ahora:**
     - durante el festejo de un penal la página avanza a x1 como máximo; el resto de la tanda sigue a la velocidad elegida;
     - gol no definitorio: trota hasta 1,7 px por paso hacia la tribuna cercana y salta (`pcel`);
-    - penal que define: los compañeros salen de la fila escalonados, a 2,8 px por paso como máximo, rodean al que convirtió o al arquero y saltan (`fcel`); el rival se queda en la fila.
+    - penal que define: los compañeros salen de la fila escalonados, a 2,8 px por paso como máximo, rodean al que convirtió o al arquero y saltan (`fcel`);
+    - los que perdieron dejan la fila de a uno (el arquero primero) y se van caminando al vestuario, por la salida debajo de la mitad; el festejo termina cuando ya salieron (con tope).
+- **Cartel de la tanda (arriba de la cancha):**
+  - **Rediseño:** franja con el color de cada club, el próximo penal marcado con un aro dorado que late, resultado en un recuadro, etiqueta de «Muerte súbita» y, al final, el ganador resaltado en dorado y el que perdió atenuado.
+  - **Bug:** una regla `.psr` de la sala de espera online se le aplicaba al cartel y lo desarmaba. Ahora el cartel tiene sus propios estilos.
+- **Prueba de punta a punta (Chromium, x5):** copa offline con el partido empatado al final y tanda real del motor (8 penales). El 2D mostró cada penal a la par del motor, sin cola, y el cartel «GANA POR PENALES» salió después del último. Sin errores de JavaScript.
 - **Bug de paso:** con la cola del 2D llena (7 o más jugadas), los penales errados de la tanda se descartaban, y podía perderse incluso la patada que define. Ahora no se descartan nunca.
 - **Ceremonia (misma duración, 8,5 s).**
   - Salen de a pares, el arquero adelante, y el que va más lejos sale primero. Todos llegan juntos a la fila; antes cruzaban la cancha a casi 500 px por segundo.
@@ -958,7 +963,7 @@ Reporte del dueño, a x5:
   - «Saltar» y «movimiento reducido» van directo al cuadro final, como antes.
 - **Test:** `test-tanda-2d` comprueba que:
   - la fila es una sola columna, sin equipos mezclados y sin huecos;
-  - el festejo final reúne a los compañeros y termina;
+  - el festejo final reúne a los compañeros, los que perdieron llegan al vestuario y el festejo termina;
   - los goles del 2D coinciden con los del motor;
   - no se pierden penales;
   - el festejo de un gol va a 2 px por paso como máximo.
