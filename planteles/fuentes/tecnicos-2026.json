@@ -204,8 +204,10 @@
     "desde": "05/11/2026"
    },
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Juan Contreras",
+   "con": [
+    "Transfermarkt"
+   ]
   },
   "defensa": {
    "club": "Defensa y J.",
@@ -544,8 +546,10 @@
     "desde": null
    },
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Sebastian Romero",
+   "con": [
+    "Promiedos"
+   ]
   },
   "river": {
    "club": "River Plate",
@@ -744,8 +748,10 @@
     "desde": "08/12/2026"
    },
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Victor Ramondino",
+   "con": [
+    "Transfermarkt"
+   ]
   },
   "agropecuario": {
    "club": "Agropecuario",
@@ -903,8 +909,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Diego Funes",
+   "con": [
+    "Promiedos"
+   ]
   },
   "centralnorte": {
    "club": "Central Norte",
@@ -1042,8 +1050,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Luis Garcia",
+   "con": [
+    "Promiedos"
+   ]
   },
   "maipu": {
    "club": "Dep. Maipú",
@@ -1055,8 +1065,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Mariano Echeverría",
+   "con": [
+    "Promiedos"
+   ]
   },
   "moron": {
    "club": "Dep. Morón",
@@ -1094,8 +1106,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Alfredo Grelak",
+   "con": [
+    "Promiedos"
+   ]
   },
   "ferro": {
    "club": "Ferro",
@@ -1107,8 +1121,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Juan Sara",
+   "con": [
+    "Promiedos"
+   ]
   },
   "gimnasiajujuy": {
    "club": "Gimnasia (J)",
@@ -1146,8 +1162,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Juan Azconzábal",
+   "con": [
+    "Promiedos"
+   ]
   },
   "godoycruz": {
    "club": "Godoy Cruz",
@@ -1185,8 +1203,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Mario Gómez",
+   "con": [
+    "Promiedos"
+   ]
   },
   "losandes": {
    "club": "Los Andes",
@@ -1203,8 +1223,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Leonardo Lemos",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "midland": {
    "club": "Midland",
@@ -1221,8 +1243,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Joaquín Iturrería",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "mitre": {
    "club": "Mitre (SdE)",
@@ -1239,8 +1263,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Christian Salandin",
+   "con": [
+    "Promiedos"
+   ]
   },
   "nuevachicago": {
    "club": "Nueva Chicago",
@@ -1299,8 +1325,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Fabian Cecconato",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "racingcba": {
    "club": "Racing (Cba.)",
@@ -1359,8 +1387,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Alejandro Orfila",
+   "con": [
+    "Promiedos"
+   ]
   },
   "sanmiguel": {
    "club": "San Miguel",
@@ -1377,8 +1407,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Alberto Bulleri",
+   "con": [
+    "Promiedos"
+   ]
   },
   "santelmo": {
    "club": "San Telmo",
@@ -1395,8 +1427,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Aníbal Biggeri",
+   "con": [
+    "Promiedos"
+   ]
   },
   "temperley": {
    "club": "Temperley",
@@ -1429,8 +1463,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Jose Maria Martinez",
+   "con": [
+    "Promiedos"
+   ]
   },
   "nuevejulio": {
    "club": "9 de Julio (R)",
@@ -1484,8 +1520,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Carlos Mazzola",
+   "con": [
+    "Promiedos"
+   ]
   },
   "atenas": {
    "club": "Atenas (RC)",
@@ -1497,8 +1535,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Martin Gastón Leva",
+   "con": [
+    "Promiedos"
+   ]
   },
   "atsanmartinmza": {
    "club": "Atl. San Martín (M)",
@@ -1515,8 +1555,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Alejandro Abaurre",
+   "con": [
+    "Promiedos"
+   ]
   },
   "bmitre": {
    "club": "Bartolomé Mitre",
@@ -1554,8 +1596,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Cristian Núñez",
+   "con": [
+    "Promiedos"
+   ]
   },
   "cipolletti": {
    "club": "Cipolletti",
@@ -1588,7 +1632,7 @@
    "wp": {
     "titulo": "Círculo Deportivo de Comandante Nicanor Otamendi",
     "url": "https://es.wikipedia.org/wiki/C%C3%ADrculo_Deportivo_de_Comandante_Nicanor_Otamendi",
-    "nombre": "20px|argentino Mariano Charlier",
+    "nombre": "Mariano Charlier",
     "vacante": false
    },
    "tm": null,
@@ -1614,8 +1658,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Rodrigo Romeo Villalonga",
+   "con": [
+    "Promiedos"
+   ]
   },
   "defbelgranovr": {
    "club": "Def. Belgrano (VR)",
@@ -1632,8 +1678,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Gabriel Pieralisi",
+   "con": [
+    "Promiedos"
+   ]
   },
   "vilelas": {
    "club": "Def. P. Vilelas",
@@ -1650,8 +1698,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Joaquín Espíndola",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "rincon": {
    "club": "Dep. Rincón",
@@ -1668,8 +1718,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Pablo Castro",
+   "con": [
+    "Promiedos"
+   ]
   },
   "douglashaig": {
    "club": "Douglas Haig",
@@ -1686,8 +1738,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Christian Sebastián Cejas",
+   "con": [
+    "Promiedos"
+   ]
   },
   "linqueno": {
    "club": "El Linqueño",
@@ -1704,8 +1758,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Claudio Sponton",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "escobar": {
    "club": "Escobar FC",
@@ -1715,10 +1771,17 @@
     "nombre": null
    },
    "wp": null,
-   "tm": null,
-   "estado": "sin",
-   "dt": null,
-   "con": []
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/atletico-escobar-fc/mitarbeiter/verein/135792",
+    "nombre": "Luciano Ábalos",
+    "cargo": "Entrenador",
+    "desde": "25/04/2026"
+   },
+   "estado": "una",
+   "dt": "Luciano Ábalos",
+   "con": [
+    "Transfermarkt"
+   ]
   },
   "fadep": {
    "club": "FADEP",
@@ -1730,8 +1793,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Diego Pozo",
+   "con": [
+    "Promiedos"
+   ]
   },
   "germinal": {
    "club": "Germinal",
@@ -1769,8 +1834,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Juan Luis Monge",
+   "con": [
+    "Promiedos"
+   ]
   },
   "gimchivilcoy": {
    "club": "Gimnasia (Chiv.)",
@@ -1808,8 +1875,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Christián Corrales",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "huracanlh": {
    "club": "Huracán (LH)",
@@ -1826,8 +1895,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Sergio Mauricio Arias",
+   "con": [
+    "Promiedos"
+   ]
   },
   "indchivilcoy": {
    "club": "Independiente (Ch.)",
@@ -1844,8 +1915,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Héctor Olmedo",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "antoniana": {
    "club": "Juv. Antoniana",
@@ -1862,8 +1935,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Sergio Maza",
+   "con": [
+    "Promiedos"
+   ]
   },
   "juventudsl": {
    "club": "Juventud Unida (SL)",
@@ -1964,8 +2039,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Duilio Botella",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "sarmientolb": {
    "club": "Sarmiento (LB)",
@@ -1982,8 +2059,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Víctor Riggio",
+   "con": [
+    "Promiedos"
+   ]
   },
   "sarmientores": {
    "club": "Sarmiento (R)",
@@ -2000,8 +2079,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Roberto Gustavo Marioni",
+   "con": [
+    "Promiedos"
+   ]
   },
   "soldeamerica": {
    "club": "Sol de América (F)",
@@ -2018,8 +2099,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Pablo Ríos",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "soldemayo": {
    "club": "Sol de Mayo",
@@ -2031,13 +2114,15 @@
    "wp": {
     "titulo": "Club Social y Deportivo Sol de Mayo",
     "url": "https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Sol_de_Mayo",
-    "nombre": "20px|argentino Mario Martínez",
+    "nombre": "Mario Martínez",
     "vacante": false
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Diego Alberto Galván",
+   "con": [
+    "Promiedos"
+   ]
   },
   "sportivobelgrano": {
    "club": "Sp. Belgrano",
@@ -2054,8 +2139,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Marcelo Vázquez",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "lasparejas": {
    "club": "Sp. Las Parejas",
@@ -2072,8 +2159,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Daniel Fagiani",
+   "con": [
+    "Promiedos"
+   ]
   },
   "tucumancentral": {
    "club": "Tucumán Central",
@@ -2083,10 +2172,17 @@
     "nombre": null
    },
    "wp": null,
-   "tm": null,
-   "estado": "sin",
-   "dt": null,
-   "con": []
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/ca-tucuman-central/mitarbeiter/verein/128105",
+    "nombre": "Walter Arrieta",
+    "cargo": "Entrenador",
+    "desde": "01/01/2024"
+   },
+   "estado": "una",
+   "dt": "Walter Arrieta",
+   "con": [
+    "Transfermarkt"
+   ]
   },
   "villamitre": {
    "club": "Villa Mitre",
@@ -2124,8 +2220,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Cristian Tula",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "argentinoquilmes": {
    "club": "Argentino (Q)",
@@ -2142,8 +2240,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Marcos Flores",
+   "con": [
+    "Promiedos"
+   ]
   },
   "arsenal": {
    "club": "Arsenal",
@@ -2181,8 +2281,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Adrián Czornomaz",
+   "con": [
+    "Promiedos"
+   ]
   },
   "camioneros": {
    "club": "Camioneros",
@@ -2199,8 +2301,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Axel Omar Clazón",
+   "con": [
+    "Promiedos"
+   ]
   },
   "comunicaciones": {
    "club": "Comunicaciones",
@@ -2238,8 +2342,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Diego Sebastian Farias",
+   "con": [
+    "Promiedos"
+   ]
   },
   "armenio": {
    "club": "Dep. Armenio",
@@ -2256,8 +2362,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Ezequiel Ariel Giaccaglia Belzuz",
+   "con": [
+    "Promiedos"
+   ]
   },
   "deportivomerlo": {
    "club": "Dep. Merlo",
@@ -2269,8 +2377,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Ariel Silvio Zarate",
+   "con": [
+    "Promiedos"
+   ]
   },
   "docksud": {
    "club": "Dock Sud",
@@ -2287,8 +2397,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Miguel Ángel Elía",
+   "con": [
+    "Promiedos"
+   ]
   },
   "excursionistas": {
    "club": "Excursionistas",
@@ -2321,8 +2433,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Jesús Díaz",
+   "con": [
+    "Promiedos"
+   ]
   },
   "ituzaingo": {
    "club": "Ituzaingó",
@@ -2339,8 +2453,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Guillermo Szeszurak",
+   "con": [
+    "Promiedos"
+   ]
   },
   "laferrere": {
    "club": "Laferrere",
@@ -2357,8 +2473,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Cesar Carranza",
+   "con": [
+    "Promiedos"
+   ]
   },
   "liniers": {
    "club": "Liniers",
@@ -2375,8 +2493,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Diego H. Herrero",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "realpilar": {
    "club": "Real Pilar",
@@ -2393,8 +2513,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Ariel Otermin",
+   "con": [
+    "Promiedos"
+   ]
   },
   "sanmartinburzaco": {
    "club": "San Martín (B)",
@@ -2406,8 +2528,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Federico Scurnik",
+   "con": [
+    "Promiedos"
+   ]
   },
   "sportivoitaliano": {
    "club": "Sp. Italiano",
@@ -2440,8 +2564,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Lucas Licht",
+   "con": [
+    "Promiedos"
+   ]
   },
   "uai": {
    "club": "UAI Urquiza",
@@ -2458,8 +2584,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Federico Barrionuevo",
+   "con": [
+    "Promiedos"
+   ]
   },
   "villadalmine": {
    "club": "Villa Dálmine",
@@ -2518,8 +2646,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "José Previti",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "atlas": {
    "club": "Atlas",
@@ -2536,8 +2666,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Néstor Retamar",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "berazategui": {
    "club": "Berazategui",
@@ -2554,8 +2686,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Nicolás Martínez",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "canuelas": {
    "club": "Cañuelas",
@@ -2572,8 +2706,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Bautista Pelorosso",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "centralballester": {
    "club": "Central Ballester",
@@ -2583,7 +2719,12 @@
     "nombre": null
    },
    "wp": null,
-   "tm": null,
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/csd-central-ballester/mitarbeiter/verein/54651",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
    "estado": "sin",
    "dt": null,
    "con": []
@@ -2596,10 +2737,17 @@
     "nombre": null
    },
    "wp": null,
-   "tm": null,
-   "estado": "sin",
-   "dt": null,
-   "con": []
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/central-cordoba-cba-/mitarbeiter/verein/14523",
+    "nombre": "Diego Acoglanis",
+    "cargo": "Entrenador",
+    "desde": "01/01/2024"
+   },
+   "estado": "una",
+   "dt": "Diego Acoglanis",
+   "con": [
+    "Transfermarkt"
+   ]
   },
   "centroespanol": {
    "club": "Centro Español",
@@ -2616,8 +2764,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Sergio Geldstein",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "claypole": {
    "club": "Claypole",
@@ -2634,8 +2784,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Roque Drago",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "cambaceres": {
    "club": "Def. de Cambaceres",
@@ -2652,8 +2804,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Agustín Costantini",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "espanol": {
    "club": "Dep. Español",
@@ -2670,8 +2824,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Néstor Fernández",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "paraguayo": {
    "club": "Dep. Paraguayo",
@@ -2688,8 +2844,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Fabián Mansilla",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "porvenir": {
    "club": "El Porvenir",
@@ -2704,10 +2862,17 @@
     "nombre": null,
     "vacante": false
    },
-   "tm": null,
-   "estado": "sin",
-   "dt": null,
-   "con": []
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/el-porvenir/mitarbeiter/verein/12362",
+    "nombre": "Horacio Fabregat",
+    "cargo": "Entrenador",
+    "desde": ""
+   },
+   "estado": "una",
+   "dt": "Horacio Fabregat",
+   "con": [
+    "Transfermarkt"
+   ]
   },
   "estrelladelsur": {
    "club": "Estrella d. Sur",
@@ -2724,8 +2889,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Agustín Wallasch",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "fenix": {
    "club": "Fénix",
@@ -2737,8 +2904,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Juan Ignacio Arias Navarro",
+   "con": [
+    "Promiedos"
+   ]
   },
   "lamadrid": {
    "club": "Gral. Lamadrid",
@@ -2756,7 +2925,13 @@
    "tm": null,
    "estado": "una",
    "dt": null,
-   "con": []
+   "con": [
+    "Wikipedia"
+   ],
+   "repetido": {
+    "dt": "Rodrigo Bilbao",
+    "en": "excursionistas"
+   }
   },
   "jjurquiza": {
    "club": "J. J. Urquiza",
@@ -2768,13 +2943,19 @@
    "wp": {
     "titulo": "Asociación Social y Deportiva Justo José de Urquiza",
     "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Social_y_Deportiva_Justo_Jos%C3%A9_de_Urquiza",
-    "nombre": "Néstor Fernández|",
+    "nombre": "Néstor Fernández",
     "vacante": false
    },
    "tm": null,
    "estado": "una",
    "dt": null,
-   "con": []
+   "con": [
+    "Wikipedia"
+   ],
+   "repetido": {
+    "dt": "Néstor Fernández",
+    "en": "espanol"
+   }
   },
   "juventudunida": {
    "club": "Juventud Unida",
@@ -2784,10 +2965,17 @@
     "nombre": null
    },
    "wp": null,
-   "tm": null,
-   "estado": "sin",
-   "dt": null,
-   "con": []
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/cdys-juventud-unida-san-miguel-/mitarbeiter/verein/31553",
+    "nombre": "Guillermo Visiconde",
+    "cargo": "Entrenador Interino",
+    "desde": "11/06/2025"
+   },
+   "estado": "una",
+   "dt": "Guillermo Visiconde",
+   "con": [
+    "Transfermarkt"
+   ]
   },
   "alem": {
    "club": "L. N. Alem",
@@ -2835,8 +3023,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Gabriel Cuenca",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "lujan": {
    "club": "Luján",
@@ -2853,8 +3043,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Martín Pérez Bianchi",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "mercedes": {
    "club": "Mercedes",
@@ -2871,8 +3063,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Fernando Presedo",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "muniz": {
    "club": "Muñiz",
@@ -2889,8 +3083,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Alberto Insaurralde",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "puertonuevo": {
    "club": "Puerto Nuevo",
@@ -2907,8 +3103,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Cacho Robina",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "sacachispas": {
    "club": "Sacachispas",
@@ -2925,8 +3123,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Damian Troncoso",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "sportivobarracas": {
    "club": "Sp. Barracas",
@@ -2964,8 +3164,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Joaquin Fasson",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "yupanqui": {
    "club": "Yupanqui",
@@ -3062,8 +3264,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Jonathan Rodriguez",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "controlorientado": {
    "club": "Control Orientado",
@@ -3132,8 +3336,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Gustavo Bianco",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "fcezeiza": {
    "club": "FC Ezeiza",
@@ -3324,8 +3530,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Alejandro Cappuccio",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_cerrolargo": {
    "club": "Cerro Largo",
@@ -3342,8 +3550,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Bruno Silva",
+   "con": [
+    "Promiedos"
+   ]
   },
   "uy_danubio": {
    "club": "Danubio",
@@ -3360,8 +3570,10 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": null,
-   "con": []
+   "dt": "Leonel Rocco",
+   "con": [
+    "Promiedos"
+   ]
   },
   "uy_defensor": {
    "club": "Defensor Sporting",
@@ -3373,8 +3585,10 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Mauricio Larriera",
+   "con": [
+    "Promiedos"
+   ]
   },
   "uy_maldonado": {
    "club": "Deportivo Maldonado",
@@ -3391,8 +3605,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Gabriel Di Noia",
+   "con": [
+    "Promiedos"
+   ]
   },
   "uy_juventud": {
    "club": "Juventud (UY)",
@@ -3452,7 +3668,13 @@
    "tm": null,
    "estado": "una",
    "dt": null,
-   "con": []
+   "con": [
+    "Wikipedia"
+   ],
+   "repetido": {
+    "dt": "Marcelo Méndez",
+    "en": "uy_penarol"
+   }
   },
   "uy_wanderers": {
    "club": "Montevideo Wanderers",
@@ -3576,8 +3798,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "José Antonio Castro",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_cerrito": {
    "club": "Cerrito",
@@ -3614,8 +3838,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Pedro Depablos",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_fenix": {
    "club": "Fénix",
@@ -3629,8 +3855,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Gonzalo Viña",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_huracan": {
    "club": "Huracán (UY)",
@@ -3644,8 +3872,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Martin Siri",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_laluz": {
    "club": "La Luz",
@@ -3654,11 +3884,11 @@
    "wp": {
     "titulo": "La Luz Fútbol Club",
     "url": "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
-    "nombre": "| campeonato =",
+    "nombre": null,
     "vacante": false
    },
    "tm": null,
-   "estado": "una",
+   "estado": "sin",
    "dt": null,
    "con": []
   },
@@ -3674,8 +3904,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Eduardo Acevedo",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_oriental": {
    "club": "Oriental",
@@ -3689,8 +3921,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Darío Flores",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_paysandu": {
    "club": "Paysandú FC",
@@ -3699,13 +3933,15 @@
    "wp": {
     "titulo": "Paysandú Fútbol Club",
     "url": "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
-    "nombre": "20px|Bandera de Uruguay Pablo Marini",
+    "nombre": "Pablo Marini",
     "vacante": false
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Pablo Marini",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_plaza": {
    "club": "Plaza Colonia",
@@ -3714,13 +3950,15 @@
    "wp": {
     "titulo": "Club Plaza Colonia de Deportes",
     "url": "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
-    "nombre": "border|20px|Argentino Juan Ignacio Ayaso",
+    "nombre": "Juan Ignacio Ayaso",
     "vacante": false
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Juan Ignacio Ayaso",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_rentistas": {
    "club": "Rentistas",
@@ -3734,8 +3972,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Omar Asad",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_riverplate": {
    "club": "River Plate (UY)",
@@ -3749,8 +3989,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Damián Santín",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_tacuarembo": {
    "club": "Tacuarembó",
@@ -3764,8 +4006,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Julio Cesar Fuentes",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_uruguaymvd": {
    "club": "Uruguay Montevideo",
@@ -3779,8 +4023,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Richard Pellejero",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_flamengo": {
    "club": "Flamengo",
@@ -3901,8 +4147,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Fabián Bustos",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_fluminense": {
    "club": "Fluminense",
@@ -3937,8 +4185,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Alejandro Restrepo",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "ve_laguaira": {
    "club": "La Guaira",
@@ -3952,8 +4202,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Leo González",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "cl_ucatolica": {
    "club": "U. Católica",
@@ -4105,8 +4357,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Roberto Mosquera",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "co_junior": {
    "club": "Junior",
@@ -4141,8 +4395,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Gustavo Álvarez",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_mirassol": {
    "club": "Mirassol",
@@ -4177,8 +4433,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Pablo Godoy",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "ec_idv": {
    "club": "Indep. del Valle",
@@ -4192,8 +4450,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Diego Martínez",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "ve_ucv": {
    "club": "UCV",
@@ -4207,8 +4467,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Eduardo Saragó",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "py_libertad": {
    "club": "Libertad",
@@ -4225,8 +4487,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Daniel Garnero",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "ec_macara": {
    "club": "Macará",
@@ -4240,8 +4504,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Guillermo Sanguinetti",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "co_america": {
    "club": "América de Cali",
@@ -4255,8 +4521,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "David González",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "pe_alianza": {
    "club": "Alianza Atlético",
@@ -4270,8 +4538,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Federico Urciuoli",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_atleticomg": {
    "club": "Atlético Mineiro",
@@ -4285,8 +4555,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Eduardo Domínguez",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "pe_cienciano": {
    "club": "Cienciano",
@@ -4300,8 +4572,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Horacio Melgarejo",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "ve_puertocabello": {
    "club": "Acad. Puerto Cabello",
@@ -4315,8 +4589,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Bladimir Morales",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_saopaulo": {
    "club": "São Paulo",
@@ -4345,8 +4621,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Lucas Bovaglio",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "co_millonarios": {
    "club": "Millonarios",
@@ -4360,8 +4638,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Alberto Gamero",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "py_recoleta": {
    "club": "Recoleta",
@@ -4375,8 +4655,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Jorge Osmar González",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_santos": {
    "club": "Santos",
@@ -4390,8 +4672,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Cuca",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "ec_cuenca": {
    "club": "Dep. Cuenca",
@@ -4405,8 +4689,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Andrés Yllana",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_botafogo": {
    "club": "Botafogo",
@@ -4435,8 +4721,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Noel Sanvicente",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "bo_petrolero": {
    "club": "Indep. Petrolero",
@@ -4450,8 +4738,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Juan Pablo Grass",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_gremio": {
    "club": "Grêmio",
@@ -4465,8 +4755,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Renato Gaúcho",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "cl_palestino": {
    "club": "Palestino",
@@ -4480,8 +4772,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Francisco Meneghini",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "py_olimpia": {
    "club": "Olimpia",
@@ -4495,8 +4789,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Pablo Sánchez",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_vasco": {
    "club": "Vasco da Gama",
@@ -4510,8 +4806,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Pedro Emanuel",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "cl_audax": {
    "club": "Audax Italiano",
@@ -4525,8 +4823,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Patricio Graff",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "br_bragantino": {
    "club": "Bragantino",
@@ -4540,8 +4840,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Vágner Mancini",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "ve_carabobo": {
    "club": "Carabobo",
@@ -4555,8 +4857,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Daniel Farías",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "bo_blooming": {
    "club": "Blooming",
@@ -4570,8 +4874,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Cristian Paulucci",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_rampla": {
    "club": "Rampla Juniors",
@@ -4585,8 +4891,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Leonardo Medina",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_sudamerica": {
    "club": "Sud América",
@@ -4595,13 +4903,19 @@
    "wp": {
     "titulo": "Institución Atlética Sud América",
     "url": "https://es.wikipedia.org/wiki/Instituci%C3%B3n_Atl%C3%A9tica_Sud_Am%C3%A9rica",
-    "nombre": "borde|20px|argentino Gabriel Di Noia",
+    "nombre": "Gabriel Di Noia",
     "vacante": false
    },
    "tm": null,
    "estado": "una",
    "dt": null,
-   "con": []
+   "con": [
+    "Wikipedia"
+   ],
+   "repetido": {
+    "dt": "Gabriel Di Noia",
+    "en": "uy_maldonado"
+   }
   },
   "uy_villaesp": {
    "club": "Villa Española",
@@ -4610,11 +4924,11 @@
    "wp": {
     "titulo": "Club Social y Deportivo Villa Española",
     "url": "https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Villa_Espa%C3%B1ola",
-    "nombre": "| Liga = Primera División Amateur",
+    "nombre": null,
     "vacante": false
    },
    "tm": null,
-   "estado": "una",
+   "estado": "sin",
    "dt": null,
    "con": []
   },
@@ -4630,8 +4944,10 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": null,
-   "con": []
+   "dt": "Osvaldo Streccia",
+   "con": [
+    "Wikipedia"
+   ]
   },
   "uy_artigas": {
    "club": "Artigas",

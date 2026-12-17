@@ -35,7 +35,10 @@ const tmGuardado = ruta => { const u = tmUrl(ruta); return !!u && fs.existsSync(
 function acuerdo(r) {
   const n = [['Promiedos', r.pr], ['Wikipedia', r.wp], ['Transfermarkt', r.tm]].filter(([, x]) => x && x.nombre);
   for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) if (mismo(n[i][1].nombre, n[j][1].nombre)) return { estado: 'coinciden', dt: (r.tm && r.tm.nombre && mismo(r.tm.nombre, n[i][1].nombre) ? r.tm : r.pr && r.pr.nombre && mismo(r.pr.nombre, n[i][1].nombre) ? r.pr : n[i][1]).nombre, con: [n[i][0], n[j][0]] };
-  return { estado: n.length >= 2 ? 'difieren' : n.length ? 'una' : 'sin', dt: null, con: [] };
+  // Pedido del dueño (17/12): tener la mayor cantidad de DT posible. Con una sola fuente se toma esa; si difieren, la más al
+  // día: Transfermarkt (trae la fecha de llegada), después Promiedos y por último Wikipedia.
+  const pref = ['Transfermarkt', 'Promiedos', 'Wikipedia'].map(f => n.find(([g]) => g === f)).find(Boolean);
+  return { estado: n.length >= 2 ? 'difieren' : n.length ? 'una' : 'sin', dt: pref ? pref[1].nombre : null, con: pref ? [pref[0]] : [] };
 }
 let ultimo = 0;
 function bajar(url) {
@@ -86,8 +89,8 @@ function dtWP(titulo) {
   const url = `${WP}/w/index.php?action=raw&redirect=yes&title=` + encodeURIComponent(titulo.replace(/ /g, '_'));
   const t = bajar(url), m = t.match(/^\s*\|\s*entrenador\s*=\s*(.*)$/im);
   let v = m ? m[1] : '';
-  v = v.replace(/<ref[^>]*\/>|<ref[^>]*>.*?<\/ref>|<!--.*?-->/g, '').replace(/\{\{[^{}|]*\|([^{}]*)\}\}/g, (a, b) => /^(bandera|bandera2|flagicon|ARG|URU)/i.test(a.slice(2)) ? '' : b.split('|').pop())
-    .replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, '$1').replace(/\{\{[^}]*\}\}/g, '').replace(/'{2,}/g, '').replace(/\(.*?\)/g, '').replace(/<[^>]+>/g, ' ').split(/<br|,|\n/)[0].trim();
+  v = v.replace(/\[\[(?:Archivo|File|Imagen|Image):[^\]]*\]\]/gi, '').replace(/<ref[^>]*\/>|<ref[^>]*>.*?<\/ref>|<!--.*?-->/g, '').replace(/\{\{[^{}|]*\|([^{}]*)\}\}/g, (a, b) => /^(bandera|bandera2|flagicon|ARG|URU)/i.test(a.slice(2)) ? '' : b.split('|').pop())
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, '$1').replace(/\{\{[^}]*\}\}/g, '').replace(/'{2,}/g, '').replace(/\(.*?\)/g, '').replace(/<[^>]+>/g, ' ').split(/<br|,|\n|\|/)[0].replace(/\s*["«“][^"»”]*["»”]\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const vacante = /^(vacante|vacant|a confirmar|sin entrenador|-+|—)$/i.test(v);
   return { url: `${WP}/wiki/` + encodeURI(titulo.replace(/ /g, '_')), nombre: vacante ? null : v || null, vacante };
 }
@@ -149,6 +152,10 @@ function main() {
     process.stdout.write(`${id}: ${r.estado} · PR ${(r.pr && r.pr.nombre) || '—'} · WP ${(r.wp && r.wp.nombre) || '—'} · TM ${(r.tm && r.tm.nombre) || '—'}\n`);
   }
   const frenado = Object.values(frenos).join(' · ') || null;
+  // Un DT no puede estar en dos clubes: queda en el de dato más firme (dos fuentes > Transfermarkt > Promiedos > Wikipedia).
+  const firme = r => r.estado === 'coinciden' ? 0 : 1 + ['Transfermarkt', 'Promiedos', 'Wikipedia'].indexOf(r.con[0]);
+  const todosAhora = { ...prev, ...res };
+  for (const [id, r] of Object.entries(res)) if (r.dt) for (const [id2, r2] of Object.entries(todosAhora)) if (id2 !== id && r2.dt && mismo(r.dt, r2.dt) && (firme(r2) < firme(r) || (firme(r2) === firme(r) && id2 < id))) { r.repetido = { dt: r.dt, en: id2 }; r.dt = null; break; }
   const todos = { ...prev, ...res };
   if (!solo.length) {
     fs.writeFileSync(salida, JSON.stringify({ consultado: HOY, fuentes: 'Promiedos (plantel), Wikipedia en español (ficha del club) y Transfermarkt (equipo técnico, para desempatar)', clubes: todos }, null, 1) + '\n');
@@ -160,21 +167,24 @@ function main() {
 function reporte(c, orden, frenado) {
   const ids = orden.filter(id => c[id]), cuenta = k => ids.filter(id => c[id].estado === k).length;
   const celda = x => x && x.nombre ? `[${x.nombre}](${x.url})${x.titulo ? ' («' + x.titulo + '»)' : ''}${x.cargo && !/^entrenador$/i.test(x.cargo) ? ' (' + x.cargo.toLowerCase() + ')' : ''}${x.desde ? ' · desde ' + x.desde : ''}` : '—';
-  const fila = id => { const r = c[id]; return `| ${r.club} | ${r.dt ? '**' + r.dt + '**' : '—'} | ${celda(r.pr)} | ${celda(r.wp)} | ${celda(r.tm)} |`; };
+  const nota = r => r.estado === 'una' ? ' (solo ' + r.con[0] + ')' : r.estado === 'difieren' ? ' (difieren; se toma ' + r.con[0] + ')' : '';
+  const fila = id => { const r = c[id]; return `| ${r.club} | ${r.dt ? '**' + r.dt + '**' + nota(r) : r.repetido ? '— (' + r.repetido.dt + ' figura en ' + c[r.repetido.en].club + ')' : '—'} | ${celda(r.pr)} | ${celda(r.wp)} | ${celda(r.tm)} |`; };
   const tabla = l => l.length ? ['| Club | DT | Promiedos | Wikipedia | Transfermarkt |', '|---|---|---|---|---|', ...l.map(fila)].join('\n') : 'Ninguno.';
   const divs = [...new Set(ids.map(id => c[id].division))];
   return [
     '# Técnicos de los clubes del juego (2026)', '',
-    `Consultado el ${HOY}. El DT queda confirmado cuando dos fuentes coinciden (Promiedos, Wikipedia en español o Transfermarkt). Transfermarkt se consulta solo para desempatar.`, '',
+    `Consultado el ${HOY}. Fuentes: Promiedos, Wikipedia en español y Transfermarkt (este último solo para desempatar). A pedido del dueño se carga el DT aunque lo informe una sola fuente; si las fuentes difieren se toma Transfermarkt, después Promiedos y por último Wikipedia.`, '',
+    `- **Con DT cargado: ${ids.filter(id => c[id].dt).length} de ${ids.length}**`,
     frenado ? `Algún sitio pidió verificación o limitó la frecuencia en esta corrida y no se le consultó más: ${frenado}\n` : '',
     `- Confirmados (dos fuentes coinciden): **${cuenta('coinciden')}**`,
-    `- Las fuentes difieren: **${cuenta('difieren')}**`,
-    `- Una sola fuente: **${cuenta('una')}**`,
-    `- Sin datos: **${cuenta('sin')}**`,
+    `- Las fuentes difieren (se toma la más al día): **${cuenta('difieren')}**`,
+    `- Una sola fuente (se toma esa): **${cuenta('una')}**`,
+    `- Sin DT en ninguna fuente (vacante o sin datos): **${cuenta('sin')}**`,
     `- Total: ${ids.length}`, '',
-    '## Para decidir', '',
+    '## Para revisar', '',
     '### Las fuentes difieren', '', tabla(ids.filter(id => c[id].estado === 'difieren')), '',
     '### Una sola fuente o sin datos', '', tabla(ids.filter(id => ['una', 'sin'].includes(c[id].estado))), '',
+    '### DT repetido en otro club (ficha vieja)', '', tabla(ids.filter(id => c[id].repetido)), '',
     '## Por división', '',
     ...divs.flatMap(d => [`### ${d}`, '', tabla(ids.filter(id => c[id].division === d)), '']),
   ].join('\n');
