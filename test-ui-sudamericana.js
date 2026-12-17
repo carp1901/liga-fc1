@@ -79,8 +79,10 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     const cal = await q.evaluate(() => { post({ a: 'pause', v: 1 }); render(); goPg(3, true); const su = CLROWS.filter(x => /^Sudamericana/.test(x.cup || ''));
       for (let i = 0; i < 12 && !document.querySelector('#club [data-cld][aria-label^="Sudamericana"]'); i++) document.querySelector('#club [data-clm="1"]').click();
       const d = document.querySelector('#club [data-cld][aria-label^="Sudamericana"]'); if (d) d.click();
-      return { n: su.length, p: su[0] && su[0].cup, dia: document.querySelector('#club .caldet small') && document.querySelector('#club .caldet small').textContent } });
+      const dia = document.querySelector('#club .caldet small') && document.querySelector('#club .caldet small').textContent, em = [...document.querySelectorAll('#club [data-cld] em')].map(e => e.textContent);
+      return { em, n: su.length, p: su[0] && su[0].cup, dia } });
     ok(cal.n === 14 && /^Sudamericana · Grupo [A-H] · fecha 2$/.test(cal.p || '') && /^Jueves/.test(cal.dia || ''), 'el calendario de Club muestra las 14 fechas que quedan de la Sudamericana, los jueves (' + cal.n + ', ' + cal.p + ', ' + cal.dia + ')');
+    ok(cal.em.includes('Sudam.') && cal.em.includes('C. Arg.') && !cal.em.includes('Copa'), 'cada día de copa dice cuál es: «Sudam.» o «C. Arg.»');
     await q.evaluate(() => { const c = document.querySelector('#club .calh'); if (c) c.scrollIntoView({ block: 'start' }) }); await foto(q, '8-carrera-calendario');
     // tabla anual de Primera con las clasificaciones
     const an = await q.evaluate(() => { ZV = 'y'; cache['#tb'] = ''; render(); goPg(2, true); const t = document.querySelector('#tb'), z = [...t.querySelectorAll('tr[data-z]')].map(x => x.dataset.z).join('');
