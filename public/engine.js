@@ -856,6 +856,30 @@ function xtClose(car,nc,o){const ht={},tit=(car.tit||[]).slice(),y=car.season;
  if(car.lib&&car.lib.y==y&&car.lib.champ)T('Copa Libertadores',car.lib.champ,'intl');
  if(car.sud&&car.sud.y==y&&car.sud.champ)T('Copa Sudamericana',car.sud.champ,'intl');
  nc.ht=ht;nc.tit=tit}
+// Ranking de técnicos (Extras). car.dt: DT actual de cada club de la carrera (null = sin DT); car.dtr: ranking acumulado
+// {clave:[nombre,temporadas,puntos,títulos,ascensos,club,puntaje de la última,año de la última,esUsuario]}; car.dtl: libres;
+// car.dtm: movimientos del último cierre. Puntaje por temporada: rendimiento (puesto esperado por fuerza del plantel − real,
+// de −10 a +10) + liga/torneo 5, copa nacional 3, copa internacional 8, ascenso 4, descenso −3. El usuario suma con su nombre
+// de DT (car.dtn, lo pone la interfaz). La IA despide con puntaje ≤ −4 (60 %) o descenso (80 %) y contrata entre los libres.
+const h01=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967296};
+function dtInit(car){if(!car||!Array.isArray(car.cats))return car;if(!car.dt){const dt={},usados=new Set();car.cats.forEach(c=>c.teams.forEach(id=>{const n=D.DTS&&D.DTS[id];dt[id]=n&&!usados.has(n)?n:null;if(n)usados.add(n)}));car.dt=dt;car.dtl=car.dtl||[];car.dtr=car.dtr||{};const m=car.me&&car.me.club;if(m&&dt[m]){car.dtl.push(dt[m]);dt[m]=null}}return car}
+function dtClose(car,nc,o){dtInit(car);const y=car.season,adj=careerTeamAdj(car),dt={...car.dt},dtl=(car.dtl||[]).slice(),dtr={},mov=[],me=car.me.club,yo='yo:'+(String(car.dtn||'').trim().slice(0,24)||'Vos');
+ for(const[k,v]of Object.entries(car.dtr||{}))dtr[k]=v.slice();
+ const pts={},tit={},asc={};
+ o.st.forEach((ord,i)=>{const n=ord.length;if(n<2)return;const fz={};ord.forEach(id=>{try{fz[id]=teamStrength(id,{teamAdj:adj})}catch(e){fz[id]=0}});
+  const esp=ord.slice().sort((a,b)=>fz[b]-fz[a]||(a<b?-1:1));ord.forEach((id,real)=>{pts[id]=Math.max(-10,Math.min(10,(esp.indexOf(id)-real)/(n-1)*20))});
+  (o.up[i]||[]).forEach(id=>{if(i>0){pts[id]=(pts[id]||0)+4;asc[id]=1}});(o.down[i]||[]).forEach(id=>pts[id]=(pts[id]||0)-3)});
+ (nc.tit||[]).forEach(([yy,,id,tp])=>{if(yy!=y||pts[id]==null)return;pts[id]+=tp=='intl'?8:tp=='copa'?3:5;tit[id]=(tit[id]||0)+1});
+ const bajo=new Set(o.down.flat());
+ for(const id of Object.keys(pts)){const nom=id==me?yo.slice(3):dt[id];if(!nom)continue;const k=id==me?yo:nom,p=Math.round(pts[id]*10)/10,r=dtr[k]||[nom,0,0,0,0,id,0,y,id==me?1:0];
+  r[1]++;r[2]=Math.round((r[2]+p)*10)/10;r[3]+=tit[id]||0;r[4]+=asc[id]||0;r[5]=id;r[6]=p;r[7]=y;dtr[k]=r;
+  if(id!=me&&(p<=-4||bajo.has(id))&&h01(y+'|d|'+id)<(bajo.has(id)?.8:.6)){mov.push(['d',nom,id]);dtl.push(nom);dt[id]=null}}
+ const nme=nc.me&&nc.me.club,echados=new Set(mov.map(m=>m[2]));
+ if(nme&&dt[nme]){mov.push(['l',dt[nme],nme]);dtl.push(dt[nme]);dt[nme]=null}
+ if(me!=nme&&dt[me]===undefined)dt[me]=null;
+ nc.cats.forEach(c=>c.teams.forEach(id=>{if(dt[id]===undefined)dt[id]=null;if(id==nme||dt[id]||!dtl.length)return;const ok=dtl.filter(n=>!(echados.has(id)&&mov.some(m=>m[0]=='d'&&m[1]==n&&m[2]==id)));if(!ok.length)return;const n=ok[Math.floor(h01(y+'|c|'+id)*ok.length)];dtl.splice(dtl.indexOf(n),1);dt[id]=n;mov.push(['c',n,id])}));
+ nc.dt=dt;nc.dtl=dtl;nc.dtr=dtr;nc.dtm={y,l:mov}}
+function dtView(car){dtInit(car);return{dt:car.dt,dtr:car.dtr||{},dtm:car.dtm||null,dtl:car.dtl||[]}}
 function careerClose(car,table,segT,winner){
  if(!car||!Array.isArray(car.cats)||!car.cats.length||!CXKS.includes(car.cats.length))return{error:'Carrera inválida'};
  if(!car.pre)car={...car,pre:preGen(car)};   // las otras divisiones se simulan partido a partido (sus puntos van a la tabla histórica)
@@ -891,6 +915,7 @@ function careerClose(car,table,segT,winner){
   nc.cq=copaQual(teams[0],L);nc.cp=copaInit(nc)}
  {const oq={uyr,tor:zr[0]&&zr[0].rep&&zr[0].rep.tor,anual:st[0],prim:teams[0]},lq=libQual(car,oq);nc.lib=libInit(nc,libGrupos(nc,lq,car.lib&&car.lib.champ));nc.sud=sudInit(nc,intlGrupos(nc,'sudamericana',sudQual(car,oq,lq),car.sud&&car.sud.champ),nc.lib)}if(car.sud&&car.sud.y==car.season&&nc.hist.length){const h=nc.hist[nc.hist.length-1];h.sud={res:car.sud.res||null,champ:car.sud.champ||null}}if(car.lib&&car.lib.y==car.season&&nc.hist.length){const h=nc.hist[nc.hist.length-1];h.lib={res:car.lib.res||null,champ:car.lib.champ||null}}
  xtClose(car,nc,{table,mc,champs:careerChamps,zr,uyr});
+ try{dtClose(car,nc,{st,up,down})}catch(e){}   // ranking de técnicos: si falla, la temporada se cierra igual
  const dirR=dirClose(car,nc,{club,pos,champ,res});
  return{car:nc,summary:{uy:uyr?uyr.info:undefined,uy2:uy2r?uy2r.info:undefined,season:car.season,cats:car.cats.map((c,i)=>({name:c.name,champ:careerChamps[i],up:up[i],down:down[i],po:zr[i]?{...zr[i].rep,promo:zr[i].promo}:undefined})),me:{club,from:mc,to,pos,champ,res,zone:zi>=0&&car.cats[mc].div!='ar1'?'ABCD'[zi]:undefined,tor:car.cats[mc].div=='ar1'&&zr[mc]?zr[mc].rep.tor.filter(t=>t.champ==club).map(t=>t.n):undefined,n:car.cats[mc].teams.length,dir:dirR||undefined}}}}
 function careerTitle(sum,dt){if(!CFG.onTitle||!sum||!sum.me||!TM[sum.me.club])return;const m=sum.me,w=[];if(m.champ&&(m.zone||m.tor))w.push('liga2');if(m.champ&&sum.uy&&sum.uy.played)w.push('liga1');/* Uruguay: la definición jugada ya no la registra la sala de la liga */(m.tor||[]).forEach(()=>w.push('liga1'));w.forEach(fmt=>{const rec={tid:newTid(),club:m.club,clubNombre:TM[m.club].name,dt:String(dt||'DT').replace(/[<>&"]/g,'').slice(0,16)||'DT',mod:'offline',comp:'real',compNombre:'Clásico realista',fmt,n:m.n,at:Date.now()};try{Promise.resolve(CFG.onTitle(rec)).catch(()=>{})}catch(e){}})}
@@ -1007,5 +1032,5 @@ tick=keepMix(tick);view=keepMix(view);act=keepMix(act);simGame=keepMix(simGame);
 // Fase 1 (P0-7): atributos con los que el motor juega un equipo en una sala (normalización, compresión y, en carrera realista,
 // la evolución de los jugadores). El 2D de la página los usa para no ver jugadores distintos de los que ve el motor.
 const squadOf=(code,team)=>{const r=rooms[String(code||'').toLowerCase()];return r&&TM[team]?sqOf(r,team):null};
-const API={_wx:wx,legsAt,cupOf,libQual,libGrupos,libInit,libSimAll,libSimT,intlGrupos,sudQual,sudInit,sudSimAll,sudTrasLib,grpThirds,copaPlayoff,SUDR,LIBR,copaFechas,ftGet,ftSet,preNum,hinchaUpd,hinchaIni,calDia,swapTeam:(c,p,t)=>swapTeam(c,p,t),hinchaOffers,dirOffers,awards,clasicosGanados,dirEnsure,dirObj,dirOk,careerMove,DIRK,titCode,titText,titRound,clasico:CL.clasico,nivel:CL.nivel,nombreClasico:CL.nombre,RIV:CL.RIV,compName,titleName,squadOf,preRate,hostAttach,hostDetach,saveRoom,loadRoom,tickRoom,removeRoom,randomQueueCode:()=>qOpen,setRandomQueueCode:code=>{qOpen=code&&rooms[code]&&rooms[code].rand&&rooms[code].phase=='queue'?code:null},competitivoInfo,realSingleNew,realSingleClose,development:code=>{const r=rooms[code];return r&&r.dev?cl(r.dev):{}},copaBr:code=>{const r=rooms[code];return r&&r.br?koView(r):null},customPlayoffPreview,poSeeds,poBracket,poSim,poFromRoom,uy2Seeds,uyFromRoom,_uyEnd:uyEnd,copaLiga,copaInit,copaFast,copaResult,copaQual,copaDraw,copaSuelta,RZL,preTab,act,listen,rooms,CFG,rJoin,pubList,pubApi,snapshot,restore,careerNew,realNew,preparePre:car=>{if(car&&!car.pre)car.pre=preGen(car);return car&&car.pre},careerCfg,careerClose,careerTeamAdj,careerNextAdapt,careerTitle,vacInfo2,claim,reclaim,simSeason,isMetro,simGame,teamStrength,rankInfo};if(typeof module!=='undefined')module.exports=API;else window.ENG=API;
+const API={_wx:wx,dtInit,dtView,legsAt,cupOf,libQual,libGrupos,libInit,libSimAll,libSimT,intlGrupos,sudQual,sudInit,sudSimAll,sudTrasLib,grpThirds,copaPlayoff,SUDR,LIBR,copaFechas,ftGet,ftSet,preNum,hinchaUpd,hinchaIni,calDia,swapTeam:(c,p,t)=>swapTeam(c,p,t),hinchaOffers,dirOffers,awards,clasicosGanados,dirEnsure,dirObj,dirOk,careerMove,DIRK,titCode,titText,titRound,clasico:CL.clasico,nivel:CL.nivel,nombreClasico:CL.nombre,RIV:CL.RIV,compName,titleName,squadOf,preRate,hostAttach,hostDetach,saveRoom,loadRoom,tickRoom,removeRoom,randomQueueCode:()=>qOpen,setRandomQueueCode:code=>{qOpen=code&&rooms[code]&&rooms[code].rand&&rooms[code].phase=='queue'?code:null},competitivoInfo,realSingleNew,realSingleClose,development:code=>{const r=rooms[code];return r&&r.dev?cl(r.dev):{}},copaBr:code=>{const r=rooms[code];return r&&r.br?koView(r):null},customPlayoffPreview,poSeeds,poBracket,poSim,poFromRoom,uy2Seeds,uyFromRoom,_uyEnd:uyEnd,copaLiga,copaInit,copaFast,copaResult,copaQual,copaDraw,copaSuelta,RZL,preTab,act,listen,rooms,CFG,rJoin,pubList,pubApi,snapshot,restore,careerNew,realNew,preparePre:car=>{if(car&&!car.pre)car.pre=preGen(car);return car&&car.pre},careerCfg,careerClose,careerTeamAdj,careerNextAdapt,careerTitle,vacInfo2,claim,reclaim,simSeason,isMetro,simGame,teamStrength,rankInfo};if(typeof module!=='undefined')module.exports=API;else window.ENG=API;
 })();
