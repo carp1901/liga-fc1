@@ -15,7 +15,7 @@ async function partido(p) {   // torneo offline contra la IA hasta que se ve el 
   await p.waitForFunction(() => S && S.phase !== 'pick' && !document.querySelector('#pl').hidden, null, { timeout: 15000 });
   await sleep(700);
 }
-const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].map(e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left), w: Math.round(r.width) }; }));
+const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].sort((a, b) => a.dataset.p - b.dataset.p).map(e => { const r = e.getBoundingClientRect(); return { x: Math.round(r.left), w: Math.round(r.width) }; }));
 
 (async () => {
   const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -53,13 +53,13 @@ const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].m
       await partido(p);
       const vis = async () => (await rects(p)).findIndex(x => x.x >= -5 && x.x < 450);
       ok(await vis() === 1, 'arranca en la página del partido');
-      ok(await p.evaluate(() => [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()).join('|')) === 'Plantel|Partido|Competición|Club', 'barra de abajo con Plantel, Partido, Competición y Club');
+      ok(await p.evaluate(() => [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()).join('|')) === 'Club|Plantel|Partido|Competición|Extras', 'barra de abajo con Club, Plantel, Partido, Competición y Extras');
       if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'tablet.png') });
       await p.click('#gtop [data-pg="2"]'); await sleep(700);
       ok(await vis() === 2, 'el botón «Competición» lleva a Competición');
-      await p.click('#gtop [data-pg="3"]'); await sleep(700);
+      await p.click('#gtop [data-pg="3"]'); for (let i = 0; i < 15 && await vis() !== 3; i++) await sleep(200);
       ok(await vis() === 3 && /Calendario/.test(await p.evaluate(() => document.querySelector('#club').textContent)), 'el botón «Club» lleva a Club, con el calendario');
-      await p.click('#gtop [data-pg="0"]'); for (let i = 0; i < 15 && await vis() !== 0; i++) await sleep(200);   // desde Club el desplazamiento es más largo
+      await p.click('#gtop [data-pg="0"]'); for (let i = 0; i < 15 && await vis() !== 0; i++) await sleep(200);   // desde Club el desplazamiento cambia
       ok(await vis() === 0, 'el botón «Plantel» lleva a Plantel y tácticas');
       ok(await p.evaluate(() => { const r = document.querySelector('#tp').getBoundingClientRect(); return r.width > 0 && r.left >= 0; }), 'Titulares y cambios se ve en Plantel');
       if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'tablet-plantel.png') });

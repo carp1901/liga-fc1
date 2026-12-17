@@ -1,0 +1,72 @@
+// Menú de abajo con Club a la izquierda y Extras a la derecha; Extras: tabla histórica y sala de trofeos general (Pixel 5).
+// node test-ui-extras.js [carpeta-capturas]
+'use strict';
+const { chromium, devices } = require('playwright'), { spawn } = require('child_process'), path = require('path');
+const PORT = 40000 + Math.floor(Math.random() * 1000), URL0 = 'http://127.0.0.1:' + PORT + '/', SHOTS = process.argv[2] || '';
+let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
+const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' + n + '.png') }) : null;
+(async () => {
+  const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  await new Promise((res, rej) => { srv.stdout.on('data', d => { if (/localhost/.test(d)) res(); }); setTimeout(() => rej(new Error('server no arrancó')), 20000); });
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ ...devices['Pixel 5'] }), errs = [], p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
+    await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
+    // carrera con dos temporadas ya cerradas (Racing)
+    await p.evaluate(async () => {
+      ENG.CFG.fastWaits = true; CUR = { slot: 1 }; let car = ENG.realNew({ me: { club: 'racing' } });
+      const sg1 = ids => Object.fromEntries(ids.map((id, i) => [id, { pj: 15, gf: 20, ga: 10, pts: 30 - (i % 10), g: 9, e: 3, p: 3 }]));
+      for (let k = 0; k < 2; k++) { const t = ENG.careerCfg(car).teams.slice().sort(() => Math.random() - .5); const r = ENG.careerClose(car, t.map((id, i) => ({ id, pj: 29, gf: 60 - i, ga: 10 + i, pts: 80 - i * 2, g: 25 - i, e: 5, p: i })), [sg1(t), sg1(t)]); car = r.car; }
+      CAR = car; await cxSeason(); post({ a: 'pause', v: 1 }); render();
+    });
+    await p.waitForTimeout(400);
+    const nav = await p.evaluate(() => ({ t: [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()), cur: PGN.cur, x: [...document.querySelectorAll('#pgs>.pg')].map(s => s.dataset.p) }));
+    ok(nav.t.join('|') === 'Club|Plantel|Partido|Competición|Extras' && nav.x.join('') === '30124' && nav.cur === 1, 'menú: ' + nav.t.join(' · ') + ', y arranca en Partido');
+    await foto(p, '0-menu');
+    // optimización: mientras Extras no se ve, no se arma su HTML en cada redibujo
+    const nx = await p.evaluate(() => { let n = 0; const o = extrasHTML; window.extrasHTML = extrasHTML = (...a) => (n++, o(...a)); for (let i = 0; i < 20; i++) render(); const fuera = n; goPg(4); const llegar = n - fuera; for (let i = 0; i < 20; i++) render(); const quieto = n - fuera - llegar; extrasHTML = window.extrasHTML = o; goPg(1); return { fuera, llegar, quieto }; });
+    ok(nx.fuera === 0 && nx.llegar >= 1 && nx.quieto === 0, 'Extras se arma solo al estar a la vista y no se rearma si nada cambió (' + JSON.stringify(nx) + ')');
+    await p.waitForTimeout(900);
+    // flechas y deslizar siguen el orden nuevo
+    const vis = () => p.evaluate(() => { const w = document.querySelector('#pgs'); return PGORD[Math.round(w.scrollLeft / w.clientWidth)]; });
+    await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(900);
+    ok(await vis() === 4 && await p.evaluate(() => PGN.cur) === 4, 'el botón «Extras» lleva a Extras, a la derecha de todo');
+    const home = await p.evaluate(() => [...document.querySelectorAll('#extras .exc')].map(b => ({ k: b.dataset.ex, d: b.disabled, t: b.textContent })));
+    ok(home.length === 5 && home.map(x => x.k).join() === 'mer,tro,dt,h2h,ht' && home.filter(x => !x.d).map(x => x.k).join() === 'tro,ht', 'Extras con 5 tarjetas; ya andan la sala de trofeos y la tabla histórica');
+    await foto(p, '1-extras');
+    await p.evaluate(() => { const b = document.querySelector('#gtop .pga[data-pgo="-1"]'); if (b) b.click() }); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => PGN.cur) === 2, 'la flecha ‹ desde Extras va a Competición');
+    await p.click('#gtop [data-pg="3"]'); await p.waitForTimeout(1000);
+    ok(await vis() === 3 && await p.evaluate(() => document.querySelector('#gtop .pga[data-pgo="-1"]').disabled), 'Club está a la izquierda de todo (no hay página antes)');
+    // tabla histórica
+    await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(900);
+    await p.click('#extras [data-ex="ht"]'); await p.waitForTimeout(300);
+    const ht = await p.evaluate(() => { const t = document.querySelector('#extras .exht'); return { f: t ? t.querySelectorAll('tr').length - 1 : 0, me: !!document.querySelector('#extras .exht tr.me'), rec: document.querySelectorAll('#extras .exrec>div').length, sel: [...document.querySelectorAll('#extras [data-exf=div] option')].map(o => o.textContent), t1: t && t.querySelector('tr:nth-child(2) td:nth-child(3)').textContent } });
+    ok(ht.f >= 30 && ht.me && ht.rec === 3 && ht.sel.length === 6 && ht.t1 === '2', 'tabla histórica de Primera: 30 o más clubes (suma ascendidos), el líder con 2 temporadas, tu club marcado, 3 récords y 6 divisiones para elegir');
+    await foto(p, '2-historica');
+    await p.selectOption('#extras [data-exf=div]', { index: 1 }); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => document.querySelectorAll('#extras .exht tr').length - 1) > 30, 'al elegir Primera Nacional cambia la tabla');
+    // sala de trofeos general
+    await p.click('#extras [data-ex=""]'); await p.waitForTimeout(200);
+    await p.click('#extras [data-ex="tro"]'); await p.waitForTimeout(300);
+    const tro = await p.evaluate(() => ({ n: document.querySelectorAll('#extras .extro details').length, tot: [...document.querySelectorAll('#extras .ext')].reduce((a, x) => a + parseInt(x.textContent), 0), all: CAR.tit.length }));
+    ok(tro.n > 5 && tro.tot === tro.all, 'sala de trofeos: ' + tro.n + ' clubes campeones y la suma de títulos (' + tro.tot + ') coincide con la carrera');
+    await p.evaluate(() => { const d = document.querySelector('#extras .extro details'); d.open = true }); await foto(p, '3-trofeos');
+    await p.selectOption('#extras [data-exf=comp]', 'Copa Libertadores'); await p.waitForTimeout(300);
+    const lib = await p.evaluate(() => ({ n: [...document.querySelectorAll('#extras .ext')].reduce((a, x) => a + parseInt(x.textContent), 0), want: CAR.tit.filter(x => x[1] === 'Copa Libertadores').length }));
+    ok(lib.n === lib.want && lib.n > 0, 'filtro Libertadores: ' + lib.n + ' títulos');
+    await p.selectOption('#extras [data-exf=comp]', ''); await p.selectOption('#extras [data-exf=pais]', 'uy'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => [...document.querySelectorAll('#extras .extro summary b')].every(b => /\(UY\)|Peñarol|Defensor|Danubio|Wanderers|Cerro|Liverpool|Boston|Torque|Albion|Juventud|Progreso|Maldonado|Racing \(UY\)|Español|Nacional/.test(b.textContent))), 'filtro Uruguay: solo clubes uruguayos');
+    await p.selectOption('#extras [data-exf=pais]', '');
+    // enlace desde Club
+    await p.click('#gtop [data-pg="3"]'); await p.waitForTimeout(900);
+    await p.evaluate(() => document.querySelector('#club [data-exgo=tro]').click()); await p.waitForTimeout(900);
+    ok(await p.evaluate(() => PGN.cur === 4 && !!document.querySelector('#extras .extro')), 'desde la sala de trofeos de Club se abre la general');
+    // fuera de la carrera
+    await p.evaluate(() => { CAR = null; EXV = ''; extrasUI(S) });
+    ok(await p.evaluate(() => /Disponible en el modo carrera/.test(document.querySelector('#extras').textContent) && [...document.querySelectorAll('#extras .exc')].every(b => b.disabled)), 'fuera de la carrera: aviso y tarjetas deshabilitadas');
+    ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
+  } catch (e) { ok(false, 'error: ' + e.message); }
+  finally { await browser.close(); srv.kill(); }
+  console.log(fails ? '\nFALLAS: ' + fails : '\nTodo OK'); process.exit(fails ? 1 : 0);
+})();
