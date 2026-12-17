@@ -345,7 +345,7 @@ Lo que ves en el 2D y lo que produce las estadísticas no es la misma simulació
 - **Arreglo:** el gol se anota con `ev.m` (engine.js, `fin` dentro de `simMin`).
 - **Test:** `test-minuto-gol-2d.js`. En `main` encuentra, por ejemplo, remate 17' → marcador 14' y remate 84' → marcador 82'.
 
-### 13.5 La pelota «con guante»: control, conducción y pases poco realistas — sin corregir (requiere reescribir la posesión)
+### 13.5 La pelota «con guante»: control, conducción y pases poco realistas — corregido en juego libre (15 y 18.16)
 La posesión es cinemática, no física:
 - **Pelota fijada al portador:** mientras un jugador «la tiene» (`B.own`), cada paso se fija la posición de la pelota hacia un punto delante de él (sim2d.js:671-673). Se mueve hasta 3,2-4,4 px por paso aunque esté atrás o al costado, y la velocidad de la pelota se pone en 0.
 - **Recepción:** al recibir, la pelota se frena en un solo paso: 94 de 621 recepciones fuertes (más de 4 px por paso) en 6 partidos medidos. No hay primer toque.
@@ -855,3 +855,77 @@ Reporte del dueño, a x5:
 - **`test-pelotas-paradas-2d`.**
   - Se cambió el control del centro de tiro libre lateral: exigía que el centro saliera a más de 150 px del arco. El que patea puede conducir unos metros antes de tirarlo, y el lugar depende del sorteo.
   - Ahora exige que el centro salga de afuera del área (más de 115 px) y caiga al menos 40 px más cerca del arco, adentro del área.
+
+### 18.16 Fase B, segunda parte: conducción con toques físicos (nivel «Equilibrado»)
+
+- **Antes:** mientras un jugador tenía la pelota, cada paso se la acomodaba delante del pie con velocidad 0. Los «toques» eran solo dibujo y un rival no podía meter el pie entre toque y toque: los quites eran por dado.
+- **Ahora, en juego libre** (las pelotas paradas, las escenas, la repetición y la tanda no cambian):
+  - **Toques (`tqStep`):** el que corre con la pelota la empuja y la pelota rueda sola con su roce (`B.tq`). Él la alcanza y vuelve a tocarla.
+    - El toque es más largo corriendo o en pique, y más corto con buen control (`ctl`) o con un rival a menos de 80 px.
+    - Cerca de la raya la lleva pegada, para no tirarla afuera.
+    - Mientras la pelota rueda no pasa ni remata. Si ya quería pasar, corta el toque al tenerla cerca.
+  - **Duelo entre toques (`tqDuel`):** si un rival llega a la pelota antes que el que conduce:
+    - si el que conduce está encima de la pelota, puede protegerla con el cuerpo (`ctl`+`pot` contra `mar`+`pot`);
+    - si no, el rival la corta limpia (`mar`+`ant` contra `ctl`+`reg`) o la toca y queda dividida, y la gana el que llegue primero.
+    - Los dados de quite por presión y de barrida quedan como estaban. Como no corren mientras la pelota rueda, se usan menos: los reemplaza el duelo real.
+  - **Se la llevó larga:** si cambia de dirección y la pelota queda a más de 34 px, queda suelta y la va a buscar.
+
+**Medición: 60 partidos de juego libre por lado, el mismo banco.**
+
+| Medida (por partido) | Sin toques | Con toques |
+|---|---|---|
+| Goles | 3,00 | 3,03 |
+| Remates | 13,8 | 14,2 |
+| Al arco | 7,8 | 7,8 |
+| \|posesión − 50\| | 5,1 | 4,4 |
+| Pases | 163 | 150 |
+| Conducción con toque real | 0% | 64% |
+| Toques | 0 | 195 |
+| Cortes entre toques | — | 7,7 |
+| Divididas | — | 8,4 |
+| Pelota protegida | — | 16,9 |
+| Larga | — | 3,7 |
+
+- Hay unos 8% menos de pases porque se conduce más. Goles, remates y posesión quedan dentro de la tolerancia (±8% y ±3 pts).
+- Perillas: `tqK` (largo del toque), `tqP` (corte limpio contra dividida), `tqOff` (apaga los toques).
+- **Test:** `test-posesion-fisica-2d` (6 partidos). Pide:
+  - más del 50% de la conducción con toque;
+  - la pelota rueda durante el toque;
+  - nunca a más de 34 px del portador en más del 3% de los pasos;
+  - sin saltos de «guante»;
+  - que haya cortes, divididas y protección;
+  - sin NaN;
+  - determinismo.
+
+### 18.17 Perfilado antes de patear y carrera en pelota parada (pruebas del dueño)
+
+- **Pelota «teletransportada» al costado o para atrás.**
+  - **Causa:** el que iba a pasar giraba sobre la pelota (`S.pend`), pero el rumbo de conducción lo tironeaba de vuelta hacia el arco cada paso. Además, a los 15 pasos pateaba igual, todavía sin estar detrás de la pelota. Los remates no tenían perfilado.
+  - **Cambios:**
+    - mientras se perfila, el rumbo lo maneja `S.pend`;
+    - gira al ritmo en que puede rodear la pelota y patea recién con la pelota adelante y el cuerpo hacia el destino (diferencia menor a 0,5 rad);
+    - si a los 28 pasos no llegó a acomodarse, no patea de costado: la protege y vuelve a elegir;
+    - el remate (`shootT`) sale directo si el arco está a menos de unos 60° de su frente (remate cruzado) y, si no, primero se acomoda.
+  - **Resultado:** las patadas de costado o para atrás sin perfilarse pasan de unas 9 a 2 por partido (`test-perfilado-2d`).
+- **Córner y centro de tiro libre («hacía un giro y tiraba el centro»).**
+  - **Causa:** se paraba al lado de la pelota, caminaba hacia atrás y después corría hasta la pelota frenando, porque el destino era la pelota misma. Le pegaba casi parado y con otro ángulo.
+  - **Ahora:**
+    - se para en diagonal detrás de la pelota, del lado de su pie hábil (`rup`);
+    - hace una pausa;
+    - arranca con un primer paso hacia la pelota y entra en la línea del centro, pasando por la pelota sin frenar (al menos 6 pasos de carrera).
+  - En el córner, el juez de línea de ese lado se corre por la raya para no tapar la carrera.
+- **Tiro libre directo:** lugar en diagonal y carrera que pasa por la pelota.
+- **Medición** (`test-perfilado-2d`, 12 casos de cada uno):
+
+| Jugada | Ángulo medio entre carrera y salida | Antes |
+|---|---|---|
+| Córner | 16°, siempre corriendo | llegaba casi parado |
+| Centro de tiro libre | 19° | |
+| Tiro libre directo | 6° | |
+
+- **Calibración:** se comparó contra la versión publicada (420 partidos de juego libre con la publicada, 480 con esta).
+  - Goles: 2,82 → 2,64 (−6%).
+  - Remates: 14,3 → 14,0 (−2%).
+  - Al arco: 8,0 → 7,6.
+  - Pases: 150 → 145.
+  - Queda dentro de la tolerancia: perfilarse lleva un instante y a veces el rival llega a cerrar.
