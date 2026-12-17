@@ -979,3 +979,19 @@ Reporte del dueño, a x5:
   - El azar venía de los plazos de reloj real de la pelota parada.
   - **Corrección:** el test hace una última pasada después del final. Antes fallaba 2 de 40 corridas; ahora pasa 40 de 40.
   - El marcador del juego estaba bien.
+
+### 18.20 Menos pelotas afuera (pruebas del dueño: «muchas pelotas se van por la línea»)
+- **Medición** (motor real con el 2D alojado, Primera y B Metro): unas 15 salidas por partido.
+  - Unos 4 son saques de arco por remates desviados, lo esperable.
+  - La mayoría de los laterales venían de despejes.
+  - No era por atributos: Primera y B Metro daban casi igual.
+- **Causa 1 (bug viejo, del 2/12):** la patada que espera el perfilado guardaba la velocidad pedida y, al soltarla, la dividía por `S.vs` antes de que `kick` la multiplicara: salía un 11% más fuerte.
+  - Desde el perfilado (18.17) casi todos los despejes, pases largos y centros pasan por ahí, así que más pelotas se pasaban de largo.
+  - **Ahora** sale con la velocidad pedida.
+- **Causa 2:** el despeje elegía un destino lateral que podía caer sobre la línea o afuera (y de 12 a 428). **Ahora** apunta al menos 38 px dentro de la cancha.
+- **Resultado** (120 partidos por caso, antes → ahora):
+  - salidas: Primera 14,9 → 12,2 y B Metro 14,5 → 10,6;
+  - laterales: Primera 8,1 → 5,9 y B Metro 7,2 → 4,6;
+  - goles: Primera 2,67 → 2,83 y B Metro 2,77 → 2,79;
+  - remates y pases: suben apenas.
+- **Se dejan como están:** los saques de arco por remates desviados, el defensor apretado contra la raya que la tira al lateral, y las jugadas que el motor ya decidió que terminan en lateral.
