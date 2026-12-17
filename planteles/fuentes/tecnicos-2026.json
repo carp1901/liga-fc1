@@ -1,0 +1,4652 @@
+{
+ "consultado": "2026-12-17",
+ "fuentes": "Promiedos (plantel), Wikipedia en español (ficha del club) y Transfermarkt (equipo técnico, para desempatar)",
+ "clubes": {
+  "aldosivi": {
+   "club": "Aldosivi",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/aldosivi/hccd",
+    "nombre": "Javier Sanguinetti"
+   },
+   "wp": {
+    "titulo": "Club Atlético Aldosivi",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Aldosivi",
+    "nombre": "Javier Sanguinetti",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-aldosivi/mitarbeiter/verein/12301",
+    "nombre": "Javier Sanguinetti",
+    "cargo": "Entrenador",
+    "desde": "03/09/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Javier Sanguinetti",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "argentinos": {
+   "club": "Argentinos Jrs.",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentinos-juniors/ihb",
+    "nombre": "Nicolás Diez"
+   },
+   "wp": {
+    "titulo": "Asociación Atlética Argentinos Juniors",
+    "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors",
+    "nombre": "Nicolás Diez",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/argentinos-juniors/mitarbeiter/verein/1030",
+    "nombre": "Nicolás Diez",
+    "cargo": "Entrenador",
+    "desde": "01/01/2025"
+   },
+   "estado": "coinciden",
+   "dt": "Nicolás Diez",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "atletico": {
+   "club": "Atl. Tucumán",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/atletico-tucuman/gbfc",
+    "nombre": "Pedro Troglio"
+   },
+   "wp": {
+    "titulo": "Club Atlético Tucumán",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Tucum%C3%A1n",
+    "nombre": "Pedro Troglio",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-tucuman/mitarbeiter/verein/14554",
+    "nombre": "Pedro Troglio",
+    "cargo": "Entrenador",
+    "desde": "14/12/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Pedro Troglio",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "banfield": {
+   "club": "Banfield",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/banfield/ihi",
+    "nombre": "Carlos Matheu"
+   },
+   "wp": {
+    "titulo": "Club Atlético Banfield",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Banfield",
+    "nombre": "Carlos Matheu",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-banfield/mitarbeiter/verein/830",
+    "nombre": "Carlos Matheu",
+    "cargo": "Entrenador",
+    "desde": "16/12/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Carlos Matheu",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "barracas": {
+   "club": "Barracas Central",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/barracas-central/jafb",
+    "nombre": "Damian Ayude"
+   },
+   "wp": {
+    "titulo": "Club Atlético Barracas Central",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Barracas_Central",
+    "nombre": "Damián Ayude",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-barracas-central/mitarbeiter/verein/25184",
+    "nombre": "Damián Ayude",
+    "cargo": "Entrenador",
+    "desde": "01/07/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Damián Ayude",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "belgrano": {
+   "club": "Belgrano",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/belgrano/fhid",
+    "nombre": "Ricardo Zielinski"
+   },
+   "wp": {
+    "titulo": "Club Atlético Belgrano",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Belgrano",
+    "nombre": "Ricardo Zielinski",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/ca-belgrano/mitarbeiter/verein/2417",
+    "nombre": "Ricardo Zielinski",
+    "cargo": "Entrenador",
+    "desde": "11/02/2025"
+   },
+   "estado": "coinciden",
+   "dt": "Ricardo Zielinski",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "boca": {
+   "club": "Boca Juniors",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/boca-juniors/igg",
+    "nombre": "Rodolfo Arruabarrena"
+   },
+   "wp": {
+    "titulo": "Club Atlético Boca Juniors",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boca_Juniors",
+    "nombre": "Rodolfo Arruabarrena",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-boca-juniors/mitarbeiter/verein/189",
+    "nombre": "Rodolfo Arruabarrena",
+    "cargo": "Entrenador",
+    "desde": "01/07/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Rodolfo Arruabarrena",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "centralcba": {
+   "club": "Central Cba. (SdE)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-cordoba-sde/beafh",
+    "nombre": "Juan Carlos Roldán"
+   },
+   "wp": {
+    "titulo": "Club Atlético Central Córdoba (Santiago del Estero)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Central_C%C3%B3rdoba_(Santiago_del_Estero)",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-central-cordoba-sde-/mitarbeiter/verein/31284",
+    "nombre": "Juan Contreras",
+    "cargo": "Entrenador Interino",
+    "desde": "05/11/2026"
+   },
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "defensa": {
+   "club": "Defensa y J.",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensa-y-justicia/hcbh",
+    "nombre": "Julio César Vaccari"
+   },
+   "wp": {
+    "titulo": "Club Social y Deportivo Defensa y Justicia",
+    "url": "https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Defensa_y_Justicia",
+    "nombre": "Julio Vaccari",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/defensa-y-justicia/mitarbeiter/verein/2402",
+    "nombre": "Julio Vaccari",
+    "cargo": "Entrenador",
+    "desde": "27/05/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Julio Vaccari",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "riestra": {
+   "club": "Dep. Riestra",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/riestra/bbjea",
+    "nombre": "Gustavo Benítez"
+   },
+   "wp": null,
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/cd-riestra/mitarbeiter/verein/19775",
+    "nombre": "Gustavo Benítez",
+    "cargo": "Entrenador",
+    "desde": "28/10/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Gustavo Benítez",
+   "con": [
+    "Promiedos",
+    "Transfermarkt"
+   ]
+  },
+  "estudiantes": {
+   "club": "Estudiantes (LP)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estudiantes-de-la-plata/igh",
+    "nombre": "Alexander Medina"
+   },
+   "wp": {
+    "titulo": "Club Estudiantes de La Plata",
+    "url": "https://es.wikipedia.org/wiki/Club_Estudiantes_de_La_Plata",
+    "nombre": "Alexander Medina",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-estudiantes-de-la-plata/mitarbeiter/verein/288",
+    "nombre": "Alexander Medina",
+    "cargo": "Entrenador",
+    "desde": "23/02/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Alexander Medina",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "estudiantesrc": {
+   "club": "Estudiantes (RC)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estudiantes-rio-cuarto/bheaf",
+    "nombre": "Gerardo Acuña"
+   },
+   "wp": null,
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/aa-estudiantes-de-rio-cuarto/mitarbeiter/verein/14602",
+    "nombre": "Gerardo Acuña",
+    "cargo": "Entrenador",
+    "desde": "11/12/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Gerardo Acuña",
+   "con": [
+    "Promiedos",
+    "Transfermarkt"
+   ]
+  },
+  "gimnasia": {
+   "club": "Gimnasia (LP)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-la-plata/iia",
+    "nombre": "Ariel Pereyra"
+   },
+   "wp": {
+    "titulo": "Club de Gimnasia y Esgrima La Plata",
+    "url": "https://es.wikipedia.org/wiki/Club_de_Gimnasia_y_Esgrima_La_Plata",
+    "nombre": "Ariel Pereyra",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-de-gimnasia-y-esgrima-la-plata/mitarbeiter/verein/1106",
+    "nombre": "Ariel Pereyra",
+    "cargo": "Entrenador",
+    "desde": "19/05/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Ariel Pereyra",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "gimnasiamza": {
+   "club": "Gimnasia (M)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-mendoza/bbjbf",
+    "nombre": "Luca Marcogiuseppe"
+   },
+   "wp": {
+    "titulo": "Club Atlético Gimnasia y Esgrima (Mendoza)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Gimnasia_y_Esgrima_(Mendoza)",
+    "nombre": "Luca Marcogiuseppe",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/gimnasia-y-esgrima-de-mendoza/mitarbeiter/verein/14687",
+    "nombre": "Luca Marcogiuseppe",
+    "cargo": "Entrenador",
+    "desde": "27/11/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Luca Marcogiuseppe",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "huracan": {
+   "club": "Huracán",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/huracan/iie",
+    "nombre": "Matías Biscay"
+   },
+   "wp": {
+    "titulo": "Club Atlético Huracán",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Hurac%C3%A1n",
+    "nombre": "Matías Biscay",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-huracan/mitarbeiter/verein/2063",
+    "nombre": "Matías Biscay",
+    "cargo": "Entrenador",
+    "desde": "10/12/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Matías Biscay",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "rivadavia": {
+   "club": "Indep. Rivadavia",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/independiente-rivadavia/hcch",
+    "nombre": "Alfredo Berti"
+   },
+   "wp": {
+    "titulo": "Club Sportivo Independiente Rivadavia",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Independiente_Rivadavia",
+    "nombre": "Alfredo Berti",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/independiente-rivadavia/mitarbeiter/verein/12179",
+    "nombre": "Alfredo Berti",
+    "cargo": "Entrenador",
+    "desde": "27/08/2024"
+   },
+   "estado": "coinciden",
+   "dt": "Alfredo Berti",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "independiente": {
+   "club": "Independiente",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/independiente/ihe",
+    "nombre": "Jádson Viera"
+   },
+   "wp": {
+    "titulo": "Club Atlético Independiente",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Independiente",
+    "nombre": "Jadson Viera",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-independiente/mitarbeiter/verein/1234",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
+   "estado": "coinciden",
+   "dt": "Jádson Viera",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "instituto": {
+   "club": "Instituto",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/instituto-ac-cordoba/hchc",
+    "nombre": "Diego Flores"
+   },
+   "wp": null,
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/instituto-ac-cordoba/mitarbeiter/verein/1829",
+    "nombre": "Diego Flores",
+    "cargo": "Entrenador",
+    "desde": "12/02/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Diego Flores",
+   "con": [
+    "Promiedos",
+    "Transfermarkt"
+   ]
+  },
+  "lanus": {
+   "club": "Lanús",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/lanus/igj",
+    "nombre": "Mauricio Pellegrino"
+   },
+   "wp": {
+    "titulo": "Club Atlético Lanús",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Lan%C3%BAs",
+    "nombre": "Mauricio Pellegrino",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-lanus/mitarbeiter/verein/333",
+    "nombre": "Mauricio Pellegrino",
+    "cargo": "Entrenador",
+    "desde": "01/01/2025"
+   },
+   "estado": "coinciden",
+   "dt": "Mauricio Pellegrino",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "newells": {
+   "club": "Newell's",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/newell's-old-boys/ihh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Newell's Old Boys",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Newell's_Old_Boys",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-newells-old-boys/mitarbeiter/verein/1286",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "platense": {
+   "club": "Platense",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/platense/hcah",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Platense",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Platense",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-platense/mitarbeiter/verein/928",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "racing": {
+   "club": "Racing Club",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/racing-club/ihg",
+    "nombre": "Sebastian Romero"
+   },
+   "wp": {
+    "titulo": "Racing Club",
+    "url": "https://es.wikipedia.org/wiki/Racing_Club",
+    "nombre": "Guillermo Barros Schelotto",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/racing-club/mitarbeiter/verein/1444",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "river": {
+   "club": "River Plate",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/river-plate/igi",
+    "nombre": "Leonardo Ponzio"
+   },
+   "wp": {
+    "titulo": "River Plate (desambiguación)",
+    "url": "https://es.wikipedia.org/wiki/River_Plate_(desambiguaci%C3%B3n)",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-river-plate/mitarbeiter/verein/209",
+    "nombre": "Leonardo Ponzio",
+    "cargo": "Entrenador",
+    "desde": "28/08/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Leonardo Ponzio",
+   "con": [
+    "Promiedos",
+    "Transfermarkt"
+   ]
+  },
+  "rosario": {
+   "club": "Rosario Central",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/rosario-central/ihf",
+    "nombre": "Jorge Almirón"
+   },
+   "wp": {
+    "titulo": "Club Atlético Rosario Central",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Rosario_Central",
+    "nombre": "Jorge Almirón",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-rosario-central/mitarbeiter/verein/1418",
+    "nombre": "Jorge Almirón",
+    "cargo": "Entrenador",
+    "desde": "01/01/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Jorge Almirón",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "sanlorenzo": {
+   "club": "San Lorenzo",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-lorenzo/igf",
+    "nombre": "Rubén Darío Insúa"
+   },
+   "wp": {
+    "titulo": "Club Atlético San Lorenzo de Almagro",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_San_Lorenzo_de_Almagro",
+    "nombre": "Rubén Darío Insúa",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Rubén Darío Insúa",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "sarmiento": {
+   "club": "Sarmiento (J)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sarmiento-junin/hbbh",
+    "nombre": "Facundo Sava"
+   },
+   "wp": {
+    "titulo": "Club Atlético Sarmiento (Junín)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Sarmiento_(Jun%C3%ADn)",
+    "nombre": "Facundo Sava",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Facundo Sava",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "talleres": {
+   "club": "Talleres (C)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/talleres-cordoba/jche",
+    "nombre": "Omar De Felippe"
+   },
+   "wp": {
+    "titulo": "Club Atlético Talleres (Córdoba)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Talleres_(C%C3%B3rdoba)",
+    "nombre": "Omar De Felippe",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Omar De Felippe",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "tigre": {
+   "club": "Tigre",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/tigre/iid",
+    "nombre": "Nelson Vivas"
+   },
+   "wp": {
+    "titulo": "Club Atlético Tigre",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Tigre",
+    "nombre": "Nelson Vivas",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Nelson Vivas",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "union": {
+   "club": "Unión (SF)",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/union-santa-fe/hcag",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Unión (Santa Fe)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Uni%C3%B3n_(Santa_Fe)",
+    "nombre": null,
+    "vacante": true
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-union/mitarbeiter/verein/7097",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "velez": {
+   "club": "Vélez",
+   "division": "Primera División",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/velez-sarsfield/ihc",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Vélez Sarsfield",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-atletico-velez-sarsfield/mitarbeiter/verein/1029",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "acassuso": {
+   "club": "Acassuso",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/acassuso/hbbi",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/acassuso-cf/mitarbeiter/verein/12677",
+    "nombre": "Victor Ramondino",
+    "cargo": "Entrenador",
+    "desde": "08/12/2026"
+   },
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "agropecuario": {
+   "club": "Agropecuario",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/agropecuario/bbjce",
+    "nombre": "Gabriel Gómez"
+   },
+   "wp": {
+    "titulo": "Club Agropecuario Argentino",
+    "url": "https://es.wikipedia.org/wiki/Club_Agropecuario_Argentino",
+    "nombre": "Manuel Fernández",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/argentino-agropecuario/mitarbeiter/verein/38545",
+    "nombre": "Manuel Fernández",
+    "cargo": "Entrenador",
+    "desde": "03/12/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Manuel Fernández",
+   "con": [
+    "Wikipedia",
+    "Transfermarkt"
+   ]
+  },
+  "allboys": {
+   "club": "All Boys",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/all-boys/hhij",
+    "nombre": "Fabián Nardozza"
+   },
+   "wp": {
+    "titulo": "Club Atlético All Boys",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_All_Boys",
+    "nombre": "Fabián Nardozza",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Fabián Nardozza",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "almagro": {
+   "club": "Almagro",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/almagro/hbag",
+    "nombre": "Carlos Mayor"
+   },
+   "wp": {
+    "titulo": "Club Atlético San Lorenzo de Almagro",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_San_Lorenzo_de_Almagro",
+    "nombre": "Rubén Darío Insúa",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/club-almagro/mitarbeiter/verein/14977",
+    "nombre": "Carlos Mayor",
+    "cargo": "Entrenador",
+    "desde": "29/04/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Carlos Mayor",
+   "con": [
+    "Promiedos",
+    "Transfermarkt"
+   ]
+  },
+  "almirantebrown": {
+   "club": "Alte. Brown",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/almirante-brown/hbbc",
+    "nombre": "Andrés Montenegro"
+   },
+   "wp": {
+    "titulo": "Club Almirante Brown",
+    "url": "https://es.wikipedia.org/wiki/Club_Almirante_Brown",
+    "nombre": "Andrés Montenegro",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Andrés Montenegro",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "rafaela": {
+   "club": "Atl. Rafaela",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/atletico-rafaela/fjgi",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Asociación Mutual Social y Deportiva Atlético de Rafaela",
+    "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Mutual_Social_y_Deportiva_Atl%C3%A9tico_de_Rafaela",
+    "nombre": "Franco Mendoza",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/atletico-de-rafaela/mitarbeiter/verein/10233",
+    "nombre": "Franco Mendoza",
+    "cargo": "Entrenador",
+    "desde": "01/01/2027"
+   },
+   "estado": "coinciden",
+   "dt": "Franco Mendoza",
+   "con": [
+    "Wikipedia",
+    "Transfermarkt"
+   ]
+  },
+  "atlanta": {
+   "club": "Atlanta",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/atlanta/hbae",
+    "nombre": "Cristian Pellerano"
+   },
+   "wp": {
+    "titulo": "Club Atlético Atlanta",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Atlanta",
+    "nombre": "Cristian Pellerano",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Cristian Pellerano",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "ciudadbolivar": {
+   "club": "C. de Bolívar",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ciudad-de-bolivar/ghjha",
+    "nombre": "Diego Funes"
+   },
+   "wp": {
+    "titulo": "Club Ciudad de Bolívar",
+    "url": "https://es.wikipedia.org/wiki/Club_Ciudad_de_Bol%C3%ADvar",
+    "nombre": "Cristian Piarrou",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "centralnorte": {
+   "club": "Central Norte",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-norte/jiaj",
+    "nombre": "Alexis Matteo"
+   },
+   "wp": {
+    "titulo": "Club Atlético Central Norte (Salta)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Central_Norte_(Salta)",
+    "nombre": "Alexis Matteo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Alexis Matteo",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "chacarita": {
+   "club": "Chacarita Jrs.",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/chacarita-juniors/gbjg",
+    "nombre": "Sergio Rondina"
+   },
+   "wp": {
+    "titulo": "Club Atlético Chacarita Juniors",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Chacarita_Juniors",
+    "nombre": "Sergio Rondina",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Sergio Rondina",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "chaco": {
+   "club": "Chaco For Ever",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/chaco-for-ever/bdiha",
+    "nombre": "Daniel Cravero"
+   },
+   "wp": {
+    "titulo": "Club Atlético Chaco For Ever",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Chaco_For_Ever",
+    "nombre": "Daniel Cravero",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Daniel Cravero",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "colegiales": {
+   "club": "Colegiales",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/colegiales/hbaf",
+    "nombre": "Leonardo Fernández"
+   },
+   "wp": {
+    "titulo": "Club Atlético Colegiales (Munro)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Colegiales_(Munro)",
+    "nombre": "Leonardo Fernández",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Leonardo Fernández",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "colon": {
+   "club": "Colón",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/colon/iha",
+    "nombre": "Iván Delfino"
+   },
+   "wp": {
+    "titulo": "Club Atlético Colón",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Col%C3%B3n",
+    "nombre": "Iván Delfino",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Iván Delfino",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "defensoresbelgrano": {
+   "club": "Def. de Belgrano",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-de-belgrano/hbid",
+    "nombre": "Ricardo Pancaldo"
+   },
+   "wp": {
+    "titulo": "Club Atlético Defensores de Belgrano",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Defensores_de_Belgrano",
+    "nombre": "Ricardo Pancaldo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Ricardo Pancaldo",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "madryn": {
+   "club": "Dep. Madryn",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/dep.-madryn/bbjbh",
+    "nombre": "Luis Garcia"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "maipu": {
+   "club": "Dep. Maipú",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-maipu/jcid",
+    "nombre": "Mariano Echeverría"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "moron": {
+   "club": "Dep. Morón",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-moron/hbba",
+    "nombre": "Walter Otta"
+   },
+   "wp": {
+    "titulo": "Club Deportivo Morón",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Mor%C3%B3n",
+    "nombre": "Walter Otta",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Walter Otta",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "estudiantesba": {
+   "club": "Estudiantes (BA)",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estudiantes-buenos-aires/hbbg",
+    "nombre": "Alfredo Grelak"
+   },
+   "wp": {
+    "titulo": "Club Atlético Estudiantes",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Estudiantes",
+    "nombre": "Diego Funes",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "ferro": {
+   "club": "Ferro",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ferro-carril-oeste/hcbi",
+    "nombre": "Juan Sara"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "gimnasiajujuy": {
+   "club": "Gimnasia (J)",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-jujuy/iib",
+    "nombre": "Leandro Romagnoli"
+   },
+   "wp": {
+    "titulo": "Club Atlético Gimnasia y Esgrima (Jujuy)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Gimnasia_y_Esgrima_(Jujuy)",
+    "nombre": "Leandro Romagnoli",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Leandro Romagnoli",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "gimnasiatiro": {
+   "club": "Gimnasia y Tiro",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-y-tiro/jchi",
+    "nombre": "Juan Azconzábal"
+   },
+   "wp": {
+    "titulo": "Club de Gimnasia y Tiro",
+    "url": "https://es.wikipedia.org/wiki/Club_de_Gimnasia_y_Tiro",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "godoycruz": {
+   "club": "Godoy Cruz",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/godoy-cruz/ihd",
+    "nombre": "Pablo de Muner"
+   },
+   "wp": {
+    "titulo": "Club Deportivo Godoy Cruz Antonio Tomba",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Godoy_Cruz_Antonio_Tomba",
+    "nombre": "Pablo de Muner",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Pablo de Muner",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "guemes": {
+   "club": "Güemes",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-atletico-guemes/cijej",
+    "nombre": "Mario Gómez"
+   },
+   "wp": {
+    "titulo": "Club Atlético Güemes",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_G%C3%BCemes",
+    "nombre": "Pablo Guiñazú",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "losandes": {
+   "club": "Los Andes",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/los-andes/hbai",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Los Andes",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Los_Andes",
+    "nombre": "Leonardo Lemos",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "midland": {
+   "club": "Midland",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ferrocarril-midland/bbjcj",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Ferrocarril Midland",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Ferrocarril_Midland",
+    "nombre": "Joaquín Iturrería",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "mitre": {
+   "club": "Mitre (SdE)",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/mitre-sde/bbjcd",
+    "nombre": "Christian Salandin"
+   },
+   "wp": {
+    "titulo": "Club Atlético Mitre (Santiago del Estero)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Mitre_(Santiago_del_Estero)",
+    "nombre": "Claudio Biaggio",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "nuevachicago": {
+   "club": "Nueva Chicago",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/nueva-chicago/bcai",
+    "nombre": "Fernando Quiroz"
+   },
+   "wp": {
+    "titulo": "Club Atlético Nueva Chicago",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Nueva_Chicago",
+    "nombre": "Fernando Quiroz {{Cita web",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Fernando Quiroz",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "patronato": {
+   "club": "Patronato",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/patronato/iche",
+    "nombre": "Marcelo Fuentes"
+   },
+   "wp": {
+    "titulo": "Club Atlético Patronato de la Juventud Católica",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Patronato_de_la_Juventud_Cat%C3%B3lica",
+    "nombre": "Marcelo Fuentes",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Marcelo Fuentes",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "quilmes": {
+   "club": "Quilmes",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/quilmes/hccf",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Argentino de Quilmes",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Argentino_de_Quilmes",
+    "nombre": "Fabian Cecconato",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "racingcba": {
+   "club": "Racing (Cba.)",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/racing-cordoba/jcih",
+    "nombre": "Gustavo Coleoni"
+   },
+   "wp": {
+    "titulo": "Club Atlético Racing",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Racing",
+    "nombre": "Gustavo Coleoni",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Gustavo Coleoni",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "sanmartinsj": {
+   "club": "San Martín (SJ)",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin/hcai",
+    "nombre": "Alejandro Schiapparelli"
+   },
+   "wp": {
+    "titulo": "Club Atlético San Martín (San Juan)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_San_Mart%C3%ADn_(San_Juan)",
+    "nombre": "Alejandro Schiapparelli",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Alejandro Schiapparelli",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "sanmartintuc": {
+   "club": "San Martín (T)",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-de-tucuman/hchb",
+    "nombre": "Alejandro Orfila"
+   },
+   "wp": {
+    "titulo": "San Martín",
+    "url": "https://es.wikipedia.org/wiki/San_Mart%C3%ADn",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "sanmiguel": {
+   "club": "San Miguel",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-san-miguel/bbiji",
+    "nombre": "Alberto Bulleri"
+   },
+   "wp": {
+    "titulo": "Club Atlético San Miguel",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_San_Miguel",
+    "nombre": "Matías Módolo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "santelmo": {
+   "club": "San Telmo",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-telmo/hbbb",
+    "nombre": "Aníbal Biggeri"
+   },
+   "wp": {
+    "titulo": "Club Atlético San Telmo",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_San_Telmo",
+    "nombre": "José María Bianco",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "temperley": {
+   "club": "Temperley",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/temperley/hbac",
+    "nombre": "Nicolas Domingo"
+   },
+   "wp": {
+    "titulo": "Club Atlético Temperley",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Temperley",
+    "nombre": "Nicolás Domingo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Nicolas Domingo",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "tristansuarez": {
+   "club": "Tristán Suárez",
+   "division": "Primera Nacional",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/tristan-suarez/hbbd",
+    "nombre": "Jose Maria Martinez"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "nuevejulio": {
+   "club": "9 de Julio (R)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/9-de-julio-rafaela/hdffa",
+    "nombre": "Marcelo Orlando Varela"
+   },
+   "wp": {
+    "titulo": "Club Atlético 9 de Julio (Rafaela)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_9_de_Julio_(Rafaela)",
+    "nombre": "Marcelo Varela",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Marcelo Orlando Varela",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "alvarado": {
+   "club": "Alvarado",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/alvarado/badei",
+    "nombre": "Pablo Martel"
+   },
+   "wp": {
+    "titulo": "Club Atlético Alvarado",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Alvarado",
+    "nombre": "Pablo Martel",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Pablo Martel",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "argmontemaiz": {
+   "club": "Argentino (MM)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-mm/gjfcc",
+    "nombre": "Carlos Mazzola"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "atenas": {
+   "club": "Atenas (RC)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/scyb-atenas/hdggf",
+    "nombre": "Martin Gastón Leva"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "atsanmartinmza": {
+   "club": "Atl. San Martín (M)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-mendoza/bbjbg",
+    "nombre": "Alejandro Abaurre"
+   },
+   "wp": {
+    "titulo": "San Martín (Mendoza)",
+    "url": "https://es.wikipedia.org/wiki/San_Mart%C3%ADn_(Mendoza)",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "bmitre": {
+   "club": "Bartolomé Mitre",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-bartolome-mitre-(posadas)/iebih",
+    "nombre": "Miguel Ángel Salinas"
+   },
+   "wp": {
+    "titulo": "Club Atlético Bartolomé Mitre (Posadas)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Bartolom%C3%A9_Mitre_(Posadas)",
+    "nombre": "Miguel Salinas",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Miguel Ángel Salinas",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "bocaunidos": {
+   "club": "Boca Unidos",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/boca-unidos/hcce",
+    "nombre": "Cristian Núñez"
+   },
+   "wp": {
+    "titulo": "Club Atlético Boca Unidos",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boca_Unidos",
+    "nombre": "Joaquín Espíndola",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "cipolletti": {
+   "club": "Cipolletti",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/cipolletti/jcia",
+    "nombre": "Fabián Alberto Enriquez"
+   },
+   "wp": {
+    "titulo": "Club Cipolletti",
+    "url": "https://es.wikipedia.org/wiki/Club_Cipolletti",
+    "nombre": "Fabián Enriquez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Fabián Alberto Enriquez",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "circulo": {
+   "club": "Círculo Deportivo",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/circulo-deportivo/fhagc",
+    "nombre": "Mariano Charlier"
+   },
+   "wp": {
+    "titulo": "Círculo Deportivo de Comandante Nicanor Otamendi",
+    "url": "https://es.wikipedia.org/wiki/C%C3%ADrculo_Deportivo_de_Comandante_Nicanor_Otamendi",
+    "nombre": "20px|argentino Mariano Charlier",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Mariano Charlier",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "costabrava": {
+   "club": "Costa Brava",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/costa-brava-(gral-pico)/ieddg",
+    "nombre": "Rodrigo Romeo Villalonga"
+   },
+   "wp": {
+    "titulo": "Club Atlético Costa Brava",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Costa_Brava",
+    "nombre": "Rodrigo Chap",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "defbelgranovr": {
+   "club": "Def. Belgrano (VR)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-belgrano-(vr)/beafg",
+    "nombre": "Gabriel Pieralisi"
+   },
+   "wp": {
+    "titulo": "Club Atlético y Social Defensores de Belgrano",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_y_Social_Defensores_de_Belgrano",
+    "nombre": "Iturreiria",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "vilelas": {
+   "club": "Def. P. Vilelas",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-de-vilelas-(puerto-vilelas)/jbifb",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Defensores de Vilelas",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Defensores_de_Vilelas",
+    "nombre": "Joaquín Espíndola",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "rincon": {
+   "club": "Dep. Rincón",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-rincon/fajej",
+    "nombre": "Pablo Castro"
+   },
+   "wp": {
+    "titulo": "Club Deportivo Rincón (Neuquén)",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Rinc%C3%B3n_(Neuqu%C3%A9n)",
+    "nombre": "Marco González",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "douglashaig": {
+   "club": "Douglas Haig",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/douglas-haig/jcig",
+    "nombre": "Christian Sebastián Cejas"
+   },
+   "wp": {
+    "titulo": "Club Atlético Douglas Haig",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Douglas_Haig",
+    "nombre": "Hernán Medina",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "linqueno": {
+   "club": "El Linqueño",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/el-linqueno/bbjcf",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético El Linqueño",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_El_Linque%C3%B1o",
+    "nombre": "Claudio Sponton",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "escobar": {
+   "club": "Escobar FC",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/escobar-fc-(ing.-maschwitz)/jbiaa",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "fadep": {
+   "club": "FADEP",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/fundacion-amigos-por-el-deporte/iebea",
+    "nombre": "Diego Pozo"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "germinal": {
+   "club": "Germinal",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/germinal/cijfa",
+    "nombre": "Andrés Iglesias"
+   },
+   "wp": {
+    "titulo": "Club Atlético Germinal",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Germinal",
+    "nombre": "Andrés Iglesias",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Andrés Iglesias",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "gimcdu": {
+   "club": "Gimnasia (CdU)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif",
+    "nombre": "Juan Luis Monge"
+   },
+   "wp": {
+    "titulo": "Club Gimnasia y Esgrima (Concepción del Uruguay)",
+    "url": "https://es.wikipedia.org/wiki/Club_Gimnasia_y_Esgrima_(Concepci%C3%B3n_del_Uruguay)",
+    "nombre": "Martin Pinilla",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "gimchivilcoy": {
+   "club": "Gimnasia (Chiv.)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/cscyd-gimnasia-y-esgrima-(chivilcoy)/ieega",
+    "nombre": "Alberto Salvaggio"
+   },
+   "wp": {
+    "titulo": "Club Social, Cultural y Deportivo Gimnasia y Esgrima",
+    "url": "https://es.wikipedia.org/wiki/Club_Social,_Cultural_y_Deportivo_Gimnasia_y_Esgrima",
+    "nombre": "Alberto Salvaggio",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Alberto Salvaggio",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "gbrown": {
+   "club": "Guillermo Brown",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/guillermo-brown/igeh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Social y Atlético Guillermo Brown",
+    "url": "https://es.wikipedia.org/wiki/Club_Social_y_Atl%C3%A9tico_Guillermo_Brown",
+    "nombre": "Christián Corrales",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "huracanlh": {
+   "club": "Huracán (LH)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/huracan-las-heras/cdbje",
+    "nombre": "Sergio Mauricio Arias"
+   },
+   "wp": {
+    "titulo": "Club Atlético Huracán",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Hurac%C3%A1n",
+    "nombre": "Matías Biscay",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "indchivilcoy": {
+   "club": "Independiente (Ch.)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/independiente-chivilcoy/cbjbf",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Independiente (Chivilcoy)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Independiente_(Chivilcoy)",
+    "nombre": "Héctor Olmedo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "antoniana": {
+   "club": "Juv. Antoniana",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-antoniana/jchh",
+    "nombre": "Sergio Maza"
+   },
+   "wp": {
+    "titulo": "Centro Juventud Antoniana",
+    "url": "https://es.wikipedia.org/wiki/Centro_Juventud_Antoniana",
+    "nombre": "Germán Noce",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "juventudsl": {
+   "club": "Juventud Unida (SL)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-unida-san-luis/jcib",
+    "nombre": "Hernán José Vázquez"
+   },
+   "wp": {
+    "titulo": "Club Atlético Juventud Unida Universitario",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_Unida_Universitario",
+    "nombre": "Hernán Vázquez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Hernán José Vázquez",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "kimberley": {
+   "club": "Kimberley",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej",
+    "nombre": "Mariano Mignini"
+   },
+   "wp": {
+    "titulo": "Club Atlético Kimberley",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Kimberley",
+    "nombre": "Mariano Mignini",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Mariano Mignini",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "olimpo": {
+   "club": "Olimpo",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/olimpo-de-bahia-blanca/hcbg",
+    "nombre": "Carlos María Mungo"
+   },
+   "wp": {
+    "titulo": "Club Olimpo",
+    "url": "https://es.wikipedia.org/wiki/Club_Olimpo",
+    "nombre": "Carlos Mungo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Carlos María Mungo",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "sanmartinformosa": {
+   "club": "San Martín (F)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-de-formosa/cijea",
+    "nombre": "Marcelo Rubino"
+   },
+   "wp": {
+    "titulo": "Club Sportivo General San Martín",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_General_San_Mart%C3%ADn",
+    "nombre": "Marcelo Rubino",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Marcelo Rubino",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "santamarina": {
+   "club": "Santamarina",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/santamarina-tandil/jafd",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club y Biblioteca Ramón Santamarina",
+    "url": "https://es.wikipedia.org/wiki/Club_y_Biblioteca_Ram%C3%B3n_Santamarina",
+    "nombre": "Duilio Botella",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "sarmientolb": {
+   "club": "Sarmiento (LB)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sarmiento-de-la-banda/hjffj",
+    "nombre": "Víctor Riggio"
+   },
+   "wp": {
+    "titulo": "Club Atlético Sarmiento (La Banda)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Sarmiento_(La_Banda)",
+    "nombre": "Cristian Molins",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "sarmientores": {
+   "club": "Sarmiento (R)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sarmiento-de-resistencia/jdac",
+    "nombre": "Roberto Gustavo Marioni"
+   },
+   "wp": {
+    "titulo": "Club Atlético Sarmiento (Resistencia)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Sarmiento_(Resistencia)",
+    "nombre": "Miguel Urbina",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "soldeamerica": {
+   "club": "Sol de América (F)",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sol-de-america/cbjca",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Sol de América (Formosa)",
+    "url": "https://es.wikipedia.org/wiki/Club_Sol_de_Am%C3%A9rica_(Formosa)",
+    "nombre": "Pablo Ríos",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "soldemayo": {
+   "club": "Sol de Mayo",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sol-de-mayo/bbijf",
+    "nombre": "Diego Alberto Galván"
+   },
+   "wp": {
+    "titulo": "Club Social y Deportivo Sol de Mayo",
+    "url": "https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Sol_de_Mayo",
+    "nombre": "20px|argentino Mario Martínez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "sportivobelgrano": {
+   "club": "Sp. Belgrano",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-belgrano/jcie",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Sportivo Belgrano",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Belgrano",
+    "nombre": "Marcelo Vázquez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "lasparejas": {
+   "club": "Sp. Las Parejas",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj",
+    "nombre": "Daniel Fagiani"
+   },
+   "wp": {
+    "titulo": "Las Parejas",
+    "url": "https://es.wikipedia.org/wiki/Las_Parejas",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "tucumancentral": {
+   "club": "Tucumán Central",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-tucuman-central-deportes/iebib",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "villamitre": {
+   "club": "Villa Mitre",
+   "division": "Federal A",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/villa-mitre/bbjaf",
+    "nombre": "Diego Cochas"
+   },
+   "wp": {
+    "titulo": "Club Villa Mitre",
+    "url": "https://es.wikipedia.org/wiki/Club_Villa_Mitre",
+    "nombre": "Diego Cochas",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Diego Cochas",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "argentinomerlo": {
+   "club": "Argentino (M)",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-merlo/bdgid",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Argentino (Merlo)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Argentino_(Merlo)",
+    "nombre": "Cristian Tula",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "argentinoquilmes": {
+   "club": "Argentino (Q)",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-quilmes/bbjdg",
+    "nombre": "Marcos Flores"
+   },
+   "wp": {
+    "titulo": "Club Atlético Argentino de Quilmes",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Argentino_de_Quilmes",
+    "nombre": "Fabian Cecconato",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "arsenal": {
+   "club": "Arsenal",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/arsenal-sarandi/fjbd",
+    "nombre": "Fabián Lisa"
+   },
+   "wp": {
+    "titulo": "Arsenal Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Arsenal_F%C3%BAtbol_Club",
+    "nombre": "Fabián Lisa",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Fabián Lisa",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "brownadrogue": {
+   "club": "Brown (A)",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/brown-adrogue/hbbj",
+    "nombre": "Adrián Czornomaz"
+   },
+   "wp": {
+    "titulo": "Clásico Brown de Adrogué-Tristán Suárez",
+    "url": "https://es.wikipedia.org/wiki/Cl%C3%A1sico_Brown_de_Adrogu%C3%A9-Trist%C3%A1n_Su%C3%A1rez",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "camioneros": {
+   "club": "Camioneros",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/camioneros/bheac",
+    "nombre": "Axel Omar Clazón"
+   },
+   "wp": {
+    "titulo": "Club Atlético Social y Deportivo Camioneros",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Social_y_Deportivo_Camioneros",
+    "nombre": "Federico Urciuoli",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "comunicaciones": {
+   "club": "Comunicaciones",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/comunicaciones/hbca",
+    "nombre": "Agustín Castiglione"
+   },
+   "wp": {
+    "titulo": "Club Comunicaciones (Buenos Aires)",
+    "url": "https://es.wikipedia.org/wiki/Club_Comunicaciones_(Buenos_Aires)",
+    "nombre": "Agustín Castiglione",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Agustín Castiglione",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "defensoresunidos": {
+   "club": "Def. Unidos",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-unidos/bbjdc",
+    "nombre": "Diego Sebastian Farias"
+   },
+   "wp": {
+    "titulo": "Club Atlético Defensores Unidos",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Defensores_Unidos",
+    "nombre": "Gustavo Puebla",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "armenio": {
+   "club": "Dep. Armenio",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-armenio/hbaj",
+    "nombre": "Ezequiel Ariel Giaccaglia Belzuz"
+   },
+   "wp": {
+    "titulo": "Club Deportivo Armenio",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Armenio",
+    "nombre": "Fernando Ruiz",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "deportivomerlo": {
+   "club": "Dep. Merlo",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-merlo/hccc",
+    "nombre": "Ariel Silvio Zarate"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "docksud": {
+   "club": "Dock Sud",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-dock-sud/bbiie",
+    "nombre": "Miguel Ángel Elía"
+   },
+   "wp": {
+    "titulo": "Club Sportivo Dock Sud",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Dock_Sud",
+    "nombre": "Jesus Diaz",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "excursionistas": {
+   "club": "Excursionistas",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/excursionistas/baheh",
+    "nombre": "Rodrigo Bilbao"
+   },
+   "wp": {
+    "titulo": "Club Atlético Excursionistas",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Excursionistas",
+    "nombre": "Rodrigo Bilbao",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Rodrigo Bilbao",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "flandria": {
+   "club": "Flandria",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/flandria/hbbe",
+    "nombre": "Jesús Díaz"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ituzaingo": {
+   "club": "Ituzaingó",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ituzaingo/bbjdd",
+    "nombre": "Guillermo Szeszurak"
+   },
+   "wp": {
+    "titulo": "Club Atlético Ituzaingó",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Ituzaing%C3%B3",
+    "nombre": "Matías de Cicco",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "laferrere": {
+   "club": "Laferrere",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-laferrere/bbiic",
+    "nombre": "Cesar Carranza"
+   },
+   "wp": {
+    "titulo": "Club Social y Cultural Deportivo Laferrere",
+    "url": "https://es.wikipedia.org/wiki/Club_Social_y_Cultural_Deportivo_Laferrere",
+    "nombre": "Pablo Nieva",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "liniers": {
+   "club": "Liniers",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/liniers/bbjdi",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Social y Deportivo Liniers",
+    "url": "https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Liniers",
+    "nombre": "Diego H. Herrero",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "realpilar": {
+   "club": "Real Pilar",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/real-pilar/ejhdc",
+    "nombre": "Ariel Otermin"
+   },
+   "wp": {
+    "titulo": "Real Pilar Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Real_Pilar_F%C3%BAtbol_Club",
+    "nombre": "Gabriel Torres",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "sanmartinburzaco": {
+   "club": "San Martín (B)",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-burzaco/bedhe",
+    "nombre": "Federico Scurnik"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "sportivoitaliano": {
+   "club": "Sp. Italiano",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-italiano/hccg",
+    "nombre": "Matías Emanuel Giménez"
+   },
+   "wp": {
+    "titulo": "Club Sportivo Italiano",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Italiano",
+    "nombre": "Matias Giménez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Matías Emanuel Giménez",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "talleresre": {
+   "club": "Talleres (RE)",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/talleres-re/bbijj",
+    "nombre": "Lucas Licht"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uai": {
+   "club": "UAI Urquiza",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/uai-urquiza/bbgcj",
+    "nombre": "Federico Barrionuevo"
+   },
+   "wp": {
+    "titulo": "Club Deportivo UAI Urquiza",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_UAI_Urquiza",
+    "nombre": "Cristian Aldirico",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "villadalmine": {
+   "club": "Villa Dálmine",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/villa-dalmine/jiai",
+    "nombre": "Ariel Fuscaldo"
+   },
+   "wp": {
+    "titulo": "Club Villa Dálmine",
+    "url": "https://es.wikipedia.org/wiki/Club_Villa_D%C3%A1lmine",
+    "nombre": "Ariel Fuscaldo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Ariel Fuscaldo",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "villasancarlos": {
+   "club": "Villa S. Carlos",
+   "division": "Primera B Metropolitana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/villa-san-carlos/hbah",
+    "nombre": "Miguel Ángel Restelli"
+   },
+   "wp": {
+    "titulo": "Club Atlético Villa San Carlos",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Villa_San_Carlos",
+    "nombre": "Miguel Restelli",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Miguel Ángel Restelli",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "argentinorosario": {
+   "club": "Argentino (R)",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-rosario/bbjdj",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Argentino (Rosario)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Argentino_(Rosario)",
+    "nombre": "José Previti",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "atlas": {
+   "club": "Atlas",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-atlas/bbjde",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Atlas",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Atlas",
+    "nombre": "Néstor Retamar",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "berazategui": {
+   "club": "Berazategui",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/berazategui/bbiia",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Asociación Deportiva Berazategui",
+    "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Deportiva_Berazategui",
+    "nombre": "Nicolás Martínez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "canuelas": {
+   "club": "Cañuelas",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/canuelas/bbjef",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Cañuelas Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Ca%C3%B1uelas_F%C3%BAtbol_Club",
+    "nombre": "Bautista Pelorosso",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "centralballester": {
+   "club": "Central Ballester",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-ballester/bedhc",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "centralcordobarosario": {
+   "club": "Central Cba. (R)",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-cordoba-de-rosario/hbbf",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "centroespanol": {
+   "club": "Centro Español",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/centro-espanol/bbjee",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Centro Social y Recreativo Español",
+    "url": "https://es.wikipedia.org/wiki/Centro_Social_y_Recreativo_Espa%C3%B1ol",
+    "nombre": "Sergio Geldstein",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "claypole": {
+   "club": "Claypole",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/claypole/bbijh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Claypole",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Claypole",
+    "nombre": "Roque Drago",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "cambaceres": {
+   "club": "Def. de Cambaceres",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-cambaceres/bbijg",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Defensores de Cambaceres",
+    "url": "https://es.wikipedia.org/wiki/Club_Defensores_de_Cambaceres",
+    "nombre": "Agustín Costantini",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "espanol": {
+   "club": "Dep. Español",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-espanol/hbad",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Deportivo Español de Buenos Aires",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Espa%C3%B1ol_de_Buenos_Aires",
+    "nombre": "Néstor Fernández",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "paraguayo": {
+   "club": "Dep. Paraguayo",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-paraguayo/bbjed",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Deportivo Paraguayo",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Deportivo_Paraguayo",
+    "nombre": "Fabián Mansilla",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "porvenir": {
+   "club": "El Porvenir",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/el-porvenir/bbjec",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "El Porvenir",
+    "url": "https://es.wikipedia.org/wiki/El_Porvenir",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "estrelladelsur": {
+   "club": "Estrella d. Sur",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estrella-del-sur/hjbfb",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Estrella del Sur",
+    "url": "https://es.wikipedia.org/wiki/Club_Estrella_del_Sur",
+    "nombre": "Agustín Wallasch",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "fenix": {
+   "club": "Fénix",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-fenix/bdgjd",
+    "nombre": "Juan Ignacio Arias Navarro"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "lamadrid": {
+   "club": "Gral. Lamadrid",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/general-lamadrid/jaff",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético General Lamadrid",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_General_Lamadrid",
+    "nombre": "Rodrigo Bilbao",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "jjurquiza": {
+   "club": "J. J. Urquiza",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/justo-jose-urquiza/bfjej",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Asociación Social y Deportiva Justo José de Urquiza",
+    "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Social_y_Deportiva_Justo_Jos%C3%A9_de_Urquiza",
+    "nombre": "Néstor Fernández|",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "juventudunida": {
+   "club": "Juventud Unida",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-unida-sm/bejfe",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "alem": {
+   "club": "L. N. Alem",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/leandro-n.-alem/bbjac",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Leandro N. Alem",
+    "url": "https://es.wikipedia.org/wiki/Leandro_N._Alem",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "leones": {
+   "club": "Leones",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/leones-de-rosario-fc/jcbji",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "lugano": {
+   "club": "Lugano",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-lugano/bedhd",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Lugano",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Lugano",
+    "nombre": "Gabriel Cuenca",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "lujan": {
+   "club": "Luján",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-lujan/bbjaa",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Luján",
+    "url": "https://es.wikipedia.org/wiki/Club_Luj%C3%A1n",
+    "nombre": "Martín Pérez Bianchi",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "mercedes": {
+   "club": "Mercedes",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/mercedes/gjiac",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Jorge Newbery (Villa Mercedes)",
+    "url": "https://es.wikipedia.org/wiki/Club_Jorge_Newbery_(Villa_Mercedes)",
+    "nombre": "Fernando Presedo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "muniz": {
+   "club": "Muñiz",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/muniz/bedhh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Social Cultural y Deportivo Muñiz",
+    "url": "https://es.wikipedia.org/wiki/Club_Social_Cultural_y_Deportivo_Mu%C3%B1iz",
+    "nombre": "Alberto Insaurralde",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "puertonuevo": {
+   "club": "Puerto Nuevo",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/puerto-nuevo/bbjab",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Puerto Nuevo",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Puerto_Nuevo",
+    "nombre": "Cacho Robina",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "sacachispas": {
+   "club": "Sacachispas",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sacachispas/bbihj",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Sacachispas Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Sacachispas_F%C3%BAtbol_Club",
+    "nombre": "Damian Troncoso",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "sportivobarracas": {
+   "club": "Sp. Barracas",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-barracas/bedhb",
+    "nombre": "Claudio Vidal"
+   },
+   "wp": {
+    "titulo": "Club Sportivo Barracas",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Barracas",
+    "nombre": "Claudio Vidal",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Claudio Vidal",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "victorianoarenas": {
+   "club": "V. Arenas",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/victoriano-arenas/bbjdh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Victoriano Arenas",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Victoriano_Arenas",
+    "nombre": "Joaquin Fasson",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "yupanqui": {
+   "club": "Yupanqui",
+   "division": "Primera C",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/yupanqui/bbjdf",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "alumni": {
+   "club": "Alumni (LH)",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/alumni-(los-hornos)/jejdg",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/alumni-de-los-hornos/mitarbeiter/verein/128742",
+    "nombre": null,
+    "cargo": null,
+    "desde": null
+   },
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "atpilar": {
+   "club": "Atl. Pilar",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-atletico-pilar/hjbei",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Pilar",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pilar",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "barrancas": {
+   "club": "Barrancas",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/barrancas-futbol-club/hjbef",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "belgranozarate": {
+   "club": "Belgrano (Z)",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-atletico-belgrano-(zarate)/hjbeg",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Río Belgrano",
+    "url": "https://es.wikipedia.org/wiki/R%C3%ADo_Belgrano",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "bacity": {
+   "club": "Buenos Aires City",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/buenos-aires-city-fc/jejdh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Buenos Aires City Football Club",
+    "url": "https://es.wikipedia.org/wiki/Buenos_Aires_City_Football_Club",
+    "nombre": "Jonathan Rodriguez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "controlorientado": {
+   "club": "Control Orientado",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/academia-control-orientado/jdjed",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "defglew": {
+   "club": "Def. de Glew",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-de-glew/hjbeh",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "metalurgico": {
+   "club": "Dep. Metalúrgico",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-deportivo-metalurgico/hjbej",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "estrellaberisso": {
+   "club": "Estrella (Berisso)",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estrella-de-berisso/hjbfa",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "everton": {
+   "club": "Everton (LP)",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/everton-de-la-plata/hjbfc",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Everton",
+    "url": "https://es.wikipedia.org/wiki/Club_Everton",
+    "nombre": "Gustavo Bianco",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "fcezeiza": {
+   "club": "FC Ezeiza",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/futbol-club-ezeiza/hjbfg",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Fútbol Club Ezeiza",
+    "url": "https://es.wikipedia.org/wiki/F%C3%BAtbol_Club_Ezeiza",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "juventudbernal": {
+   "club": "Juventud (Bernal)",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-de-bernal/hjbfe",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "mandarinas": {
+   "club": "Las Mandarinas",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/las-mandarinas-(brandsen)/jbiaj",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "hacoaj": {
+   "club": "Náutico Hacoaj",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-nautico-hacoaj/hjbfd",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Náutico Hacoaj",
+    "url": "https://es.wikipedia.org/wiki/Club_N%C3%A1utico_Hacoaj",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "sat": {
+   "club": "SAT",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/social-atletico-television/hjbfh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "I.Sat",
+    "url": "https://es.wikipedia.org/wiki/I.Sat",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "udprovincial": {
+   "club": "U. D. Provincial",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/union-deportivo-provincial/hjbff",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Parque provincial Uruzú",
+    "url": "https://es.wikipedia.org/wiki/Parque_provincial_Uruz%C3%BA",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "uribelarrea": {
+   "club": "Uribelarrea FC",
+   "division": "Promocional Amateur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/uribelarrea-fc-(uribelarrea)/jbiaf",
+    "nombre": null
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "uy_albion": {
+   "club": "Albion",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/albion/fbfcc",
+    "nombre": "Diego Franco Peraza"
+   },
+   "wp": {
+    "titulo": "Albion Football Club",
+    "url": "https://es.wikipedia.org/wiki/Albion_Football_Club",
+    "nombre": "Diego Franco Peraza",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Diego Franco Peraza",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_boston": {
+   "club": "Boston River",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/boston-river/bcghd",
+    "nombre": "Jorge Cazulo"
+   },
+   "wp": {
+    "titulo": "Club Atlético Boston River",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boston_River",
+    "nombre": "Jorge Cazulo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Jorge Cazulo",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_central": {
+   "club": "Central Español",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-espanol/babjd",
+    "nombre": "Antonio Pacheco"
+   },
+   "wp": {
+    "titulo": "Central Español Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Central_Espa%C3%B1ol_F%C3%BAtbol_Club",
+    "nombre": "Antonio Pacheco",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Antonio Pacheco",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_cerro": {
+   "club": "Cerro",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/cerro/hehh",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Atlético Cerro",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Cerro",
+    "nombre": "Alejandro Cappuccio",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_cerrolargo": {
+   "club": "Cerro Largo",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/cerro-largo/igbi",
+    "nombre": "Bruno Silva"
+   },
+   "wp": {
+    "titulo": "Cerro Largo Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club",
+    "nombre": "José Esmorís",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "uy_danubio": {
+   "club": "Danubio",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/danubio-fc/igbb",
+    "nombre": "Leonel Rocco"
+   },
+   "wp": {
+    "titulo": "Danubio Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Danubio_F%C3%BAtbol_Club",
+    "nombre": "Leonardo Ramos",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": null,
+   "con": []
+  },
+  "uy_defensor": {
+   "club": "Defensor Sporting",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensor-sporting/hgdj",
+    "nombre": "Mauricio Larriera"
+   },
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_maldonado": {
+   "club": "Deportivo Maldonado",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-maldonado/beagc",
+    "nombre": "Gabriel Di Noia"
+   },
+   "wp": {
+    "titulo": "Giancarlo Maldonado",
+    "url": "https://es.wikipedia.org/wiki/Giancarlo_Maldonado",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_juventud": {
+   "club": "Juventud (UY)",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud/babjc",
+    "nombre": "Sergio Blanco"
+   },
+   "wp": {
+    "titulo": "Club Atlético Juventud (Las Piedras)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Juventud_(Las_Piedras)",
+    "nombre": "Sergio Blanco",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Sergio Blanco",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_liverpool": {
+   "club": "Liverpool (UY)",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/liverpool-montevideo/idfi",
+    "nombre": "Jorge Fossati"
+   },
+   "wp": {
+    "titulo": "Liverpool Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Liverpool_F%C3%BAtbol_Club",
+    "nombre": "Jorge Fossati",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Jorge Fossati",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_torque": {
+   "club": "Montevideo City Torque",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/montevideo-city-torque/bcghf",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Montevideo City Torque",
+    "url": "https://es.wikipedia.org/wiki/Montevideo_City_Torque",
+    "nombre": "Marcelo Méndez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_wanderers": {
+   "club": "Montevideo Wanderers",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/montevideo-wanderers/igbe",
+    "nombre": "Mathias Corujo"
+   },
+   "wp": {
+    "titulo": "Montevideo Wanderers Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Montevideo_Wanderers_F%C3%BAtbol_Club",
+    "nombre": "Mathías Corujo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Mathias Corujo",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_nacional": {
+   "club": "Nacional (UY)",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/nacional/hehi",
+    "nombre": "José Daniel Carreño"
+   },
+   "wp": {
+    "titulo": "Club Nacional de Football",
+    "url": "https://es.wikipedia.org/wiki/Club_Nacional_de_Football",
+    "nombre": "Daniel Carreño",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "José Daniel Carreño",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_penarol": {
+   "club": "Peñarol",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/penarol/hhgg",
+    "nombre": "Marcelo Méndez"
+   },
+   "wp": {
+    "titulo": "Club Atlético Peñarol",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Pe%C3%B1arol",
+    "nombre": "Marcelo Méndez",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/ca-penarol/mitarbeiter/verein/861",
+    "nombre": "Marcelo Méndez",
+    "cargo": "Entrenador",
+    "desde": "01/01/2027"
+   },
+   "estado": "coinciden",
+   "dt": "Marcelo Méndez",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_progreso": {
+   "club": "Progreso",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/progreso/babjb",
+    "nombre": "Tabaré Silva"
+   },
+   "wp": {
+    "titulo": "Club Atlético Progreso",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Progreso",
+    "nombre": "Tabaré Silva",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Tabaré Silva",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_racing": {
+   "club": "Racing (UY)",
+   "division": "Primera División (Uruguay)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/racing-club-montevideo/haih",
+    "nombre": "Cristian Chambian"
+   },
+   "wp": {
+    "titulo": "Racing Club de Montevideo",
+    "url": "https://es.wikipedia.org/wiki/Racing_Club_de_Montevideo",
+    "nombre": "Cristian Chambian",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Cristian Chambian",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "uy_atenas": {
+   "club": "Atenas (UY)",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Atlético Atenas (San Carlos)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Atenas_(San_Carlos)",
+    "nombre": "José Antonio Castro",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_cerrito": {
+   "club": "Cerrito",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Sportivo Cerrito",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Cerrito",
+    "nombre": "Sebastian de Negri",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/cs-cerrito/mitarbeiter/verein/18077",
+    "nombre": "Sebastián Denegri",
+    "cargo": "Entrenador",
+    "desde": "22/10/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Sebastián Denegri",
+   "con": [
+    "Wikipedia",
+    "Transfermarkt"
+   ]
+  },
+  "uy_colon": {
+   "club": "Colón (UY)",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Colón Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Col%C3%B3n_F%C3%BAtbol_Club",
+    "nombre": "Pedro Depablos",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_fenix": {
+   "club": "Fénix",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Centro Atlético Fénix",
+    "url": "https://es.wikipedia.org/wiki/Centro_Atl%C3%A9tico_F%C3%A9nix",
+    "nombre": "Gonzalo Viña",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_huracan": {
+   "club": "Huracán (UY)",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Huracán Fútbol Club (Paso de la Arena)",
+    "url": "https://es.wikipedia.org/wiki/Hurac%C3%A1n_F%C3%BAtbol_Club_(Paso_de_la_Arena)",
+    "nombre": "Martin Siri",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_laluz": {
+   "club": "La Luz",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "La Luz Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/La_Luz_F%C3%BAtbol_Club",
+    "nombre": "| campeonato =",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_miramar": {
+   "club": "Miramar Misiones",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Sportivo Miramar Misiones",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Miramar_Misiones",
+    "nombre": "Eduardo Acevedo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_oriental": {
+   "club": "Oriental",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Oriental de Fútbol",
+    "url": "https://es.wikipedia.org/wiki/Club_Oriental_de_F%C3%BAtbol",
+    "nombre": "Darío Flores",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_paysandu": {
+   "club": "Paysandú FC",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Paysandú Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Paysand%C3%BA_F%C3%BAtbol_Club",
+    "nombre": "20px|Bandera de Uruguay Pablo Marini",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_plaza": {
+   "club": "Plaza Colonia",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Plaza Colonia de Deportes",
+    "url": "https://es.wikipedia.org/wiki/Club_Plaza_Colonia_de_Deportes",
+    "nombre": "border|20px|Argentino Juan Ignacio Ayaso",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_rentistas": {
+   "club": "Rentistas",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Atlético Rentistas",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Rentistas",
+    "nombre": "Omar Asad",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_riverplate": {
+   "club": "River Plate (UY)",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Atlético River Plate (Uruguay)",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_River_Plate_(Uruguay)",
+    "nombre": "Damián Santín",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_tacuarembo": {
+   "club": "Tacuarembó",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Tacuarembó Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Tacuaremb%C3%B3_F%C3%BAtbol_Club",
+    "nombre": "Julio Cesar Fuentes",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_uruguaymvd": {
+   "club": "Uruguay Montevideo",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": {
+    "titulo": "Uruguay Montevideo Football Club",
+    "url": "https://es.wikipedia.org/wiki/Uruguay_Montevideo_Football_Club",
+    "nombre": "Richard Pellejero",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_flamengo": {
+   "club": "Flamengo",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcbf",
+    "nombre": "Joaquín Papa"
+   },
+   "wp": {
+    "titulo": "Clube de Regatas do Flamengo",
+    "url": "https://es.wikipedia.org/wiki/Clube_de_Regatas_do_Flamengo",
+    "nombre": "Joaquín Papa",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Joaquín Papa",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "co_medellin": {
+   "club": "Indep. Medellín",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/iged",
+    "nombre": "Luis Perea"
+   },
+   "wp": {
+    "titulo": "Deportivo Independiente Medellín",
+    "url": "https://es.wikipedia.org/wiki/Deportivo_Independiente_Medell%C3%ADn",
+    "nombre": "Luis Amaranto Perea",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Luis Perea",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "pe_cusco": {
+   "club": "Cusco",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Cusco Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Cusco_F%C3%BAtbol_Club",
+    "nombre": "Javier Rabanal",
+    "vacante": false
+   },
+   "tm": {
+    "url": "https://www.transfermarkt.com.ar/cusco-fc/mitarbeiter/verein/28999",
+    "nombre": "Javier Rabanal",
+    "cargo": "Entrenador",
+    "desde": "09/06/2026"
+   },
+   "estado": "coinciden",
+   "dt": "Javier Rabanal",
+   "con": [
+    "Wikipedia",
+    "Transfermarkt"
+   ]
+  },
+  "cl_coquimbo": {
+   "club": "Coquimbo Unido",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/igcf",
+    "nombre": "Hernán Caputto"
+   },
+   "wp": {
+    "titulo": "Coquimbo Unido",
+    "url": "https://es.wikipedia.org/wiki/Coquimbo_Unido",
+    "nombre": "Hernán Caputto",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Hernán Caputto",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "co_tolima": {
+   "club": "Tolima",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/hgdf",
+    "nombre": "Luis Fernando Suarez"
+   },
+   "wp": {
+    "titulo": "Deportes Tolima",
+    "url": "https://es.wikipedia.org/wiki/Deportes_Tolima",
+    "nombre": "Luis Fernando Suárez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Luis Fernando Suarez",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "pe_universitario": {
+   "club": "Universitario",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Universitario de Deportes",
+    "url": "https://es.wikipedia.org/wiki/Club_Universitario_de_Deportes",
+    "nombre": "Fabián Bustos",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_fluminense": {
+   "club": "Fluminense",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcbg",
+    "nombre": "Marcão"
+   },
+   "wp": {
+    "titulo": "Fluminense Football Club",
+    "url": "https://es.wikipedia.org/wiki/Fluminense_Football_Club",
+    "nombre": "Marcão de Oliveira",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Marcão",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "bo_bolivar": {
+   "club": "Bolívar",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Bolívar",
+    "url": "https://es.wikipedia.org/wiki/Club_Bol%C3%ADvar",
+    "nombre": "Alejandro Restrepo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ve_laguaira": {
+   "club": "La Guaira",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Deportivo La Guaira Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Deportivo_La_Guaira_F%C3%BAtbol_Club",
+    "nombre": "Leo González",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "cl_ucatolica": {
+   "club": "U. Católica",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcef",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Deportivo Universidad Católica (fútbol)",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Universidad_Cat%C3%B3lica_(f%C3%BAtbol)",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "br_cruzeiro": {
+   "club": "Cruzeiro",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcbd",
+    "nombre": "Artur Jorge"
+   },
+   "wp": {
+    "titulo": "Cruzeiro Esporte Clube",
+    "url": "https://es.wikipedia.org/wiki/Cruzeiro_Esporte_Clube",
+    "nombre": "Artur Jorge",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Artur Jorge",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "ec_barcelona": {
+   "club": "Barcelona SC",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Barcelona Sporting Club",
+    "url": "https://es.wikipedia.org/wiki/Barcelona_Sporting_Club",
+    "nombre": null,
+    "vacante": true
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "br_corinthians": {
+   "club": "Corinthians",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcgh",
+    "nombre": "Clarence Seedorf"
+   },
+   "wp": {
+    "titulo": "Sport Club Corinthians Paulista",
+    "url": "https://es.wikipedia.org/wiki/Sport_Club_Corinthians_Paulista",
+    "nombre": "Clarence Seedorf",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Clarence Seedorf",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "co_santafe": {
+   "club": "Santa Fe",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/hgee",
+    "nombre": "Pablo Repetto"
+   },
+   "wp": {
+    "titulo": "Club Independiente Santa Fe",
+    "url": "https://es.wikipedia.org/wiki/Club_Independiente_Santa_Fe",
+    "nombre": "Pablo Repetto",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Pablo Repetto",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "py_cerro": {
+   "club": "Cerro Porteño",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcje",
+    "nombre": "Gustavo Costas"
+   },
+   "wp": {
+    "titulo": "Club Cerro Porteño",
+    "url": "https://es.wikipedia.org/wiki/Club_Cerro_Porte%C3%B1o",
+    "nombre": "Gustavo Costas",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Gustavo Costas",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "br_palmeiras": {
+   "club": "Palmeiras",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bccc",
+    "nombre": "Abel Ferreira"
+   },
+   "wp": {
+    "titulo": "Sociedade Esportiva Palmeiras",
+    "url": "https://es.wikipedia.org/wiki/Sociedade_Esportiva_Palmeiras",
+    "nombre": "Abel Ferreira",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Abel Ferreira",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "pe_cristal": {
+   "club": "Sporting Cristal",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Sporting Cristal",
+    "url": "https://es.wikipedia.org/wiki/Club_Sporting_Cristal",
+    "nombre": "Roberto Mosquera",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "co_junior": {
+   "club": "Junior",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/hcae",
+    "nombre": "Jorge Bava"
+   },
+   "wp": {
+    "titulo": "Junior de Barranquilla",
+    "url": "https://es.wikipedia.org/wiki/Junior_de_Barranquilla",
+    "nombre": "Jorge Bava",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Jorge Bava",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "ec_ldu": {
+   "club": "LDU Quito",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Liga Deportiva Universitaria de Quito",
+    "url": "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Quito",
+    "nombre": "Gustavo Álvarez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_mirassol": {
+   "club": "Mirassol",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcgj",
+    "nombre": "Mozart"
+   },
+   "wp": {
+    "titulo": "Mirassol Futebol Clube",
+    "url": "https://es.wikipedia.org/wiki/Mirassol_Futebol_Clube",
+    "nombre": "Mozart",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "coinciden",
+   "dt": "Mozart",
+   "con": [
+    "Promiedos",
+    "Wikipedia"
+   ]
+  },
+  "bo_alwaysready": {
+   "club": "Always Ready",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Always Ready",
+    "url": "https://es.wikipedia.org/wiki/Club_Always_Ready",
+    "nombre": "Pablo Godoy",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ec_idv": {
+   "club": "Indep. del Valle",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Independiente del Valle",
+    "url": "https://es.wikipedia.org/wiki/Independiente_del_Valle",
+    "nombre": "Diego Martínez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ve_ucv": {
+   "club": "UCV",
+   "division": "Extranjeros (Libertadores)",
+   "pr": null,
+   "wp": {
+    "titulo": "Universidad Central de Venezuela Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Universidad_Central_de_Venezuela_F%C3%BAtbol_Club",
+    "nombre": "Eduardo Saragó",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "py_libertad": {
+   "club": "Libertad",
+   "division": "Extranjeros (Libertadores)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/x/bcig",
+    "nombre": null
+   },
+   "wp": {
+    "titulo": "Club Libertad",
+    "url": "https://es.wikipedia.org/wiki/Club_Libertad",
+    "nombre": "Daniel Garnero",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ec_macara": {
+   "club": "Macará",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo Macará",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Macar%C3%A1",
+    "nombre": "Guillermo Sanguinetti",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "co_america": {
+   "club": "América de Cali",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "América de Cali",
+    "url": "https://es.wikipedia.org/wiki/Am%C3%A9rica_de_Cali",
+    "nombre": "David González",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "pe_alianza": {
+   "club": "Alianza Atlético",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Alianza Atlético Sullana",
+    "url": "https://es.wikipedia.org/wiki/Club_Alianza_Atl%C3%A9tico_Sullana",
+    "nombre": "Federico Urciuoli",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_atleticomg": {
+   "club": "Atlético Mineiro",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Clube Atlético Mineiro",
+    "url": "https://es.wikipedia.org/wiki/Clube_Atl%C3%A9tico_Mineiro",
+    "nombre": "Eduardo Domínguez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "pe_cienciano": {
+   "club": "Cienciano",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Cienciano",
+    "url": "https://es.wikipedia.org/wiki/Club_Cienciano",
+    "nombre": "Horacio Melgarejo",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ve_puertocabello": {
+   "club": "Acad. Puerto Cabello",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Academia Puerto Cabello Club de Fútbol",
+    "url": "https://es.wikipedia.org/wiki/Academia_Puerto_Cabello_Club_de_F%C3%BAtbol",
+    "nombre": "Bladimir Morales",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_saopaulo": {
+   "club": "São Paulo",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "São Paulo Futebol Clube",
+    "url": "https://es.wikipedia.org/wiki/S%C3%A3o_Paulo_Futebol_Clube",
+    "nombre": null,
+    "vacante": true
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "cl_ohiggins": {
+   "club": "O'Higgins",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo O'Higgins",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_O'Higgins",
+    "nombre": "Lucas Bovaglio",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "co_millonarios": {
+   "club": "Millonarios",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Millonarios Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Millonarios_F%C3%BAtbol_Club",
+    "nombre": "Alberto Gamero",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "py_recoleta": {
+   "club": "Recoleta",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Recoleta Football Club",
+    "url": "https://es.wikipedia.org/wiki/Recoleta_Football_Club",
+    "nombre": "Jorge Osmar González",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_santos": {
+   "club": "Santos",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Santos Futebol Clube",
+    "url": "https://es.wikipedia.org/wiki/Santos_Futebol_Clube",
+    "nombre": "Cuca",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ec_cuenca": {
+   "club": "Dep. Cuenca",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo Cuenca (Ecuador)",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_(Ecuador)",
+    "nombre": "Andrés Yllana",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_botafogo": {
+   "club": "Botafogo",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Botafogo de Futebol e Regatas",
+    "url": "https://es.wikipedia.org/wiki/Botafogo_de_Futebol_e_Regatas",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  },
+  "ve_caracas": {
+   "club": "Caracas",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Caracas Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Caracas_F%C3%BAtbol_Club",
+    "nombre": "Noel Sanvicente",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "bo_petrolero": {
+   "club": "Indep. Petrolero",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Independiente Petrolero",
+    "url": "https://es.wikipedia.org/wiki/Club_Independiente_Petrolero",
+    "nombre": "Juan Pablo Grass",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_gremio": {
+   "club": "Grêmio",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Grêmio Foot-Ball Porto Alegrense",
+    "url": "https://es.wikipedia.org/wiki/Gr%C3%AAmio_Foot-Ball_Porto_Alegrense",
+    "nombre": "Renato Gaúcho",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "cl_palestino": {
+   "club": "Palestino",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo Palestino",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Palestino",
+    "nombre": "Francisco Meneghini",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "py_olimpia": {
+   "club": "Olimpia",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Olimpia",
+    "url": "https://es.wikipedia.org/wiki/Club_Olimpia",
+    "nombre": "Pablo Sánchez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_vasco": {
+   "club": "Vasco da Gama",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club de Regatas Vasco da Gama",
+    "url": "https://es.wikipedia.org/wiki/Club_de_Regatas_Vasco_da_Gama",
+    "nombre": "Pedro Emanuel",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "cl_audax": {
+   "club": "Audax Italiano",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Audax Italiano",
+    "url": "https://es.wikipedia.org/wiki/Audax_Italiano",
+    "nombre": "Patricio Graff",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "br_bragantino": {
+   "club": "Bragantino",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Red Bull Bragantino",
+    "url": "https://es.wikipedia.org/wiki/Red_Bull_Bragantino",
+    "nombre": "Vágner Mancini",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "ve_carabobo": {
+   "club": "Carabobo",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Carabobo Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Carabobo_F%C3%BAtbol_Club",
+    "nombre": "Daniel Farías",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "bo_blooming": {
+   "club": "Blooming",
+   "division": "Extranjeros (Sudamericana)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Blooming",
+    "url": "https://es.wikipedia.org/wiki/Club_Blooming",
+    "nombre": "Cristian Paulucci",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_rampla": {
+   "club": "Rampla Juniors",
+   "division": "Uruguay (otros clubes del juego)",
+   "pr": null,
+   "wp": {
+    "titulo": "Rampla Juniors Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Rampla_Juniors_F%C3%BAtbol_Club",
+    "nombre": "Leonardo Medina",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_sudamerica": {
+   "club": "Sud América",
+   "division": "Uruguay (otros clubes del juego)",
+   "pr": null,
+   "wp": {
+    "titulo": "Institución Atlética Sud América",
+    "url": "https://es.wikipedia.org/wiki/Instituci%C3%B3n_Atl%C3%A9tica_Sud_Am%C3%A9rica",
+    "nombre": "borde|20px|argentino Gabriel Di Noia",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_villaesp": {
+   "club": "Villa Española",
+   "division": "Uruguay (otros clubes del juego)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Social y Deportivo Villa Española",
+    "url": "https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Villa_Espa%C3%B1ola",
+    "nombre": "| Liga = Primera División Amateur",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_canadian": {
+   "club": "Canadian",
+   "division": "Uruguay (otros clubes del juego)",
+   "pr": null,
+   "wp": {
+    "titulo": "Canadian Soccer Club",
+    "url": "https://es.wikipedia.org/wiki/Canadian_Soccer_Club",
+    "nombre": "Osvaldo Streccia",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": null,
+   "con": []
+  },
+  "uy_artigas": {
+   "club": "Artigas",
+   "division": "Uruguay (otros clubes del juego)",
+   "pr": null,
+   "wp": {
+    "titulo": "Artigas (ciudad)",
+    "url": "https://es.wikipedia.org/wiki/Artigas_(ciudad)",
+    "nombre": null,
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "sin",
+   "dt": null,
+   "con": []
+  }
+ }
+}
