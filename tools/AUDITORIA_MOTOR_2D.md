@@ -945,6 +945,9 @@ Reporte del dueño, a x5:
     - gol no definitorio: trota hasta 1,7 px por paso hacia la tribuna cercana y salta (`pcel`);
     - penal que define: los compañeros salen de la fila escalonados, a 2,8 px por paso como máximo, rodean al que convirtió o al arquero y saltan (`fcel`);
     - los que perdieron dejan la fila de a uno (el arquero primero) y se van caminando al vestuario, por la salida debajo de la mitad; el festejo termina cuando ya salieron (con tope).
+- **Cartel de la tanda (arriba de la cancha):**
+  - **Rediseño:** franja con el color de cada club, el próximo penal marcado con un aro dorado que late, resultado en un recuadro, etiqueta de «Muerte súbita» y, al final, el ganador resaltado en dorado y el que perdió atenuado.
+  - **Bug:** una regla `.psr` de la sala de espera online se le aplicaba al cartel y lo desarmaba. Ahora el cartel tiene sus propios estilos.
 - **Prueba de punta a punta (Chromium, x5):** copa offline con el partido empatado al final y tanda real del motor (8 penales). El 2D mostró cada penal a la par del motor, sin cola, y el cartel «GANA POR PENALES» salió después del último. Sin errores de JavaScript.
 - **Bug de paso:** con la cola del 2D llena (7 o más jugadas), los penales errados de la tanda se descartaban, y podía perderse incluso la patada que define. Ahora no se descartan nunca.
 - **Ceremonia (misma duración, 8,5 s).**
