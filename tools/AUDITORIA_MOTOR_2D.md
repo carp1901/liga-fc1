@@ -929,3 +929,36 @@ Reporte del dueño, a x5:
   - Al arco: 8,0 → 7,6.
   - Pases: 150 → 145.
   - Queda dentro de la tolerancia: perfilarse lleva un instante y a veces el rival llega a cerrar.
+
+### 18.18 Tanda de penales, ceremonia y festejo de campeón (pruebas del dueño)
+- **Fila de pateadores.**
+  - **Antes:** dos columnas a ±22 px de la mitad; se leía como «un equipo detrás del otro».
+  - **Ahora:** una sola columna sobre la línea de mitad (`psoLine`).
+    - Un equipo va arriba y el otro abajo, con 20 px entre fichas: quedan un poco superpuestos.
+    - En la página se dibujan los brazos sobre los hombros del vecino, con el color de la camiseta.
+    - Cada uno tiene su lugar fijo en la fila y vuelve a él después de patear.
+    - Los de la fila no se empujan entre sí (`p.pl`) y miran al arco de la tanda.
+- **Festejos de la tanda («salen corriendo rápido y no se ve nada»).**
+  - **Causa:** la página avanza el 2D a la velocidad elegida (hasta x5), y además el festejo corría a 2,6–5,2 px por paso.
+  - **Ahora:**
+    - durante el festejo de un penal la página avanza a x1 como máximo; el resto de la tanda sigue a la velocidad elegida;
+    - gol no definitorio: trota hasta 1,7 px por paso hacia la tribuna cercana y salta (`pcel`);
+    - penal que define: los compañeros salen de la fila escalonados, a 2,8 px por paso como máximo, rodean al que convirtió o al arquero y saltan (`fcel`); el rival se queda en la fila.
+- **Bug de paso:** con la cola del 2D llena (7 o más jugadas), los penales errados de la tanda se descartaban, y podía perderse incluso la patada que define. Ahora no se descartan nunca.
+- **Ceremonia (misma duración, 8,5 s).**
+  - Salen de a pares, el arquero adelante, y el que va más lejos sale primero. Todos llegan juntos a la fila; antes cruzaban la cancha a casi 500 px por segundo.
+  - Los que esperan se balancean, dan saltitos y saludan a la tribuna.
+  - El visitante frena un instante frente a cada local al darle la mano.
+- **Festejo de campeón (de 11 a 16 s, por fases):**
+  1. llegada con los brazos abiertos;
+  2. abrazos en tres grupos, saltos y dos palomitas con marca en el césped;
+  3. el capitán en el escenario: cuenta regresiva con el resto agachado, levanta la copa, saltan todos y hay fuegos artificiales;
+  4. vuelta olímpica de a pares detrás del capitán con la copa;
+  5. foto final con escudo y placa.
+  - «Saltar» y «movimiento reducido» van directo al cuadro final, como antes.
+- **Test:** `test-tanda-2d` comprueba que:
+  - la fila es una sola columna, sin equipos mezclados y sin huecos;
+  - el festejo final reúne a los compañeros y termina;
+  - los goles del 2D coinciden con los del motor;
+  - no se pierden penales;
+  - el festejo de un gol va a 2 px por paso como máximo.
