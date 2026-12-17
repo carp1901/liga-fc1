@@ -608,7 +608,12 @@ class Sim{
  latSc(e,as){const S=this,{dir}=S.geo(as),P=S.P,B=S.B,top=B.y<H/2,lx=clamp(B.x,X0+16,X0+FW-16),ly=top?Y0+3:Y0+FH-3,sg=top?1:-1,at=P.filter(p=>p.s==as&&!p.off&&p.k>0),taker=S.near(at,{x:lx,y:ly});if(!taker)return;
   const tpos={x:lx,y:top?Y0-11:Y0+FH+11};S.tg(taker,tpos.x,tpos.y,1);taker.vmx=3.3;
   const ref={x:lx+dir*50,y:ly+sg*70},opts=(at.filter(p=>p!==taker).length?at.filter(p=>p!==taker):P.filter(p=>p.s==as&&!p.off&&p!==taker)).sort((a,b)=>dist(a,ref)-dist(b,ref)).slice(0,3);opts.forEach((p,j)=>S.tg(p,lx+dir*(45+j*38),ly+sg*(80+j*32)));
-  let i=0;P.forEach(p=>{if(p.s!==as&&!p.off&&p.k>0){const j=(i++)%3;S.tg(p,lx+dir*(70+j*35),ly+sg*(60+j*30))}});
+  /* pruebas del dueño (16/12): antes los 10 rivales iban a 3 puntos delante del que saca; con el lateral en campo de ataque eso quedaba contra la línea de fondo y se amontonaban ahí, quietos.
+     Ahora solo 3 marcan a las opciones (del lado de su arco) y el resto mantiene la forma del equipo corrida hacia la pelota; los atacantes que no participan también se acomodan */
+  {const df=P.filter(p=>p.s!==as&&!p.off&&p.k>0),mk=[];opts.forEach(o=>{const t=o.tg||o,d=df.filter(z=>!mk.includes(z)).sort((a,b)=>dist(a,t)-dist(b,t))[0];if(d){mk.push(d);S.tg(d,clamp(t.x+dir*14,X0+R,X0+FW-R),clamp(t.y+sg*8,Y0+R,Y0+FH-R))}});
+   const sh=p=>{const h=S.hp(p);return{x:clamp(h.x+(lx-W/2)*.5,X0+R,X0+FW-R),y:clamp(h.y+(ly-H/2)*.22,Y0+R,Y0+FH-R)}};
+   {const gxa=S.geo(as).gx;df.filter(p=>!mk.includes(p)).forEach(p=>{const t=sh(p);if((gxa-t.x)*dir<58)t.x=gxa-dir*58;S.tg(p,t.x,t.y)})}   // la línea no se mete más allá del área chica
+   at.filter(p=>p!==taker&&!opts.includes(p)).forEach(p=>{const t=sh(p);S.tg(p,t.x,t.y)})}
   let rt=null;if(Math.abs(B.y-ly)>30||Math.abs(B.x-lx)>30){const ld=dhyp(B.x-lx,B.y-ly);if(ld>40&&(S.free||(B.x>X0&&B.x<X0+FW&&B.y>Y0&&B.y<Y0+FH))){rt={x:lx,y:ly,v:Math.max(5,ld/34),fr:S.free?1:0};if(rt.fr)B.free=true}else{B.x=lx;B.y=ly}}   // solo se reubica si la pelota estaba lejos de la línea (jugada pedida desde afuera)
   B.vx=B.vy=0;B.own=null;B.recv=null;S.sc={k:'lat',e,side:as,ph:'set',t:0,taker,opts,tpos,label:'LATERAL',rt};S.fx={n:S.n,x:lx,y:ly}}
  latClear(sc){const S=this,bp={x:clamp(S.B.x,X0+16,X0+FW-16),y:sc.tpos.y<H/2?Y0:Y0+FH};S.P.forEach(z=>{if(z.s===sc.side||z.off)return;const dx=z.x-bp.x,dy=z.y-bp.y,d=dhyp(dx,dy)||1;if(d<74){const m=Math.min(74-d,4);z.x=clamp(z.x+dx/d*m,X0+R,X0+FW-R);z.y=clamp(z.y+dy/d*m,Y0+R,Y0+FH-R);z.vx*=.5;z.vy*=.5}})}   // lateral: el rival no se para encima de quien saca
