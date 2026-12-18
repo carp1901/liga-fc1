@@ -995,3 +995,26 @@ Reporte del dueño, a x5:
   - goles: Primera 2,67 → 2,83 y B Metro 2,77 → 2,79;
   - remates y pases: suben apenas.
 - **Se dejan como están:** los saques de arco por remates desviados, el defensor apretado contra la raya que la tira al lateral, y las jugadas que el motor ya decidió que terminan en lateral.
+
+### 18.21 Saque del medio trabado y tiros libres (pruebas del dueño y bug de un amigo)
+- **Bug del amigo (Tigre–Boca):** del 60' al 90' un jugador llevó la pelota muy despacio hacia adelante, sin quite ni jugadas, y la posesión terminó 73–27.
+  - **Causa:**
+    - el «toque largo» (`B.tq`) del que tenía la pelota antes del gol no se borraba en el saque del medio;
+    - si ese mismo jugador sacaba, la rama del toque largo nunca le dejaba tomar la decisión de pasarla;
+    - el saque (`koP`) mantiene a los rivales a 88 px y hace avanzar al que saca a 0,05 px por paso.
+  - **Frecuencia:** se reprodujo en 4 de cada 900 saques del medio.
+  - **Arreglo:**
+    - `kickoff()` borra `B.tq`, y el toque largo se corta si el dueño es el que saca;
+    - red de seguridad: un saque que no sale en 360 pasos deja de ser saque;
+    - resultado: 0 trabados de 900.
+- **Centros de tiro libre que eran gol y no se veían:** de los goles que decidía el motor, casi 4 de cada 10 se perdían en el 2D.
+  - **Falta pegada a la línea:** `deepFk` no armaba el centro y quedaba una falta común. Ahora la pelota se acomoda un metro adentro y el centro se patea.
+  - **El centro que es gol se pasaba del cabeceador:** salía por la línea y terminaba en saque de arco. Ahora no sale; el cabeceador la va a buscar.
+- **Centro de tiro libre (motor):** sube la chance base de gol de .032 a .07 (tope .16); la preparada sube de .018 a .04. Goles de centro: 3% → ~7,5%.
+- **Directo:**
+  - **Motor:**
+    - la barrera baja de .08–.18 a .05–.11, y los remates afuera de ×.78 a ×.5;
+    - el tiro al arco que no es gol lo ataja el arquero (antes, si no adivinaba, se iba afuera).
+  - **2D:** la pelota sale por el aire por arriba de la barrera (antes iba al ras y parecía atravesarla).
+  - **Resultado:** al arco, 40% → ~75%; a la barrera, 17% → ~10%; goles parecidos (~11%).
+- **Test:** `test-saque-medio-2d.js` (saque del medio con toque largo colgado, centro pegado a la línea, centro que es gol se ve, directo por el aire).
