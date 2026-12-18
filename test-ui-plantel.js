@@ -1,0 +1,69 @@
+// Plantel (Pixel 5 y escritorio): cancha con el XI, cambios tocando dos jugadores, banco por puesto, aviso de fuera de puesto,
+// táctica con botones y la carta con Capitán y Pelota parada. node test-ui-plantel.js [carpeta-capturas]
+'use strict';
+const { chromium, devices } = require('playwright'), { spawn } = require('child_process'), path = require('path');
+const PORT = 42000 + Math.floor(Math.random() * 1000), URL0 = 'http://127.0.0.1:' + PORT + '/', SHOTS = process.argv[2] || '';
+let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
+const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'plantel-' + n + '.png') }) : null;
+const abrir = async p => {
+  await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
+  await p.evaluate(async () => { ENG.CFG.fastWaits = true; CUR = { slot: 1 }; CAR = ENG.realNew({ me: { club: 'lanus' } }); await cxSeason(); post({ a: 'pause', v: 1 }); render(); goPg(0); });
+  await p.waitForTimeout(800);
+};
+const prueba = async (browser, nombre, opts) => {
+  const ctx = await browser.newContext(opts), errs = [], p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
+  await abrir(p);
+  const v0 = await p.evaluate(() => { const pp = document.querySelector('#tp .pp').getBoundingClientRect(), f = [...document.querySelectorAll('#tp .pp .pf')].map(b => b.getBoundingClientRect());
+    return { n: f.length, dentro: f.every(r => r.left >= pp.left - 2 && r.right <= pp.right + 2 && r.top >= pp.top - 2 && r.bottom <= pp.bottom + 2), banco: document.querySelectorAll('#tp .bnk .bc').length, sq: S.me.sq.length,
+      grupos: [...document.querySelectorAll('#tp .bnt')].map(x => x.textContent).join('|'), media: /Media/.test(document.querySelector('#tp .tpsm').textContent), arriba: document.querySelector('#tp').getBoundingClientRect().top < document.querySelector('#tc').getBoundingClientRect().top,
+      sel: document.querySelectorAll('#tc select').length, seg: document.querySelectorAll('#tc .sgb').length, fm: document.querySelectorAll('#tc .fmb').length, ancho: document.documentElement.scrollWidth <= innerWidth };
+  });
+  ok(v0.n === 11 && v0.dentro && v0.banco === v0.sq - 11 && v0.grupos.startsWith('Arqueros') && v0.media && v0.arriba, nombre + ': cancha con 11 fichas adentro, ' + v0.banco + ' suplentes agrupados (' + v0.grupos + '), resumen y titulares arriba de la táctica');
+  ok(v0.sel === 0 && v0.seg === 5 && v0.fm === 14 && v0.ancho, nombre + ': táctica sin menús desplegables (5 grupos de botones y 14 formaciones) y sin desborde horizontal');
+  await foto(p, nombre + '-1');
+  // cambiar tocando dos jugadores: titular y suplente
+  const xi = await p.evaluate(() => S.me.tac.xi.slice()), sup = await p.evaluate(() => S.me.sq.map((x, i) => i).find(i => !S.me.tac.xi.includes(i) && S.me.sq[i].p == S.me.sq[S.me.tac.xi[3]].p));
+  await p.click('#tp .pf[data-s="' + xi[3] + '"]'); await p.waitForTimeout(250);
+  const marcado = await p.evaluate(i => !!document.querySelector('#tp .pf.on[data-s="' + i + '"]') && !!document.querySelector('#tp .tpsm.sel'), xi[3]);
+  await p.click('#tp .bc[data-s="' + sup + '"]'); await p.waitForTimeout(500);
+  const t1 = await p.evaluate(() => S.me.tac.xi.slice());
+  ok(marcado && t1[3] === sup && !t1.includes(xi[3]), nombre + ': tocar un titular lo marca y tocar un suplente los cambia');
+  // dos titulares
+  await p.click('#tp .pf[data-s="' + t1[1] + '"]'); await p.waitForTimeout(200); await p.click('#tp .pf[data-s="' + t1[4] + '"]'); await p.waitForTimeout(500);
+  const t2 = await p.evaluate(() => S.me.tac.xi.slice());
+  ok(t2[1] === t1[4] && t2[4] === t1[1], nombre + ': tocar dos titulares los intercambia de puesto');
+  // fuera de puesto: un delantero del banco por un defensor
+  const dl = await p.evaluate(() => S.me.sq.map((x, i) => i).find(i => !S.me.tac.xi.includes(i) && S.me.sq[i].p == 'DEL'));
+  await p.click('#tp .pf[data-s="' + t2[2] + '"]'); await p.waitForTimeout(200); await p.click('#tp .bc[data-s="' + dl + '"]'); await p.waitForTimeout(500);
+  const fo = await p.evaluate(i => { const f = document.querySelector('#tp .pf.fo[data-s="' + i + '"]'); return { f: !!f, em: f && /−/.test(f.querySelector('.pfl em').textContent), txt: document.querySelector('#tp .tpsm .tfo') && document.querySelector('#tp .tpsm .tfo').textContent }; }, dl);
+  ok(fo.f && fo.em && /1 fuera de puesto/.test(fo.txt || ''), nombre + ': el delantero de defensor queda marcado con la media que pierde (' + fo.txt + ')');
+  await (await p.$('#tp .pp')).scrollIntoViewIfNeeded(); await foto(p, nombre + '-2');
+  // tocar dos veces el mismo abre la carta: capitán y pelota parada
+  const j = await p.evaluate(() => S.me.tac.xi.find(i => i != S.me.tac.cap && i != S.me.tac.pk));
+  await p.click('#tp .pf[data-s="' + j + '"]'); await p.waitForTimeout(200); await p.click('#tp .pf[data-s="' + j + '"]'); await p.waitForTimeout(300);
+  const card = await p.evaluate(() => ({ ok: !!document.getElementById('pcard'), t3: document.querySelectorAll('#pcard .pct3 span').length, b: document.querySelectorAll('#pcard .pccb button').length }));
+  await foto(p, nombre + '-3');
+  await p.click('#pcard .pccb [data-k="cap"]'); await p.waitForTimeout(200); await p.click('#pcard .pccb [data-k="pk"]'); await p.waitForTimeout(400);
+  const t3 = await p.evaluate(() => ({ cap: S.me.tac.cap, pk: S.me.tac.pk, on: document.querySelectorAll('#pcard .pccb button.on').length }));
+  ok(card.ok && card.t3 === 3 && card.b === 2 && t3.cap === j && t3.pk === j && t3.on === 2, nombre + ': tocar dos veces abre la carta con sus 3 mejores atributos; Capitán y Pelota parada se eligen ahí');
+  await p.click('#pcx'); await p.waitForTimeout(200);
+  // táctica con botones
+  await p.click('#tc [data-k="st"][data-v="2"]'); await p.waitForTimeout(300); await p.click('#tc [data-k="mk"][data-v="1"]'); await p.waitForTimeout(300);
+  await p.click('#tc .fmb[data-v="1"]'); await p.waitForTimeout(500);
+  const t4 = await p.evaluate(() => ({ st: S.me.tac.st, mk: S.me.tac.mk, f: S.me.tac.f, on: document.querySelector('#tc .fmb.on').dataset.v, sgo: document.querySelector('#tc [data-k="st"].on').dataset.v, n: document.querySelectorAll('#tp .pp .pf').length, top: Math.min(...[...document.querySelectorAll('#tp .pp .pf')].map(b => parseFloat(b.style.top))) }));
+  ok(t4.st === 2 && t4.mk === 1 && t4.f === 1 && t4.on === '1' && t4.sgo === '2' && t4.n === 11, nombre + ': Estilo, Marcaje y la formación (4-3-3) cambian con un toque y la cancha se reacomoda');
+  await p.click('#tp [data-info]'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => /Tocá dos jugadores/.test(document.querySelector('#tp .info').textContent)), nombre + ': la ayuda queda detrás del botón «?»');
+  ok(!errs.length, nombre + ': sin errores de página' + (errs.length ? ' (' + errs[0] + ')' : ''));
+  await ctx.close();
+};
+(async () => {
+  const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  await new Promise((res, rej) => { srv.stdout.on('data', d => { if (/localhost/.test(d)) res(); }); setTimeout(() => rej(new Error('server no arrancó')), 20000); });
+  const browser = await chromium.launch();
+  try {
+    await prueba(browser, 'celular', { ...devices['Pixel 5'] });
+    await prueba(browser, 'escritorio', { viewport: { width: 1440, height: 900 } });
+  } catch (e) { ok(false, 'excepción: ' + e.message); } finally { await browser.close(); srv.kill(); }
+  console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);
+})();
