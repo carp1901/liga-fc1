@@ -141,6 +141,9 @@ console.log('\n== Ofertas de la IA por tus jugadores');
   const cM = E.realNew({ me: { club: 'lanus' } }); E.mkInit(cM); cM.mk.pro = [{ uid: cM.rosters.lanus.find(p => p.p === 'DEL').uid, club: 'racing', price: .1, y: cM.season, w: 'pre', c: 0 }]; cM.mk.caja.racing = 99;
   cM.rosters.lanus = cM.rosters.lanus.sort((a, b) => (a.p === 'POR') - (b.p === 'POR')).slice(cM.rosters.lanus.length - 18); if (!cM.rosters.lanus.some(p => p.uid === cM.mk.pro[0].uid)) cM.mk.pro[0].uid = cM.rosters.lanus.find(p => p.p !== 'POR').uid;
   ok(/menos de 18/.test(E.mkResponder(cM, { i: 0, a: 'si', w: 'pre' })), 'no te deja con menos de 18 jugadores');
+  { const g1 = cP.rosters[yo].slice().sort((a, b) => a.r - b.r)[0], g2 = cP.rosters[yo].slice().sort((a, b) => b.r - a.r)[0], chico = cP.cats[1].teams[0];
+    const a = E.mkGanas(cP, g1.uid, 'river'), b = E.mkGanas(cP, g2.uid, chico);
+    ok(a.k === 'irse' && b.k === 'quedarse' && a.txt && b.txt, 'qué quiere el jugador: un suplente a River «' + a.txt + '»; la figura a ' + D.TM[chico].name + ' «' + b.txt + '»'); }
   const t = E.careerCfg(cP).teams.slice(), c2 = E.careerClose(cP, tbl(t), sg(t)).car;
   ok(!(c2.mk.pro && c2.mk.pro.length), 'las ofertas vencen al cerrar la temporada'); }
 

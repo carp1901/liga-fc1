@@ -101,8 +101,8 @@ const confirmar = async p => { await p.waitForSelector('[data-uicf="1"]'); await
     const av3 = await r.evaluate(() => (document.querySelector('#club .clmk') || {}).textContent || '');
     ok(/\d ofertas? por tus jugadores/.test(av3), 'aviso en Club (' + club + '): ' + av3);
     await r.click('#club .clmk'); await r.waitForTimeout(800);
-    const pv = await r.evaluate(() => ({ t: MKT.t, n: document.querySelectorAll('#extras .mkpo').length, bd: (document.querySelector('.mkbar [data-mkt=yo] .mkbd') || {}).textContent }));
-    ok(pv.t === 'yo' && pv.n >= 2 && pv.bd === String(pv.n), 'el aviso abre Mi plantel con ' + pv.n + ' ofertas y la pestaña marca ' + pv.bd);
+    const pv = await r.evaluate(() => ({ ga: document.querySelectorAll('#extras .mkpo .mkga').length, t: MKT.t, n: document.querySelectorAll('#extras .mkpo').length, bd: (document.querySelector('.mkbar [data-mkt=yo] .mkbd') || {}).textContent }));
+    ok(pv.t === 'yo' && pv.n >= 2 && pv.ga === pv.n && pv.bd === String(pv.n), 'el aviso abre Mi plantel con ' + pv.n + ' ofertas y la pestaña marca ' + pv.bd);
     if (SHOTS) await r.locator('#extras .mkpro').screenshot({ path: path.join(SHOTS, 'mercado-6-ofertas-recibidas.png') });
     const p0 = await r.evaluate(() => CAR.mk.pro[0].price);
     await r.click('#extras [data-mkr="0"][data-mka="mas"]'); await r.waitForSelector('[data-uicf="1"]');
