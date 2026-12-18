@@ -1018,3 +1018,35 @@ Reporte del dueño, a x5:
   - **2D:** la pelota sale por el aire por arriba de la barrera (antes iba al ras y parecía atravesarla).
   - **Resultado:** al arco, 40% → ~75%; a la barrera, 17% → ~10%; goles parecidos (~11%).
 - **Test:** `test-saque-medio-2d.js` (saque del medio con toque largo colgado, centro pegado a la línea, centro que es gol se ve, directo por el aire).
+
+### 18.22 Online, una sola simulación (fase E)
+- **Problema:** online, el servidor juega el 2D de cada partido con personas, pero cada navegador armaba el suyo con los eventos: cada jugador veía otra jugada, otras posiciones y, a veces, el gol en otro momento.
+- **Ahora el servidor graba su 2D y cada navegador lo reproduce:**
+  - **Grabación (`sjRecord`, `sim2d.js`):** envuelve el 2D del servidor y anota todo lo que entra desde afuera:
+    - llamadas, valores que se le asignan y pasos;
+    - lo que devuelve cada aviso al motor (remates, ataques, pelotas paradas), con los cambios que el motor hace sobre los objetos compartidos;
+    - una huella de posiciones por minuto.
+  - **Reproductor (`SimReplay`):** aplica la grabación sobre un 2D propio, paso a paso, y compara cada huella.
+  - **Transporte (`engine.js`):**
+    - la vista de cada jugador trae `sj:{ep,i0,ops}`: solo lo nuevo desde la vista anterior y solo para su propio partido;
+    - una grabación por tiempo (`ep`);
+    - al conectarse, o con `a:'sj'` si le faltó un pedazo, la vista siguiente trae la grabación completa.
+  - **Página (`index.html`):**
+    - el 2D de la página sigue la grabación (`rpIn`, `rpStep`), alrededor de 1 s detrás del servidor;
+    - el ritmo sale de la velocidad con que llega la grabación, sin tirones entre minuto y minuto;
+    - tras una recarga o con la pestaña oculta, se pone al día en silencio.
+    - **Mientras reproduce, la página no toca el 2D:** no le pasa eventos, saques, tácticas, cambios, atributos ni clima, porque todo viene grabado.
+    - **Reloj, marcador y fin de tiempo:** el reloj sigue al 2D que se ve, y el entretiempo y el final esperan a que la reproducción termine.
+  - **Orientación:** online el 2D se dibuja como lo juega el servidor, con el local a la izquierda (igual que el marcador y que ve un espectador). Al visitante se le invierten solo los sonidos.
+- **Medido:**
+  - motor, 4 divisiones con 6 salas cada una y cambios de táctica humanos: 0 desvíos en más de 5.000 huellas;
+  - navegador, local y visitante en la misma sala: los dos 2D iguales paso a paso, sin errores;
+  - la grabación ocupa unos 40–60 KB por tiempo.
+- **Se mantiene:**
+  - offline, el 2D sigue siendo el origen del partido (modo anfitrión);
+  - la tanda de penales y el partido de otro que se mira como espectador siguen con el 2D propio de la página;
+  - sin repeticiones de gol en el replay online, porque el servidor no las graba.
+- **Test:** `test-una-simulacion-2d.js`:
+  - dos partidos completos con cambios de táctica y de jugadores;
+  - un jugador pierde vistas y otro recarga;
+  - todas las huellas iguales y cada jugador recibe solo la grabación de su partido.
