@@ -1,0 +1,82 @@
+{
+ "rival": "Claypole",
+ "log": [
+  [
+   1.82,
+   "home"
+  ],
+  [
+   1.96,
+   "pick"
+  ],
+  [
+   5.15,
+   "smb-visible"
+  ],
+  [
+   5.27,
+   "smb-tap"
+  ],
+  [
+   10.12,
+   "rivales"
+  ],
+  [
+   10.28,
+   "confirm"
+  ],
+  [
+   12.79,
+   "pre-formacion Claypole"
+  ],
+  [
+   14.08,
+   "plantel"
+  ],
+  [
+   16.97,
+   "plantel-cancha"
+  ],
+  [
+   19.76,
+   "plantel-tactica"
+  ],
+  [
+   21.64,
+   "listo"
+  ],
+  [
+   21.9,
+   "score 0-0 min Presentación smb 0 riv 0"
+  ],
+  [
+   180.91,
+   "score 0-1 min 49' smb 1 riv 0"
+  ],
+  [
+   296.03,
+   "fin fase fin"
+  ],
+  [
+   296.03,
+   "final 0-1 smb 1 riv 0"
+  ]
+ ],
+ "goles": [
+  {
+   "t": 180.912,
+   "min": "49'",
+   "sc": "0-1",
+   "smb": true,
+   "xgAntes": [
+    0.05,
+    0.53
+   ],
+   "pelotaParada": [],
+   "xgDespues": [
+    0.05,
+    0.53
+   ]
+  }
+ ]
+}

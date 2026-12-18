@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>CLASH FUTBOL — TikTok 01 (capa de motion graphics)</title>
+<link rel="stylesheet" href="fonts/local.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.tx{white-space:nowrap;position:absolute;left:0;width:1080px;text-align:center;font-family:'Barlow Condensed';font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1px;line-height:.92;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.6);will-change:transform,opacity}
+.hl{display:inline-block;background:#f2c230;color:#111;padding:6px 26px 2px;transform:rotate(-2deg);text-shadow:none;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.rd{display:inline-block;background:#d7263d;color:#fff;padding:6px 26px 2px;transform:rotate(-2deg);text-shadow:none;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.sm{font-family:'Barlow Condensed';font-weight:700;letter-spacing:6px}
+.lil{font-family:'Lilita One';font-weight:400;letter-spacing:1px;text-transform:none}
+</style></head><body>
+<div id="st">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="L" id="dom"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+<script>
+'use strict';
+// ---------- utilidades deterministas ----------
+const W=1080,H=1920,cv=document.getElementById('cv'),c=cv.getContext('2d'),fx=document.getElementById('fx'),f=fx.getContext('2d'),dom=document.getElementById('dom');
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lin=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function rnd(i){let x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const IMG={};const CRESTS=['sanmartinburzaco','claypole','brownadrogue','temperley','losandes','banfield','lanus','defensa','arsenal','talleresre','tigre','platense','chacarita','colegiales','acassuso','villadalmine','realpilar','defglew','juventudbernal','fcezeiza','estrelladelsur','porvenir','rivadavia','gimnasiamza','godoycruz','newells','union','colon','atletico','sanmartintuc','gimnasiajujuy','madryn','cipolletti','germinal','talleres','belgrano','instituto','aldosivi','olimpo','estudiantes','gimnasia','mandarinas','centralnorte','soldemayo','sanmartinsj'];
+function load(n,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.onerror=()=>{console.log('noimg',n);r()};i.src=src})}
+window.READY=Promise.all([...CRESTS.map(n=>load(n,'assets/'+n+'.png')),load('logo','assets/og-clash-futbol.png'),document.fonts.ready]).then(()=>document.fonts.load('900 100px "Barlow Condensed"')).then(()=>document.fonts.load('100px "Lilita One"'));
+function crest(ctx,n,x,y,s,a=1,rot=0){const i=IMG[n];if(!i||a<=0)return;const k=s/Math.max(i.width,i.height);ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.rotate(rot);ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=s*.12;ctx.shadowOffsetY=s*.05;ctx.imageSmoothingQuality='high';ctx.drawImage(i,-i.width*k/2,-i.height*k/2,i.width*k,i.height*k);ctx.restore()}
+
+// ---------- fondos ----------
+function smoke(t,col,n,alpha,seed=0){for(let i=0;i<n;i++){const s=seed+i,x=(rnd(s)*1.4-.2)*W+Math.sin(t*.35+s)*120+t*(rnd(s+9)-.5)*60,y=H*(1.1-((rnd(s+3)+t*(.02+rnd(s+5)*.04))%1.3)),r=260+rnd(s+7)*420;const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',alpha*(.5+rnd(s+11)*.5)));g.addColorStop(1,col.replace('A',0));c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}}
+function beams(t,a){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const x=W*(i+.5)/4+Math.sin(t*.8+i*2)*60,fl=.6+.4*Math.abs(Math.sin(t*7.3+i*1.7))*(rnd(Math.floor(t*12)+i*99)>.15?1:.3);const g=c.createLinearGradient(x,0,x,H*.8);g.addColorStop(0,`rgba(255,250,230,${.28*a*fl})`);g.addColorStop(1,'rgba(255,250,230,0)');c.fillStyle=g;c.beginPath();c.moveTo(x-30,-20);c.lineTo(x+30,-20);c.lineTo(x+260+i*30,H*.8);c.lineTo(x-260-i*30,H*.8);c.fill();const rg=c.createRadialGradient(x,0,0,x,0,120);rg.addColorStop(0,`rgba(255,255,240,${.9*a*fl})`);rg.addColorStop(1,'rgba(255,255,240,0)');c.fillStyle=rg;c.fillRect(x-120,-120,240,240)}c.restore()}
+function papelitos(t,n,a,seed=50){for(let i=0;i<n;i++){const s=seed+i,x=rnd(s)*W+Math.sin(t*2+s)*40,y=((rnd(s+1)*H*1.2+t*(160+rnd(s+2)*220))%(H*1.2))-100,r=t*(2+rnd(s+3)*4)+s;c.save();c.translate(x,y);c.rotate(r);c.scale(1,Math.cos(t*6+s));c.globalAlpha=a*(.6+rnd(s+4)*.4);c.fillStyle=rnd(s+5)<.5?'#ffffff':(rnd(s+6)<.5?'#e8e8e8':'#d7263d');c.fillRect(-9,-5,18,10);c.restore()}}
+function grain(t,a){const k=Math.floor(t*30);f.save();f.globalAlpha=a;for(let i=0;i<1600;i++){const x=rnd(k*3.1+i)*W,y=rnd(k*7.7+i*1.3)*H,v=rnd(k+i*2.2)>.5?255:0;f.fillStyle=`rgba(${v},${v},${v},.35)`;f.fillRect(x,y,2,2)}f.restore()}
+function vignette(a){const g=f.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${a})`);f.fillStyle=g;f.fillRect(0,0,W,H)}
+function aft(t,a,d){return t<a?0:1-lin(t,a,a+d)}
+function flash(a,col='255,255,255'){if(a<=0)return;f.fillStyle=`rgba(${col},${a})`;f.fillRect(0,0,W,H)}
+function hitShake(t,hits,amp=14){let s=0;for(const h of hits){const d=t-h;if(d>=0&&d<.25)s=Math.max(s,(1-d/.25))}return [Math.sin(t*90)*amp*s,Math.cos(t*77)*amp*s]}
+
+// ---------- texto (DOM) ----------
+function T(html,y,size,a,sc=1,extra=''){return `<div class="tx ${extra}" style="top:${y}px;font-size:${size}px;opacity:${a};transform:scale(${sc})">${html}</div>`}
+function slam(t,t0,d=.22){const x=lin(t,t0,t0+d);return {a:x>0?Math.min(1,x*3):0,s:x<=0?1.7:1+.7*(1-eo(x))}}
+
+// ---------- tier list ----------
+const TIERS=[['S','#e0393e'],['A','#f08a24'],['B','#f2c230'],['C','#5bb85d']];
+// dónde caen los rivales (tier list "mala": Primera arriba por inercia)
+const DROPS=[['banfield',0],['lanus',0],['defensa',0],['temperley',1],['losandes',1],['arsenal',2],['talleresre',2],['brownadrogue',3],['claypole',3]];
+function tierBoard(t,a){const x0=60,y0=640,rw=960,rh=200,gap=16;c.save();c.globalAlpha=a;
+  c.fillStyle='rgba(8,12,10,.82)';roundRect(c,x0-16,y0-16,rw+32,4*rh+3*gap+32,22);c.fill();
+  for(let r=0;r<4;r++){const y=y0+r*(rh+gap);c.fillStyle=TIERS[r][1];roundRect(c,x0,y,170,rh,14);c.fill();c.fillStyle='#111';c.font='900 120px "Barlow Condensed"';c.textAlign='center';c.textBaseline='middle';c.fillText(TIERS[r][0],x0+85,y+rh/2+6);c.fillStyle='rgba(255,255,255,.06)';roundRect(c,x0+184,y,rw-184,rh,14);c.fill()}
+  // escudos
+  const smbT=9.0,inS=t>=smbT; const slot={0:[],1:[],2:[],3:[]};
+  DROPS.forEach(([n,row],i)=>{let r=row; if(inS&&row==0)r=1; slot[r].push([n,i])});
+  for(let r=0;r<4;r++){slot[r].forEach(([n,i],k)=>{const td=4.5+i*.5;if(t<td)return;const p=lin(t,td,td+.28);const cnt=slot[r].length+(r==0&&inS?1:0);const off=(r==0&&inS)?1:0;
+      const sw=(rw-184)/Math.max(cnt,4);let x=x0+184+sw*(k+off)+sw/2,y=y0+r*(rh+gap)+rh/2;
+      // al bajar de S a A: animar caída
+      if(inS&&DROPS[i][1]==0){const q=eo(lin(t,smbT,smbT+.35));const y1=y0+rh/2;y=y1+(y-y1)*q}
+      const yy=y-(1-back(p))*-1*0 - (1-eo(p))*420; crest(c,n,x,yy,150,p,(1-p)*(rnd(i)-.5)*1.2)})}
+  if(inS){const p=lin(t,smbT,smbT+.3),s=150+ (1-back(p))*-260;const sw=(rw-184)/4;const cx=x0+184+sw/2,cy=y0+rh/2;c.save();c.globalAlpha=Math.min(1,p*3);c.strokeStyle='#f2c230';c.lineWidth=8;c.beginPath();c.arc(cx,cy,100,0,7);c.stroke();c.restore();crest(c,'sanmartinburzaco',cx,cy,185+(1-eo(p))*420,Math.min(1,p*3));}
+  c.restore()}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+// ---------- escenas ----------
+const SUR=['sanmartinburzaco','temperley','banfield','lanus','claypole','brownadrogue','losandes','arsenal','defensa','talleresre'];
+const NORTE=['tigre','platense','chacarita','colegiales','acassuso','villadalmine','realpilar'];
+const MOSAICO=['rivadavia','gimnasiamza','godoycruz','newells','union','colon','atletico','sanmartintuc','gimnasiajujuy','madryn','cipolletti','germinal','talleres','belgrano','instituto','aldosivi','olimpo','estudiantes','gimnasia','mandarinas','centralnorte','soldemayo','sanmartinsj','defglew','juventudbernal','fcezeiza','estrelladelsur','porvenir'];
+const CUP10=['sanmartinburzaco','temperley','losandes','banfield','lanus','defensa','arsenal','talleresre','claypole','brownadrogue'];
+
+function render(t){
+  c.setTransform(1,0,0,1,0,0);f.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);f.clearRect(0,0,W,H);let html='';
+  // ===== 1) gancho 0–4 =====
+  if(t<4){const [sx,sy]=hitShake(t,[0,.5,1.0,1.5,2.5,3.0]);c.translate(sx,sy);
+    c.fillStyle='#07090a';c.fillRect(-40,-40,W+80,H+80);
+    smoke(t,'rgba(200,20,40,A)',9,.55,1);smoke(t,'rgba(235,235,235,A)',6,.18,40);beams(t,lin(t,0,.3));papelitos(t,46,lin(t,.2,.8));
+    // tier list mala, desenfocada detrás
+    c.save();c.filter='blur(6px)';c.translate(0,190);tierBoard(8.6,.35+.4*lin(t,1.4,2.4));c.restore();
+    if(t>2.6){const p=back(lin(t,2.6,2.85));f.save();f.translate(W/2,1400);f.rotate(-.2);f.scale(p,p);f.globalAlpha=lin(t,2.6,2.7);f.strokeStyle='#d7263d';f.lineWidth=26;roundRect(f,-300,-95,600,190,18);f.stroke();f.fillStyle='#d7263d';f.font='900 150px "Barlow Condensed"';f.textAlign='center';f.textBaseline='middle';f.fillText('MALA',0,10);f.restore()}
+    const a=slam(t,.08),b=slam(t,.5),d=slam(t,1.0);
+    html+=T('¿CANSADO DE VER',260,150,a.a,a.s);
+    html+=T('<span class="hl">TIER LISTS MALAS</span>',425,150,b.a,b.s);
+    html+=T('DEL ASCENSO?',640,150,d.a,d.s);
+    vignette(.75);grain(t,.5);flash(aft(t,0,.18));}
+  // ===== 2) Capo del Sur 4–10 =====
+  else if(t<10){const [sx,sy]=hitShake(t,[4,9],18);c.translate(sx,sy);
+    c.fillStyle='#0b0606';c.fillRect(-40,-40,W+80,H+80);smoke(t,'rgba(170,15,30,A)',8,.5,3);beams(t,.6);papelitos(t,24,.6,90);
+    tierBoard(t,lin(t,4,4.25));
+    const a=slam(t,4.0),b=slam(t,4.45,.25);
+    html+=T('DEMOSTRÁ QUIÉN ES',150,96,a.a,a.s)+T('EL VERDADERO',250,96,a.a,a.s);
+    html+=T('<span class="rd">CAPO DEL SUR</span>',370,170,b.a,b.s);
+    if(t>=9){const p=lin(t,9.05,9.3);html+=`<div class="tx sm" style="top:1530px;font-size:50px;opacity:${p}">SAN MARTÍN DE BURZACO · ARRIBA DE TODOS</div>`;
+      const g=f.createRadialGradient(330,740,0,330,740,420);g.addColorStop(0,`rgba(255,220,120,${.55*aft(t,9,.6)})`);g.addColorStop(1,'rgba(255,220,120,0)');f.fillStyle=g;f.fillRect(0,300,800,900)}
+    vignette(.7);grain(t,.45);flash(.85*aft(t,9,.2));flash(.6*aft(t,4,.15));}
+  // ===== 3a) ¿Sur o Norte? 10–12.5 =====
+  else if(t<12.5){const [sx,sy]=hitShake(t,[10],20);c.translate(sx,sy);const p=eo(lin(t,10,10.3));
+    c.fillStyle='#08080a';c.fillRect(-40,-40,W+80,H+80);
+    c.save();c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,820);c.lineTo(0,1100);c.closePath();c.clip();c.translate(-(1-p)*W,0);c.fillStyle='#a3101f';c.fillRect(0,0,W,1100);smoke(t,'rgba(255,60,70,A)',5,.35,7);
+      c.fillStyle='rgba(255,255,255,.12)';c.font='900 420px "Barlow Condensed"';c.textAlign='left';c.fillText('SUR',-20+t*-30+300,520);
+      SUR.forEach((n,i)=>{const x=((i*210+ (t-10)*-260)%(SUR.length*210)+SUR.length*210)%(SUR.length*210)-60;crest(c,n,x,330+(i%2)*170,n=='sanmartinburzaco'?200:150,1)});c.restore();
+    c.save();c.beginPath();c.moveTo(0,1100);c.lineTo(W,820);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();c.translate((1-p)*W,0);c.fillStyle='#123f8c';c.fillRect(0,820,W,H);smoke(t,'rgba(70,140,255,A)',5,.35,17);
+      c.fillStyle='rgba(255,255,255,.12)';c.font='900 420px "Barlow Condensed"';c.textAlign='left';c.fillText('NORTE',-200+(t-10)*30,1700);
+      NORTE.forEach((n,i)=>{const x=((i*210+(t-10)*260)%(NORTE.length*210)+NORTE.length*210)%(NORTE.length*210)-60;crest(c,n,x,1300+(i%2)*170,150,1)});c.restore();
+    c.strokeStyle='#fff';c.lineWidth=14;c.beginPath();c.moveTo(-20,1105);c.lineTo(W+20,815);c.stroke();
+    const a=slam(t,10.05,.25);html+=T('¿SUR <span style="color:#f2c230">O</span> NORTE?',870,165,a.a,a.s);
+    vignette(.55);grain(t,.4);flash(.7*aft(t,10,.15));}
+  // ===== 3b) ¿Barrio o regional? 12.5–15 =====
+  else if(t<15){const [sx,sy]=hitShake(t,[12.5],18);c.translate(sx,sy);
+    c.fillStyle='#0c1a12';c.fillRect(-40,-40,W+80,H+80);
+    const zoom=1+2.2*Math.pow(lin(t,14.45,15),2.2);c.save();c.translate(W/2,H/2);c.scale(zoom,zoom);c.translate(-W/2,-H/2);
+    const cols=5,rows=9,cw=W/cols,ch=H/rows;const rate=4+Math.pow(lin(t,12.5,14.8),2)*26;const k=Math.floor((t-12.5)*rate);
+    for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const id=r*cols+q;const n=MOSAICO[(id*7+Math.floor(k*(.6+rnd(id)*.8))+id)%MOSAICO.length];c.fillStyle=(r+q)%2?'rgba(255,255,255,.04)':'rgba(255,255,255,.08)';c.fillRect(q*cw+4,r*ch+4,cw-8,ch-8);crest(c,n,q*cw+cw/2,r*ch+ch/2,ch*.62,.9)}
+    c.restore();
+    c.fillStyle='rgba(0,0,0,.45)';c.fillRect(-40,700,W+80,520);
+    const a=slam(t,12.55,.25);html+=T('¿BARRIO',760,200,a.a,a.s)+T('<span style="color:#f2c230">O</span> REGIONAL?',950,200,a.a,a.s);
+    vignette(.6);grain(t,.4);flash(.7*aft(t,12.5,.15));flash(Math.pow(lin(t,14.7,15),2));}
+  // ===== 4) gameplay real 15–21 (capa transparente sobre el video del juego) =====
+  else if(t<21){
+    // marco superior e inferior; el centro queda transparente para el gameplay
+    const g=c.createLinearGradient(0,0,0,520);g.addColorStop(0,'rgba(6,14,10,.96)');g.addColorStop(.8,'rgba(6,14,10,.92)');g.addColorStop(1,'rgba(6,14,10,0)');c.fillStyle=g;c.fillRect(0,0,W,520);
+    const g2=c.createLinearGradient(0,1600,0,H);g2.addColorStop(0,'rgba(6,14,10,0)');g2.addColorStop(.35,'rgba(6,14,10,.92)');g2.addColorStop(1,'rgba(6,14,10,.98)');c.fillStyle=g2;c.fillRect(0,1600,W,320);
+    c.strokeStyle='rgba(242,194,48,.9)';c.lineWidth=6;roundRect(c,37,497,1006,1146,26);c.stroke();
+    if(t<17.7){const a=slam(t,15.1,.22);html+=T('ELEGÍ TU CLUB.',250,170,a.a,a.s)}
+    else{const a=slam(t,17.7,.22),b=slam(t,18.05,.22);html+=T('CONVERTILO EN',190,120,a.a,a.s)+T('<span class="hl">EL MÁS GRANDE.</span>',330,150,b.a,b.s)}
+    const cap=t<16.1?'● IMÁGENES REALES DEL JUEGO':t<17.7?'● TU PLANTEL · TU FORMACIÓN':t<GOAL_T?'● CLÁSICO VS CLAYPOLE':'● GOL DE TIRO LIBRE · <span style="text-transform:none">xG</span> 0,04';html+=`<div class="tx sm" style="top:1672px;font-size:46px;opacity:.95;color:${t>=GOAL_T?'#f2c230':'#cfe3d6'}">${cap}</div>`;
+    // toque sobre San Martín de Burzaco
+    if(window.TAP&&t>=TAP.t&&t<TAP.t+.6){const q=lin(t,TAP.t,TAP.t+.6);f.strokeStyle=`rgba(255,255,255,${1-q})`;f.lineWidth=10;f.beginPath();f.arc(TAP.x,TAP.y,30+q*110,0,7);f.stroke();f.fillStyle=`rgba(255,255,255,${.5*(1-q)})`;f.beginPath();f.arc(TAP.x,TAP.y,34,0,7);f.fill()}
+    flash(aft(t,15,.3));flash(.6*aft(t,17.7,.12));flash(.35*aft(t,GOAL_T,.25));grain(t,.25);}
+  // ===== 5) logo y cierre 21–25 =====
+  else{const [sx,sy]=hitShake(t,[21,23],16);c.translate(sx,sy);
+    const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1a12');g.addColorStop(1,'#0b1a12');c.fillStyle=g;c.fillRect(-40,-40,W+80,H+80);
+    papelitos(t,30,.5,200);beams(t,.35);
+    // logo oficial (sin alterar): lockup del og, con bordes fundidos al fondo
+    const L=IMG.logo,p=lin(t,21,21.35),s=(1.25-.25*eo(p))*(1+.03*(t-21)/4),lw=1060*s,lh=lw*L.height/L.width;
+    c.save();c.globalAlpha=Math.min(1,p*2.5);const ox=W/2-lw/2,oy=780-lh/2;c.drawImage(logoFeather(),ox,oy,lw,lh);
+c.restore();
+    if(t<23){const a=slam(t,21.35,.22),b=slam(t,21.85,.22);html+=T('LAS DISCUSIONES SIGUEN.',290,96,a.a,a.s)+T('<span class="hl">TU HISTORIA EMPIEZA ACÁ.</span>',1180,90,b.a,b.s)}
+    else{const a=slam(t,23.0,.22);html+=T('¿A QUIÉN PONÉS',230,150,a.a,a.s)+T('<span class="rd">PRIMERO?</span>',400,170,a.a,a.s);
+      CUP10.forEach((n,i)=>{const d=23.15+i*.06,q=lin(t,d,d+.2);const x=W/2+((i%5)-2)*170,y=1170+Math.floor(i/5)*175;crest(c,n,x,y-(1-eo(q))*60,n=='sanmartinburzaco'?150:128,q)});
+      }
+    html+=`<div class="tx sm" style="top:1600px;font-size:40px;opacity:${lin(t,21.6,21.9)};color:#e9efe9">JUGÁ GRATIS · CLASH-FUTBOL.PAGES.DEV</div>`;
+    html+=`<div class="tx" style="top:1658px;font-size:24px;font-weight:600;letter-spacing:1px;text-transform:none;opacity:.6;text-shadow:none">Juego de fantasía no oficial. Los nombres y escudos pertenecen a sus dueños.</div>`;
+    vignette(.55);grain(t,.3);flash(.9*aft(t,21,.2));flash(.5*aft(t,23,.12));flash(lin(t,24.75,25),'0,0,0');}
+  dom.innerHTML=html;
+}
+let LF=null;function logoFeather(){if(LF)return LF;const L=IMG.logo,o=document.createElement('canvas');o.width=L.width;o.height=L.height;const x=o.getContext('2d');x.drawImage(L,0,0);x.globalCompositeOperation='destination-in';
+ const m=document.createElement('canvas');m.width=L.width;m.height=L.height;const y=m.getContext('2d');y.fillStyle='#000';y.fillRect(0,0,m.width,m.height);y.globalCompositeOperation='destination-out';
+ const e=(x0,y0,x1,y1,rx,ry,rw,rh)=>{const g=y.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');y.fillStyle=g;y.fillRect(rx,ry,rw,rh)};
+ e(0,0,70,0,0,0,70,L.height);e(L.width,0,L.width-45,0,L.width-45,0,45,L.height);e(0,0,0,70,0,0,L.width,70);e(0,L.height,0,L.height-70,0,L.height-70,L.width,70);
+ x.drawImage(m,0,0);LF=o;return o}
+window.TAP=window.TAP||{t:15.99,x:848,y:1069};const GOAL_T=window.GOAL_T||20.4;
+window.render=render;
+</script></body></html>
