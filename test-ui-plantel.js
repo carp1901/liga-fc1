@@ -52,6 +52,15 @@ const prueba = async (browser, nombre, opts) => {
   await p.click('#tc .fmb[data-v="1"]'); await p.waitForTimeout(500);
   const t4 = await p.evaluate(() => ({ st: S.me.tac.st, mk: S.me.tac.mk, f: S.me.tac.f, on: document.querySelector('#tc .fmb.on').dataset.v, sgo: document.querySelector('#tc [data-k="st"].on').dataset.v, n: document.querySelectorAll('#tp .pp .pf').length, top: Math.min(...[...document.querySelectorAll('#tp .pp .pf')].map(b => parseFloat(b.style.top))) }));
   ok(t4.st === 2 && t4.mk === 1 && t4.f === 1 && t4.on === '1' && t4.sgo === '2' && t4.n === 11, nombre + ': Estilo, Marcaje y la formación (4-3-3) cambian con un toque y la cancha se reacomoda');
+  // línea defensiva desde la cancha
+  const y0 = await p.evaluate(() => parseFloat(document.querySelector('#tp .ppln').style.top));
+  await p.click('#tp .ppld [data-k="ld"][data-v="2"]'); await p.waitForTimeout(400);
+  const l2 = await p.evaluate(() => ({ ld: S.me.tac.ld, y: parseFloat(document.querySelector('#tp .ppln').style.top), on: document.querySelector('#tp .ppld .on').textContent }));
+  await (await p.$('#tp .pp')).scrollIntoViewIfNeeded(); await foto(p, nombre + '-4');
+  await p.click('#tp .ppld [data-k="ld"][data-v="0"]'); await p.waitForTimeout(400);
+  const l0 = await p.evaluate(() => ({ ld: S.me.tac.ld, y: parseFloat(document.querySelector('#tp .ppln').style.top) }));
+  ok(l2.ld === 2 && l2.y < y0 && l2.on === 'Alta' && l0.ld === 0 && l0.y > y0, nombre + ': la línea defensiva se sube y se baja desde la cancha (la raya se mueve: ' + y0 + '% → ' + l2.y + '% → ' + l0.y + '%)');
+  ok(await p.evaluate(() => [...document.querySelectorAll('#tp .pfc')].every(c => { const r = c.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(c.firstChild); const t = g.getBoundingClientRect(); return Math.abs((t.left + t.right - r.left - r.right) / 2) < 1.5 && Math.abs((t.top + t.bottom - r.top - r.bottom) / 2) < 1.5; })), nombre + ': los números quedan centrados en las camisetas');
   await p.click('#tp [data-info]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => /Tocá dos jugadores/.test(document.querySelector('#tp .info').textContent)), nombre + ': la ayuda queda detrás del botón «?»');
   ok(!errs.length, nombre + ': sin errores de página' + (errs.length ? ' (' + errs[0] + ')' : ''));
