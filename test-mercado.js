@@ -117,6 +117,33 @@ console.log('\n== Pases entre clubes de la IA');
   const r2 = E.mkIA(cA, 'rec'); ok(cA.mk.log.filter(x => x[7] === 'rec').length < L.length, 'en el receso hay menos movimiento (' + cA.mk.log.filter(x => x[7] === 'rec').length + ')');
   ok(JSON.stringify(cA.mk).length < 30000, 'el mercado con los pases ocupa ' + (JSON.stringify(cA.mk).length / 1024).toFixed(1) + ' KB'); }
 
+console.log('\n== Ofertas de la IA por tus jugadores');
+{ let cP = null, P = [];
+  for (const cl of ['lanus', 'racing', 'velez', 'huracan', 'tigre', 'banfield', 'instituto', 'union', 'talleres', 'belgrano']) { const c = E.realNew({ me: { club: cl } }); E.mkInit(c); E.mkIA(c, 'pre'); const L = E.mkPropuestas(c, 'pre'); if (L.length >= 2) { cP = c; P = L; break; } }
+  ok(cP && P.length >= 2 && P.length <= 3, 'llegan ' + P.length + ' ofertas sin poner a nadie en venta');
+  const yo = cP.me.club, val = P.every(o => { const p = cP.rosters[yo].find(x => x.uid === o.uid); return p && o.price >= E.mkPrice(p) * .89 && o.price <= E.mkPrice(p) * 1.31 && cP.mk.caja[o.club] >= o.price && cP.rosters[o.club].length < 32 && o.club !== yo; });
+  ok(val, 'del 90 % al 130 % del precio, de clubes que pueden pagar y tienen lugar: ' + P.map(o => D.TM[o.club].name + ' ' + o.price).join(', '));
+  ok(JSON.stringify(E.mkPropuestas(cP, 'pre')) === JSON.stringify(P), 'se generan una sola vez por ventana');
+  const copia = JSON.parse(JSON.stringify(cP)); copia.mk.pk = ''; D.loadSquads(copia.rosters);
+  ok(JSON.stringify(E.mkPropuestas(copia, 'pre')) === JSON.stringify(P), 'deterministas con la misma carrera'); D.loadSquads(cP.rosters);
+  ok(E.mkResponder(cP, { i: 0, a: 'no', w: 'rec' }) === 'Esa oferta ya venció', 'fuera de su ventana, la oferta venció');
+  const n0 = cP.mk.pro.length, r0 = E.mkResponder(cP, { i: n0 - 1, a: 'no', w: 'pre' });
+  ok(r0.ok && cP.mk.pro.length === n0 - 1, 'rechazar la borra');
+  const pre = cP.mk.pro[0].price, rm = E.mkResponder(cP, { i: 0, a: 'mas', w: 'pre' });
+  ok(rm.ok && (rm.r === 'sube' ? Math.abs(cP.mk.pro[0].price - pre * 1.15) < pre * .06 : rm.r === 'retira' && !cP.mk.pro.some(o => o.price === pre && o.c)), 'pedir más: ' + (rm.r === 'sube' ? 'sube de ' + pre + ' a ' + rm.price : 'el club se retira'));
+  if (rm.r === 'sube') {
+    ok(/Ya pediste más/.test(E.mkResponder(cP, { i: 0, a: 'mas', w: 'pre' })), 'pedir más solo una vez');
+    const o = cP.mk.pro[0], cy = cP.mk.caja[yo], cc = cP.mk.caja[o.club], nY = cP.rosters[yo].length, ra = E.mkResponder(cP, { i: 0, a: 'si', w: 'pre' });
+    ok(ra.ok && cP.rosters[yo].length === nY - 1 && cP.rosters[o.club].some(x => x.uid === o.uid) && Math.abs(cP.mk.caja[yo] - cy - o.price) < .02 && Math.abs(cc - cP.mk.caja[o.club] - o.price) < .02 && !cP.mk.pro.some(x => x.uid === o.uid), 'aceptar: ' + ra.n + ' se va a ' + D.TM[o.club].name + ' por ' + o.price);
+    ok(cP.mk.log.some(x => x[1] === o.uid && x[3] === yo), 'queda en la lista de pases');
+  }
+  // mínimos: con 18 jugadores ya no se acepta
+  const cM = E.realNew({ me: { club: 'lanus' } }); E.mkInit(cM); cM.mk.pro = [{ uid: cM.rosters.lanus.find(p => p.p === 'DEL').uid, club: 'racing', price: .1, y: cM.season, w: 'pre', c: 0 }]; cM.mk.caja.racing = 99;
+  cM.rosters.lanus = cM.rosters.lanus.sort((a, b) => (a.p === 'POR') - (b.p === 'POR')).slice(cM.rosters.lanus.length - 18); if (!cM.rosters.lanus.some(p => p.uid === cM.mk.pro[0].uid)) cM.mk.pro[0].uid = cM.rosters.lanus.find(p => p.p !== 'POR').uid;
+  ok(/menos de 18/.test(E.mkResponder(cM, { i: 0, a: 'si', w: 'pre' })), 'no te deja con menos de 18 jugadores');
+  const t = E.careerCfg(cP).teams.slice(), c2 = E.careerClose(cP, tbl(t), sg(t)).car;
+  ok(!(c2.mk.pro && c2.mk.pro.length), 'las ofertas vencen al cerrar la temporada'); }
+
 console.log('\n== Cierre de temporada');
 const car3 = E.realNew({ me: { club: 'racing' } }); E.mkInit(car3);
 const antes = { ...car3.mk.caja }, t = E.careerCfg(car3).teams.slice();
