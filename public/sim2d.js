@@ -859,6 +859,60 @@ else if(!pv&&S.tqStep(o,tch,bpd,bpa,L0,lt)){}else{let ddx=(bx0-B.x)*kk,ddy=(by0-
   {const dx=B.x-(S.lbx===undefined?B.x:S.lbx),dy=B.y-(S.lby===undefined?B.y:S.lby),dd=dhyp(dx,dy);B.rot=(B.rot||0)+dd/BR;S.lbx=B.x;S.lby=B.y;if(dd>.6)S.trail.push({x:B.x,y:B.y,n:S.n});while(S.trail.length&&S.n-S.trail[0].n>22)S.trail.shift()}}
 }
 // Azar propio de cada partido: varios 2D conviven (servidor con varios partidos) sin pisarse la semilla. Cada entrada pública usa el azar de su instancia y lo guarda al salir.
-['setup','kickoff','step','event','penRes','setHalf'].forEach(n=>{const f=Sim.prototype[n];if(!f)return;Sim.prototype[n]=function(...a){const sv=RNG;RNG=this._rg||RNG;try{return f.apply(this,a)}finally{this._rg=RNG;RNG=sv}}});
-const wideSlots=f=>{const o=[];for(let k=1;k<11;k++){const h=hom(f,k);if(h&&(h.wide||h.fb))o.push(k)}return o},API={roleLayout,wideSlots,Sim,W,H,X0,Y0,FW,FH,GY0,GY1,R,BR};if(typeof module!=='undefined')module.exports=API;else window.SIM2D=API;
+['setup','kickoff','step','event','penRes','setHalf','setTac','setSk','setPh','setOff','setFoot','setYel','setCtx','setWx'].forEach(n=>{const f=Sim.prototype[n];if(!f)return;Sim.prototype[n]=function(...a){const sv=RNG;RNG=this._rg||RNG;try{return f.apply(this,a)}finally{this._rg=RNG;RNG=sv}}});
+// ===== Fase E: una sola simulación online. El servidor graba todo lo que entra a su 2D (llamadas, valores, respuestas del motor y cambios
+// que el motor hace sobre objetos compartidos) y el navegador corre el mismo 2D siguiendo esa grabación: como el 2D es determinista, los dos
+// ven exactamente la misma jugada. La grabación se arma con operaciones JSON:
+//  ['c',método,args]  llamada desde afuera · ['s',prop,valor] asignación · ['st',k] k pasos · ['cb',nombre,args,ret,internas,cambios] respuesta
+//  del motor a un aviso del 2D · ['q',nombre,valor] consulta sin argumentos (isOver) · ['m',id,contenido] cambio de un objeto compartido
+//  · ['h',huella] control al final de cada minuto.
+const SJ_KEEP=12;   // minutos que se vigila un objeto compartido por si el motor lo cambia después
+function sjHash(S){let h=2166136261;const add=v=>{h^=Math.round(v*100)|0;h=Math.imul(h,16777619)>>>0};for(const p of S.P){add(p.x);add(p.y)}add(S.B.x);add(S.B.y);add(S.n);add(S.clk||0);add(S.q.length);add(S.sc?S.sc.t||0:-1);add(S.poss===0?1:S.poss===1?2:3);return h}
+function sjCodec(S){
+ const reg=new Map(),ids=[];let nid=0;
+ const sobj=o=>{if(o===S.B)return{$b:1};const i=S.P.indexOf(o);return i>=0?{$p:i}:null};
+ const prim=v=>v===undefined?{$u:1}:typeof v=='number'&&!isFinite(v)?{$x:String(v)}:typeof v=='function'?{$f:1}:v;
+ const plain=o=>{const pr=Object.getPrototypeOf(o);return Array.isArray(o)||pr===Object.prototype||pr===null};
+ const shallow=(o,cur)=>{const one=x=>x!==null&&typeof x=='object'?enc(x,cur):prim(x);return Array.isArray(o)?o.map(one):Object.fromEntries(Object.keys(o).map(k=>[k,one(o[k])]))};
+ const sig=o=>{const one=x=>x!==null&&typeof x=='object'?(sobj(x)?JSON.stringify(sobj(x)):reg.has(x)?'#'+reg.get(x).id:'?'):JSON.stringify(prim(x));return Array.isArray(o)?'['+o.map(one).join()+']':'{'+Object.keys(o).map(k=>k+':'+one(o[k])).join()+'}'};
+ function enc(v,cur){if(v===null||typeof v!='object')return prim(v);const so=sobj(v);if(so)return so;if(!plain(v))return{$u:1};const r=reg.get(v);if(r)return{$r:r.id};
+  const e={id:nid++,t:cur};reg.set(v,e);ids[e.id]=v;const c=shallow(v,cur);e.js=sig(v);return{$n:e.id,v:c}}
+ function check(cur,out){for(const[o,e]of reg){if(cur-e.t>SJ_KEEP){reg.delete(o);continue}const s=sig(o);if(s!==e.js){const c=shallow(o,cur);e.js=sig(o);out.push(['m',e.id,c])}}return out}
+ return{enc,check,reg}}
+// Grabador (servidor): devuelve un Proxy del 2D que el motor usa en lugar del 2D; cada acceso desde afuera queda en J.ops.
+function sjRecord(S,J){const C=sjCodec(S),T=S;J.ops=J.ops||[];J.tick=J.tick||0;let tgt=J.ops,clean=false,over=null;
+ const push=op=>{if(op[0]=='st'){const l=tgt[tgt.length-1];if(l&&l[0]=='st'){l[1]++;return}}tgt.push(op)};
+ const pre=()=>{if(!clean&&tgt===J.ops){C.check(J.tick,tgt);clean=true}};
+ const wrapCb=(k,fn)=>function(...a){if(k=='isOver'&&!a.length){const v=!!fn.apply(this,a);if(v!==over){over=v;push(['q',k,v])}return v}
+  const ea=a.map(x=>C.enc(x,J.tick)),outer=tgt,inner=[];tgt=inner;let ret;try{ret=fn.apply(this,a)}finally{tgt=outer}
+  const rec=['cb',k,ea,null,inner,null];rec[3]=C.enc(ret,J.tick);rec[5]=C.check(J.tick,[]).map(m=>[m[1],m[2]]);push(rec);clean=true;return ret};
+ const fns=new Map();
+ const P=new Proxy(T,{get(t,k){const v=t[k];if(typeof v=='function'&&typeof k=='string'&&Object.getPrototypeOf(t)[k]===v){let w=fns.get(k);if(!w){w=k=='step'?function(){if(!clean)pre();const r=t.step();push(['st',1]);clean=false;return r}:function(...a){pre();push(['c',k,a.map(x=>C.enc(x,J.tick))]);const r=t[k](...a);clean=false;return r};fns.set(k,w)}return w}return v},
+  set(t,k,v){pre();if(typeof v=='function'){t[k]=wrapCb(k,v);push(['s',k,{$f:1}])}else{t[k]=v;push(['s',k,C.enc(v,J.tick)])}clean=false;return true}});
+ J.mark=()=>{pre();push(['h',sjHash(T)]);J.tick++;clean=false};
+ return P}
+// Reproductor (navegador): corre un 2D propio siguiendo la grabación del servidor.
+class SimReplay{
+ constructor(SimC,inst){const S=this.S=inst||new(SimC||Sim)();   /* inst: la página reproduce sobre su propio 2D */this.ops=[];this.i=0;this.cbq=[];this.qv={};this.reg=[];this.bad=null;this.steps=0;this.left=0;this.h=0;this.hok=0}
+ push(ops){for(const o of ops)this.ops.push(o)}
+ dec(v){const S=this.S;if(v===null||typeof v!='object')return v;if(Array.isArray(v))return v.map(x=>this.dec(x));if(v.$u)return undefined;if(v.$x)return Number(v.$x);if(v.$f)return null;if(v.$b)return S.B;if(v.$p!=null)return S.P[v.$p];if(v.$r!=null)return this.reg[v.$r];
+  if(v.$n!=null){const raw=v.v,o=Array.isArray(raw)?[]:{};this.reg[v.$n]=o;if(Array.isArray(raw))raw.forEach((x,i)=>{o[i]=this.dec(x)});else for(const k in raw)o[k]=this.dec(raw[k]);return o}
+  const o={};for(const k in v)o[k]=this.dec(v[k]);return o}
+ bind(o,e){if(!e||typeof e!='object'||o===null||typeof o!='object')return;if(e.$n!=null){this.reg[e.$n]=o;const raw=e.v;for(const k in raw)this.bind(o[k],raw[k])}}
+ sync(o,c){if(!o)return;if(Array.isArray(o)){o.length=c.length;c.forEach((x,i)=>{o[i]=this.dec(x)});return}for(const k of Object.keys(o))if(!(k in c))delete o[k];for(const k in c)o[k]=this.dec(c[k])}
+ run(op){const S=this.S,t=op[0];
+  if(t=='c')S[op[1]](...op[2].map(x=>this.dec(x)));
+  else if(t=='s'){const v=op[2];if(v&&v.$f){const k=op[1];S[k]=k=='isOver'?()=>!!this.qv[k]:(...a)=>this.cb(k,a)}else S[op[1]]=this.dec(v)}
+  else if(t=='cb')this.cbq.push(op);
+  else if(t=='q')this.qv[op[1]]=op[2];
+  else if(t=='m')this.sync(this.reg[op[1]],op[2]);
+  else if(t=='h'){this.h++;if(sjHash(S)===op[1])this.hok++;else if(!this.bad)this.bad={n:S.n,i:this.i,why:'huella'}}}
+ cb(k,a){const r=this.cbq.shift();if(!r||r[1]!==k){if(!this.bad)this.bad={n:this.S.n,i:this.i,why:'aviso '+k+' (esperaba '+(r?r[1]:'nada')+')'};return undefined}
+  r[2].forEach((e,i)=>this.bind(a[i],e));for(const op of r[4])this.run(op);for(const[id,c]of r[5])this.sync(this.reg[id],c);return this.dec(r[3])}
+ // avanza hasta max pasos (o hasta que se acabe la grabación recibida); devuelve los pasos dados
+ advance(max){let n=0;while(n<max){if(this.left>0){this.S.step();this.left--;this.steps++;n++;continue}if(this.i>=this.ops.length)break;const op=this.ops[this.i++];if(op[0]=='st')this.left=op[1];else this.run(op)}return n}
+ pending(){let k=this.left;for(let j=this.i;j<this.ops.length;j++)if(this.ops[j][0]=='st')k+=this.ops[j][1];return k}
+}
+Sim.rec=sjRecord;Sim.Replay=SimReplay;
+const wideSlots=f=>{const o=[];for(let k=1;k<11;k++){const h=hom(f,k);if(h&&(h.wide||h.fb))o.push(k)}return o},API={roleLayout,wideSlots,Sim,sjRecord,SimReplay,sjHash,W,H,X0,Y0,FW,FH,GY0,GY1,R,BR};if(typeof module!=='undefined')module.exports=API;else window.SIM2D=API;
 })();
