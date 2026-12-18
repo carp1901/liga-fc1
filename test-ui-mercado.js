@@ -20,7 +20,7 @@ const confirmar = async p => { await p.waitForSelector('[data-uicf="1"]'); await
     // ---- celular
     const ctx = await browser.newContext({ ...devices['Pixel 5'] }), errs = [], p = await ctx.newPage(); p.on('pageerror', e => errs.push(String(e)));
     await abrir(p);
-    const v0 = await p.evaluate(() => ({ caja: document.querySelector('.mkhd b').textContent, st: document.querySelector('.mkst').textContent, filas: document.querySelectorAll('#extras .mkr').length, bar: [...document.querySelectorAll('.mkbar button')].map(b => b.textContent).join('|'), q: !!document.querySelector('#extras [data-exq=mk]'), w: document.documentElement.scrollWidth <= innerWidth + 1 }));
+    const v0 = await p.evaluate(() => ({ caja: document.querySelector('.mkhd b').textContent, st: document.querySelector('.mkst').textContent, filas: document.querySelectorAll('#extras .mkr').length, bar: [...document.querySelectorAll('.mkbar button')].map(b => b.textContent.replace(/\s*\d+$/, '')).join('|'), q: !!document.querySelector('#extras [data-exq=mk]'), w: document.documentElement.scrollWidth <= innerWidth + 1 }));
     ok(/US\$/.test(v0.caja) && /Abierto/.test(v0.st) && v0.filas >= 20 && v0.bar === 'Clubes|Buscar|Pases|Mi plantel' && v0.q && v0.w, 'mercado en celular: caja ' + v0.caja + ', abierto en la pretemporada, ' + v0.filas + ' jugadores, barra de 3 botones y sin scroll horizontal');
     await foto(p, '1-celular');
     // elegir club con el buscador
@@ -89,6 +89,37 @@ const confirmar = async p => { await p.waitForSelector('[data-uicf="1"]'); await
     ok(jugo, 'después de los pases el partido arranca sin errores (fase ' + await p.evaluate(() => S.phase + ', fecha ' + S.round) + ')');
     ok(!errs.length, 'sin errores en la página' + (errs.length ? ': ' + errs.join(' | ') : ''));
     await ctx.close();
+    // ---- ofertas que llegan solas por tus jugadores
+    const ctx3 = await browser.newContext({ ...devices['Pixel 5'] }), e3 = [], r = await ctx3.newPage(); r.on('pageerror', e => e3.push(String(e)));
+    await r.goto(URL0); await r.evaluate(() => CSTORE.whenReady);
+    const club = await r.evaluate(async () => {
+      ENG.CFG.fastWaits = true; CUR = { slot: 1 };
+      for (const cl of ['lanus', 'velez', 'huracan', 'tigre', 'banfield', 'instituto', 'union', 'talleres', 'belgrano', 'racing', 'rosario', 'newells']) {
+        const c = ENG.realNew({ me: { club: cl } }); ENG.mkInit(c); ENG.mkIA(c, 'pre'); if (ENG.mkPropuestas(c, 'pre').length >= 2) { CAR = c; break; } }
+      await cxSeason(); post({ a: 'pause', v: 1 }); render(); goPg(3); render(); return CAR.me.club; });
+    await r.waitForTimeout(800);
+    const av3 = await r.evaluate(() => (document.querySelector('#club .clmk') || {}).textContent || '');
+    ok(/\d ofertas? por tus jugadores/.test(av3), 'aviso en Club (' + club + '): ' + av3);
+    await r.click('#club .clmk'); await r.waitForTimeout(800);
+    const pv = await r.evaluate(() => ({ ga: document.querySelectorAll('#extras .mkpo .mkga').length, t: MKT.t, n: document.querySelectorAll('#extras .mkpo').length, bd: (document.querySelector('.mkbar [data-mkt=yo] .mkbd') || {}).textContent }));
+    ok(pv.t === 'yo' && pv.n >= 2 && pv.ga === pv.n && pv.bd === String(pv.n), 'el aviso abre Mi plantel con ' + pv.n + ' ofertas y la pestaña marca ' + pv.bd);
+    if (SHOTS) await r.locator('#extras .mkpro').screenshot({ path: path.join(SHOTS, 'mercado-6-ofertas-recibidas.png') });
+    const p0 = await r.evaluate(() => CAR.mk.pro[0].price);
+    await r.click('#extras [data-mkr="0"][data-mka="mas"]'); await r.waitForSelector('[data-uicf="1"]');
+    const msg = await r.evaluate(() => document.querySelector('[data-uicf="1"]').closest('.box').textContent); await r.click('[data-uicf="1"]'); await r.waitForTimeout(300);
+    ok(/sube la oferta|se retira/.test(msg), 'pedir más: ' + msg.replace('Entendido', '').trim());
+    const n1 = await r.evaluate(() => document.querySelectorAll('#extras .mkpo').length);
+    await r.click('#extras [data-mka="no"]'); await r.waitForTimeout(300);
+    const n2 = await r.evaluate(() => document.querySelectorAll('#extras .mkpo').length);
+    ok(n2 === n1 - 1, 'rechazar saca la oferta (' + n1 + ' → ' + n2 + ')');
+    if (n2) {
+      const o = await r.evaluate(() => { const L = CAR.mk.pro; return { uid: L[0].uid, club: L[0].club, n: CAR.rosters[CAR.me.club].length, c: CAR.mk.caja[CAR.me.club] }; });
+      await r.click('#extras [data-mka="si"]'); await confirmar(r);
+      const fin = await r.evaluate(o => { const R = ENG.rooms[room], me = R && R.pl[pid]; return { fue: CAR.rosters[o.club].some(x => x.uid === o.uid) && !CAR.rosters[CAR.me.club].some(x => x.uid === o.uid), n: CAR.rosters[CAR.me.club].length, c: CAR.mk.caja[CAR.me.club], xi: me && me.tac.xi.every(i => i >= 0 && i < DATA.squad(CAR.me.club).length) }; }, o);
+      ok(fin.fue && fin.n === o.n - 1 && fin.c > o.c && fin.xi, 'aceptar: el jugador se va, entra la plata y la táctica sigue válida');
+    }
+    ok(p0 > 0 && !e3.length, 'sin errores' + (e3.length ? ': ' + e3.join(' | ') : ''));
+    await ctx3.close();
     // ---- escritorio
     const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 860 } }), e2 = [], q = await ctx2.newPage(); q.on('pageerror', e => e2.push(String(e)));
     await abrir(q);
