@@ -162,13 +162,14 @@ function hostSpGoal(r,m,id,ok){const q=m.spg&&m.spg[id];if(!q)return;delete m.sp
 const spLive=(S,id)=>{const f=e=>!!e&&(e.id==id||(e.cor&&e.cor.id==id));return!!S&&(f(S.sc&&S.sc.e)||S.q.some(z=>f(z.e))||(S.gq||[]).some(z=>f(z.e))||f(S.pre&&S.pre.e))};
 function spgCheck(r,m){if(!m.spg||!m.sim)return;for(const id in m.spg){const q=m.spg[id];if(m.sim.n-q.n>24&&!spLive(m.sim,id))hostSpGoal(r,m,id,false)}}
 function resSp(r,m,p){const{kind,o,tk,gk,ev}=p,s=1-o,P=r.pl[o?m.b:m.a],sq=sqOf(r,P.team),sq2=sqOf(r,r.pl[s?m.b:m.a].team),A=a=>AV(sq[tk],a),cc=p.sh&&p.sh!='-'?p.sh:spBot(kind,1),dc=p.dv&&p.dv!='-'?p.dv:spBot(kind,0),ph=phF(P,kind),e={...ev,id:eid(r),ak:ev.id,sd:cc,dd:dc,cc,dc,m:Math.max(ev.m||0,m.clock||0)};let x='c',pg=0,hd=-1;
- if(kind=='fkd'){const ts=A('rem')*.6+A('pot')*.2+A('pas')*.2,rf=AV(sq2[gk],'ref'),dm=ev.dm||24,guess=cc==dc,pW=clamp(.18-(dm-16)*.005,.08,.18),pO=clamp(.40-(ts-60)/250+(dm-16)*.004,.25,.55)*.78,on=1-pW-pO,gv=clamp((guess?.05:.40)*.88*clamp(1+(ts-rf)/100,.6,1.5)*clamp(1.3-(dm-16)*.02,.7,1.3)*ph,.02,.8),y=rnd();pg=on*gv;
-  // el arquero solo ataja si se tiró hacia donde fue el remate (la pelota siempre va al lado elegido); si adivinó mal y no es gol, el remate se va (palo/afuera)
-  x=y<pW?'w':y<pW+pO?'o':y<pW+pO+pg?'g':guess?'s':'o';spShot(m,o,x,e.id);m.xg[o]+=pg;if(x=='g')hd=tk;else if(x=='s')rate(m,s,gk,.3)}
+ // pruebas del dueño (17/12): el directo iba al arco solo 4 de cada 10 (17% a la barrera, 42% afuera) y el centro de tiro libre terminaba en gol el 3%. Ahora el directo va al arco ~7 de cada 10 (el arquero ataja más; los goles, parecidos) y el centro rinde más del doble
+ if(kind=='fkd'){const ts=A('rem')*.6+A('pot')*.2+A('pas')*.2,rf=AV(sq2[gk],'ref'),dm=ev.dm||24,guess=cc==dc,pW=clamp(.11-(dm-16)*.004,.05,.11),pO=clamp(.40-(ts-60)/250+(dm-16)*.004,.25,.55)*.5,on=1-pW-pO,gv=clamp((guess?.05:.40)*.85*clamp(1+(ts-rf)/100,.6,1.5)*clamp(1.3-(dm-16)*.02,.7,1.3)*ph,.02,.8),y=rnd();pg=on*gv;
+  // el tiro al arco que no es gol lo ataja el arquero (en el 2D va a la estirada del lado del remate); antes, si no adivinaba, se iba afuera y el directo casi nunca iba al arco
+  x=y<pW?'w':y<pW+pO?'o':y<pW+pO+pg?'g':'s';spShot(m,o,x,e.id);m.xg[o]+=pg;if(x=='g')hd=tk;else if(x=='s')rate(m,s,gk,.3)}
  else if(kind=='fkl'){const dfn=(tAv(r,m,s,'cab',4)+tAv(r,m,s,'mar',4))/2,y=rnd();
   const dk=cc=='C'?(dc=='Z'?.7:1.2):(dc=='P'?.7:1.2);   // el defensor elige: cerrar el área (mejor contra el centro) o salir a presionar (mejor contra la preparada)
-  if(cc=='C'){const rc=tAv(r,m,o,'cab',4);pg=clamp(.032*dk*(1+(A('cen')-60)/120)*clamp(1+(rc-dfn)/100,.6,1.6)*ph,.005,.12);x=y<pg?'g':y<pg+.10?'s':y<pg+.2?'o':'c'}
-  else{const pl=clamp((.30-((A('pas')+A('des'))/2-60)/200)*(dc=='P'?1.35:1),.12,.5);pg=clamp(.018*dk*(1+(A('pas')-60)/120)*clamp(1+(tAv(r,m,o,'rem',4)-dfn)/140,.7,1.4)*ph,.004,.1);x=y<pl?'l':y<pl+pg?'g':y<pl+pg+.06?'s':y<pl+pg+.12?'o':'c'}
+  if(cc=='C'){const rc=tAv(r,m,o,'cab',4);pg=clamp(.07*dk*(1+(A('cen')-60)/120)*clamp(1+(rc-dfn)/100,.6,1.6)*ph,.01,.16);x=y<pg?'g':y<pg+.12?'s':y<pg+.22?'o':'c'}
+  else{const pl=clamp((.30-((A('pas')+A('des'))/2-60)/200)*(dc=='P'?1.35:1),.12,.5);pg=clamp(.04*dk*(1+(A('pas')-60)/120)*clamp(1+(tAv(r,m,o,'rem',4)-dfn)/140,.7,1.4)*ph,.008,.12);x=y<pl?'l':y<pl+pg?'g':y<pl+pg+.06?'s':y<pl+pg+.12?'o':'c'}
   if(x=='g'||x=='s'||x=='o'){spShot(m,o,x,e.id);m.xg[o]+=pg;if(x=='s')rate(m,s,gk,.3)}if(x=='g')hd=cc=='C'?spHead(r,m,o,ev.m):tk}
  else{const dfn=(tAv(r,m,s,'cab',4)+tAv(r,m,s,'mar',4))/2,rc=tAv(r,m,o,'cab',4),y=rnd();let adv=1,pl=0;
   if(cc=='S'){adv=dc=='P'?.8:1.15;pl=dc=='P'?clamp(.26-(A('pas')-60)/250,.12,.4):.06}else adv=cc==dc?.75:dc=='P'?1.05:1.2;
