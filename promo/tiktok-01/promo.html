@@ -96,12 +96,12 @@ function render(t){
   // ===== 3a) ¿Sur o Norte? 10–12.5 =====
   else if(t<12.5){const [sx,sy]=hitShake(t,[10],20);c.translate(sx,sy);const p=eo(lin(t,10,10.3));
     c.fillStyle='#08080a';c.fillRect(-40,-40,W+80,H+80);
-    c.save();c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,820);c.lineTo(0,1100);c.closePath();c.clip();c.translate(-(1-p)*W,0);c.fillStyle='#a3101f';c.fillRect(0,0,W,1100);smoke(t,'rgba(255,60,70,A)',5,.35,7);
-      c.fillStyle='rgba(255,255,255,.12)';c.font='900 420px "Barlow Condensed"';c.textAlign='left';c.fillText('SUR',-20+t*-30+300,520);
-      SUR.forEach((n,i)=>{const x=((i*210+ (t-10)*-260)%(SUR.length*210)+SUR.length*210)%(SUR.length*210)-60;crest(c,n,x,330+(i%2)*170,n=='sanmartinburzaco'?200:150,1)});c.restore();
-    c.save();c.beginPath();c.moveTo(0,1100);c.lineTo(W,820);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();c.translate((1-p)*W,0);c.fillStyle='#123f8c';c.fillRect(0,820,W,H);smoke(t,'rgba(70,140,255,A)',5,.35,17);
-      c.fillStyle='rgba(255,255,255,.12)';c.font='900 420px "Barlow Condensed"';c.textAlign='left';c.fillText('NORTE',-200+(t-10)*30,1700);
-      NORTE.forEach((n,i)=>{const x=((i*210+(t-10)*260)%(NORTE.length*210)+NORTE.length*210)%(NORTE.length*210)-60;crest(c,n,x,1300+(i%2)*170,150,1)});c.restore();
+    c.save();c.beginPath();c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,820);c.lineTo(0,1100);c.closePath();c.clip();c.translate(-(1-p)*W,0);c.fillStyle='#123f8c';c.fillRect(0,0,W,1100);smoke(t,'rgba(70,140,255,A)',5,.35,17);
+      c.fillStyle='rgba(255,255,255,.12)';c.font='900 420px "Barlow Condensed"';c.textAlign='left';c.fillText('NORTE',-200+(t-10)*30,520);
+      NORTE.forEach((n,i)=>{const x=((i*210+(t-10)*-260)%(NORTE.length*210)+NORTE.length*210)%(NORTE.length*210)-60;crest(c,n,x,330+(i%2)*170,150,1)});c.restore();
+    c.save();c.beginPath();c.moveTo(0,1100);c.lineTo(W,820);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.clip();c.translate((1-p)*W,0);c.fillStyle='#a3101f';c.fillRect(0,820,W,H);smoke(t,'rgba(255,60,70,A)',5,.35,7);
+      c.fillStyle='rgba(255,255,255,.12)';c.font='900 420px "Barlow Condensed"';c.textAlign='left';c.fillText('SUR',-20+t*-30+300,1700);
+      SUR.forEach((n,i)=>{const x=((i*210+(t-10)*260)%(SUR.length*210)+SUR.length*210)%(SUR.length*210)-60;crest(c,n,x,1300+(i%2)*170,n=='sanmartinburzaco'?200:150,1)});c.restore();
     c.strokeStyle='#fff';c.lineWidth=14;c.beginPath();c.moveTo(-20,1105);c.lineTo(W+20,815);c.stroke();
     const a=slam(t,10.05,.25);html+=T('¿SUR <span style="color:#f2c230">O</span> NORTE?',870,165,a.a,a.s);
     vignette(.55);grain(t,.4);flash(.7*aft(t,10,.15));}
@@ -142,7 +142,7 @@ c.restore();
     html+=`<div class="tx sm" style="top:1600px;font-size:40px;opacity:${lin(t,21.6,21.9)};color:#e9efe9">JUGÁ GRATIS · CLASH-FUTBOL.PAGES.DEV</div>`;
     html+=`<div class="tx" style="top:1658px;font-size:24px;font-weight:600;letter-spacing:1px;text-transform:none;opacity:.6;text-shadow:none">Juego de fantasía no oficial. Los nombres y escudos pertenecen a sus dueños.</div>`;
     vignette(.55);grain(t,.3);flash(.9*aft(t,21,.2));flash(.5*aft(t,23,.12));flash(lin(t,24.75,25),'0,0,0');}
-  dom.innerHTML=html;
+  dom.innerHTML=/notext/.test(location.search)?'':html;
 }
 let LF=null;function logoFeather(){if(LF)return LF;const L=IMG.logo,o=document.createElement('canvas');o.width=L.width;o.height=L.height;const x=o.getContext('2d');x.drawImage(L,0,0);x.globalCompositeOperation='destination-in';
  const m=document.createElement('canvas');m.width=L.width;m.height=L.height;const y=m.getContext('2d');y.fillStyle='#000';y.fillRect(0,0,m.width,m.height);y.globalCompositeOperation='destination-out';

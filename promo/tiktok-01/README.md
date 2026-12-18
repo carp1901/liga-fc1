@@ -9,7 +9,7 @@ Arranca como tráiler de fútbol del ascenso y termina revelando el juego con ga
 |---|---|---|
 | 0–4 s | Gancho: humo, luces de estadio, papelitos y una tier list «MALA» desenfocada | ¿CANSADO DE VER / TIER LISTS MALAS / DEL ASCENSO? |
 | 4–10 s | Tier list de la Copa «Capo del Sur» (copa real del juego). Caen los 9 rivales y en el último golpe **San Martín de Burzaco** sube al tope | DEMOSTRÁ QUIÉN ES EL VERDADERO / CAPO DEL SUR |
-| 10–12,5 s | Pantalla partida Sur (rojo) / Norte (azul) con escudos de las copas «Capo del Sur» y «Capo del Norte» | ¿SUR O NORTE? |
+| 10–12,5 s | Pantalla partida: Norte (azul) arriba y zona sur (rojo) abajo, con San Martín de Burzaco destacado; escudos de las copas «Capo del Sur» y «Capo del Norte» | ¿SUR O NORTE? |
 | 12,5–15 s | Mosaico acelerado de escudos de copas regionales y del Promocional Amateur | ¿BARRIO O REGIONAL? |
 | 15–21 s | **Gameplay real**: elección de San Martín (B) · plantel nuevo cambiando de formación (4-3-3 → 3-5-2 → 4-2-3-1) · decisión de tiro libre · «JUGADA PREPARADA» · **¡GOOOL! de tiro libre** de Braian Chávez (48', xG 0,04) en el clásico Claypole 0-1 San Martín (B) | ELEGÍ TU CLUB. / CONVERTILO EN EL MÁS GRANDE. |
 | 21–25 s | Logo oficial (sin modificar) y cierre | LAS DISCUSIONES SIGUEN. / TU HISTORIA EMPIEZA ACÁ. → ¿A QUIÉN PONÉS PRIMERO? + los 10 escudos de la copa |
@@ -35,3 +35,6 @@ En una carpeta de trabajo con `assets/` (escudos y logo copiados de `public/`), 
 5. `python3 scripts/compose.py scripts/cfg-v1.json salida.mp4` arma el master; después se normaliza a −14 LUFS con `loudnorm`.
 
 `scripts/partido-claypole-log.json` guarda el registro del partido usado (rival, tiempos y datos del gol).
+
+## Proyecto editable en Canva
+Diseño «CLASH FUTBOL - Lienzo TikTok 9:16», en la carpeta «CLASH FUTBOL – TikTok 01». Tiene 6 páginas, una por escena. Cada página lleva de fondo un clip sin textos (render con `NOTEXT=1`) y encima los textos como capas editables en Barlow Condensed.
