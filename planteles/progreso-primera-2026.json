@@ -1,8 +1,8 @@
 {
   "temporada": 2026,
   "division": "Primera División",
-  "estado": "Primera División 2026 en mantenimiento: 30/30 clubes y 933 jugadores en CSV; 845 medias con fuente y 88 estimaciones identificadas. Revisión de consistencia recalculada al 07/12/2026.",
-  "criterio": "Medias oficiales EA FC27/FC26 cuando existen; 138 estimaciones propias identificadas para jugadores sin OVR oficial. No se inventan jugadores ni nacionalidades: cada nacionalidad completada conserva su fuente en nat_source.",
+  "estado": "Primera División 2026 en mantenimiento: 30/30 clubes y 893 jugadores en CSV; 807 medias con fuente y 86 estimaciones identificadas. Edades recalculadas desde fecha_nacimiento al 21/12/2026.",
+  "criterio": "Medias oficiales EA FC27/FC26 cuando existen; 86 estimaciones propias identificadas para jugadores sin OVR oficial. No se inventan jugadores ni nacionalidades: cada nacionalidad completada conserva su fuente en nat_source.",
   "clubes": {
     "boca": {
       "estado": "recopilado",
@@ -457,7 +457,7 @@
   "medias_provisionales": 0,
   "dorsales_asignados": 933,
   "dorsales_faltantes": 0,
-  "actualizado": "2026-12-07",
+  "actualizado": "2026-12-21",
   "ultima_revision_medias": {
     "fecha": "2026-11-16",
     "jugadores": [
@@ -882,15 +882,15 @@
   "ajuste_escala_medias": {
     "fecha": "2026-11-16",
     "puntos": 10,
-    "jugadores": 1012,
+    "jugadores": 893,
     "promedio_base": 65.72,
     "promedio_actual": 75.72,
     "minimo_base": 50,
     "maximo_base": 82,
     "minimo_actual": 60,
     "maximo_actual": 92,
-    "trazabilidad": "Cada fila vigente conserva rating_base y ajuste_rating=10; las 33 medias contrastadas se ajustaron a OVR oficial EA FC27 y se conservó el +10 como ajuste de juego.",
-    "integracion": "GitHub Actions #43883906753 finalizó en success: se generaron y publicaron public/squads.json, public/squads.js y public/squads-meta.json. Runtime validado: 170 clubes y 4.797 jugadores; suma por club 4.797; Primera 1.012. No se modificó el CSV de Primera Nacional."
+    "trazabilidad": "Cada fila conserva rating_base y ajuste_rating=10. Los ratings documentados se distinguen de las 86 estimaciones registradas en el progreso; no se asignan valores por defecto ni se elevan medias automáticamente.",
+    "integracion": "Pendiente de regeneración y validación del runtime tras esta actualización de edades."
   },
   "dorsales_con_fuente": 1009,
   "dorsales_asignados_internamente": 3,
@@ -1019,10 +1019,155 @@
     "control_runtime": "170 clubes y 4.797 jugadores; suma por club 4.797; Primera 30 clubes y 1.012 jugadores. 0 nombres duplicados, 0 dorsales duplicados, 0 edades faltantes, 0 dorsales faltantes y 0 roles específicos faltantes. La publicación incorporó las fuentes vigentes de Primera; no se modificó el CSV de Primera Nacional."
   },
   "ultima_revision_edades": {
-    "fecha": "2026-11-30",
-    "criterio": "Edad calculada desde fecha_nacimiento a fecha local 30/11/2026; se actualizaron únicamente cumpleaños verificables dentro del repositorio.",
-    "resultado": "Se actualizaron 0 edades por cumpleaños ocurridos desde la revisión anterior del 23/11/2026. Cobertura final: 1.012/1.012, 0 faltantes.",
-    "jugadores": []
+    "fecha": "2026-12-21",
+    "criterio": "Edad calculada desde fecha_nacimiento a fecha local 21/12/2026; se actualizaron únicamente los cumpleaños verificables posteriores al corte anterior.",
+    "resultado": "Se actualizaron 24 edades. Cobertura final: 893/893, 0 faltantes.",
+    "jugadores": [
+      {
+        "club": "boca",
+        "nombre": "Leandro Lozano",
+        "antes": 27,
+        "despues": 28
+      },
+      {
+        "club": "boca",
+        "nombre": "Williams Alarcón",
+        "antes": 25,
+        "despues": 26
+      },
+      {
+        "club": "independiente",
+        "nombre": "Juan Fedorco",
+        "antes": 25,
+        "despues": 26
+      },
+      {
+        "club": "independiente",
+        "nombre": "Maximiliano Meza",
+        "antes": 33,
+        "despues": 34
+      },
+      {
+        "club": "estudiantes",
+        "nombre": "Joaquín Tobio Burgos",
+        "antes": 21,
+        "despues": 22
+      },
+      {
+        "club": "estudiantes",
+        "nombre": "Fabricio Pérez",
+        "antes": 20,
+        "despues": 21
+      },
+      {
+        "club": "huracan",
+        "nombre": "Óscar Cortés",
+        "antes": 22,
+        "despues": 23
+      },
+      {
+        "club": "huracan",
+        "nombre": "Ignacio Pussetto",
+        "antes": 30,
+        "despues": 31
+      },
+      {
+        "club": "belgrano",
+        "nombre": "Federico Ricca",
+        "antes": 31,
+        "despues": 32
+      },
+      {
+        "club": "atletico",
+        "nombre": "Nicolás Laméndola",
+        "antes": 27,
+        "despues": 28
+      },
+      {
+        "club": "barracas",
+        "nombre": "Rodrigo Insúa",
+        "antes": 28,
+        "despues": 29
+      },
+      {
+        "club": "sarmiento",
+        "nombre": "Diego Churín",
+        "antes": 36,
+        "despues": 37
+      },
+      {
+        "club": "aldosivi",
+        "nombre": "Braian Cufré",
+        "antes": 29,
+        "despues": 30
+      },
+      {
+        "club": "defensa",
+        "nombre": "Lautaro Amadé",
+        "antes": 26,
+        "despues": 27
+      },
+      {
+        "club": "defensa",
+        "nombre": "César Pérez",
+        "antes": 23,
+        "despues": 24
+      },
+      {
+        "club": "defensa",
+        "nombre": "Jeremías Lucco",
+        "antes": 20,
+        "despues": 21
+      },
+      {
+        "club": "defensa",
+        "nombre": "Tiziano Perrotta",
+        "antes": 19,
+        "despues": 20
+      },
+      {
+        "club": "tigre",
+        "nombre": "Lautaro Morales",
+        "antes": 26,
+        "despues": 27
+      },
+      {
+        "club": "tigre",
+        "nombre": "Nicolás Dubersarsky",
+        "antes": 21,
+        "despues": 22
+      },
+      {
+        "club": "tigre",
+        "nombre": "Alfio Oviedo",
+        "antes": 30,
+        "despues": 31
+      },
+      {
+        "club": "tigre",
+        "nombre": "Ignacio Russo",
+        "antes": 25,
+        "despues": 26
+      },
+      {
+        "club": "banfield",
+        "nombre": "Santiago López García",
+        "antes": 28,
+        "despues": 29
+      },
+      {
+        "club": "rivadavia",
+        "nombre": "Maximiliano Salas",
+        "antes": 28,
+        "despues": 29
+      },
+      {
+        "club": "estudiantesrc",
+        "nombre": "Juan Fernando Garro",
+        "antes": 33,
+        "despues": 34
+      }
+    ]
   },
   "total_jugadores": 893,
   "club_count": 30,
