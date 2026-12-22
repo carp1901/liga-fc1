@@ -25,6 +25,9 @@ Reglas cumplidas: San Martín de Burzaco como club de referencia y nunca perdien
 - **Música y efectos**: 100 % sintetizados por `scripts/synth.py` (bombo murguero, redoblante, platillos, chapa, silbato, hinchada, canto, riser y metales). No usa música ni samples de terceros.
 - **Voz en off**: generada con IA (Chatterbox Multilingual, licencia MIT) a partir de grabaciones públicas de un hablante argentino del conjunto `ylacombe/google-argentinian-spanish` (Google, hablante 7049). **Licencia de esas grabaciones: sin confirmar en su página oficial.** Otros conjuntos de la misma familia son CC BY-SA 4.0, que pide citar la fuente. Crédito sugerido: «Voz generada con IA a partir de grabaciones de Google (OpenSLR)». El audio lleva la marca de agua inaudible de Chatterbox; al publicar, activar en TikTok la etiqueta de contenido generado con IA.
 
+## Portada
+`portada.png` (1080×1920): «¿A quién ponés primero?» con el puesto S vacío y los 10 escudos. Se carga como portada al publicar. El video arranca con el título completo desde el primer cuadro, sin destello blanco, para que la vista previa se lea.
+
 ## Guión de la voz
 
 | Tiempo | Texto |
@@ -44,8 +47,9 @@ En una carpeta de trabajo con `assets/` (escudos y logo copiados de `public/`), 
 2. `node scripts/uiclip.js` captura nítida (1080×1920) de la elección del club y del plantel cambiando de formación.
 3. `node scripts/frames.js mgall --all 30 0 25` renderiza la capa de motion graphics (`promo.html`) cuadro a cuadro con alfa.
 4. `python3 scripts/synth.py audio.wav 20.4` genera la banda sonora; el segundo argumento es el segundo del gol.
-5. `python3 scripts/compose.py scripts/cfg-v1.json salida.mp4` arma el master; después se normaliza a −14 LUFS con `loudnorm`.
+5. `python3 scripts/compose.py scripts/cfg-final.json salida.mp4` arma el master; después se normaliza a −14 LUFS con `loudnorm`.
 6. Voz: `scripts/voz/tomas/` tiene las seis tomas elegidas. Desde `scripts/voz/`, `python mezcla.py musica.wav video-sin-voz.mp4 salida.mp4` las ubica, baja la música mientras habla y arma el video final sin recodificar la imagen. La versión sin voz quedó en el historial de Git (commit `ef8b5e4a`). `scripts/voz/gen.py` es el generador de tomas (necesita el modelo y un audio de referencia, que no están en el repo).
+7. Portada: `node portadas.js`, en la misma carpeta que `promo.html`, genera las cuatro opciones (A a D).
 
 `scripts/partido-claypole-log.json` guarda el registro del partido usado (rival, tiempos y datos del gol).
 

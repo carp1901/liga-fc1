@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('fs');
 (async()=>{const out=process.argv[2];fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
  p.on('console',m=>console.log('console:',m.text()));p.on('pageerror',e=>console.log('ERR',e));
- await p.goto('file://'+__dirname+'/promo.html');await p.evaluate(()=>READY);
+ await p.goto('file://'+__dirname+'/promo.html'+(process.env.NOTEXT?'?notext':''));await p.evaluate(()=>READY);
  let ts=process.argv.slice(3);
  if(ts[0]=='--all'){const fps=+ts[1]||30,a=+ts[2]||0,z=+ts[3]||25;ts=[];for(let i=Math.round(a*fps);i<Math.round(z*fps);i++)ts.push(i)} else ts=ts.map(Number);
  const all=process.argv[3]=='--all',fps=+process.argv[4]||30;

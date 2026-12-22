@@ -74,15 +74,16 @@ function render(t){
   // ===== 1) gancho 0–4 =====
   if(t<4){const [sx,sy]=hitShake(t,[0,.5,1.0,1.5,2.5,3.0]);c.translate(sx,sy);
     c.fillStyle='#07090a';c.fillRect(-40,-40,W+80,H+80);
-    smoke(t,'rgba(200,20,40,A)',9,.55,1);smoke(t,'rgba(235,235,235,A)',6,.18,40);beams(t,lin(t,0,.3));papelitos(t,46,lin(t,.2,.8));
+    smoke(t,'rgba(200,20,40,A)',9,.55,1);smoke(t,'rgba(235,235,235,A)',6,.18,40);beams(t,1);papelitos(t,46,1);
     // tier list mala, desenfocada detrás
     c.save();c.filter='blur(6px)';c.translate(0,190);tierBoard(8.6,.35+.4*lin(t,1.4,2.4));c.restore();
     if(t>2.6){const p=back(lin(t,2.6,2.85));f.save();f.translate(W/2,1400);f.rotate(-.2);f.scale(p,p);f.globalAlpha=lin(t,2.6,2.7);f.strokeStyle='#d7263d';f.lineWidth=26;roundRect(f,-300,-95,600,190,18);f.stroke();f.fillStyle='#d7263d';f.font='900 150px "Barlow Condensed"';f.textAlign='center';f.textBaseline='middle';f.fillText('MALA',0,10);f.restore()}
-    const a=slam(t,.08),b=slam(t,.5),d=slam(t,1.0);
+    // el título está completo desde el cuadro 0 (es la vista previa del video); cada línea late con su golpe
+    const pul=t0=>({a:1,s:1+.045*aft(t,t0,.28)}),a={a:1,s:1},b=pul(.5),d=pul(1.0);
     html+=T('¿CANSADO DE VER',260,150,a.a,a.s);
     html+=T('<span class="hl">TIER LISTS MALAS</span>',425,150,b.a,b.s);
     html+=T('DEL ASCENSO?',640,150,d.a,d.s);
-    vignette(.75);grain(t,.5);flash(aft(t,0,.18));}
+    vignette(.75);grain(t,.5);}
   // ===== 2) Capo del Sur 4–10 =====
   else if(t<10){const [sx,sy]=hitShake(t,[4,9],18);c.translate(sx,sy);
     c.fillStyle='#0b0606';c.fillRect(-40,-40,W+80,H+80);smoke(t,'rgba(170,15,30,A)',8,.5,3);beams(t,.6);papelitos(t,24,.6,90);
