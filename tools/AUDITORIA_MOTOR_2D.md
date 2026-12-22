@@ -595,7 +595,7 @@ Auditoría con 4 semillas × 40 partidos (G/E/P):
   - el marcador del que toca se queda mirando la pelota;
   - el que recibe la devolución cerca del área encara y define;
   - remates de pared: 6% de los de jugada de la lírica contra 3% del equilibrado; en el 2D solo, 0,47 por partido contra 0,07.
-- **Pendiente:** la lírica pierde algo más que el equilibrado. Viene de sus atributos en el motor (`data.js`: menos marca, anticipación y fuerza atrás a cambio de pase y control), que en el 2D pesan más del lado defensivo.
+- **Pendiente:** la lírica pierde algo más que el equilibrado. Viene de sus atributos en el motor (`data.js`: menos marca, anticipación y fuerza atrás a cambio de pase y control), que en el 2D pesan más del lado defensivo. **Resuelto el 22/12/2026: 18.27.**
 
 ### 18.4 Volumen de llegadas y juego por las bandas
 - **Agregado:**
@@ -1101,3 +1101,20 @@ Reporte del dueño, a x5:
 - **Con el tope actual (`SERVER_2D_MAX=2`) no cambia nada:** el máximo es x5 en todas las salas.
 - **Al pagar el plan:** poner `SERVER_2D_MAX` en `"16"` en `wrangler.jsonc` y publicar el Worker. Las salas aleatorias comparten un reloj: entre todas quedan en 8 (`srvMaxR`).
 - **Pendiente de confirmar:** la CPU real de Cloudflare; si rinde menos que este contenedor, ajustar los cortes de `spdMax`.
+
+### 18.27 Las filosofías online, parejas (lírica y ofensiva)
+- **Pedido del dueño:** la lírica perdía más que las demás; «que pierda menos la pelota y haga menos faltas», y ajustar también la ofensiva. Las filosofías solo se eligen online: offline todos juegan `equilibrada`.
+- **Un error que encontró la medición:** `kick()` le da comba por el aire a cualquier pelota larga, también a un remate raso. Desde más de 28 m pasaba por encima del arquero sin que pudiera tocarla: esos remates eran gol casi siempre que iban al arco, y la ofensiva es la que más remata de lejos. Ahora el remate raso va por el piso. **Este arreglo vale para todos los partidos, online y offline.**
+- **Lírica:** al jugador con la pelota le ganan el duelo con ×0,8 de probabilidad (`lrK`, en los tres lugares donde se decide un quite) y comete ×0,8 de faltas (`lrF`).
+- **Ofensiva:** los remates de más de 16 m salen con más fuerza (`lgV`, +1,3 de velocidad) y más puntería (`lgA`, ×0,7 de desvío).
+- **Puntos por partido contra las otras (partidos completos con el 2D del servidor; objetivo: diferencia de 0,12 o menos):**
+
+| Valores | Salas | Rústica | Lírica | Ofensiva | Diferencia |
+|---|---:|---:|---:|---:|---:|
+| L2 (`lrK` 0,85 · `lgA` 0,6 · `lgV` 1,5), 1.ª muestra | 264 | 1,34 | 1,36 | 1,36 | 0,02 |
+| L2, partidos nuevos | 611 | 1,22 | 1,31 | 1,46 | 0,24 |
+| **Elegidos** (`lrK` 0,8 · `lgA` 0,7 · `lgV` 1,3) | 580 | 1,36 | 1,34 | 1,33 | 0,03 |
+| **Elegidos**, partidos nuevos y medias en escala real | 490 | 1,34 | 1,32 | 1,36 | 0,04 |
+
+- **Por qué dos muestras:** el margen es de ±0,04 a ±0,06. La primera muestra de L2 parecía pareja por azar y la segunda la desmintió; por eso los valores elegidos se confirmaron con partidos nuevos. La `equilibrada` queda en 1,28-1,30: es la de quien no elige, algo por debajo de las otras tres y dentro del margen de casi todas.
+- **Test:** `test-filosofias-2d.js` fija las reglas (remate raso por el piso, menos quites y menos faltas de la lírica). Los puntos no se miden en los tests: harían falta unos 10 minutos.
