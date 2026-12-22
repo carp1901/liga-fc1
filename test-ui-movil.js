@@ -38,7 +38,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     ok((await p.evaluate(() => window.__posts.length)) === 0, '«Seguir jugando» no abandona');
     await p.evaluate(() => exitGm()); await p.locator('.uicf [data-uicf="1"]').click(); await p.waitForTimeout(500);
     ok(await p.evaluate(() => JSON.parse(sessionStorage.getItem('__posts') || '[]').some(b => b.a == 'quit') && !document.querySelector('#menu').hidden), '«Abandonar» envía quit y vuelve al menú');
-    await p.evaluate(() => CSTORE.whenReady);
+    await p.waitForLoadState('load'); await p.waitForFunction(() => typeof CSTORE != 'undefined'); await p.evaluate(() => CSTORE.whenReady); // al abandonar, la página se recarga
     ok(!(await p.evaluate(() => window.__usoConfirm)), 'no se llamó a confirm()');
 
     console.log('\n== UI-04: guardar al ocultar la página');
