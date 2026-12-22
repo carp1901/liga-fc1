@@ -15,7 +15,7 @@ const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '.
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const SALIDA = path.join(ROOT, 'planteles/fuentes/media-por-valor.json');
 const LINEAS = ['POR', 'DEF', 'MED', 'DEL'];
-const TOPE = [45, 88];   // ninguna media estimada sale de este rango
+const TOPE = [35, 78];   // ninguna media estimada sale de este rango
 const TM_URL = 'https://www.transfermarkt.com.ar';
 
 const rasgos = (valor, edad) => { const e = Math.min(38, Math.max(17, edad || 26)) - 26; return [1, Math.log10(valor), e, e * e]; };

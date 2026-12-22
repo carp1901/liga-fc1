@@ -1,5 +1,5 @@
 {
-  "formula": "media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², edad acotada a 17–38, resultado acotado a 45–88",
+  "formula": "media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², edad acotada a 17–38, resultado acotado a 35–78",
   "calibrado": "2026-12-15",
   "fuente_media": "planteles/primera-2026.csv (solo rating_source fcscoutdb o EA)",
   "fuente_valor": "Transfermarkt, plantel temporada 2026 (saison_id 2025, vista plus/1)",
@@ -11,7 +11,7 @@
   "lineas": {
     "POR": {
       "coef": [
-        42.6308,
+        32.6308,
         5.9766,
         0.6115,
         0.0112
@@ -23,7 +23,7 @@
     },
     "DEF": {
       "coef": [
-        52.1096,
+        42.1096,
         4.3798,
         0.6992,
         -0.0108
@@ -35,7 +35,7 @@
     },
     "MED": {
       "coef": [
-        48.0202,
+        38.0202,
         5.0937,
         0.7103,
         -0.0044
@@ -47,7 +47,7 @@
     },
     "DEL": {
       "coef": [
-        48.1315,
+        38.1315,
         5.0613,
         0.6639,
         -0.0094
@@ -57,5 +57,6 @@
       "r2": 0.7,
       "dentro3": 80
     }
-  }
+  },
+  "escala": "real desde el 22/12/2026: a (primer coeficiente) bajó 10 junto con las medias de Primera"
 }

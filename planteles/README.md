@@ -55,6 +55,8 @@ La auditoría vigente valida 30 clubes, 1.012 jugadores, 1.012 edades, 1.012 dor
 
 ## Ajuste general de escala — 08/11/2026
 
+> **Desde el 22/12/2026 las medias van en escala real, sin el +10** (pedido del dueño: los números no representaban a los jugadores). `tools/quitar-mas10.js` restó 10 a Primera, Primera Nacional, las dos divisiones uruguayas y los clubes extranjeros de copas (calibrados contra la Primera aumentada); B Metropolitana, Federal A, Primera C y Promocional nunca lo tuvieron. Queda anotado en `planteles/escala-medias.json`, `ajuste_rating` vale 0 y las carreras guardadas antes se convierten al abrirlas. Lo que sigue es historia.
+
 Se aplicó el aumento acordado de **+10 puntos** a las 1.013 medias del corte de Primera del 08/11. En la revisión del 09/11 se retiró a Maximiliano Gutiérrez por su transferencia oficial al Dinamo Moscú; el corte vigente queda en 1.012 jugadores. Se conserva la valoración anterior en `rating_base` y el ajuste explícito en `ajuste_rating`; no se reemplazan ni se alteran las fuentes individuales. Resultado vigente: promedio 75,71; rango 60–92. La importación automática de GitHub Actions publicó esta versión de Primera en los archivos que consume el juego y la validación terminó correctamente.
 
 El mismo ajuste se aplicó a los 1.026 registros de Primera Nacional: promedio 68,44; rango 56–78. En ambas divisiones se mantiene la diferencia original entre jugadores; el +10 es una calibración global de escala, no una nueva valoración individual.

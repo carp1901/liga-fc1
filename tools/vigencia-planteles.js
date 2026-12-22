@@ -26,9 +26,9 @@ const ESPEJOS = { 'planteles/borradores/primera-b-metro-2026/completo.csv': ['ta
 
 // Cada archivo tiene su forma de rotular una media estimada (y sus tests la exigen): se respeta.
 const PREFIJO = f => /federal-a-2026-tanda-[234]/.test(f) ? 'Estimación propia / ' : /primera-c-2026|promocional-amateur-2026/.test(f) ? 'Estimación propia inicial v1; ' : /uruguay-/.test(f) ? 'Estimación propia identificada (no EA): ' : 'Estimación propia: ';
-// Primera y Primera Nacional guardan la media como base + 10 (test-plantel-calibration) y la Nacional además los 8
+// Primera y Primera Nacional guardan la media como base + ajuste, con ajuste 0 desde el 22/12/2026 (test-plantel-calibration) y la Nacional además los 8
 // atributos técnicos: se calculan con la misma función del juego (mkAt de public/data.js) y reflejos 15 en el campo.
-const ESCALA10 = f => /planteles\/primera-2026\.csv|primera-nacional-2026\//.test(f);
+const CON_BASE = f => /planteles\/primera-2026\.csv|primera-nacional-2026\//.test(f);
 const TECNICOS = ['pas', 'ctl', 'reg', 'rem', 'des', 'mar', 'ant', 'ref'];
 let _mkAt = null;
 function mkAt(pos, r, key, rol) {
@@ -40,8 +40,8 @@ function mkAt(pos, r, key, rol) {
   return _mkAt.mkAt(pos, r, _mkAt.rng(_mkAt.hs('at|' + key)), rol);
 }
 function completar(f, v) {
-  if (!ESCALA10(f)) return v;
-  const r = Number(v.rating); v.rating_base = String(r - 10); v.ajuste_rating = '10';
+  if (!CON_BASE(f)) return v;
+  const r = Number(v.rating); v.rating_base = String(r); v.ajuste_rating = '0';
   if (/primera-nacional-2026\//.test(f)) { const at = mkAt(lineaDe(v.posicion), r, v.club_id + '|' + v.nombre, v.rol_especifico); for (const k of TECNICOS) v[k] = String(k === 'ref' && lineaDe(v.posicion) !== 'POR' ? 15 : at[k]); }
   return v;
 }
@@ -263,7 +263,7 @@ function completarExistentes() {
   let n = 0;
   for (const f of CSV_FILES) {
     if (f.includes('primera-b-metro-2026')) n += dorsalesEstimados(f);
-    if (!ESCALA10(f)) continue;
+    if (!CON_BASE(f)) continue;
     const abs = path.join(ROOT, f), rows = parseCSV(fs.readFileSync(abs, 'utf8')), head = rows[0], c = k => head.indexOf(k);
     let t = 0;
     for (const r of rows.slice(1)) {
@@ -273,7 +273,7 @@ function completarExistentes() {
     }
     if (t) { fs.writeFileSync(abs, rows.filter(r => r.some(x => String(x).trim())).map(r => r.map(q).join(',')).join('\n') + '\n'); n += t; }
   }
-  console.log('altas completadas (escala +10 y atributos): ' + n);
+  console.log('altas completadas (base y atributos): ' + n);
 }
 
 main();

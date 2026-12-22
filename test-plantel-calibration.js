@@ -53,7 +53,7 @@ for (let i = 0; i < files.length; i++) {
     const base = Number(r[col.rating_base]);
     const adjustment = Number(r[col.ajuste_rating]);
     assert(Number.isFinite(rating) && Number.isFinite(base), files[i] + ' fila ' + (n + 2) + ': rating inválido');
-    assert.equal(adjustment, 10, files[i] + ' fila ' + (n + 2) + ': ajuste distinto de +10');
+    assert.equal(adjustment, 0, files[i] + ' fila ' + (n + 2) + ': las medias van en escala real, sin el +10 (tools/quitar-mas10.js)');
     assert.equal(rating, base + adjustment, files[i] + ' fila ' + (n + 2) + ': rating no coincide con su base');
     const role = r[col.rol_especifico];
     assert(supported.has(role), files[i] + ' fila ' + (n + 2) + ': rol sin perfil de atributos: ' + role);
@@ -67,4 +67,4 @@ for (let i = 0; i < files.length; i++) {
   }
   total += players.length;
 }
-console.log('OK: ' + total + ' jugadores; escala +10 trazable y todos los roles específicos tienen perfil de atributos.');
+console.log('OK: ' + total + ' jugadores; escala real sin aumento y todos los roles específicos tienen perfil de atributos.');

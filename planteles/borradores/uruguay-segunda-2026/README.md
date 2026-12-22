@@ -1,5 +1,7 @@
 # Uruguay — Segunda División Profesional 2026
 
+> Nota (22/12/2026): el +10 que se menciona en este documento se sacó con `tools/quitar-mas10.js`; las medias van en escala real y `ajuste_rating` vale 0.
+
 Los 14 clubes tienen plantel. Origen de cada jugador (columna `rating_source` y `fuente`):
 
 1. **Con fuente pública 2026**: River Plate y Fénix (Wikipedia) y Rentistas (canchallena), ver tabla abajo.

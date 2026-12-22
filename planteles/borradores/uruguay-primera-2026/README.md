@@ -1,5 +1,7 @@
 # Uruguay — Primera División 2026 (Liga AUF Uruguaya)
 
+> Nota (22/12/2026): el +10 que se menciona en este documento se sacó con `tools/quitar-mas10.js`; las medias van en escala real y `ajuste_rating` vale 0.
+
 Planteles de los 16 clubes de la Primera uruguaya 2026, en 4 tandas de 4 clubes (`tanda1.csv` … `tanda4.csv`) y unidos en `completo.csv`, que es el que publica `tools/regenerar-planteles.js` (con `--require-uy1-complete`).
 
 Se regeneran con `node tools/uruguay-planteles.js --cache DIR`. `progreso.json` resume cada club: página consultada, jugadores, dorsales asignados y media promedio.
