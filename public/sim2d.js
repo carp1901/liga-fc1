@@ -916,6 +916,32 @@ class SimReplay{
  advance(max){let n=0;while(n<max){if(this.left>0){this.S.step();this.left--;this.steps++;n++;continue}if(this.i>=this.ops.length)break;const op=this.ops[this.i++];if(op[0]=='st')this.left=op[1];else this.run(op)}return n}
  pending(){let k=this.left;for(let j=this.i;j<this.ops.length;j++)if(this.ops[j][0]=='st')k+=this.ops[j][1];return k}
 }
-Sim.rec=sjRecord;Sim.Replay=SimReplay;
+// Tanda de penales online: todos los navegadores (los dos que patean y los que miran) ven los mismos movimientos sin que el servidor corra un 2D.
+// El servidor ya decide quién patea, adónde y qué pasa; la animación sale de una semilla. Para que además coincida paso a paso, lo que cada página
+// recibe en distinto momento (el aviso del penal, la decisión) nunca cambia cuántos pasos da el 2D: la cancha se detiene en puntos fijos y sigue cuando llega.
+//  - entre un penal y otro: siempre PSO_GAP pasos y recién ahí arranca el siguiente;
+//  - con el pateador listo: la fila termina de acomodarse (tope PSO_SET) y se detiene hasta saber el resultado, también si ya se sabía.
+const PSO_GAP=24,PSO_SET=200;
+class PsoRun{
+ constructor(S,seed){this.S=S;S.mseed=seed>>>0;S._rg=sdRng(S.mseed+7);S.pso=true;this.ks=[];this.i=0;this.shown=0;this.idle=0;this.on=false;this.hold=0;this.steps=0}
+ // penal n: con e.ask todavía no se sabe el resultado (solo quién patea); después se completa
+ put(n,e,as){const k=this.ks[n];if(k&&!k.e.ask)return;this.ks[n]={e,as}}
+ known(){let n=0;for(const k of this.ks)if(k&&!k.e.ask)n++;return n}
+ busy(){return this.on||this.i<this.ks.length}
+ go(){const S=this.S;S.ctx={min:120,sc:[0,0]};S.step();this.steps++;return true}
+ // un paso del 2D; false si no hay nada para mostrar o se espera una decisión
+ step(){const S=this.S,sc=S.sc;
+  if(this.on&&!sc&&!S.q.length){this.on=false;this.shown=this.i;this.idle=0}
+  if(!this.on){if(this.idle<PSO_GAP){this.idle++;return this.go()}
+   const k=this.ks[this.i];if(!k)return false;this.i++;this.on=true;this.hold=0;S.event({...k.e,x:undefined,sd:undefined,dd:undefined,ak:undefined,ask:1,fin:0},k.as);return this.go()}
+  if(sc&&sc.k=='pen'&&sc.ph=='set')S.P.forEach(p=>{if(p.pl&&p.tg)p.vmx=dhyp(p.tg.x-p.x,p.tg.y-p.y)>40?2.5:1.7});   /* el que vuelve a la fila lo hace al trote: llega antes del remate siguiente */
+  if(sc&&sc.k=='pen'&&sc.ph=='wait'&&sc.x==null&&sc.hw){const mv=S.P.some(p=>!p.off&&p!==sc.taker&&(dhyp(p.vx,p.vy)>.05||(p.tg&&dhyp(p.tg.x-p.x,p.tg.y-p.y)>3)));
+   if(mv&&this.hold<PSO_SET){this.hold++;return this.go()}
+   const k=this.ks[this.i-1];if(k.e.ask)return false;S.event({...k.e,ak:k.e.id},k.as)}
+  return this.go()}
+ // se pone al día (entró tarde, recargó o la pestaña estuvo oculta): juega los penales viejos hasta el último; devuelve true cuando terminó
+ skip(max){const to=this.known()-1;let n=0;while(this.shown<to&&n++<max)if(!this.step())break;return this.shown>=to}
+}
+Sim.rec=sjRecord;Sim.Replay=SimReplay;Sim.Pso=PsoRun;
 const wideSlots=f=>{const o=[];for(let k=1;k<11;k++){const h=hom(f,k);if(h&&(h.wide||h.fb))o.push(k)}return o},API={roleLayout,wideSlots,Sim,sjRecord,SimReplay,sjHash,W,H,X0,Y0,FW,FH,GY0,GY1,R,BR};if(typeof module!=='undefined')module.exports=API;else window.SIM2D=API;
 })();
