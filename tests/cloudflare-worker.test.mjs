@@ -543,7 +543,9 @@ function mockSocialDatabase() {
         const rows = friendships.filter(item => item.de_id === uid || item.a_id === uid).map(item => ({
           ...item,
           de_usuario: users.find(user => user.id === item.de_id)?.usuario,
-          a_usuario: users.find(user => user.id === item.a_id)?.usuario
+          a_usuario: users.find(user => user.id === item.a_id)?.usuario,
+          de_club: profiles.get(item.de_id)?.club_favorito || null,
+          a_club: profiles.get(item.a_id)?.club_favorito || null
         }));
         return { rows, rowCount: rows.length };
       }
@@ -703,6 +705,7 @@ test("friends API supports request, receive, accept, list and remove", async () 
   const accepted = await aliceList.json();
   assert.equal(accepted.amigos.length, 1);
   assert.equal(accepted.amigos[0].usuario, "TecnicoB");
+  assert.ok("club" in accepted.amigos[0], "la lista trae el club elegido por el amigo");
 
   const remove = await worker.fetch(new Request("https://game.test/api/amigos/quitar", {
     method: "POST", headers: auth(alice.token), body: JSON.stringify({ id: 2 })

@@ -160,9 +160,12 @@ export async function publicProfile(env, username) {
 export async function friends(env, uid) {
   const result = await dbQuery(env,
     `SELECT a.id,a.de_id,a.a_id,a.estado,a.creada,a.aceptada,
-      ud.usuario AS de_usuario,ua.usuario AS a_usuario
+      ud.usuario AS de_usuario,ua.usuario AS a_usuario,
+      pd.club_favorito AS de_club,pa.club_favorito AS a_club
      FROM amistades a JOIN usuarios ud ON ud.id=a.de_id
      JOIN usuarios ua ON ua.id=a.a_id
+     LEFT JOIN perfiles pd ON pd.usuario_id=a.de_id
+     LEFT JOIN perfiles pa ON pa.usuario_id=a.a_id
      WHERE a.de_id=$1 OR a.a_id=$1 ORDER BY a.creada DESC`,
     [uid]
   );
@@ -170,8 +173,8 @@ export async function friends(env, uid) {
   for (const row of result.rows) {
     const isSender = Number(row.de_id) === Number(uid);
     const other = isSender
-      ? { id: row.a_id, usuario: row.a_usuario }
-      : { id: row.de_id, usuario: row.de_usuario };
+      ? { id: row.a_id, usuario: row.a_usuario, club: row.a_club || null }
+      : { id: row.de_id, usuario: row.de_usuario, club: row.de_club || null };
     if (row.estado === "aceptada") output.amigos.push({ ...other, desde: row.aceptada || row.creada });
     else if (isSender) output.enviadas.push({ sol: row.id, ...other, fecha: row.creada });
     else output.recibidas.push({ sol: row.id, ...other, fecha: row.creada });
