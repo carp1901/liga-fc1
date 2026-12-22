@@ -1044,7 +1044,7 @@ Reporte del dueño, a x5:
   - la grabación ocupa unos 40–60 KB por tiempo.
 - **Se mantiene:**
   - offline, el 2D sigue siendo el origen del partido (modo anfitrión);
-  - la tanda de penales y el partido de otro que se mira como espectador siguen con el 2D propio de la página;
+  - la tanda de penales sigue con el 2D propio de la página;
   - el servidor no juega las repeticiones de gol; las arma cada página (ver 18.23).
 - **Test:** `test-una-simulacion-2d.js`:
   - dos partidos completos con cambios de táctica y de jugadores;
@@ -1064,3 +1064,13 @@ Reporte del dueño, a x5:
   - al terminar el partido online, el 2D siguiente (penales, offline, otro partido) heredaba valores de la grabación (por ejemplo, quedaba sin repeticiones);
   - si el partido va a penales, la última jugada se termina de ver antes de pasar a la tanda.
 - **Test:** `test-una-simulacion-2d.js`: cuatro jugadores con repetición entera, corta, salteada y apagada; mismas huellas y mismo estado al terminar.
+
+### 18.24 Mirar el partido de otro con el 2D del servidor
+- **Problema:** al tocar «Espectar» en un partido ajeno de la sala, el 2D lo inventaba el navegador: no era la jugada que veían los que lo estaban jugando.
+- **Ahora** el que mira reproduce la misma grabación que los que juegan:
+  - la página avisa qué partido mira (`a:'sj'` con `w:'club|club'`) y la vista trae la grabación completa de ese partido;
+  - cada persona recibe una sola grabación a la vez; de los demás partidos con 2D solo llega el identificador (`sj:{ep}`), así no aumentan los datos;
+  - al entrar con el partido empezado se pone al día en silencio y sin volver a contar los goles viejos; al volver al propio pasa lo mismo;
+  - la grabación que llega de golpe no cuenta para calcular el ritmo (dejaba el 2D lento un instante tras ponerse al día).
+- **Se mantiene:** los partidos sin 2D en el servidor (los de dos IA y los que superan `SERVER_2D_MAX`) siguen con el 2D propio de la página. El que entra a una sala pública solo a mirar ve resultados y tabla, sin 2D, como antes.
+- **Test:** `test-una-simulacion-2d.js`: un jugador mira el otro partido y vuelve al suyo.
