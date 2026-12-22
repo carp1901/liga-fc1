@@ -254,6 +254,10 @@ function psoRes(r,it){const p=it.pend;if(!p)return;it.pend=null;const{s,tk}=p,sd
  const sc=it.sc,n=it.n,r0=Math.max(0,5-n[0]),r1=Math.max(0,5-n[1]);let done=false;if(n[0]<5||n[1]<5){if(sc[0]>sc[1]+r1||sc[1]>sc[0]+r0)done=true}else if(n[0]==n[1]&&sc[0]!=sc[1])done=true;
  if(done||it.turn>200){it.fin=true;it.gF=sc.slice();it.w=sc[0]>sc[1]?it.ta:sc[1]>sc[0]?it.tb:(rnd()<.5?it.ta:it.tb)}}
 function psoGo(r){const ps=r.ps;let wait=false;ps.items.forEach(it=>{if(it.fin||it.kicks.length>ps.step)return;if(!it.pend)psoAsk(r,it);const p=it.pend;if(p){if(Date.now()>p.dl||(p.sh&&p.dv))psoRes(r,it);else wait=true}});return!wait}
+// Cuando ya terminaron las tandas en las que patea una persona, las que quedan (entre equipos de la IA) se resuelven en el momento: antes se esperaba penal por penal
+// (hasta casi un minuto) con el cartel del ganador en pantalla. Si nadie está pateando, se siguen viendo a su ritmo y offline se pueden saltear con «Continuar» (psofin).
+const psoHum=(r,it)=>[it.pa,it.pb].some(p=>r.pl[p]&&!r.pl[p].bot),psoOpen=(r,it)=>!it.fin||it.kicks.length>r.ps.step;
+function psoRest(r){const ps=r.ps;ps.items.forEach(it=>{for(let k=0;k<999&&!it.fin;k++)if(it.pend)psoRes(r,it);else psoAsk(r,it)});ps.step=Math.max(...ps.items.map(it=>it.kicks.length))}
 function finishPso(r){r.order.forEach(p=>r.pl[p].busy=false);r.psoItems=r.ps.items;r.pw={};r.ps.items.forEach(it=>r.pw[it.key]=it.w);r.ps=null;r.psoOK=true;endRound(r)}
 const psoMine=(r,pid)=>r.ps&&r.ps.items.find(it=>it.pa==pid||it.pb==pid);
 function psView(r,pid){if(!r.ps)return null;const ps=r.ps,on=r.phase=='pso';
@@ -358,7 +362,7 @@ function tick(r){setMix(!!(r.cfg&&r.cfg.mix)||r.offline===false);if(r.paused)ret
   
  
  else if(r.phase=='fin'){r.t-=CFG.fastWaits?1:1/r.spd;if(r.t<=0||(r.offline&&r.skipEnd)){awardOf(r);if(r.offline&&r.skipEnd)endRound(r);else{r.phase='awd';r.t=3}}}else if(r.phase=='awd'){r.t-=CFG.fastWaits?1:1/r.spd;if(r.t<=0)endRound(r)}else if(r.phase=='ht'){r.t-=CFG.fastWaits?1:1/r.spd;if(r.t<=0)startSecondHalf(r)}else if(r.phase=='lobby'){r.t-=CFG.fastWaits?1:1/r.spd;if(r.t<=0)startRound(r)}else if(r.phase=='psel'){r.t-=CFG.fastWaits?1:1/r.spd;if(r.t<=0){r.ps.items.forEach(it=>{it.ok=[true,true]});startShoot(r)}}
- else if(r.phase=='pso'){const ps=r.ps,mx=Math.max(...ps.items.map(it=>it.fin?it.kicks.length:1e9));
+ else if(r.phase=='pso'){const ps=r.ps,hi=ps.items.filter(it=>psoHum(r,it));if(hi.length&&hi.every(it=>!psoOpen(r,it))&&ps.items.some(it=>psoOpen(r,it)))psoRest(r);const mx=Math.max(...ps.items.map(it=>it.fin?it.kicks.length:1e9));
   if(ps.step<mx){const asked=ps.items.some(it=>it.pend||it.kicks.length>ps.step);if(asked){if(psoGo(r)){r.hold=0;ps.step++;r.pt=CFG.fastWaits?0:2}}else if(r.pt>0)r.pt--;else if(!CFG.fastWaits&&(r.hold=(r.hold||0)+1)<=30&&r.order.some(p=>isBusy(r.pl[p],1))){}else if(psoGo(r)){r.hold=0;ps.step++;r.pt=CFG.fastWaits?0:2}}
   else{if(ps.end==null)ps.end=CFG.fastWaits?1:6;const bz=!CFG.fastWaits&&r.order.some(p=>isBusy(r.pl[p],1))&&(r.hold=(r.hold||0)+1)<=60;if(!bz){ps.end-=CFG.fastWaits?1:1/r.spd;if(ps.end<=0)finishPso(r)}}}
  else return;push(r)}
@@ -430,6 +434,7 @@ function act(b){const a=b.a,pid=txt(b.pid,40),name=txt(b.name,16)||'Invitado';if
  else if(a=='seedswap'&&r.cfg.fmt=='copa'&&r.cfg.seed=='pick'&&r.phase=='pre'&&!r.rd&&!r.leg&&r.order[0]==pid){const i=Math.floor(+b.i),j=Math.floor(+b.j),o=r.seedOrder;if(!(i>=0&&j>=0&&i<o.length&&j<o.length&&i!=j))return'Cruce inválido';[o[i],o[j]]=[o[j],o[i]];koBuild(r)}
  else if(a=='psel'||a=='pready'){if(r.phase!='psel')return'La tanda no está en selección';const it=psoMine(r,pid);if(!it)return'No participás de esta tanda';const s=it.pa==pid?0:1;if(it.ok[s])return'Ya confirmaste tus pateadores';if(Array.isArray(b.sel))it.sel[s]=psoClean(it,s,b.sel);if(a=='pready'){it.sel[s]=psoClean(it,s,it.sel[s]);it.ok[s]=true;if(r.ps.items.every(i=>i.ok[0]&&i.ok[1]))startShoot(r)}}
  else if(a=='pause'){if(r.offline)r.paused=!!b.v}
+ else if(a=='psofin'){if(r.offline&&r.phase=='pso'&&!r.ps.items.some(it=>psoHum(r,it)&&psoOpen(r,it))){psoRest(r);finishPso(r)}}
  else if(a=='skipend'){if(r.offline){if(b.auto!==undefined)r.skipEnd=!!b.auto;if(b.now){if(r.phase=='fin'){awardOf(r);endRound(r)}else if(r.phase=='awd')endRound(r)}}}
  else if(a=='skip'){if(!playing(r,pid))return'No estás jugando este partido';const all=()=>r.order.every(p=>r.pl[p].bot||r.pl[p].skip||!playing(r,p));if(r.phase=='cer'){me.skip=true;if(all())begin1(r)}else if(r.phase=='ht'){me.skip=true;if(all())startSecondHalf(r)}}
  else if(a=='phil'){if(!r.offline&&['pick','pre'].includes(r.phase)&&D.PHIL_OPTS.includes(b.v))me.phil=b.v}

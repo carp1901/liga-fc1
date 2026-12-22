@@ -9,9 +9,10 @@ const tbl = ids => ids.map((id, i) => ({ id, pj: 29, gf: 60 - i, ga: 10 + i, pts
 
 console.log('== Precios');
 const P = (r, age) => E.mkPrice({ r, age });
-ok(P(85, 25) >= 6 && P(85, 25) <= 11, 'media 85 (25 años): US$ ' + P(85, 25) + ' M');
-ok(P(70, 25) >= .8 && P(70, 25) <= 1.4, 'media 70: US$ ' + P(70, 25) + ' M');
-ok(P(55, 25) >= .08 && P(55, 25) <= .2, 'media 55: US$ ' + P(55, 25) + ' M');
+// medias en la escala real (sin el +10 que se sumaba a Primera y Nacional): un 75 de ahora es el 85 de antes y vale lo mismo; de 53 para abajo no cambió nada
+ok(P(75, 25) >= 6 && P(75, 25) <= 11, 'media 75 (25 años): US$ ' + P(75, 25) + ' M');
+ok(P(60, 25) >= .8 && P(60, 25) <= 1.4, 'media 60: US$ ' + P(60, 25) + ' M');
+ok(P(53, 25) >= .08 && P(53, 25) <= .2, 'media 53: US$ ' + P(53, 25) + ' M');
 ok(P(75, 20) > P(75, 25) && P(75, 25) > P(75, 29) && P(75, 29) > P(75, 32) && P(75, 32) > P(75, 35), 'la edad baja el precio: 20→' + P(75, 20) + ' 25→' + P(75, 25) + ' 29→' + P(75, 29) + ' 32→' + P(75, 32) + ' 35→' + P(75, 35));
 ok(String(P(77, 24)).replace(/^0\.0*|\./g, '').length <= 2, 'redondeo a dos cifras: ' + P(77, 24));
 
