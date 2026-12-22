@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { RoomCoordinator, ChatHub, LobbyCoordinator, RandomCoordinator } from "../src/worker.mjs";
+import { PRESENCIA_MS } from "../src/chat-hub.mjs";
 import Data from "../public/data.js";
 import Desafio from "../public/desafio.js";
 import Engine from "../public/engine.js";
@@ -349,6 +350,7 @@ function mockAuthDatabase() {
         if (index >= 0) sessions.splice(index, 1);
         return { rows: [], rowCount: index >= 0 ? 1 : 0 };
       }
+      if (statement.startsWith("SELECT razon FROM cuentas_baneadas")) return { rows: [], rowCount: 0 };
       throw new Error("Unexpected SQL in auth test: " + statement);
     }
   };
@@ -571,7 +573,9 @@ function mockSocialDatabase() {
         const rows = friendships.filter(item => item.de_id === uid || item.a_id === uid).map(item => ({
           ...item,
           de_usuario: users.find(user => user.id === item.de_id)?.usuario,
-          a_usuario: users.find(user => user.id === item.a_id)?.usuario
+          a_usuario: users.find(user => user.id === item.a_id)?.usuario,
+          de_club: profiles.get(item.de_id)?.club_favorito || null,
+          a_club: profiles.get(item.a_id)?.club_favorito || null
         }));
         return { rows, rowCount: rows.length };
       }
@@ -731,6 +735,20 @@ test("friends API supports request, receive, accept, list and remove", async () 
   const accepted = await aliceList.json();
   assert.equal(accepted.amigos.length, 1);
   assert.equal(accepted.amigos[0].usuario, "TecnicoB");
+  assert.ok("club" in accepted.amigos[0], "la lista trae el club elegido por el amigo");
+
+  // presencia: en línea quien consultó hace poco; sin el servidor en vivo, la lista sale igual y sin el dato
+  assert.equal("enLinea" in accepted.amigos[0], false);
+  const hub = new ChatHub({}), conHub = { ...env, CHAT: { idFromName: name => name, get: () => hub } };
+  const lista = async (e, token) => (await (await worker.fetch(new Request("https://game.test/api/amigos", { headers: auth(token) }), e)).json()).amigos[0];
+  assert.equal((await lista(conHub, alice.token)).enLinea, false);
+  assert.equal((await lista(conHub, bob.token)).enLinea, true);
+  assert.equal((await lista(conHub, alice.token)).enLinea, true);
+  for (const id of hub.vistos.keys()) hub.vistos.set(id, Date.now() - PRESENCIA_MS - 1);
+  assert.equal((await lista(conHub, alice.token)).enLinea, false);
+  assert.equal(hub.vistos.size, 1, "los vencidos se olvidan");
+  const roto = { ...env, CHAT: { idFromName: name => name, get: () => { throw new Error("sin hub"); } } };
+  assert.equal((await lista(roto, alice.token)).usuario, "TecnicoB");
 
   const remove = await worker.fetch(new Request("https://game.test/api/amigos/quitar", {
     method: "POST", headers: auth(alice.token), body: JSON.stringify({ id: 2 })
@@ -2282,8 +2300,86 @@ test("mano a mano: el rival se guarda, el perfil trae racha y récord por rival,
   assert.equal(q, 1, "usa el caché corto del ranking");
 });
 
+// Registro de cuentas y baneo (src/cuentas.mjs). El SQL real se prueba en tests/cuentas-postgres.mjs; acá, permisos, reglas y efectos.
+function mockCuentas({ tabla = true } = {}) {
+  const base = mockAuthDatabase(), bans = new Map(), sqls = [], auth = base.env.__DB_QUERY__;
+  base.env.CHAT_OWNER_ID = "1";
+  base.env.__DB_QUERY__ = async (sql, params) => {
+    sqls.push(sql);
+    if (sql.includes("cuentas_baneadas") && !tabla) throw Object.assign(new Error('relation "cuentas_baneadas" does not exist'), { code: "42P01" });
+    if (sql.startsWith("SELECT razon FROM cuentas_baneadas")) { const b = bans.get(params[0]); return { rows: b ? [b] : [], rowCount: b ? 1 : 0 }; }
+    if (sql.startsWith("INSERT INTO cuentas_baneadas")) { bans.set(params[0], { razon: params[1], por_id: params[2] }); return { rows: [], rowCount: 1 }; }
+    if (sql.startsWith("DELETE FROM cuentas_baneadas")) { const hubo = bans.delete(params[0]); return { rows: [], rowCount: hubo ? 1 : 0 }; }
+    if (sql.startsWith("DELETE FROM sesiones WHERE usuario_id")) { for (let i = base.sessions.length - 1; i >= 0; i--) if (base.sessions[i].usuario_id === params[0]) base.sessions.splice(i, 1); return { rows: [], rowCount: 1 }; }
+    if (sql.startsWith("SELECT id,usuario FROM usuarios WHERE id")) { const u = base.users.find(x => x.id === params[0]); return { rows: u ? [{ id: u.id, usuario: u.usuario }] : [], rowCount: u ? 1 : 0 }; }
+    if (sql.startsWith("SELECT u.id,u.usuario,u.creado,u.ultimo_ingreso")) return { rows: base.users.map(u => ({ ...u, club_favorito: "boca", torneos: 3, ...(bans.has(u.id) ? { razon: bans.get(u.id).razon, baneada: "2026-12-22T00:00:00Z" } : {}) })), rowCount: base.users.length };
+    if (sql.startsWith("SELECT count(*)::int AS n FROM usuarios u")) return { rows: [{ n: base.users.length }], rowCount: 1 };
+    return auth(sql, params);
+  };
+  return { ...base, bans, sqls };
+}
+const admin = (env, ruta, token, body) => worker.fetch(new Request("https://game.test/api/admin/" + ruta, {
+  method: body ? "POST" : "GET", headers: { ...(token ? { authorization: "Bearer " + token } : {}), "content-type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {})
+}), env);
+const altaCuenta = async (env, usuario) => {   // con IP propia: el límite de registros por IP se comparte en todo el archivo
+  const r = await worker.fetch(new Request("https://game.test/api/auth/registro", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "10.9.8.7" }, body: JSON.stringify({ usuario, clave: "clave-segura-123" }) }), env);
+  assert.equal(r.status, 200);
+  return r.json();
+};
+const entrar = (env, usuario) => worker.fetch(post("https://game.test/api/auth/login", { usuario, clave: "clave-segura-123" }), env);
+
+test("cuentas: solo la dueña ve la lista y banea; nunca salen contraseñas", async () => {
+  const { env, users, bans } = mockCuentas();
+  const duena = await altaCuenta(env, "DuenaJuego"), otra = await altaCuenta(env, "OtraCuenta");
+  const id = users[1].id;
+  for (const [ruta, body] of [["cuentas"], ["banear", { id: users[0].id, razon: "porque sí" }], ["desbanear", { id }]]) {
+    assert.equal((await admin(env, ruta, null, body)).status, 401, ruta + " sin sesión");
+    assert.equal((await admin(env, ruta, otra.token, body)).status, 403, ruta + " con otra cuenta");
+  }
+  assert.equal(bans.size, 0);
+  assert.equal((await admin(env, "banear", duena.token)).status, 405, "banear por GET no existe");
+  const res = await admin(env, "cuentas", duena.token), txt = await res.text(), d = JSON.parse(txt);
+  assert.equal(res.status, 200);
+  assert.ok(!/pbkdf2|pass|hash|token|"ip"/i.test(txt), "la lista no expone credenciales");
+  assert.deepEqual(d.cuentas.map(c => [c.usuario, c.club, c.duena, c.torneos]), [["DuenaJuego", "boca", true, 3], ["OtraCuenta", "boca", false, 3]]);
+});
+
+test("baneo: corta la sesión, el ingreso muestra el motivo y es reversible", async () => {
+  const { env, users, bans, sessions } = mockCuentas();
+  const duena = await altaCuenta(env, "DuenaJuego"), mala = await altaCuenta(env, "MalaOnda");
+  const id = users[1].id, yo = () => worker.fetch(new Request("https://game.test/api/auth/yo", { headers: { authorization: "Bearer " + mala.token } }), env);
+  assert.equal((await yo()).status, 200);
+  for (const body of [{ id, razon: "" }, { id, razon: "x".repeat(201) }, { id: "2", razon: "Trampas" }, { id: -1, razon: "Trampas" }, { id: 999, razon: "Trampas" }, { id: users[0].id, razon: "Trampas" }]) assert.equal((await admin(env, "banear", duena.token, body)).status, 400, JSON.stringify(body).slice(0, 60));
+  assert.equal(bans.size, 0);
+  assert.equal((await admin(env, "banear", duena.token, { id, razon: "  Insultos\nen el chat " })).status, 200);
+  assert.deepEqual(bans.get(id), { razon: "Insultos en el chat", por_id: users[0].id });
+  assert.equal((await yo()).status, 401, "la sesión abierta deja de valer en el momento");
+  const no = await entrar(env, "MalaOnda"), j = await no.json();
+  assert.equal(no.status, 403);
+  assert.match(j.error, /suspendida\. Motivo: Insultos en el chat/);
+  assert.ok(!j.token && sessions.every(s => s.usuario_id !== id), "no queda ninguna sesión");
+  const mal = await worker.fetch(post("https://game.test/api/auth/login", { usuario: "MalaOnda", clave: "otra-clave-999" }), env);
+  assert.equal(mal.status, 401, "sin la contraseña correcta no se revela que está baneada");
+  assert.equal(users.length, 2, "no se borra nada");
+  assert.equal((await admin(env, "desbanear", duena.token, { id })).status, 200);
+  assert.equal((await entrar(env, "MalaOnda")).status, 200, "desbaneada vuelve a entrar");
+  assert.equal((await admin(env, "desbanear", duena.token, { id })).status, 400);
+});
+
+test("baneo: si la tabla todavía no existe, el ingreso y la lista siguen funcionando", async () => {
+  const { env, users } = mockCuentas({ tabla: false });
+  const duena = await altaCuenta(env, "DuenaJuego"); await altaCuenta(env, "OtraCuenta");
+  assert.equal((await entrar(env, "OtraCuenta")).status, 200);
+  const d = await (await admin(env, "cuentas", duena.token)).json();
+  assert.equal(d.baneos, false);
+  assert.equal(d.cuentas.length, 2);
+  const r = await admin(env, "banear", duena.token, { id: users[1].id, razon: "Trampas" });
+  assert.equal(r.status, 400);
+  assert.match((await r.json()).error, /todavía no están disponibles/);
+});
+
 test("cuenta: el código de recuperación cambia la contraseña una sola vez, cierra las sesiones y nunca se guarda a la vista", async () => {
-  const users = [], sessions = [];
+  const users = [], sessions = [];let ban = null;
   const env = { __DB_QUERY__: async (sql, p) => {
     const out = rows => ({ rows, rowCount: rows.length });
     if (sql.startsWith("INSERT INTO usuarios")) { const u = { id: users.length + 1, usuario: p[0], usuario_lc: p[1], pass_hash: p[2], rec_hash: p[3] };users.push(u);return out([u]); }
@@ -2291,6 +2387,7 @@ test("cuenta: el código de recuperación cambia la contraseña una sola vez, ci
     if (sql.startsWith("SELECT u.id, u.usuario FROM sesiones")) { const s = sessions.find(x => x.h === p[0]);return out(s ? users.filter(u => u.id === s.uid) : []); }
     if (sql.startsWith("SELECT id, usuario, pass_hash FROM usuarios WHERE id=")) return out(users.filter(u => u.id === p[0]));
     if (sql.startsWith("SELECT id, usuario, pass_hash FROM usuarios")) return out(users.filter(u => u.usuario_lc === p[0]));
+    if (sql.startsWith("SELECT razon FROM cuentas_baneadas")) return out(ban ? [ban] : []);
     if (sql.startsWith("UPDATE usuarios SET pass_hash")) { const u = users.find(x => x.usuario_lc === p[0] && x.rec_hash && x.rec_hash === p[1]);if (u) { u.pass_hash = p[2];u.rec_hash = p[3]; }return out(u ? [u] : []); }
     if (sql.startsWith("UPDATE usuarios SET rec_hash")) { users.find(u => u.id === p[0]).rec_hash = p[1];return out([{}]); }
     if (sql.startsWith("DELETE FROM sesiones WHERE usuario_id")) { for (let i = sessions.length; i--;) if (sessions[i].uid === p[0]) sessions.splice(i, 1);return out([]); }
@@ -2316,6 +2413,8 @@ test("cuenta: el código de recuperación cambia la contraseña una sola vez, ci
   assert.equal((await send("codigo", { clave: "otra" }, rec.token)).st, 400);
   const nuevo = await send("codigo", { clave: "segunda-2" }, rec.token);assert.ok(nuevo.codigo);
   assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: rec.codigo, clave: "cuarta-44" })).st, 400, "el nuevo reemplaza al anterior");
+  ban = { razon: "prueba" };const b = await send("recuperar", { usuario: "Olvidadizo", codigo: nuevo.codigo, clave: "sexta-666" });
+  assert.equal(b.st, 403, "una cuenta suspendida no entra con el código");assert.equal(b.token, undefined);assert.equal(sessions.length, 0);ban = null;
   users[0].rec_hash = null;assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: nuevo.codigo, clave: "quinta-55" })).st, 400, "una cuenta sin código no se puede recuperar");
 });
 

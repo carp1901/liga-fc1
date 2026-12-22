@@ -1,9 +1,13 @@
 // SRV-04: tope total de conexiones SSE del chat por instancia; al pasarlo se responde 503 y el navegador reintenta solo.
 export const CHAT_MAX_CLIENTS = 1000;
+// Presencia de amigos: figura en línea quien consultó hace menos de este tiempo (el juego consulta cada 60 s como máximo).
+// Vive solo en la memoria de esta instancia, no se guarda: si se reinicia, cada uno vuelve a figurar con su próxima consulta.
+export const PRESENCIA_MS = 100000;
 export class ChatHub {
   constructor(state) {
     this.state = state;
     this.clients = new Set();
+    this.vistos = new Map();
   }
   async fetch(request) {
     const url = new URL(request.url);
@@ -33,6 +37,14 @@ export class ChatHub {
         catch { this.clients.delete(client); }
       }
       return new Response(JSON.stringify({ ok: true, clients: this.clients.size }), {
+        headers: { "content-type": "application/json" }
+      });
+    }
+    if (request.method === "POST" && url.pathname === "/presencia") {
+      const body = await request.json(), now = Date.now(), vigente = id => now - (this.vistos.get(Number(id)) || 0) < PRESENCIA_MS;
+      for (const [id, visto] of this.vistos) if (now - visto >= PRESENCIA_MS) this.vistos.delete(id);
+      this.vistos.set(Number(body.id), now);
+      return new Response(JSON.stringify({ enLinea: (Array.isArray(body.ids) ? body.ids : []).map(Number).filter(vigente) }), {
         headers: { "content-type": "application/json" }
       });
     }

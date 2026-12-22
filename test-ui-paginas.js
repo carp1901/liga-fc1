@@ -115,6 +115,7 @@ const rects = p => p.evaluate(() => [...document.querySelectorAll('#pgs>.pg')].s
       const tocables = await p.locator('#fxt [data-mk]').count();
       ok(tocables > 0, 'los partidos terminados se pueden tocar (' + tocables + ')');
       if (tocables) {
+        if (await p.evaluate(() => !!TAPA || !$('#shm').hidden)) { await p.waitForSelector('#shm:not([hidden]) #shi img'); await p.click('#shx'); }   // la tapa del diario se abre sola al terminar la fecha
         await p.locator('#fxt [data-mk]').first().click();
         await p.waitForFunction(() => !document.querySelector('#mcard').hidden && /incidencias/i.test(document.querySelector('#mcard').innerText), null, { timeout: 6000 }).catch(() => {});
         const c = await p.evaluate(() => document.querySelector('#mcard').innerText);

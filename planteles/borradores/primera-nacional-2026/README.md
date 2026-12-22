@@ -1,5 +1,7 @@
 # Primera Nacional 2026 — fuente de planteles integrada
 
+> Nota (22/12/2026): el +10 que se menciona en este documento se sacó con `tools/quitar-mas10.js`; las medias van en escala real y `ajuste_rating` vale 0.
+
 Los seis CSV y `progreso.json` se conservan como fuente editable y registro de auditoría. **Los 36 clubes y 1.026 jugadores ya están integrados en el runtime** mediante `public/squads.json`, `public/squads.js` y `public/squads-meta.json`, junto con los 30 clubes y 1.013 jugadores de Primera División.
 
 La importación es automática y conjunta: GitHub Actions une los siete CSV de origen, valida las dos divisiones y publica los archivos que carga `index.html`. No importar los seis bloques por separado ni sobrescribir `public/squads.json` manualmente.

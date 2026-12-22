@@ -7,7 +7,7 @@
 //   · Goles y asistencias 2026: FotMob, Liga AUF Uruguaya (data.fotmob.com, liga 161, temporada 31239).
 //   · Medias: EA FC no incluye la liga uruguaya y FotMob no publica valoraciones de esta liga, así que TODAS las medias son
 //     ESTIMACIONES PROPIAS IDENTIFICADAS (ver estimar()): nivel del club, puesto, edad, selección, capitán y goles/asistencias.
-//     Después se suma el +10 de calibración global, igual que en Argentina (rating_base + ajuste_rating).
+//     Sin aumento global: ajuste_rating = 0 (el +10 de antes se sacó el 22/12/2026, tools/quitar-mas10.js).
 //
 // Uso:
 //   node tools/uruguay-planteles.js --cache DIR [--tanda N]   → escribe tandaN.csv (o las 4 tandas y completo.csv)
@@ -95,11 +95,11 @@ function seccionPlantel(txt) {
   return { titulo: '(toda la página)', body: txt };
 }
 
-// ---- estimación de la media (ANTES del +10). Determinista: la variación individual sale de un hash del nombre.
+// ---- estimación de la media (escala real, sin aumento). Determinista: la variación individual sale de un hash del nombre.
 const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
 // Nivel medio del plantel según el r del club (escala acordada con el dueño, 03/12/2026): Nacional y Peñarol (r 68) quedan como los
-// clubes argentinos de segunda línea (Racing, Independiente, San Lorenzo, Estudiantes: promedio 76-80, once 82-85, tras el +10);
-// los recién ascendidos (r 49), como la Primera Nacional argentina (promedio ~68-69).
+// clubes argentinos de segunda línea (Racing, Independiente, San Lorenzo, Estudiantes: promedio 66-70, once 72-75);
+// los recién ascendidos (r 49), como la Primera Nacional argentina (promedio ~58-59).
 const clubBase = r => 59 + (r - 49) * 0.45;
 function estimar(j, base, ga) {
   const a = j.edad, edadAj = a == null ? 0 : a <= 18 ? -7 : a == 19 ? -5 : a == 20 ? -4 : a == 21 ? -3 : a == 22 ? -2 : a == 23 ? -1 : a <= 30 ? 1 : a <= 32 ? 0 : a <= 34 ? -1 : -2;
@@ -153,15 +153,15 @@ function jugWiki(page) {
 }
 // goles y asistencias de FotMob del mismo club; dorsales publicados (repetidos o faltantes: número libre, identificado como asignado)
 // Tope de 32 por plantel (tools/recorte-32.js): salen los menos relevantes (media y participación); los rellenos y los «plantel 2025» primero.
-function tope(c) { const { recortar } = require('./recorte-32.js'), sale = recortar(c.jug.map(j => ({ pos: j.pos, rating: j.base + 10, apps: j.pj != null ? j.pj : j.ga ? j.ga.m : 0, relleno: j.relleno, viejo: j.src == 'wiki2025', edad: j.edad }))); c.recortados = c.jug.filter((_, i) => sale.has(i)).map(j => j.nombre); c.jug = c.jug.filter((_, i) => !sale.has(i)); return c; }
+function tope(c) { const { recortar } = require('./recorte-32.js'), sale = recortar(c.jug.map(j => ({ pos: j.pos, rating: j.base, apps: j.pj != null ? j.pj : j.ga ? j.ga.m : 0, relleno: j.relleno, viejo: j.src == 'wiki2025', edad: j.edad }))); c.recortados = c.jug.filter((_, i) => sale.has(i)).map(j => j.nombre); c.jug = c.jug.filter((_, i) => !sale.has(i)); return c; }
 function club([id, page, fmId], ga) { const { titulo, act, jug } = jugWiki(page); return cerrar(id, { page, titulo, act, jug, url: wikiUrl(page) }, ga, fmId); }
 
 const CSV_HEAD = 'club_id,nombre,posicion,rating,edad,dorsal,rol,fuente,consultado,pie,posiciones_secundarias,id,pas,ctl,reg,rem,des,mar,ant,ref,nat,abreviatura,fecha_nacimiento,rol_especifico,match_rating_2026,rating_apps_2026,rating_source,dorsal_source,fuente_edad,fuente_rol,nat_source,rating_base,ajuste_rating';
 const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
 const FUENTE_MEDIA = 'Estimación propia identificada (no EA): nivel del club, puesto, edad, selección, capitán y goles/asistencias FotMob 2026';
 function filas(c) {
-  return c.jug.map(j => { const url = j.ficha || j.url || c.url; return [c.id, j.nombre, j.pos, j.base + 10, j.edad == null ? '' : j.edad, j.dorsal, ROL[j.pos], url, HOY, j.pie || '', '', '', '', '', '', '', '', '', '', '', j.nat, '', iso(j.nac), j.pos == 'POR' ? 'POR' : '',
-    '', '', (j.relleno ? 'Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)' : j.src == 'lista' ? FUENTE_MEDIA.replace(' y goles/asistencias FotMob 2026', '') + ' · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual' : j.src == 'wiki2025' ? FUENTE_MEDIA.replace(' y goles/asistencias FotMob 2026', '') + ' · plantel 2025 de Wikipedia, sin confirmar en 2026' : j.ficha ? FUENTE_MEDIA.replace('goles/asistencias FotMob 2026', 'partidos, minutos y goles de canchallena (Opta)') + (j.pj != null ? ' (' + j.pj + ' PJ, ' + j.gol + ' goles en el club)' : '') : FUENTE_MEDIA + (j.ga ? ' (' + j.ga.g + ' goles, ' + j.ga.a + ' asistencias)' : '')), j.asignado ? 'Asignado internamente' : url, j.nac ? url : '', url, j.nat ? url : '', j.base, 10].map(q).join(','); });
+  return c.jug.map(j => { const url = j.ficha || j.url || c.url; return [c.id, j.nombre, j.pos, j.base, j.edad == null ? '' : j.edad, j.dorsal, ROL[j.pos], url, HOY, j.pie || '', '', '', '', '', '', '', '', '', '', '', j.nat, '', iso(j.nac), j.pos == 'POR' ? 'POR' : '',
+    '', '', (j.relleno ? 'Estimación propia identificada (no EA) · relleno del juego: juvenil sin dato real (se reemplaza cuando haya un plantel verificado)' : j.src == 'lista' ? FUENTE_MEDIA.replace(' y goles/asistencias FotMob 2026', '') + ' · jugador de la lista provista por el dueño (03/12/2026), sin verificación individual' : j.src == 'wiki2025' ? FUENTE_MEDIA.replace(' y goles/asistencias FotMob 2026', '') + ' · plantel 2025 de Wikipedia, sin confirmar en 2026' : j.ficha ? FUENTE_MEDIA.replace('goles/asistencias FotMob 2026', 'partidos, minutos y goles de canchallena (Opta)') + (j.pj != null ? ' (' + j.pj + ' PJ, ' + j.gol + ' goles en el club)' : '') : FUENTE_MEDIA + (j.ga ? ' (' + j.ga.g + ' goles, ' + j.ga.a + ' asistencias)' : '')), j.asignado ? 'Asignado internamente' : url, j.nac ? url : '', url, j.nat ? url : '', j.base, 0].map(q).join(','); });
 }
 
 function main() {

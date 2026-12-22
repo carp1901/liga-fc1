@@ -12,9 +12,9 @@ const csv = fs.readFileSync('planteles/borradores/uruguay-primera-2026/completo.
 ok(u1.every(id => S[id] && S[id].length >= 18), 'los 16 clubes de Primera tienen plantel real (mínimo ' + Math.min(...u1.map(id => (S[id] || []).length)) + ' jugadores)');
 ok(u1.every(id => { const n = S[id].map(p => p.number).filter(x => x != null); return new Set(n).size == n.length; }), 'sin dorsales repetidos en ningún club');
 ok(csv.slice(1).every(l => /Estimación propia identificada/.test(l)), 'todas las medias están identificadas como estimaciones propias (no EA)');
-ok(u1.every(id => S[id].every(p => p.r >= 55 && p.r <= 92)), 'medias dentro de la escala del juego (55 a 92)');
+ok(u1.every(id => S[id].every(p => p.r >= 45 && p.r <= 82)), 'medias dentro de la escala del juego (45 a 82, ya sin el +10)');
 const avg = id => S[id].reduce((s, p) => s + p.r, 0) / S[id].length;
-ok(avg("uy_nacional") > 76 && avg("uy_penarol") > 76 && avg("uy_nacional") > avg("uy_maldonado") + 5 && avg('uy_penarol') > avg('uy_central') + 5, 'los grandes quedan por encima de los recién ascendidos (Nacional ' + avg('uy_nacional').toFixed(1) + ' / Maldonado ' + avg('uy_maldonado').toFixed(1) + ')');
+ok(avg("uy_nacional") > 66 && avg("uy_penarol") > 66 && avg("uy_nacional") > avg("uy_maldonado") + 5 && avg('uy_penarol') > avg('uy_central') + 5, 'los grandes quedan por encima de los recién ascendidos (Nacional ' + avg('uy_nacional').toFixed(1) + ' / Maldonado ' + avg('uy_maldonado').toFixed(1) + ')');
 const S2 = ['uy_riverplate', 'uy_fenix', 'uy_rentistas'], csv2 = fs.readFileSync('planteles/borradores/uruguay-segunda-2026/completo.csv', 'utf8').trim().split('\n').slice(1);
 ok(u2.every(id => S[id] && S[id].length >= 22 && new Set(S[id].map(p => p.number)).size == S[id].length), 'Segunda: los 14 clubes con plantel (22 o más) y sin dorsales repetidos');
 ok(u2.every(id => S[id].filter(p => p.p == 'POR').length >= 3), 'Segunda: todos los clubes con 3 arqueros o más');

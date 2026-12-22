@@ -33,7 +33,7 @@ export default [
   },
   // Tests con Playwright: las funciones de page.evaluate() corren dentro de la página, con sus globales; ahí no-undef no aplica
   {
-    files: ['test-ui-cuenta.js', 'test-ui-movil.js', 'test-ui-paginas.js', 'test-ui-campeon.js', 'test-ui-premios.js', 'test-ui-titulares.js', 'test-ui-libertadores.js', 'test-ui-sudamericana.js', 'test-ui-directiva.js', 'test-ui-club.js', 'test-ui-extras.js', 'test-ui-mercado.js', 'test-ui-plantel.js', 'test-ui-mano.js', 'test-ui-sorteo.js', 'test-ui-uruguay-finales.js', 'test-ui-ajustes.js', 'test-ui-sonido.js', 'test-cliente-sse.js', 'test-guardados.js', 'test-cierre-worker.js', 'test-ui-personalizado.js', 'test-ui-desafio.js'],
+    files: ['test-ui-*.js', 'test-ui-movil.js', 'test-ui-paginas.js', 'test-ui-campeon.js', 'test-ui-premios.js', 'test-ui-titulares.js', 'test-ui-libertadores.js', 'test-ui-sudamericana.js', 'test-ui-directiva.js', 'test-ui-club.js', 'test-ui-extras.js', 'test-ui-mercado.js', 'test-ui-plantel.js', 'test-ui-mano.js', 'test-ui-sorteo.js', 'test-ui-uruguay-finales.js', 'test-ui-ajustes.js', 'test-ui-sonido.js', 'test-cliente-sse.js', 'test-guardados.js', 'test-cierre-worker.js', 'test-ui-personalizado.js', 'test-ui-desafio.js'],
     rules: { 'no-undef': 'off' },
   },
   {

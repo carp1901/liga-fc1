@@ -111,6 +111,12 @@ CREATE TABLE IF NOT EXISTS chat_sanciones(
  por_id INTEGER REFERENCES usuarios(id) ON DELETE SET NULL,
  creada TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS cuentas_baneadas(
+ usuario_id INTEGER PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
+ razon TEXT NOT NULL,
+ por_id INTEGER REFERENCES usuarios(id) ON DELETE SET NULL,
+ creado TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS chat_moderadores(
  usuario_id INTEGER PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
  por_id INTEGER REFERENCES usuarios(id) ON DELETE SET NULL,
@@ -255,6 +261,7 @@ async function recuperar(usuario,codigo,clave){
   await ensure();const h=await hashPw(clave),nuevo=recNuevo();
   const r=await pool.query(`UPDATE usuarios SET pass_hash=$3,rec_hash=$4,ultimo_ingreso=now() WHERE usuario_lc=$1 AND rec_hash=$2 RETURNING id,usuario`,[String(usuario||'').trim().toLowerCase(),recSha(codigo),h,recSha(nuevo)]),u=r.rows[0];
   if(!u)return{error:'Usuario o código incorrectos'};await pool.query(`DELETE FROM sesiones WHERE usuario_id=$1`,[u.id]);for(const[k,c]of UCACHE)if(c.id===u.id)UCACHE.delete(k);
+  const bn=await pool.query(`SELECT razon FROM cuentas_baneadas WHERE usuario_id=$1`,[u.id]);if(bn.rowCount)return{error:'Esta cuenta está suspendida. Motivo: '+bn.rows[0].razon};
   return{token:await newSession(u.id),usuario:u.usuario,codigo:nuevo}}
 async function codigoNuevo(uid,clave){await ensure();const r=await pool.query(`SELECT id,pass_hash FROM usuarios WHERE id=$1`,[uid]),u=r.rows[0],ok=await checkPw(String(clave||''),u?u.pass_hash:DUMMY_HASH);
   if(!u||!ok)return{error:'Contraseña incorrecta'};const codigo=recNuevo();await pool.query(`UPDATE usuarios SET rec_hash=$2 WHERE id=$1`,[u.id,recSha(codigo)]);return{codigo}}
@@ -264,6 +271,7 @@ async function login(usuario,clave){
   const r=await pool.query(`SELECT id,usuario,pass_hash FROM usuarios WHERE usuario_lc=$1`,[usuario.toLowerCase()]),u=r.rows[0];
   const ok=await checkPw(clave,u?u.pass_hash:DUMMY_HASH);   // el cálculo se hace siempre, exista o no el usuario: mismo tiempo y mismo mensaje
   if(!u||!ok)return{error:'Usuario o contraseña incorrectos'};
+  const bn=await pool.query(`SELECT razon FROM cuentas_baneadas WHERE usuario_id=$1`,[u.id]);if(bn.rowCount)return{error:'Esta cuenta está suspendida. Motivo: '+bn.rows[0].razon};
   await pool.query(`UPDATE usuarios SET ultimo_ingreso=now() WHERE id=$1`,[u.id]);pool.query(`DELETE FROM sesiones WHERE vence<now()`).catch(()=>{});
   return{token:await newSession(u.id),usuario:u.usuario}}
 async function userByToken(tok){
@@ -432,9 +440,9 @@ const AMG_MAX=100,AMG_PEND=30;
 const nAmigos=async id=>(await pool.query(`SELECT count(*)::int AS n FROM amistades WHERE (de_id=$1 OR a_id=$1) AND estado='aceptada'`,[id])).rows[0].n;
 async function amigos(uid){
   if(!configured)return{enabled:false};await ensure();
-  const r=await pool.query(`SELECT a.id, a.de_id, a.a_id, a.estado, a.creada, a.aceptada, ud.usuario AS de_usuario, ua.usuario AS a_usuario FROM amistades a JOIN usuarios ud ON ud.id=a.de_id JOIN usuarios ua ON ua.id=a.a_id WHERE a.de_id=$1 OR a.a_id=$1 ORDER BY a.creada DESC`,[uid]);
+  const r=await pool.query(`SELECT a.id, a.de_id, a.a_id, a.estado, a.creada, a.aceptada, ud.usuario AS de_usuario, ua.usuario AS a_usuario, pd.club_favorito AS de_club, pa.club_favorito AS a_club FROM amistades a JOIN usuarios ud ON ud.id=a.de_id JOIN usuarios ua ON ua.id=a.a_id LEFT JOIN perfiles pd ON pd.usuario_id=a.de_id LEFT JOIN perfiles pa ON pa.usuario_id=a.a_id WHERE a.de_id=$1 OR a.a_id=$1 ORDER BY a.creada DESC`,[uid]);
   const out={enabled:true,amigos:[],recibidas:[],enviadas:[]};
-  for(const x of r.rows){const yo=x.de_id==uid,otro=yo?{id:x.a_id,usuario:x.a_usuario}:{id:x.de_id,usuario:x.de_usuario};
+  for(const x of r.rows){const yo=x.de_id==uid,otro=yo?{id:x.a_id,usuario:x.a_usuario,club:x.a_club||null}:{id:x.de_id,usuario:x.de_usuario,club:x.de_club||null};
     if(x.estado=='aceptada')out.amigos.push({...otro,desde:x.aceptada||x.creada});else if(yo)out.enviadas.push({sol:x.id,...otro,fecha:x.creada});else out.recibidas.push({sol:x.id,...otro,fecha:x.creada})}
   out.amigos.sort((a,b)=>a.usuario.localeCompare(b.usuario,'es',{sensitivity:'base'}));return out}
 async function solicitar(uid,usuario){

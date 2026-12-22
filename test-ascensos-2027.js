@@ -79,7 +79,10 @@ console.log('\n== Carreras guardadas antes del cambio (tamaños de 2026)');
   for (const id of ['santamarina', 'muniz']) hoy[id] = D.squadMode(id, false).map((p, i) => ({ ...p, uid: id + '-' + i })); car.rosters = hoy; car.season = 2026;
   const tam = car.cats.map(c => c.teams.length).join(); let bien = tam === '30,36,22,37,28,17', det = '';
   for (let y = 0; y < 2 && bien; y++) {
-    const ids = E.careerCfg(car).teams, r = E.careerClose(car, ids.map((id, i) => ({ id, pj: 0, gf: 100 - i, ga: i, pts: 1000 - i * 10, g: 50 - i, e: 0, p: 0 })));
+    // El club propio termina 12.º en su zona: el sorteo cambia en cada carrera y, si ascendiera a Primera, el cierre pediría la tabla del Apertura, que acá no se juega.
+    const yo = 'quilmes', ids = E.careerCfg(car).teams.filter(id => id !== yo), zona = car.zones.ar2.find(z => z.includes(yo)).filter(id => id !== yo);
+    ids.splice(ids.indexOf(ids.filter(id => zona.includes(id))[10]) + 1, 0, yo);
+    const r = E.careerClose(car, ids.map((id, i) => ({ id, pj: 0, gf: 100 - i, ga: i, pts: 1000 - i * 10, g: 50 - i, e: 0, p: 0 })));
     if (r.error) { bien = false; det = r.error; break } car = r.car;
     bien = car.cats.map(c => c.teams.length).join() === tam && Object.entries(car.zones).every(([d, Z]) => Z.flat().length === cat(d).teams.length); det = Object.entries(car.zones).map(([d, Z]) => d + ' ' + Z.map(z => z.length).join('/')).join(', '); }
   ok(bien, '2 cierres sin perder clubes: ' + det);

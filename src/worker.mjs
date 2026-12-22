@@ -9,6 +9,7 @@ import * as Social from "./social.mjs";
 import * as Chat from "./chat.mjs";
 import * as Careers from "./careers.mjs";
 import * as Metricas from "./metricas.mjs";
+import * as Cuentas from "./cuentas.mjs";
 import * as Respaldo from "./respaldo.mjs";
 import { ChatHub } from "./chat-hub.mjs";
 
@@ -183,6 +184,24 @@ async function publishChat(env, tipo, data) {
   }));
 }
 
+// Anota que esta cuenta está en línea y marca cuáles de SUS amigos lo están. Si falla, la lista sale igual, sin ese dato.
+async function conPresencia(env, uid, lista) {
+  if (!env.CHAT || !Array.isArray(lista.amigos)) return lista;
+  try {
+    const res = await env.CHAT.get(env.CHAT.idFromName("global")).fetch(new Request("https://chat.internal/presencia", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: uid, ids: lista.amigos.map(amigo => amigo.id) })
+    }));
+    const { enLinea } = await res.json();
+    if (!Array.isArray(enLinea)) return lista;
+    return { ...lista, amigos: lista.amigos.map(amigo => ({ ...amigo, enLinea: enLinea.includes(Number(amigo.id)) })) };
+  } catch (error) {
+    console.error("Presence failed:", error?.message || error);
+    return lista;
+  }
+}
+
 async function routeRequest(request, env) {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
@@ -221,7 +240,7 @@ async function routeRequest(request, env) {
         const result = authPath.endsWith("/registro")
           ? await Auth.register(env, body.usuario, body.clave)
           : await Auth.login(env, body.usuario, body.clave);
-        return json(result, result.error ? (authPath.endsWith("/login") ? 401 : 400) : 200);
+        return json(result, result.error ? (result.baneada ? 403 : authPath.endsWith("/login") ? 401 : 400) : 200);
       } catch (error) {
         console.error("Auth database error:", error?.message || error);
         return json({ error: "Base de datos no disponible" }, 503);
@@ -239,7 +258,7 @@ async function routeRequest(request, env) {
           if (!user) return json({ error: "Sesión inválida o vencida" }, 401);
           result = await Auth.renewRecoveryCode(env, user.id, body.clave);
         } else result = await Auth.recover(env, body.usuario, body.codigo, body.clave);
-        return json(result, result.error ? 400 : 200);
+        return json(result, result.error ? (result.baneada ? 403 : 400) : 200);
       } catch (error) {
         console.error("Auth database error:", error?.message || error);
         return json({ error: "Base de datos no disponible" }, 503);
@@ -272,6 +291,21 @@ async function routeRequest(request, env) {
         if (!Chat.isOwner(user, env)) return json({ error: "No autorizado" }, 403);
         return json(await Metricas.resumen(env, Number(url.searchParams.get("dias")) || 14));
       } catch (error) { console.error("Metrics read failed:", error?.message || error); return json({ error: "Base de datos no disponible" }, 503); }
+    }
+    // Registro de cuentas y baneo: solo la cuenta dueña.
+    if (authPath === "/api/admin/cuentas" || authPath === "/api/admin/banear" || authPath === "/api/admin/desbanear") {
+      const lista = authPath.endsWith("/cuentas");
+      if (request.method !== (lista ? "GET" : "POST")) return json({ error: "Método no permitido" }, 405);
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request));
+        if (!user) return json({ error: "Sesión inválida o vencida" }, 401);
+        if (!Chat.isOwner(user, env)) return json({ error: "No autorizado" }, 403);
+        if (lista) return json(await Cuentas.listar(env, { q: url.searchParams.get("q"), estado: url.searchParams.get("estado"), pagina: url.searchParams.get("pagina") }));
+        const body = await readJson(request.clone());
+        if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+        const result = authPath.endsWith("/desbanear") ? await Cuentas.desbanear(env, body) : await Cuentas.banear(env, user.id, body);
+        return json(result, result.error ? 400 : 200);
+      } catch (error) { console.error("Accounts admin failed:", error?.message || error); return json({ error: "Base de datos no disponible" }, 503); }
     }
     if (request.method === "POST" && authPath === "/api/auth/borrar") {
       const body = await readJson(request.clone());
@@ -339,7 +373,7 @@ async function routeRequest(request, env) {
         const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body));
         if (!user) return json({ error: "Iniciá sesión para usar Amigos" }, 401);
         if (request.method === "GET" && route === "") {
-          return json(await Social.friends(env, user.id));
+          return json(await conPresencia(env, user.id, await Social.friends(env, user.id)));
         }
         if (request.method !== "POST") return json({ error: "No existe" }, 404);
         if (!allowAuthAttempt("friends:" + user.id, 200)) {

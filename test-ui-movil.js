@@ -37,7 +37,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.locator('.uicf [data-uicf="0"]').click();
     ok((await p.evaluate(() => window.__posts.length)) === 0, '«Seguir jugando» no abandona');
     // al abandonar, la página se recarga: se espera la carga completa antes de mirarla (un tiempo fijo fallaba con la máquina cargada)
-    await p.evaluate(() => exitGm()); await Promise.all([p.waitForEvent('load'), p.locator('.uicf [data-uicf="1"]').click()]); await p.evaluate(() => CSTORE.whenReady);
+    await p.evaluate(() => exitGm()); await Promise.all([p.waitForEvent('load'), p.locator('.uicf [data-uicf="1"]').click()]); await p.waitForFunction(() => typeof CSTORE != 'undefined'); await p.evaluate(() => CSTORE.whenReady);
     ok(await p.evaluate(() => JSON.parse(sessionStorage.getItem('__posts') || '[]').some(b => b.a == 'quit') && !document.querySelector('#menu').hidden), '«Abandonar» envía quit y vuelve al menú');
     ok(!(await p.evaluate(() => sessionStorage.getItem('__usoConfirm'))), 'no se llamó a confirm()');
 

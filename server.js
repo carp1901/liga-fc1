@@ -54,6 +54,7 @@ function chatBroadcast(m,tipo='mensaje'){
  const packet='event: '+tipo+'\ndata:'+JSON.stringify(m)+'\n\n';
  for(const c of CHAT_CLIENTS){try{c.write(packet)}catch(e){CHAT_CLIENTS.delete(c)}}
 }
+const VISTOS=new Map();   // última consulta de cada cuenta a Amigos (solo en memoria): así se sabe quién está en línea
 http.createServer((req,res)=>{try{const u=new URL(req.url,'http://x');
  if(req.method=='POST'&&u.pathname=='/api/titulo-offline')return body(req,b=>{const send=(c,o)=>{res.writeHead(c,{'Content-Type':'application/json'});res.end(JSON.stringify(o))};
   if(!b)return send(400,{error:'Pedido inválido'});const rec=offlineRec(b);if(typeof rec=='string')return send(400,{error:rec});
@@ -65,7 +66,7 @@ http.createServer((req,res)=>{try{const u=new URL(req.url,'http://x');
   if(!b)return send(400,{error:'Pedido inválido'});if(!rlOk('rnd:'+ipOf(req),120))return send(429,{error:'Demasiados intentos; probá más tarde'});withUser(req,b,()=>send(200,E.rJoin(b)))});
   if(u.pathname=='/api/amigos'||u.pathname.startsWith('/api/amigos/')){const jn=(c,o)=>{res.writeHead(c,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o))},dbErr=e=>{console.error('amigos:',e&&e.message);jn(503,{error:'Base de datos no disponible'})},ruta=u.pathname.slice(12);
    const go=b=>store.userByToken(tokOf(req,b)).then(us=>{if(!us)return jn(401,{error:'Iniciá sesión para usar Amigos'});const done=r=>r.error?jn(400,r):jn(200,r);
-    if(req.method=='GET'&&ruta=='')return store.amigos(us.id).then(d=>jn(200,d));
+    if(req.method=='GET'&&ruta==''){const t=Date.now();VISTOS.set(+us.id,t);return store.amigos(us.id).then(d=>jn(200,d.amigos?{...d,amigos:d.amigos.map(a=>({...a,enLinea:t-(VISTOS.get(+a.id)||0)<1e5}))}:d))}
     if(req.method!='POST')return jn(404,{error:'No existe'});
     if(!rlOk('amg:'+us.id,200))return jn(429,{error:'Demasiadas acciones; probá más tarde'});
     if(ruta=='solicitar'){if(!rlOk('amgs:'+us.id,40))return jn(429,{error:'Enviaste muchas solicitudes; probá más tarde'});return store.solicitar(us.id,b.usuario).then(done)}
