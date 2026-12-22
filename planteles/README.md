@@ -86,3 +86,9 @@ Regla del juego, más allá de las fuentes: todo plantel tiene al menos 1 LD, 1 
 ## Regla del pie (10/12/2026)
 
 Quien no tiene pie en las fuentes recibe uno al azar, determinista por club y nombre (`asegurarPies` en `public/player-regens.js`, al importar y en cada cierre de temporada). La mayoría es diestra, salvo LI, MI y EI, que son mayormente zurdos. Va rotulado con `footRule` y un `footSource` «Regla del juego»; los CSV no se tocan.
+
+## Ajuste por cambio de categoría — 22/12/2026
+
+Los 21 clubes que cambiaron de categoría en 2027 suman o restan los mismos puntos a todo el plantel (`planteles/ajustes-2027.csv`), para quedar acordes a la nueva: los que suben, cerca del percentil 10 de los clubes que siguen en ella; los que bajan, cerca del percentil 90 (promedio de los 11 mejores). Siete se corrigieron 1 o 2 puntos después de simular partidos contra su categoría, para que nadie quede siempre último o primero. Las medias originales no cambian en los CSV: `import-squads.js` aplica el ajuste al publicar y lo anota en `ratingSource`. Es una calibración de escala, no una nueva valoración individual.
+
+San Martín de Burzaco no cambió de categoría: suma 3 puntos por pedido del dueño.
