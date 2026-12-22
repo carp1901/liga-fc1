@@ -35,7 +35,7 @@ const delCuadro = p => p.evaluate(() => S.br[0].map(t => t.bye ? 'bye:' + TM[t.a
       await p.click('#dwn'); await sleep(250);
       ok((await enEscena(p)).length == filas0 + 1 && !(await p.evaluate(() => !!document.querySelector('#dwcur .dw-hueco'))), 'segunda bolilla: sale el rival del segundo bolillero y se completa el cruce');
       const prim = await enEscena(p);
-      const byes = prim.filter(x => x.startsWith('bye:')); ok(byes.length == 2 && byes.some(x => x.includes('Nacional')) && byes.some(x => x.includes('Peñarol')) && await p.evaluate(() => DRW && DRW.P.steps[0].k == 'bye' && DRW.P.steps[1].k == 'bye'), 'primero salen los 2 pases libres: Nacional y Peñarol');
+      const byes = prim.filter(x => x.startsWith('bye:')); ok(byes.length == 2 && byes.some(x => x.includes('Torque')) && byes.some(x => x.includes('Peñarol')) && await p.evaluate(() => DRW && DRW.P.steps[0].k == 'bye' && DRW.P.steps[1].k == 'bye'), 'primero salen los 2 pases libres: Peñarol y Torque (Tabla Anual 2026)');
       ok(await p.evaluate(() => document.querySelector('#drw [data-col="0"] .bye') && document.querySelector('#drw [data-col="1"] .bye')), 'cada pase libre en una mitad distinta del cuadro');
       ok(await p.evaluate(() => { const c = document.querySelector('#dwcur'); return /LOCAL/.test(c.textContent) && /Cancha de/.test(c.textContent); }), 'Copa AUF: el cruce muestra al local (Segunda) y «Cancha de …»');
       for (let k = 0; k < 6; k++) { await p.click('#dwn'); await sleep(120); }
