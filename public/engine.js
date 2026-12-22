@@ -420,18 +420,17 @@ function act(b){const a=b.a,pid=txt(b.pid,40),name=txt(b.name,16)||'Invitado';if
  if(r.closed)return'La sala está cerrada';
  if(r.pl[pid]&&r.pl[pid].ai)return r.pl[pid].aiWhy=='expulsado'?'El anfitrión te sacó de esta sala':'Perdiste tu lugar en esta sala: la IA tomó tu club por desconexión';
  if(!r.pl[pid]&&isKicked(r,pid,b.uid))return'El anfitrión te sacó de esta sala';
- if(a=='quit'){if(r.phase=='end'&&r.pl[pid]&&esMano(r)){r.rm={};r.rmx=pid;push(r)}if(!r.offline&&r.pl[pid]&&!['pick','end','queue','vote1','vote2'].includes(r.phase))giveToAI(r,pid,'salio');return null}
+ if(a=='quit'){if(r.pub&&r.pub.oficial&&r.phase=='pick'&&r.pl[pid]){ofBaja(r,pid);if(!r.closed)push(r);return null}if(r.phase=='end'&&r.pl[pid]&&esMano(r)){r.rm={};r.rmx=pid;push(r)}if(!r.offline&&r.pl[pid]&&!['pick','end','queue','vote1','vote2'].includes(r.phase))giveToAI(r,pid,'salio');return null}
  if(a=='rematch'){if(!esMano(r))return'La revancha es solo para el mano a mano';if(r.phase!='end')return'El partido no terminó';if(!r.pl[pid]||r.pl[pid].bot||r.pl[pid].ai)return'Jugador inválido';if(r.rmx&&r.rmx!=pid)return'Tu rival se fue de la sala';
   r.rm=r.rm||{};if(b.v===false)delete r.rm[pid];else{r.rm[pid]=1;const H=r.order.filter(p=>!r.pl[p].bot&&!r.pl[p].ai);if(H.length==2&&H.every(p=>r.rm[p]))rematch(r)}r.touched=Date.now();push(r);return null}
  if(!r.pl[pid]){if(r.order.length>=r.cfg.n||r.phase!='pick')return'Sala llena o ya empezó';r.pl[pid]={name,team:null,ready:false,tac:null,res:null,phil:r.offline?'equilibrada':validPhil(b.phil),uid:b.uid};r.order.push(pid)}
  const me=r.pl[pid];if(b.uid&&!me.uid)me.uid=b.uid;r.touched=Date.now();let err=null;if(b.phil!==undefined&&!r.offline&&['pick','pre'].includes(r.phase)&&D.PHIL_OPTS.includes(b.phil))me.phil=b.phil;
  setMix(!!(r.cfg&&r.cfg.mix)||r.offline===false);if(a=='pick'&&r.phase=='pick'){const div={teams:poolOf(r)};if(!div.teams.some(t=>t.id==b.team)||r.order.some(p=>r.pl[p].team==b.team))return'Equipo ocupado';
   me.team=b.team;me.tac=newTac(b.team);if(r.offline){if((r.cfg.cup||r.cfg.teams)&&r.cfg.n>=div.teams.length)addBots(r,null,div.teams.map(t=>t.id).filter(id=>id!=b.team));else r.needRiv=1}maybeStart(r)}
- else if(a=='addai'&&!r.offline&&r.phase=='pick'){if(r.order[0]!==pid)return'Solo el anfitrión puede agregar IA';if(r.order.length>=r.cfg.n)return'La sala ya está completa';const free=poolOf(r).map(t=>t.id).filter(id=>!r.order.some(p=>r.pl[p].team==id));const id=b.team&&free.includes(b.team)?b.team:free[Math.floor(rnd()*free.length)];if(!id)return'No quedan equipos libres';let k=1;while(r.pl['bot'+k])k++;const bp='bot'+k;r.pl[bp]={name:'CPU '+k,team:id,ready:true,tac:{...newTac(id),auto:1},res:null,bot:true};r.order.push(bp);maybeStart(r)}
+ else if(a=='addai'&&!r.offline&&r.phase=='pick'){if(r.pub&&r.pub.oficial)return'En las salas oficiales la IA completa los lugares al arrancar';if(r.order[0]!==pid)return'Solo el anfitrión puede agregar IA';if(r.order.length>=r.cfg.n)return'La sala ya está completa';const free=poolOf(r).map(t=>t.id).filter(id=>!r.order.some(p=>r.pl[p].team==id));const id=b.team&&free.includes(b.team)?b.team:free[Math.floor(rnd()*free.length)];if(!id)return'No quedan equipos libres';let k=1;while(r.pl['bot'+k])k++;const bp='bot'+k;r.pl[bp]={name:'CPU '+k,team:id,ready:true,tac:{...newTac(id),auto:1},res:null,bot:true};r.order.push(bp);maybeStart(r)}
  else if(a=='startnow'){if(!privRoom(r))return'Solo en salas privadas';if(r.order[0]!==pid)return'Solo el anfitrión puede arrancar';if(r.phase!='pick')return'La partida ya empezó';if(r.order.some(p=>!r.pl[p].team))return'Esperá a que todos elijan club';
   const k=r.order.length,n=b.mode=='fit'?fitN(r,k):r.cfg.n;if(n<k)return'Hay más jugadores que lugares';if(n!==r.cfg.n){r.cfg.n=n;if(r.cfg.playoff)r.cfg.playoff=Math.max(2,[16,8,4,2].find(x=>x<=n&&x<=r.cfg.playoff)||2)}
-  if(r.order.length<n){const free=shuf(poolOf(r).map(t=>t.id).filter(id=>!r.order.some(p=>r.pl[p].team==id)));for(let i=r.order.length;i<n&&free.length;i++){let j=1;while(r.pl['bot'+j])j++;const bp='bot'+j,id=free.pop();r.pl[bp]={name:'CPU '+j,team:id,ready:true,tac:{...newTac(id),auto:1},res:null,bot:true};r.order.push(bp)}}
-  if(r.order.length<n)return'No quedan clubes libres para completar';maybeStart(r)}
+  llenarIA(r,n);if(r.order.length<n)return'No quedan clubes libres para completar';maybeStart(r)}
  else if(a=='kick'){if(!privRoom(r))return'Solo en salas privadas';if(r.order[0]!==pid)return'Solo el anfitrión puede sacar jugadores';const i=Math.floor(+b.i),tp=r.order[i],T=tp&&r.pl[tp];if(!T||i==0||T.bot||T.name!==b.n)return'Ese jugador ya no está';if(r.phase=='end')return'El torneo ya terminó';
   r.kick=r.kick||{p:[],u:[]};r.kick.p.push(tp);if(T.uid!=null)r.kick.u.push(String(T.uid));const cb=T.cb,kv=cb?view(r,tp):null;
   if(r.phase=='pick'){delete r.pl[tp];r.order.splice(i,1)}else{T.cb=null;giveToAI(r,tp,'expulsado')}
@@ -530,10 +529,23 @@ function rJoin(b){const pid=txt(b.pid,40);if(!pid)return{error:'Falta id'};
 CFG.pubWait=CFG.pubWait||300;   // segundos (TIEMPO REAL, se mide con la hora del servidor) que espera jugadores una sala pública; si no se completa, se cierra
 const SPECTAC={f:0,xi:[0,1,2,3,4,5,6,7,8,9,10],cap:0,pk:-1,st:1,pr:1,wing:0,sal:0,mk:0,k1:'#999999',k2:'#ffffff',auto:0},SPECME={name:'Espectador',team:null,ready:true,phil:'equilibrada',spec:true,tac:SPECTAC};
 const pubInfo=r=>{const e=D.catalog().find(x=>x.key==r.cfg.div)||{},bar=e.cat=='barrial';return{comp:bar?e.title:e.name,region:bar?e.region:'',cat:bar?'barrial':'clasico'}};
-const pbOf=r=>r.pub?{name:r.pub.title||('Sala de '+r.pub.host),...pubInfo(r),left:r.phase=='pick'&&!r.closed&&isFinite(r.pub.closeAt)?Math.max(0,r.pub.closeAt-Date.now()):null}:null;
+const pbOf=r=>r.pub?{name:r.pub.title||('Sala de '+r.pub.host),...pubInfo(r),left:r.phase=='pick'&&!r.closed&&isFinite(r.pub.closeAt)?Math.max(0,r.pub.closeAt-Date.now()):null,of:r.pub.oficial?1:undefined,arr:ofFalta(r)}:null;
 // r.closed = motivo del cierre ('tiempo' | 'anfitrion'). Los jugadores ven "Sala cerrada" y a los 20 s la sala se elimina.
 function closePub(r,why){if(r.closed)return;r.closed=why;r.closedAt=Date.now();push(r)}
-function pubTick(r){if(r.phase=='pick'&&!r.closed&&Date.now()>=r.pub.closeAt)closePub(r,'tiempo')}
+function pubTick(r){if(r.phase=='pick'&&!r.closed&&Date.now()>=r.pub.closeAt)closePub(r,'tiempo');else if(r.pub.oficial&&!r.closed)ofTick(r)}
+// ---- Salas oficiales: no las cierra nadie y no esperan a llenarse. Con OF_MIN personas empieza la cuenta (CFG.ofWait segundos); al terminar, la IA ocupa los lugares libres.
+// Si quedan menos personas, la cuenta se frena. Quien sale, o pierde la conexión OF_GRACIA segundos, libera su lugar; si no queda nadie, la sala se borra y vuelve la entrada vacía.
+const OF_MIN=2,OF_GRACIA=45;CFG.ofWait=CFG.ofWait||180;
+const ofFalta=r=>r.pub&&r.pub.oficial&&r.phase=='pick'&&!r.closed&&r.pub.arrAt?Math.max(0,r.pub.arrAt-Date.now()):null;
+function ofBaja(r,pid){delete r.pl[pid];r.order=r.order.filter(p=>p!==pid);ofCuenta(r);if(!r.order.length)closePub(r,'vacia')}
+function ofCuenta(r){if(r.order.length<OF_MIN)r.pub.arrAt=null;else if(!r.pub.arrAt)r.pub.arrAt=Date.now()+CFG.ofWait*1000}
+function ofTick(r){const now=Date.now();r.order.slice().forEach(p=>{const c=r.pl[p];if(c&&!c.cb&&!c.lost)c.lost=now;if(c&&c.lost&&now-c.lost>OF_GRACIA*1000)ofBaja(r,p)});if(r.closed)return;ofCuenta(r);
+ if(r.pub.arrAt&&r.order.length>(r.pub.k||0)&&r.pub.arrAt-now<30000)r.pub.arrAt=now+30000;r.pub.k=r.order.length;   // el que entra sobre la hora tiene 30 s para elegir club
+ if(!r.pub.arrAt||now<r.pub.arrAt)return;
+ const libres=shuf(poolOf(r).map(t=>t.id).filter(id=>!r.order.some(p=>r.pl[p].team==id)));
+ r.order.forEach(p=>{const c=r.pl[p];if(!c.team){c.team=libres.pop();c.tac=newTac(c.team)}});llenarIA(r,r.cfg.n);maybeStart(r)}
+// Completa la sala con clubes de la IA (sorteados entre los libres) hasta n equipos.
+function llenarIA(r,n){const free=shuf(poolOf(r).map(t=>t.id).filter(id=>!r.order.some(p=>r.pl[p].team==id)));for(let i=r.order.length;i<n&&free.length;i++){let j=1;while(r.pl['bot'+j])j++;const bp='bot'+j,id=free.pop();r.pl[bp]={name:'CPU '+j,team:id,ready:true,tac:{...newTac(id),auto:1},res:null,bot:true};r.order.push(bp)}}
 function pubClosedTick(r){push(r);if(Date.now()-r.closedAt>20000){clearInterval(r.timer);delete rooms[r.code]}}
 // "viva" = existe, no se cerró y no terminó. Si venció el tiempo se cierra acá mismo (aunque el reloj interno no haya corrido), así nunca se lista ni se entra a una sala vencida.
 const pubAlive=r=>{if(r.pub&&r.phase=='pick'&&!r.closed&&Date.now()>=r.pub.closeAt)closePub(r,'tiempo');return !!(r.pub&&!r.closed&&r.phase!='end')};
@@ -582,7 +594,7 @@ function applyClaims(r){if(!r.claims||!r.claims.length||!['lobby','pre'].include
 function abandonTick(r){if(r.offline||r.closed||NOLIVE.includes(r.phase))return;const now=Date.now();r.order.slice().forEach(p=>{const P=r.pl[p];if(P&&!P.bot&&!P.ai&&P.lost&&now-P.lost>CFG.reconn*1000)giveToAI(r,p,'tiempo')});applyClaims(r)}
 function pubList(){return Object.values(rooms).filter(pubAlive).map(r=>{const i=pubInfo(r),pick=r.phase=='pick',free=pick?Math.max(0,r.cfg.n-r.order.length):0;
  const vac=pick?0:vacList(r).length;
- return{code:r.code,oficial:r.pub.oficial?1:0,tpl:r.pub.oficial||undefined,name:r.pub.title||('Sala de '+r.pub.host),cat:i.cat,comp:i.comp,region:i.region,fmt:r.cfg.displayFmt||r.cfg.fmt,n:r.cfg.n,h:r.order.filter(p=>!r.pl[p].bot).length,free:pick?free:vac,vac,status:pick?(free>0?'esperando':'completa'):(vac>0?'juego':'completa'),left:pick&&isFinite(r.pub.closeAt)?Math.max(0,r.pub.closeAt-Date.now()):0,phase:r.phase,round:r.round||0,total:r.total||0,rd:r.rd||0,spec:Object.keys(r.spec||{}).length}}).sort((a,b)=>(b.vac>0)-(a.vac>0)||b.h-a.h)}
+ return{code:r.code,oficial:r.pub.oficial?1:0,tpl:r.pub.oficial||undefined,name:r.pub.title||('Sala de '+r.pub.host),cat:i.cat,comp:i.comp,region:i.region,fmt:r.cfg.displayFmt||r.cfg.fmt,n:r.cfg.n,h:r.order.filter(p=>!r.pl[p].bot).length,free:pick?free:vac,vac,status:pick?(free>0?'esperando':'completa'):(vac>0?'juego':'completa'),left:pick&&isFinite(r.pub.closeAt)?Math.max(0,r.pub.closeAt-Date.now()):0,arr:ofFalta(r),phase:r.phase,round:r.round||0,total:r.total||0,rd:r.rd||0,spec:Object.keys(r.spec||{}).length}}).sort((a,b)=>(b.vac>0)-(a.vac>0)||b.h-a.h)}
 // Cierra la sala el anfitrión (el primero en entrar) mientras espera jugadores.
 function pubClose(b,pid){const r=rooms[txt(b.room,12).toLowerCase()];if(!r||!pubAlive(r))return{error:'Esa sala ya no existe o se cerró'};if(r.pub.oficial)return{error:'Las salas oficiales no se pueden cerrar'};if(r.phase!='pick')return{error:'Solo se puede cerrar mientras espera jugadores'};if(r.order[0]!=pid)return{error:'Solo el anfitrión puede cerrar la sala'};closePub(r,'anfitrion');return{ok:1}}
 // op: 'create' (div,fmt,n,title) | 'play' (room) | 'watch' (room) | 'close' (room). Devuelve {room} o {error}.

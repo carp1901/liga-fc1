@@ -8,6 +8,7 @@ import { addCareers, addTitle, offlineTitleRecord, rankRows, pointsForCareer, ra
 import * as Chat from "../src/chat.mjs";
 import { server2dEnabled, applyServer2d } from "../src/worker.mjs";
 import { readFileSync, readdirSync } from "node:fs";
+import { createRequire } from "node:module";
 
 class MemoryStorage {
   data = new Map();
@@ -2279,4 +2280,58 @@ test("mano a mano: el rival se guarda, el perfil trae racha y récord por rival,
   assert.deepEqual(d.rows.map(x => [x.pos, x.usuario, x.pct]), [[1, "ana", 83.3], [2, "beto", 71.4], [3, "dani", 20]], "ordena por ganados y porcentaje; menos de 5 no entra");
   await worker.fetch(new Request("https://game.test/api/ranking-mano"), env);
   assert.equal(q, 1, "usa el caché corto del ranking");
+});
+
+test("cuenta: el código de recuperación cambia la contraseña una sola vez, cierra las sesiones y nunca se guarda a la vista", async () => {
+  const users = [], sessions = [];
+  const env = { __DB_QUERY__: async (sql, p) => {
+    const out = rows => ({ rows, rowCount: rows.length });
+    if (sql.startsWith("INSERT INTO usuarios")) { const u = { id: users.length + 1, usuario: p[0], usuario_lc: p[1], pass_hash: p[2], rec_hash: p[3] };users.push(u);return out([u]); }
+    if (sql.startsWith("INSERT INTO sesiones")) { sessions.push({ h: p[0], uid: p[1] });return out([{}]); }
+    if (sql.startsWith("SELECT u.id, u.usuario FROM sesiones")) { const s = sessions.find(x => x.h === p[0]);return out(s ? users.filter(u => u.id === s.uid) : []); }
+    if (sql.startsWith("SELECT id, usuario, pass_hash FROM usuarios WHERE id=")) return out(users.filter(u => u.id === p[0]));
+    if (sql.startsWith("SELECT id, usuario, pass_hash FROM usuarios")) return out(users.filter(u => u.usuario_lc === p[0]));
+    if (sql.startsWith("UPDATE usuarios SET pass_hash")) { const u = users.find(x => x.usuario_lc === p[0] && x.rec_hash && x.rec_hash === p[1]);if (u) { u.pass_hash = p[2];u.rec_hash = p[3]; }return out(u ? [u] : []); }
+    if (sql.startsWith("UPDATE usuarios SET rec_hash")) { users.find(u => u.id === p[0]).rec_hash = p[1];return out([{}]); }
+    if (sql.startsWith("DELETE FROM sesiones WHERE usuario_id")) { for (let i = sessions.length; i--;) if (sessions[i].uid === p[0]) sessions.splice(i, 1);return out([]); }
+    if (/^(UPDATE usuarios SET ultimo_ingreso|DELETE FROM sesiones WHERE vence)/.test(sql)) return out([]);
+    throw new Error("SQL inesperado: " + sql);
+  } };
+  let ip = 0;
+  const send = async (ruta, body, tok) => { const r = await worker.fetch(new Request("https://game.test/api/auth/" + ruta, { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113." + (++ip), ...(tok ? { authorization: "Bearer " + tok } : {}) }, body: JSON.stringify(body) }), env);return { st: r.status, ...(await r.json()) }; };
+  const alta = await send("registro", { usuario: "Olvidadizo", clave: "primera-1" });
+  assert.match(alta.codigo, /^[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/);
+  assert.equal(JSON.stringify(users).includes(alta.codigo), false);assert.equal(JSON.stringify(users).includes(alta.codigo.replace(/-/g, "")), false);
+  assert.equal((await send("login", { usuario: "Olvidadizo", clave: "primera-1" })).codigo, undefined, "al ingresar no se vuelve a mostrar");
+  assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: "AAAA-AAAA-AAAA", clave: "segunda-2" })).st, 400);
+  assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: "", clave: "segunda-2" })).st, 400);
+  assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: alta.codigo, clave: "123" })).st, 400, "contraseña corta");
+  const rec = await send("recuperar", { usuario: "olvidadizo", codigo: alta.codigo.toLowerCase().replace(/-/g, " "), clave: "segunda-2" });
+  assert.equal(rec.st, 200, "vale en minúsculas y sin guiones");assert.ok(rec.token);assert.notEqual(rec.codigo, alta.codigo);
+  assert.equal(sessions.length, 1, "se cierran las sesiones anteriores");
+  assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: alta.codigo, clave: "tercera-3" })).st, 400, "el código usado no sirve más");
+  assert.equal((await send("login", { usuario: "Olvidadizo", clave: "primera-1" })).st, 401);
+  assert.equal((await send("login", { usuario: "Olvidadizo", clave: "segunda-2" })).st, 200);
+  assert.equal((await send("codigo", { clave: "segunda-2" })).st, 401, "sin sesión no se crea un código");
+  assert.equal((await send("codigo", { clave: "otra" }, rec.token)).st, 400);
+  const nuevo = await send("codigo", { clave: "segunda-2" }, rec.token);assert.ok(nuevo.codigo);
+  assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: rec.codigo, clave: "cuarta-44" })).st, 400, "el nuevo reemplaza al anterior");
+  users[0].rec_hash = null;assert.equal((await send("recuperar", { usuario: "Olvidadizo", codigo: nuevo.codigo, clave: "quinta-55" })).st, 400, "una cuenta sin código no se puede recuperar");
+});
+
+test("respaldo diario: copia todas las tablas en una transacción y no pisa la copia si algo no cierra", async () => {
+  const R = await import("../src/respaldo.mjs");
+  const esquema = createRequire(import.meta.url)("../store.js").SCHEMA + readFileSync(new URL("../src/metricas.mjs", import.meta.url), "utf8");
+  for (const [, t] of esquema.matchAll(/CREATE TABLE (?:IF NOT EXISTS )?(\w+)/g)) assert.ok(R.TABLAS.includes(t), "falta copiar la tabla " + t);
+  const env = { DATABASE_URL: "postgres://u:c@ep-uno-pooler.neon.tech/db", DATABASE_URL_RESPALDO: "postgres://u:c@ep-dos.neon.tech/db" };
+  let cuentas = 3, escritas = [];
+  const abrir = url => ({ leer: async q => { assert.match(url, /ep-uno/);return q.map((_, i) => ({ rows: [{ n: i ? 1 : cuentas, filas: "[]" }] })); }, escribir: async q => { assert.match(url, /ep-dos/);escritas.push(q); } });
+  const r = await R.copiar(env, abrir);
+  assert.deepEqual(r, { ok: true, tablas: R.TABLAS.length, filas: 3 + R.TABLAS.length - 1 });
+  assert.equal(escritas.length, 1, "todo en una sola transacción");assert.match(escritas[0][0][0], /^TRUNCATE /);
+  escritas = [];cuentas = 0;assert.equal((await R.copiar(env, abrir)).ok, false, "base principal vacía");
+  cuentas = 3;assert.equal((await R.copiar({ ...env, DATABASE_URL_RESPALDO: "postgres://x:y@ep-uno.neon.tech/db" }, abrir)).ok, false, "misma base, aunque cambie el pooler");
+  assert.equal((await R.copiar({ DATABASE_URL: env.DATABASE_URL }, abrir)).ok, false, "sin el secreto no hace nada");
+  assert.equal(escritas.length, 0);
+  await worker.scheduled({}, {});
 });

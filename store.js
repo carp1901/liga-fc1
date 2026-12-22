@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS usuarios(
  creado TIMESTAMPTZ NOT NULL DEFAULT now(),
  ultimo_ingreso TIMESTAMPTZ
 );
+ALTER TABLE usuarios ADD COLUMN IF NOT EXISTS rec_hash TEXT;
 CREATE TABLE IF NOT EXISTS sesiones(
  token_hash TEXT PRIMARY KEY,
  usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
@@ -242,10 +243,21 @@ async function registrar(usuario,clave){
   if(!USER_RE.test(usuario))return{error:'El usuario debe tener entre 3 y 16 caracteres: letras, números, _ . -'};
   if(RESERVED.test(usuario))return{error:'Ese nombre está reservado; elegí otro'};
   if(clave.length<6||clave.length>72)return{error:'La contraseña debe tener entre 6 y 72 caracteres'};
-  await ensure();const h=await hashPw(clave);
-  const r=await pool.query(`INSERT INTO usuarios(usuario,usuario_lc,pass_hash) VALUES($1,$2,$3) ON CONFLICT (usuario_lc) DO NOTHING RETURNING id,usuario`,[usuario,usuario.toLowerCase(),h]);
+  await ensure();const h=await hashPw(clave),codigo=recNuevo();
+  const r=await pool.query(`INSERT INTO usuarios(usuario,usuario_lc,pass_hash,rec_hash) VALUES($1,$2,$3,$4) ON CONFLICT (usuario_lc) DO NOTHING RETURNING id,usuario`,[usuario,usuario.toLowerCase(),h,recSha(codigo)]);
   if(!r.rowCount)return{error:'Ese usuario ya existe'};
-  return{token:await newSession(r.rows[0].id),usuario:r.rows[0].usuario}}
+  return{token:await newSession(r.rows[0].id),usuario:r.rows[0].usuario,codigo}}
+// Código de recuperación (igual que src/auth.mjs): se muestra una vez, en la base queda el hash y sirve una sola vez.
+const REC_ABC='23456789ABCDEFGHJKMNPQRSTUVWXYZ',recNuevo=()=>Array.from({length:12},()=>REC_ABC[crypto.randomInt(31)]).join('').replace(/(.{4})(?=.)/g,'$1-'),recLimpio=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,''),recSha=c=>sha('rec:'+recLimpio(c));
+async function recuperar(usuario,codigo,clave){
+  if(!configured)return{error:'Las cuentas no están disponibles en este servidor'};clave=String(clave||'');
+  if(clave.length<6||clave.length>72)return{error:'La contraseña debe tener entre 6 y 72 caracteres'};if(recLimpio(codigo).length!==12)return{error:'Usuario o código incorrectos'};
+  await ensure();const h=await hashPw(clave),nuevo=recNuevo();
+  const r=await pool.query(`UPDATE usuarios SET pass_hash=$3,rec_hash=$4,ultimo_ingreso=now() WHERE usuario_lc=$1 AND rec_hash=$2 RETURNING id,usuario`,[String(usuario||'').trim().toLowerCase(),recSha(codigo),h,recSha(nuevo)]),u=r.rows[0];
+  if(!u)return{error:'Usuario o código incorrectos'};await pool.query(`DELETE FROM sesiones WHERE usuario_id=$1`,[u.id]);for(const[k,c]of UCACHE)if(c.id===u.id)UCACHE.delete(k);
+  return{token:await newSession(u.id),usuario:u.usuario,codigo:nuevo}}
+async function codigoNuevo(uid,clave){await ensure();const r=await pool.query(`SELECT id,pass_hash FROM usuarios WHERE id=$1`,[uid]),u=r.rows[0],ok=await checkPw(String(clave||''),u?u.pass_hash:DUMMY_HASH);
+  if(!u||!ok)return{error:'Contraseña incorrecta'};const codigo=recNuevo();await pool.query(`UPDATE usuarios SET rec_hash=$2 WHERE id=$1`,[u.id,recSha(codigo)]);return{codigo}}
 async function login(usuario,clave){
   if(!configured)return{error:'Las cuentas no están disponibles en este servidor'};
   usuario=String(usuario||'').trim();clave=String(clave||'');await ensure();
@@ -455,4 +467,4 @@ async function quitarAmigo(uid,otro){
 const DSF_CACHE=Ranking.cacheCorto();
 async function desafioTabla(fecha,yo){if(!configured)return{enabled:false,fecha,jugaron:0,campeones:0,rows:[],yo:null};await ensure();const rows=await DSF_CACHE.get(fecha,async()=>(await pool.query(Ranking.DESAFIO_SQL,['desafio:'+fecha])).rows);return{enabled:true,fecha,...Ranking.tablaDesafio(rows,yo)}}
 async function desafios(uid){if(!configured)return{};await ensure();return Logros.desafiosDe((await pool.query(Logros.DESAFIOS_SQL,[uid])).rows)}
-module.exports={desafioTabla,desafios,definirDescripcion,cleanDesc,perfilPublico,rankingTecnicos,rankingHinchas,rankingMano,puntosTecnico,chatHistorial,chatEliminar,chatVotar,chatReaccionUsuarios,chatEnviar,chatEsModerador,chatModeracion,chatModeracionNombre,definirFavorito,amigos,solicitar,responder,cancelarSol,quitarAmigo,AMG_MAX,AMG_PEND,registrar,login,userByToken,logout,addCareers,perfil,USER_RE,init,register,insert,list,ranking,rankRows,club,clubStats,titulo,tituloInfo,status,SCHEMA,INSERT,LIST,COUNT,ALL};
+module.exports={desafioTabla,desafios,definirDescripcion,cleanDesc,perfilPublico,rankingTecnicos,rankingHinchas,rankingMano,puntosTecnico,chatHistorial,chatEliminar,chatVotar,chatReaccionUsuarios,chatEnviar,chatEsModerador,chatModeracion,chatModeracionNombre,definirFavorito,amigos,solicitar,responder,cancelarSol,quitarAmigo,AMG_MAX,AMG_PEND,registrar,recuperar,codigoNuevo,login,userByToken,logout,addCareers,perfil,USER_RE,init,register,insert,list,ranking,rankRows,club,clubStats,titulo,tituloInfo,status,SCHEMA,INSERT,LIST,COUNT,ALL};

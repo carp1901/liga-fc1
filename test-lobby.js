@@ -47,6 +47,21 @@ const T=D.DIVS.find(d=>d.id=='ar1').teams.map(t=>t.id);
  console.log('\n== filosofía online');
  {const room='lb8';E.act({a:'create',pid:'h',name:'Host',room,cfg:{div:'ar1',fmt:'liga1',n:4},phil:'rustica'});const r=E.rooms[room];
   E.act({a:'phil',pid:'h',room,v:''});ok(r.pl.h.phil=='rustica','una vez elegida no vuelve a «sin filosofía»');E.act({a:'phil',pid:'h',room,v:'ofensiva'});ok(r.pl.h.phil=='ofensiva','se puede cambiar por otra');}
+ console.log('\n== salas oficiales: arrancan solas desde 2 personas');
+ {E.CFG.ofWait=0.4;const abre=pid=>E.pubApi({op:'create',pid,name:pid,div:'ar2',fmt:'liga1',n:8,title:'B Nacional',oficial:'bnac'}).room,entra=(room,pid)=>E.pubApi({op:'play',room,pid,name:pid}),oye=(room,pid)=>E.listen(room,pid,()=>{});
+  const T2=D.DIVS.find(d=>d.id=='ar2').teams.map(t=>t.id);let room=abre('o1'),r=E.rooms[room];oye(room,'o1');await sleep(700);
+  ok(r.phase=='pick'&&!r.pub.arrAt,'con una sola persona no arranca ni corre la cuenta');
+  ok(/IA completa/.test(E.act({a:'addai',pid:'o1',room})||''),'el primero no puede llenarla con IA');
+  entra(room,'o2');oye(room,'o2');await sleep(60);ok(r.pub.arrAt>Date.now(),'con la segunda empieza la cuenta');
+  ok(E.pubList().find(x=>x.code==room).arr>0,'la lista informa cuánto falta');
+  E.act({a:'quit',pid:'o2',room});ok(!r.pl.o2&&r.order.length==1&&!r.pub.arrAt,'salir libera el lugar y frena la cuenta');
+  entra(room,'o3');oye(room,'o3');E.act({a:'pick',pid:'o1',room,team:T2[4]});r.pub.k=2;await until(()=>r.phase=='pre',3000);
+  const eq=r.order.map(p=>r.pl[p].team);ok(r.phase=='pre'&&r.order.length==8&&r.order.filter(p=>r.pl[p].bot).length==6,'al terminar arranca: 2 personas y 6 de la IA');
+  ok(r.pl.o1.team==T2[4]&&r.pl.o3.team&&r.pl.o3.tac&&new Set(eq).size==8&&eq.every(t=>T2.includes(t)),'respeta tu club; a quien no eligió le toca uno libre de la división');
+  E.CFG.ofWait=5;room=abre('p1');r=E.rooms[room];oye(room,'p1');entra(room,'p2');oye(room,'p2');await sleep(60);r.pub.arrAt=Date.now()+2000;entra(room,'p3');oye(room,'p3');await sleep(60);
+  ok(r.pub.arrAt-Date.now()>25000,'el que entra sobre la hora tiene 30 s para elegir club');
+  r.pl.p3.cb=null;r.pl.p3.lost=Date.now()-60000;await sleep(60);ok(!r.pl.p3&&r.order.length==2,'quien se desconecta libera el lugar');
+  E.act({a:'quit',pid:'p1',room});E.act({a:'quit',pid:'p2',room});ok(r.closed&&!E.pubList().some(x=>x.code==room),'si no queda nadie, la sala deja de listarse');}
  Object.keys(E.rooms).forEach(k=>{try{E.removeRoom?E.removeRoom(k):null}catch(e){}});
  console.log(fails?'\n'+fails+' FALLAS':'\nTodo OK');process.exit(fails?1:0);
 })();
