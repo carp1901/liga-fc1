@@ -890,7 +890,7 @@ function sjRecord(S,J){const C=sjCodec(S),T=S;J.ops=J.ops||[];J.tick=J.tick||0;l
   const ea=a.map(x=>C.enc(x,J.tick)),outer=tgt,inner=[];tgt=inner;let ret;try{ret=fn.apply(this,a)}finally{tgt=outer}
   const rec=['cb',k,ea,null,inner,null];rec[3]=C.enc(ret,J.tick);rec[5]=C.check(J.tick,[]).map(m=>[m[1],m[2]]);push(rec);clean=true;return ret};
  const fns=new Map();
- const P=new Proxy(T,{get(t,k){const v=t[k];if(typeof v=='function'&&typeof k=='string'&&Object.getPrototypeOf(t)[k]===v){let w=fns.get(k);if(!w){w=k=='step'?function(){if(!clean)pre();const r=t.step();push(['st',1]);clean=false;return r}:function(...a){pre();push(['c',k,a.map(x=>C.enc(x,J.tick))]);const r=t[k](...a);clean=false;return r};fns.set(k,w)}return w}return v},
+ const P=new Proxy(T,{get(t,k){const v=t[k];if(typeof v=='function'&&typeof k=='string'&&Object.getPrototypeOf(t)[k]===v){let w=fns.get(k);if(!w){w=k=='step'?function(){if(!clean)pre();const r=t.step();push(['st',1]);clean=false;return r}:k=='steps'?function(n){if(!clean)pre();for(let i=0;i<n;i++){t.step();push(['st',1])}clean=false}:function(...a){pre();push(['c',k,a.map(x=>C.enc(x,J.tick))]);const r=t[k](...a);clean=false;return r};fns.set(k,w)}return w}return v},
   set(t,k,v){pre();if(typeof v=='function'){t[k]=wrapCb(k,v);push(['s',k,{$f:1}])}else{t[k]=v;push(['s',k,C.enc(v,J.tick)])}clean=false;return true}});
  J.mark=()=>{pre();push(['h',sjHash(T)]);J.tick++;clean=false};
  return P}
@@ -942,6 +942,8 @@ class PsoRun{
  // se pone al día (entró tarde, recargó o la pestaña estuvo oculta): juega los penales viejos hasta el último; devuelve true cuando terminó
  skip(max){const to=this.known()-1;let n=0;while(this.shown<to&&n++<max)if(!this.step())break;return this.shown>=to}
 }
+// n pasos seguidos sin que el motor intervenga en el medio (salvo por los avisos, que se graban solos): el grabador revisa los objetos compartidos una vez por tanda y no antes de cada paso (era un tercio de la CPU del servidor)
+Sim.prototype.steps=function(n){for(let i=0;i<n;i++)this.step()};
 Sim.rec=sjRecord;Sim.Replay=SimReplay;Sim.Pso=PsoRun;
 const wideSlots=f=>{const o=[];for(let k=1;k<11;k++){const h=hom(f,k);if(h&&(h.wide||h.fb))o.push(k)}return o},API={roleLayout,wideSlots,Sim,sjRecord,SimReplay,sjHash,W,H,X0,Y0,FW,FH,GY0,GY1,R,BR};if(typeof module!=='undefined')module.exports=API;else window.SIM2D=API;
 })();
