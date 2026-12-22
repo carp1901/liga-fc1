@@ -33,13 +33,14 @@ ok(Array.isArray(pz) && ['mvp', 'gol', 'asi', 'arq', 'dt'].every(k => K(k)), 'la
   // nadie elegible tiene mejor nota respecto de su posición
   const L = Object.entries(R.pst).map(([k, e]) => { const c = k.lastIndexOf(':'), t = k.slice(0, c), x = D.squad(t)[+k.slice(c + 1)]; return { t, x, pj: e[0], nota: e[1] / e[0] / 10, tp: R.ptp[t] } });
   const pm = {}; L.forEach(y => { const q = pm[y.x.p] || (pm[y.x.p] = [0, 0]); q[0] += y.nota * y.pj; q[1] += y.pj });
-  const rel = y => Math.round((y.nota - pm[y.x.p][0] / pm[y.x.p][1]) * 1000) / 1000, yo = L.find(y => y.t === a.t && y.x.n === a.n);
+  const mx = Math.max(...Object.values(R.ptp)), rel = y => { const d = y.nota - pm[y.x.p][0] / pm[y.x.p][1]; return Math.round((d > 0 ? d * y.pj / (y.pj + mx / 2) : d) * 1000) / 1000 }, yo = L.find(y => y.t === a.t && y.x.n === a.n);
   ok(!L.some(y => y.x.p !== 'POR' && y.pj * 2 >= y.tp && rel(y) > rel(yo) + 1e-9), 'mejor jugador: tiene la mejor nota respecto de su posición entre los elegibles');
   const rv = K('rev'); if (rv) { const g = fila(R, rv); ok(Number.isFinite(g.x.age) && g.x.age <= 21 && g.e[0] * 10 >= g.tp * 3 && rv.v.age === g.x.age, 'revelación: ' + rv.n + ', ' + g.x.age + ' años, ' + g.e[0] + '/' + g.tp + ' partidos') }
   else ok(!L.some(y => Number.isFinite(y.x.age) && y.x.age <= 21 && y.pj * 10 >= y.tp * 3), 'sin revelación solo si nadie cumple la regla') }
 { const a = K('arq'), f = fila(R, a); ok(f.x.p === 'POR' && f.e[0] * 2 >= f.tp && a.v.gr === f.e[2] && a.v.vi === f.e[3], 'mejor arquero: es arquero, jugó ≥50 % y sus datos coinciden (' + a.n + ', ' + a.v.gr + ' goles en ' + a.v.pj + ')');
   const otros = Object.entries(R.pst).filter(([k, e]) => e[2] != null && e[0] * 2 >= R.ptp[k.slice(0, k.lastIndexOf(':'))]);
-  ok(!otros.some(([, e]) => e[2] / e[0] < a.v.gr / a.v.pj - 1e-9), 'mejor arquero: nadie elegible recibió menos goles por partido') }
+  const mx = Math.max(...Object.values(R.ptp)), arqs = Object.values(R.pst).filter(e => e[2] != null), md = arqs.reduce((s, e) => s + e[2], 0) / arqs.reduce((s, e) => s + e[0], 0), q = (gr, pj) => (gr + mx / 2 * md) / (pj + mx / 2);
+  ok(!otros.some(([, e]) => q(e[2], e[0]) < q(a.v.gr, a.v.pj) - 1e-6), 'mejor arquero: nadie elegible tiene mejor promedio de goles recibidos según su participación') }
 ok(K('gol').n === V.gs[0].n && K('gol').v === V.gs[0].v && K('asi').n === V.as[0].n && K('asi').v === V.as[0].v, 'goleador y asistidor coinciden con las tablas de la vista');
 ok(K('dt').t === R.champ || (K('dt').v && K('dt').v.pos < K('dt').v.esp), 'DT: el campeón o uno que superó lo esperado');
 ok(JSON.stringify(E.awards(R)) === JSON.stringify(pz), 'determinista: calcular de nuevo da lo mismo');
@@ -54,6 +55,16 @@ ok(Object.values(R.ptp).every(n => n === TEAMS.length - 1), 'cada club jugó ' +
   const p = c.V && c.V.pz || [], dt = p.find(a => a.k === 'dt');
   ok(c.R.phase === 'end' && p.length >= 4, 'la copa también tiene premios: ' + p.map(a => a.k).join(', '));
   ok(dt && dt.t === c.R.champ && !dt.v, 'en copa el DT del torneo es el del campeón') }
+
+// ---- Copa: el arquero eliminado en el primer partido no gana (aunque no haya recibido goles) ----
+{ const ids = TEAMS.slice(0, 8), por = t => D.squad(t).findIndex(x => x.p === 'POR'), pst = {}, ptp = {};
+  // [club, partidos, recibidos, vallas]: eliminado de entrada con 0 goles; campeón con 1 gol en 3; finalista con 4 en 3; semifinalista con 1 en 2
+  [[ids[0], 1, 0, 1], [ids[1], 3, 1, 2], [ids[2], 3, 4, 0], [ids[3], 2, 1, 1], [ids[4], 1, 2, 0]].forEach(([t, pj, gr, vi]) => { pst[t + ':' + por(t)] = [pj, 70 * pj, gr, vi]; ptp[t] = pj });
+  // el mejor del partido, eliminado en primera ronda, contra uno bueno que jugó la final
+  const camp = t => D.squad(t).findIndex(x => x.p === 'MED'); pst[ids[0] + ':' + camp(ids[0])] = [1, 95]; pst[ids[1] + ':' + camp(ids[1])] = [3, 225]; pst[ids[2] + ':' + camp(ids[2])] = [3, 180];
+  const p = E.awards({ cfg: { fmt: 'copa' }, champ: ids[1], order: ['p0'], pl: { p0: { name: 'Lucía', team: ids[1], bot: false } }, pst, ptp, sc: {} }), a = p.find(x => x.k === 'arq'), m = p.find(x => x.k === 'mvp');
+  ok(a.t === ids[1] && a.v.pj === 3 && a.v.gr === 1, 'copa: el mejor arquero es el del campeón (1 gol en 3), no el eliminado en el primer partido con 0');
+  ok(m.t === ids[1], 'copa: el mejor jugador tampoco puede ser uno que jugó un solo partido') }
 
 // ---- DT y revelación con datos armados ----
 ok(E.awards.toString().includes('preNum(b,adj)-preNum(a,adj)') && typeof E.preNum('boca') === 'number', 'DT: el puesto esperado se ordena por fuerza numérica (preRate devuelve {a,m,d})');

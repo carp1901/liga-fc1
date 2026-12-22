@@ -92,9 +92,30 @@ export async function login(env, username, password) {
   const valid = await verifyPassword(clave, user ? user.pass_hash : "");
   if (!user || !valid) return { error: "Usuario o contraseña incorrectos" };
 
+  // La sesión se crea antes de mirar el baneo: si la cuenta se banea justo en el medio, o se borra acá o la borra el baneo.
+  const token = await createSession(env, user.id);
+  const ban = await banOf(env, user.id);
+  if (ban) {
+    await dbQuery(env, "DELETE FROM sesiones WHERE usuario_id=$1", [user.id]);
+    return { error: "Esta cuenta está suspendida. Motivo: " + ban.razon, baneada: true };
+  }
   await dbQuery(env, "UPDATE usuarios SET ultimo_ingreso=now() WHERE id=$1", [user.id]);
   await dbQuery(env, "DELETE FROM sesiones WHERE vence<now()", []);
-  return { token: await createSession(env, user.id), usuario: user.usuario };
+  return { token, usuario: user.usuario };
+}
+
+// Cuenta baneada (cuentas.mjs). Si la tabla todavía no existe, nadie está baneado y el ingreso sigue igual.
+async function banOf(env, userId) {
+  try {
+    return (await dbQuery(env, "SELECT razon FROM cuentas_baneadas WHERE usuario_id=$1", [userId])).rows[0] || null;
+  } catch (error) {
+    if (error?.code === "42P01" || /relation "?cuentas_baneadas"? does not exist/i.test(String(error?.message || ""))) return null;
+    throw error;
+  }
+}
+// Olvida las sesiones en caché de una cuenta (baneo o borrado). En otras instancias del Worker el caché vence solo en 30 s.
+export function forgetUser(userId) {
+  for (const [hash, cached] of USER_CACHE) if (cached.id === userId) USER_CACHE.delete(hash);
 }
 
 export async function userByToken(env, token) {
@@ -147,6 +168,6 @@ export async function deleteAccount(env, userId, password) {
   await dbQuery(env, "DELETE FROM chat_mensajes WHERE usuario_id=$1", [user.id]);
   await dbQuery(env, "UPDATE titulos SET dt=$2 WHERE dt=$1", [user.usuario, DELETED_DT]);
   await dbQuery(env, "DELETE FROM usuarios WHERE id=$1", [user.id]);
-  for (const [hash, cached] of USER_CACHE) if (cached.id === user.id) USER_CACHE.delete(hash);
+  forgetUser(user.id);
   return { ok: 1 };
 }

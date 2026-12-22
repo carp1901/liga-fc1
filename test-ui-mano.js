@@ -16,9 +16,12 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     const T = await A.evaluate(() => DATA.DIVS.find(d => d.id == 'ar1').teams.map(t => t.id).filter(id => !['boca', 'river'].includes(id)).slice(0, 2));
     ok(!(await A.evaluate(async ([c, t]) => { OFF = false; room = c; let e = await post({ a: 'create', cfg: { div: 'ar1', fmt: 'copa', n: 2, legs: 1 } }); if (!e) e = await post({ a: 'pick', team: t }); if (!e) start(); return e; }, [code, T[0]])), 'Ana crea la sala de 2 con ' + T[0]);
     ok(!(await B.evaluate(async ([c, t]) => { OFF = false; room = c; let e = await post({ a: 'join', cfg: {} }); if (!e) e = await post({ a: 'pick', team: t }); if (!e) start(); return e; }, [code, T[1]])), 'Beto entra con ' + T[1]);
-    // jugar rápido hasta el final: los dos dan «listo» en cada pausa
-    const fin = async () => { for (let i = 0; i < 900; i++) { const ph = await A.evaluate(() => S && S.phase); if (ph == 'end') return true; await Promise.all([A, B].map(p => p.evaluate(() => { if (!document.querySelector('#drw').hidden) drawClose(); if (S && S.phase != 'end') post({ a: 'ready', v: true }); }))); await A.waitForTimeout(150); } return false; };
+    // jugar rápido hasta el final: los dos dan «listo» en cada pausa y, si hay penales, eligen (sin elegir, cada remate espera 60 s)
+    const fin = async () => { for (let i = 0; i < 900; i++) { const ph = await A.evaluate(() => S && S.phase); if (ph == 'end') return true; await Promise.all([A, B].map(p => p.evaluate(() => { if (!document.querySelector('#drw').hidden) drawClose(); if (S && S.phase != 'end') post({ a: 'ready', v: true }); if (S && S.phase == 'psel') post({ a: 'pready' }); const pd = S && S.phase == 'pso' && S.ps && S.ps.items.map(x => x.pd).find(x => x && x.pr && !x.done); if (pd) post({ a: 'pdec', id: pd.id, d: 'LCR'[Math.floor(Math.random() * 3)] }); }))); await A.waitForTimeout(150); } return false; };
     ok(await fin(), 'se juega el mano a mano hasta el final');
+    // al terminar, cada técnico ve la tapa del diario de su partido (después de la consagración) y la cierra con «Continuar»
+    const tapa = p => p.waitForFunction(() => { if (CHS) champNext(); else if (PZ) pzClose(); return !$('#shm').hidden && TAPON && $('#shi img'); }, null, { timeout: 30000, polling: 300 }).then(() => p.click('#shx'));
+    await Promise.all([tapa(A), tapa(B)]); ok(await A.evaluate(() => $('#shm').hidden), 'los dos técnicos ven la tapa del partido y la cierran');
     await A.waitForFunction(() => document.querySelector('[data-rm="1"]'), null, { timeout: 15000 });
     const l1 = await A.evaluate(() => ({ tid: S.ct, home: S.br && S.br[0] && S.br[0][0] && S.br[0][0].a }));
     ok(await A.evaluate(() => /Revancha/.test(document.querySelector('[data-rm="1"]').textContent)), 'al final aparece el botón «Revancha»');
@@ -35,7 +38,7 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     ok(l2.rmn === 1 && l2.pj, 'la sala vuelve a empezar (revancha n.º 1, tabla en 0) — fase ' + l2.ph);
     ok(l2.home && l2.home != l1.home, 'la localía se invierte');
     ok(await fin(), 'se juega la revancha');
-    ok(await A.evaluate(() => /Revancha n\.º 1/.test(document.body.textContent)), 'el cartel final dice «Revancha n.º 1»');
+    ok(await A.waitForFunction(() => /Revancha n\.º 1/.test(document.body.textContent), null, { timeout: 8000 }).then(() => true, () => false), 'el cartel final dice «Revancha n.º 1»');
 
     // tarjeta del perfil con datos armados (rival, racha y récord por rival)
     const card = await A.evaluate(() => { const h = mmCard({ jugados: 7, ganados: 5, perdidos: 2, racha: { t: 'g', n: 3 }, mejor: 4,

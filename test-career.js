@@ -24,6 +24,13 @@ async function run(label,cfg,team){
  await run('liga',{div:'ar1',fmt:'liga1',n:4},'boca');
  await run('copa',{div:'ar1',fmt:'copa',n:4,legs:1,seed:'rand'},'river');
  await run('barrial',{div:'cup:oeste',fmt:'liga1',n:4},D.CUPS.find(c=>c.id=='oeste').clubs[0]);
+ console.log('\n== personalizada de 30 equipos por categoría');
+ {const base={k:2,ud:3,fmt:'liga1',spd:1,picks:[[],[]],me:{club:'boca',cat:0}},car=E.careerNew({...base,n:30});
+ ok(!car.error&&car.cats.length==2&&car.cats.every(c=>c.teams.length==30),'arma dos categorías de 30'+(car.error?': '+car.error:''));
+ ok(!!E.careerNew({...base,n:32}).error&&!!E.careerNew({...base,n:21}).error,'32 y 21 equipos siguen siendo inválidos');
+ const cfg=E.careerCfg(car),er=E.act({a:'create',off:1,speed:100,room:'car30x',pid:'yo',name:'Yo',cfg});ok(!er&&!!E.rooms.car30x,'la sala acepta la temporada de 30'+(er?': '+er:''));
+ if(E.rooms.car30x){clearInterval(E.rooms.car30x.timer);delete E.rooms.car30x}
+ const r=E.careerClose(car,cfg.teams.map((id,i)=>({id,pj:29,gf:60-i,ga:i,pts:87-i*2,g:20,e:5,p:4})));ok(!r.error&&r.car.cats.every(c=>c.teams.length==30),'la temporada cierra con ascensos y siguen siendo 30')}
  console.log('\n== casos inválidos');
  ok(E.restore('{no es json',{pid:'a'}).error,'texto dañado → error claro');
  ok(E.restore(JSON.stringify({v:1,room:{cfg:{},pl:{},order:[],table:{},phase:'m1'}}),{pid:'a'}).error,'foto en fase no segura / vacía → error');

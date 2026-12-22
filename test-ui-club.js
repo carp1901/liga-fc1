@@ -36,6 +36,14 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     const cl = await p.evaluate(() => { const c = document.querySelector('#club'); return { txt: c.textContent, cur: PGN.cur, dias: c.querySelectorAll('.cald.pj').length, sun: [...c.querySelectorAll('.cald.pj')].every(b => new Date(b.dataset.cld + 'T12:00:00Z').getUTCDay() === 0 || /Copa/.test(b.getAttribute('aria-label'))) }; });
     ok(cl.cur === 3 && /La directiva/.test(cl.txt) && /Objetivo/.test(cl.txt) && /La hinchada/.test(cl.txt) && /60 %/.test(cl.txt), 'Club: directiva con objetivo y hinchada al 60 %');
     ok(cl.dias > 0 && cl.sun, 'calendario por mes: ' + cl.dias + ' partidos este mes, todos en domingo');
+    const cab = await p.evaluate(() => { const q = s => document.querySelector('#club ' + s), nx = CLROWS.find(x => x.r > S.round && x.o); return { st: [...document.querySelectorAll('#club .clst b')].map(b => b.textContent), nx: q('.clnx') && q('.clnx').textContent.includes(TM[nx.o].name), fm: !!q('.clfm'), fuera: [...document.querySelectorAll('#club *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).length }; });
+    ok(cab.st.length === 3 && cab.st[0] === '—' && cab.nx && !cab.fm && !cab.fuera, 'cabecera: puesto sin definir antes de jugar, próximo partido y nada fuera de la pantalla');
+    const cf = await p.evaluate(() => { const mira = c => { CAR.hin.conf = c; cache['#club'] = ''; render(); const b = document.querySelector('#clhin .dirb'); return b.className.replace('dirb', '').trim(); }, r = [mira(80), mira(50), mira(10)]; mira(60); return r; });
+    // con la confianza en 10 puede aparecer «la barra», como en el juego: se la atiende para seguir
+    await p.waitForTimeout(500); if (await p.evaluate(() => { const o = document.getElementById('barc'); return !!o && !o.hidden; })) await p.click('#barc [data-barra]');
+    ok(cf.join('|') === 'alta||baja', 'la barra de confianza cambia de color según el nivel');
+    const pos = await p.evaluate(() => { const t = S.table.map((q, i) => ({ ...q, pj: 2, g: 1, e: 0, p: 1, gf: 5 - i, ga: 2, pts: 20 - i })), id = S.me.team; t.find(q => q.id === id).pts = 15.5; const a = clPos({ ...S, table: t }, id), ot = t.map(q => q.id).filter(x => x !== id), z = [[id, ot[4]], ot.filter((_, i) => i !== 4)], b = clPos({ ...S, cfg: { ...S.cfg, zones: z }, table: t }, id); return [a.pos, b.pos, b.z, clPos({ ...S, cfg: { ...S.cfg, fmt: 'copa' } }, id)]; });
+    ok(pos[1] === 1 && pos[0] > 1 && pos[2] === 'Zona A' && pos[3] === null, 'el puesto sale de su zona y en una copa no se muestra (' + pos.slice(0, 3).join(', ') + ')');
     await foto(p, '1-arriba');
     // tocar un día muestra el detalle
     const d0 = await p.evaluate(() => document.querySelector('#club .cald.pj').dataset.cld);
@@ -45,10 +53,21 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     ok(await p.evaluate(() => /marzo|febrero|abril/i.test(document.querySelector('#club .calh b').textContent)), 'se puede pasar de mes (' + await p.evaluate(() => document.querySelector('#club .calh b').textContent) + ')');
     await p.locator('#club .calg').scrollIntoViewIfNeeded(); await foto(p, '2-calendario', '#club .box:nth-child(4)');
 
+    const fijo = await p.evaluate(async () => { const n = document.querySelector('#clkit'); for (let i = 0; i < 5; i++) { render(); await new Promise(r => setTimeout(r, 60)); } return n.isConnected; });
+    ok(fijo, 'la pestaña no se rearma si no cambió nada (no corta el selector de color ni el desplazamiento)');
     // camiseta propia
     await p.click('#club [data-kits="stripes"]');
     await p.evaluate(() => { const i = document.querySelector('#club [data-kitc="c1"]'); i.value = '#123456'; i.dispatchEvent(new Event('change', { bubbles: true })); });
     const kit = await p.evaluate(() => ({ k: KIT_STYLES.racing, ls: JSON.parse(localStorage.kitmio || '{}').racing }));
+    // la ficha de la cancha y la vista previa salen de la misma geometría, y la cabecera lleva la misma camiseta
+    const dis = await p.evaluate(() => { const id = 'racing', o = { ...KIT_STYLES[id] }, malos = []; for (const [k] of KITD) { KIT_STYLES[id] = kitCon(id, k); const n = (kitSvg(id, 40).match(/<(polygon|circle)[^>]*fill="[^"]+"\/>/g) || []).length, f = KITG[k]; if (!f || n < f.length || !/gradient|data:image\/svg/.test(kitBg(id)) || /undefined|NaN/.test(kitSvg(id, 40) + kitBg(id))) malos.push(k); } KIT_STYLES[id] = o; KIT_STYLES[id] = kitCon(id, 'v'); const bg = kitBg(id), v = (bg.match(/%3Cpolygon/g) || []).length * (/no-repeat/.test(bg) ? 1 : 9); KIT_STYLES[id] = o; return { malos, v, n: KITD.length, cab: document.querySelector('#club .exhe').style.backgroundImage }; });
+    ok(!dis.malos.length && dis.n >= 25 && dis.v === 1, dis.n + ' diseños, todos con ficha, vista previa y banner; la V aparece una sola vez' + (dis.malos.length ? ' (mal: ' + dis.malos + ')' : ''));
+    ok(/repeating-linear-gradient/.test(dis.cab) && /18, 52, 86/.test(dis.cab), 'la cabecera usa la camiseta elegida: bastones con el color nuevo');
+    const todos = await p.evaluate(() => { const c = () => document.querySelectorAll('#club [data-kits]').length, a = c(); document.querySelector('#club [data-kitm]').click(); return new Promise(r => setTimeout(() => r([a, c(), KITD.length]), 200)); });
+    ok(todos[0] < 12 && todos[1] === todos[2], '«Ver los diseños» muestra todos (' + todos.join(' → ') + ')');
+    await p.click('#club [data-kits="tricolor"]'); const tri = await p.evaluate(() => ({ c3: !!document.querySelector('#club [data-kitc="c3"]'), k: KIT_STYLES.racing }));
+    ok(tri.c3 && tri.k.s === 'tricolor' && tri.k.c3 && tri.k.c3 !== tri.k.c2, 'un diseño de tres colores suma el selector del tercero'); await foto(p, '3b-tricolor');
+    await p.click('#club [data-kitx]'); ok(await p.evaluate(c => KIT_STYLES.racing.c1 === c.c2 && KIT_STYLES.racing.c2 === c.c1, tri.k), '«Invertir colores» los cambia de lugar'); await p.click('#club [data-kitx]'); await p.click('#club [data-kits="stripes"]');
     ok(kit.k.s === 'stripes' && kit.k.c1 === '#123456' && kit.ls && kit.ls.c1 === '#123456', 'la camiseta cambia el diseño y el color y se guarda');
     await p.locator('#club .kitf').scrollIntoViewIfNeeded(); await foto(p, '3-camiseta', '#club .box:nth-child(5)');
 
@@ -56,7 +75,7 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     const baja = await p.evaluate(() => { CAR.hin.conf = 60; const fh = [[['racing', 'independiente', 0, 3, '', 'l']]]; hinTick({ ...S, fh, phase: 'lobby' }); return CAR.hin.conf; });
     ok(baja === 60 - 15 - 2, 'perder el clásico de local baja la hinchada 17 puntos (' + baja + ')');
     await p.evaluate(() => { CAR.hin.conf = 20; CAR.hin.bk = ''; BARRA = null; const v = { ...S, next: { o: 'independiente', h: 1 } }; barraTick(v); if (BARRA) barraUI(); });
-    const br = await p.evaluate(() => { const c = document.querySelector('#barc'), r = c && c.getBoundingClientRect(); return { vis: !!c && !c.hidden && getComputedStyle(c).position === 'fixed' && r.width >= innerWidth - 1, fuera: !document.querySelector('#rnd #barc') && !document.querySelector('#rnd .bfr'), txt: c ? c.textContent : '', duro: !!document.querySelector('#barc.duro'), escudo: !!document.querySelector('#barc .bct svg, #barc .bct img'), conf: document.querySelector('#barc .bcm i') && document.querySelector('#barc .bcm i').style.width, kit: !!document.querySelector('#club .clh svg.kitj clipPath circle') }; });
+    const br = await p.evaluate(() => { const c = document.querySelector('#barc'), r = c && c.getBoundingClientRect(); return { vis: !!c && !c.hidden && getComputedStyle(c).position === 'fixed' && r.width >= innerWidth - 1, fuera: !document.querySelector('#rnd #barc') && !document.querySelector('#rnd .bfr'), txt: c ? c.textContent : '', duro: !!document.querySelector('#barc.duro'), escudo: !!document.querySelector('#barc .bct svg, #barc .bct img'), conf: document.querySelector('#barc .bcm i') && document.querySelector('#barc .bcm i').style.width, kit: !!document.querySelector('#club .clkv svg.kitj clipPath circle') }; });
     ok(br.vis && br.fuera && /La barra te apretó/i.test(br.txt) && br.duro && br.escudo && br.conf === '20%' && br.kit && /clásico/.test(br.txt) && /te vas/.test(br.txt), 'con el clásico cerca y la hinchada baja, la barra aprieta: carta flotante con escudo y confianza (' + br.conf + ')');
     await p.waitForTimeout(450); await foto(p, '4-barra');
     await p.click('#barc [data-barra]');

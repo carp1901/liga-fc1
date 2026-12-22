@@ -1,5 +1,5 @@
 // Genera public/clasicos.js con las rivalidades de cada club: principal y secundaria (0 a 2).
-// Fuente: la lista del dueño (planteles/fuentes/rivalidades-dueno-2026-12-15.md) con dos correcciones suyas del 15/12.
+// Fuente: la lista del dueño (planteles/fuentes/rivalidades-dueno-2026-12-15.md) con sus correcciones posteriores (CORRECCIONES).
 // Los nombres de los clásicos salen de planteles/fuentes/clasicos-2026-12-15.md (Wikipedia y diarios). No se completa nada
 // por cercanía: «—» queda vacío y un rival que no está en el juego se descarta.
 // Uso: node tools/generar-clasicos.js          → escribe public/clasicos.js
@@ -9,17 +9,20 @@ const fs = require('fs'), path = require('path');
 const { DIVS, TM } = require('../public/data');
 const LISTA = path.join(__dirname, '..', 'planteles', 'fuentes', 'rivalidades-dueno-2026-12-15.md');
 
-// Correcciones del dueño sobre su propia lista (15/12): [club, casillero, rival]
-const CORRECCIONES = [['union', 1, 'newells'], ['velez', 1, 'huracan']];
+// Correcciones del dueño sobre su propia lista: [club, casillero, rival]. 15/12: Unión y Vélez.
+// 22/12: Gimnasia (CdU)–Juventud Unida (G) es clásico (principales mutuos); el principal que tenía, Def. Belgrano (VR), pasa a secundario.
+const CORRECCIONES = [['union', 1, 'newells'], ['velez', 1, 'huracan'], ['gimcdu', 0, 'juventudunidag'], ['gimcdu', 1, 'defbelgranovr']];
 // Nombres de la lista que no coinciden literal con TM[id].name
 const ALIAS = { 'Estrella de Berisso': 'estrellaberisso', 'Leandro N. Alem': 'alem', 'Defensa y Justicia': 'defensa', 'Estrella del Sur': 'estrelladelsur', 'Villa San Carlos': 'villasancarlos', 'Defensores de Glew': 'defglew' };
 // Rivales de la lista que no están en el juego: se descartan (el casillero queda vacío)
 const FUERA = new Set();   // hasta 2026: Altos Hornos Zapla, que entró al Federal A en 2027
-// Ascendidos al Federal A 2027 que no están en la lista del dueño: sin rivales hasta que los agregue.
+// Clubes sin categoría en 2027 (ocultos): conservan los rivales de la lista.
 const ARCHIVO_2027 = ['santamarina', 'sarmientores', 'soldemayo', 'tucumancentral', 'muniz'];
-const SIN_FILA = new Set(['huracaniw', 'juventudunidag', 'pacificoga']);
+// Ascendidos al Federal A 2027 que no están en la lista: el dueño buscó y no encontró rivales (22/12).
+const SIN_FILA = new Set(['huracaniw', 'pacificoga']);
 // Zapla no tiene fila propia, pero la lista lo pone de principal de Gimnasia (J): el dueño confirmó el clásico el 22/12.
-const FILAS_2027 = { zapla: ['gimnasiajujuy', null] };
+// Juventud Unida (G): principal y secundario que pasó el dueño el 22/12.
+const FILAS_2027 = { zapla: ['gimnasiajujuy', null], juventudunidag: ['gimcdu', 'douglashaig'] };
 // Nombre propio del clásico, cuando lo tiene (fuentes: clasicos-2026-12-15.md)
 const NOMBRES = {
   'boca|river': 'Superclásico', 'independiente|racing': 'Clásico de Avellaneda', 'newells|rosario': 'Clásico rosarino',

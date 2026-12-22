@@ -38,7 +38,7 @@ export function offlineTitleRecord(b,D) {
   const clubs=cup?(cup.l3?[...cup.clubs,...(((D.INTL||[]).find(x=>x.id==="libertadores")||{}).clubs||[])]:cup.clubs):dv?dv.teams.map(x=>x.id):all?(D.DIVS||[]).flatMap(x=>x.teams.map(t=>t.id)):arg?(D.DIVS||[]).filter(x=>/^ar\d+$/.test(x.id)).flatMap(x=>x.teams.map(t=>t.id)):pers?Object.keys(D.TM||{}):null;   // REA-03: la Copa Argentina solo tiene clubes de divisiones argentinas
   if(!clubs)return "Competición inválida"; if(!clubs.includes(club)||!D.TM?.[club])return "El club no pertenece a esa competición";
   if(!(n>=4&&n<=clubs.length)||(cup&&cup.l3&&n>cup.clubs.length+8))return "Cantidad de equipos inválida";
-  if(pers&&!((real||custom?n<=40:n<=20&&n%2===0)&&fmt!=="copa"))return "Cantidad de equipos inválida";
+  if(pers&&!((real||custom?n<=40:n<=30&&n%2===0)&&fmt!=="copa"))return "Cantidad de equipos inválida";
   if(arg&&!(fmt==="copa"&&n===64))return "Cantidad de equipos inválida";
   return {tid,club,clubNombre:D.TM[club].name,dt:String(b.dt||"").replace(/[<>&"]/g,"").slice(0,16)||null,mod:"offline",comp:cup?cup.id:comp,compNombre:cup?cup.title:dv?dv.name:arg?"Copa Argentina":real?"Clásico realista":custom?(String(b.compNombre||"").trim()&&String(b.compNombre).trim()!=="custom"?String(b.compNombre).replace(/[<>&"]/g,"").slice(0,60):"Carrera personalizada"):pers?"Clásico personalizado":"Todas las divisiones",fmt,n,competitivo:n>=MIN_EQUIPOS,at:Date.now(),ver:"offline-informado"};
 }

@@ -26,9 +26,9 @@ ok(S.l3 === 1, 'la copa lleva el playoff contra los terceros de la Libertadores'
 const malos = [];
 for (const id of ext) {
   const s = SQ[id] || [], arq = s.filter(p => p.p === 'POR').length;
-  if (!(s.length >= 20 && s.length <= 32 && arq >= 2 && s.every(p => p.ratingSource && p.r >= 45 && p.r <= 88))) malos.push(id + ' (' + s.length + ' jug., ' + arq + ' arq.)');
+  if (!(s.length >= 20 && s.length <= 32 && arq >= 2 && s.every(p => p.ratingSource && p.r >= 35 && p.r <= 78))) malos.push(id + ' (' + s.length + ' jug., ' + arq + ' arq.)');
 }
-ok(!malos.length, 'cada extranjero: 20–32 jugadores, ≥2 arqueros, media 45–88 con rating_source' + (malos.length ? ': ' + malos.join(', ') : ''));
+ok(!malos.length, 'cada extranjero: 20–32 jugadores, ≥2 arqueros, media 35–78 (escala real) con rating_source' + (malos.length ? ': ' + malos.join(', ') : ''));
 ok(ext.every(id => (SQ[id] || []).every(p => /valor de mercado|mediana de la línea/.test(p.ratingSource))), 'todas las medias rotuladas como estimadas');
 ok(ext.every(id => new Set((SQ[id] || []).map(p => p.n.toLowerCase())).size === (SQ[id] || []).length), 'sin nombres repetidos dentro de un club (los homónimos llevan el año)');
 
