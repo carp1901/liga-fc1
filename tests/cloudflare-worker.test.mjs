@@ -1305,6 +1305,109 @@ test("random matchmaking queue survives Durable Object reconstruction", async ()
 });
 
 
+// ---- Mano a mano contra un rival al azar: el emparejador solo junta; cada partido vive en su propia sala (código mm…).
+const askMano = async (env, pid, extra = {}, headers) => {
+  const response = await worker.fetch(post("https://game.test/api/mano", { pid, name: "DT " + pid, ...extra }, headers), env);
+  return { status: response.status, ...(await response.json()) };
+};
+const openStream = async (env, room, pid) => {
+  const response = await worker.fetch(new Request(`https://game.test/ev?room=${room}&pid=${pid}`), env);
+  assert.equal(response.status, 200);
+  return response.body.getReader();
+};
+const clearMano = () => { for (const [code, room] of Object.entries(Engine.rooms)) if (room.mm) Engine.removeRoom(code); };
+
+test("mano a mano al azar: junta de a dos, cada partido en su propia sala de ROOMS", async () => {
+  clearMano();
+  const { env, storages, randomStorages } = mockEnv();
+  const a = await askMano(env, "mm-a");
+  assert.equal(a.status, 200);
+  assert.match(a.room, /^mm[a-z0-9]{8}$/);
+  assert.equal(storages.get(a.room).data.get("game-room").phase, "mmq");
+  const wait = storages.get(a.room).alarm - Date.now();
+  assert.ok(wait > 8000 && wait <= 10000, "mientras espera, una alarma cada 10 s (" + wait + ")");
+  assert.deepEqual(randomStorages.get("global").data.get("mano-open"), [a.room]);
+  assert.equal((await askMano(env, "mm-a")).room, a.room, "volver a pedir devuelve la misma sala");
+  const b = await askMano(env, "mm-b");
+  assert.equal(b.room, a.room);
+  assert.equal(storages.get(a.room).data.get("game-room").phase, "mmc");
+  assert.ok(storages.get(a.room).alarm - Date.now() < 1100, "con rival, el reloj de la sala arranca enseguida");
+  assert.deepEqual(randomStorages.get("global").data.get("mano-open"), []);
+  assert.equal([...randomStorages.get("global").data.keys()].some(k => k.startsWith("random-room:")), false);
+  const c = await askMano(env, "mm-c");
+  assert.notEqual(c.room, a.room);
+  const reader = await openStream(env, a.room, "mm-b");
+  await reader.read();
+  assert.match(new TextDecoder().decode((await reader.read()).value), /"phase":"mmc"/);
+  await reader.cancel();
+  clearMano();
+});
+
+test("mano a mano al azar: el uid del pedido no se cree, la misma cuenta no se empareja y la bloqueada recibe 403", async () => {
+  clearMano();
+  const { env, storages } = mockEnv();
+  const g = await askMano(env, "mm-g", { uid: 999 });
+  assert.equal(storages.get(g.room).data.get("game-room").pl["mm-g"].uid, undefined);
+  clearMano();
+  const { env: env2, randomStorages } = mockEnv();
+  const direct = (pid, uid) => env2.RANDOM.get("global").fetch(new Request("https://random.internal/mano", {
+    method: "POST", headers: { "content-type": "application/json", "x-clash-auth-user-id": String(uid) }, body: JSON.stringify({ pid, name: pid })
+  }));
+  const one = await (await direct("mm-1", 71)).json(), two = await (await direct("mm-2", 71)).json();
+  assert.notEqual(one.room, two.room);
+  assert.equal(randomStorages.get("global").data.get("mano-open").length, 2);
+  const three = await (await direct("mm-3", 72)).json();
+  assert.equal(three.room, one.room, "otra cuenta entra a la que espera hace más");
+  env2.LOBBY.get = () => ({ fetch: async () => new Response(JSON.stringify({ blocked: true, error: "Bloqueado por abandonos" })) });
+  const blocked = await direct("mm-4", 73);
+  assert.equal(blocked.status, 403);
+  assert.equal((await blocked.json()).error, "Bloqueado por abandonos");
+  clearMano();
+});
+
+test("mano a mano al azar: la sala vencida o abandonada se descarta y se abre otra", async () => {
+  clearMano();
+  const { env, storages, randomStorages } = mockEnv();
+  const a = await askMano(env, "mm-v1");
+  Engine.rooms[a.room].mm.until = Date.now() - 1;
+  const b = await askMano(env, "mm-v2");
+  assert.notEqual(b.room, a.room);
+  assert.deepEqual(randomStorages.get("global").data.get("mano-open"), [b.room]);
+  await env.ROOMS.get(a.room).instance.alarm();
+  assert.equal(storages.get(a.room).data.get("game-room").closed, "sinrival");
+  Engine.rooms[b.room].pl["mm-v2"].lost = Date.now() - 6000;
+  const c = await askMano(env, "mm-v3");
+  assert.notEqual(c.room, b.room);
+  clearMano();
+});
+
+test("mano a mano al azar: emparejador y sala sobreviven a la reconstrucción del Durable Object", async () => {
+  clearMano();
+  const { env, storages, randomStorages } = mockEnv();
+  const a = await askMano(env, "mm-r1");
+  const random = new RandomCoordinator({ storage: randomStorages.get("global") }, env);
+  env.RANDOM.get = () => ({ fetch: request => random.fetch(request), instance: random });
+  Engine.removeRoom(a.room);
+  const room = new RoomCoordinator({ storage: storages.get(a.room) }, env), get = env.ROOMS.get;
+  env.ROOMS.get = id => id === a.room ? { fetch: request => room.fetch(request), instance: room } : get(id);
+  const b = await askMano(env, "mm-r2");
+  assert.equal(b.room, a.room);
+  for (const [pid, team] of [["mm-r1", "boca"], ["mm-r2", "uy_nacional"]]) {
+    const response = await worker.fetch(post("https://game.test/act", { a: "mmclub", room: a.room, pid, team }), env);
+    assert.equal(response.status, 200);
+  }
+  const saved = storages.get(a.room).data.get("game-room");
+  assert.equal(saved.phase, "mms");
+  assert.ok(saved.mm.vn.n);
+  clearMano();
+});
+
+test("mano a mano al azar: la ruta interna de la sala no se puede llamar desde afuera", async () => {
+  const { env } = mockEnv();
+  const response = await worker.fetch(post("https://game.test/room/mmabcdefgh/mano", { op: "create", pid: "x" }), env);
+  assert.equal(response.status, 404);
+});
+
 function clearRandomEngineState() {
   for (const [code, room] of Object.entries(Engine.rooms)) {
     if (room.rand) Engine.removeRoom(code);
