@@ -29,6 +29,8 @@ export function applyServer2d(env) {
   // Plan gratuito (10 ms de CPU por alarma): tope de partidos con 2D por alarma. SERVER_2D_MAX lo cambia; por defecto 2.
   const max = Number(env && env.SERVER_2D_MAX);
   Engine.CFG.srvMax = Number.isFinite(max) && max >= 1 ? Math.floor(max) : 2;
+  // Las salas aleatorias comparten un solo Durable Object (un mismo reloj): entre todas nunca pasan de 8, aunque el tope por sala sea mayor.
+  Engine.CFG.srvMaxR = Math.min(Engine.CFG.srvMax, 8);
   return Engine.CFG.auth2dServer;
 }
 Engine.CFG.Sim = Sim2D.Sim;
