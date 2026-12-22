@@ -1045,8 +1045,22 @@ Reporte del dueño, a x5:
 - **Se mantiene:**
   - offline, el 2D sigue siendo el origen del partido (modo anfitrión);
   - la tanda de penales y el partido de otro que se mira como espectador siguen con el 2D propio de la página;
-  - sin repeticiones de gol en el replay online, porque el servidor no las graba.
+  - el servidor no juega las repeticiones de gol; las arma cada página (ver 18.23).
 - **Test:** `test-una-simulacion-2d.js`:
   - dos partidos completos con cambios de táctica y de jugadores;
   - un jugador pierde vistas y otro recarga;
   - todas las huellas iguales y cada jugador recibe solo la grabación de su partido.
+
+### 18.23 Repetición del gol online
+- **Problema:** con la fase E la repetición del gol dejó de verse online, porque el servidor no la juega y la página solo reproduce lo grabado.
+- **Ahora** la arma cada página con los cuadros que ya guardó su 2D (`rpView`, `sim2d.js`):
+  - es solo visual: no avanza el 2D, no usa el azar y al terminar deja jugadores y pelota exactamente como estaban;
+  - respeta la preferencia de cada uno (larga, corta o apagada) y el botón «Omitir repetición»; no cambia lo que ve el rival;
+  - mientras se ve, la grabación espera; después se recupera el atraso a no más de un 35% por encima del ritmo normal (casi todo cae en la vuelta al medio);
+  - dura al menos 1,6 s la larga y 1,1 s la corta, y espera a que se vaya el cartel de gol (a x3–x5 la tapaba);
+  - si el atraso ya es grande, no se muestra.
+- **Arreglos de paso:**
+  - cambiar los ajustes en pleno partido online escribía la preferencia de repetición sobre el 2D reproducido y podía desviarlo del servidor;
+  - al terminar el partido online, el 2D siguiente (penales, offline, otro partido) heredaba valores de la grabación (por ejemplo, quedaba sin repeticiones);
+  - si el partido va a penales, la última jugada se termina de ver antes de pasar a la tanda.
+- **Test:** `test-una-simulacion-2d.js`: cuatro jugadores con repetición entera, corta, salteada y apagada; mismas huellas y mismo estado al terminar.
