@@ -16,9 +16,10 @@ function avanzar(c, pid) {
   while (c.rp.advance(5) > 0) {
     if (c.rv == null) continue; const t2 = c.rv; c.rv = null; st.goles++; if (pid == 'p4') continue;
     const foto = () => M.sjHash(S) + '|' + JSON.stringify([S.B.x, S.B.y, S.B.vx, S.B.vy, S.trail]) + (S.B.own ? S.P.indexOf(S.B.own) : '-'), a = foto();
-    if (!S.rpView(t2, pid == 'p2' ? 150 : 290)) continue; st.reps++; let k = 0, mov = 0;
-    while (S.rp && k++ < 1000) { const x = S.B.x; S.rpStep(); if (Math.abs(S.B.x - x) > .5) mov++; if (pid == 'p3' && k == 60) S.skipRp(); }
-    if (S.rp || foto() !== a) st.repMal++; if (pid == 'p3' || mov > 20) st.repMov++;   // p3 la saltea al principio: puede no haberse movido nada todavía
+    if (!S.rpView(t2, pid == 'p2' ? 150 : 290)) continue; st.reps++; let k = 0, mov = 0, pel = 0;
+    while (S.rp && k++ < 1000) { const x = S.B.x, px = S.P.map(p => p.x); S.rpStep(); const b = Math.abs(S.B.x - x) > .5; if (b) pel++; if (b || S.P.some((p, i) => Math.abs(p.x - px[i]) > .3)) mov++; if (pid == 'p3' && k == 60) S.skipRp(); }
+    if (S.rp || foto() !== a) st.repMal++; if (pid == 'p3' || mov > 20 && pel > 5) st.repMov++;   // en un penal o un córner la pelota está quieta casi toda la repetición corta: se cuentan también los jugadores
+      // p3 la saltea al principio: puede no haberse movido nada todavía
    
   }
 }
