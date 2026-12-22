@@ -89,6 +89,7 @@ const RIV={
 "guemes":[["centralcba","p","Clásico santiagueño del oeste"],["mitre","s",null]],
 "hacoaj":[],
 "huracan":[["sanlorenzo","p","Clásico de Barrio"],["argentinos","s",null]],
+"huracaniw":[],
 "huracanlh":[["atsanmartinmza","p",null],["fadep","s",null]],
 "indchivilcoy":[["gimchivilcoy","p",null],["douglashaig","s",null]],
 "independiente":[["racing","p","Clásico de Avellaneda"],["boca","s",null]],
@@ -98,6 +99,7 @@ const RIV={
 "juventudbernal":[["argentinoquilmes","p",null]],
 "juventudsl":[["atenas","p",null],["sportivobelgrano","s",null]],
 "juventudunida":[["muniz","p",null],["centroespanol","s",null]],
+"juventudunidag":[],
 "kimberley":[["alvarado","p",null],["circulo","s",null]],
 "laferrere":[["liniers","p",null],["sportivoitaliano","s",null]],
 "lamadrid":[["comunicaciones","p",null],["espanol","s",null]],
@@ -122,6 +124,7 @@ const RIV={
 "nuevachicago":[["allboys","p","Superclásico del Ascenso"],["almirantebrown","s",null]],
 "nuevejulio":[["rafaela","p","Clásico rafaelino"],["sportivobelgrano","s",null]],
 "olimpo":[["villamitre","p",null],["santamarina","s",null]],
+"pacificoga":[],
 "paraguayo":[["muniz","p",null],["atlas","s",null]],
 "patronato":[["colon","p",null],["rafaela","s",null]],
 "platense":[["tigre","p","Clásico de la Zona Norte"],["argentinos","s",null]],
@@ -201,7 +204,8 @@ const RIV={
 "villadalmine":[["defensoresunidos","p",null],["armenio","s",null]],
 "villamitre":[["olimpo","p",null],["santamarina","s",null]],
 "villasancarlos":[["cambaceres","p",null],["estrellaberisso","s",null]],
-"yupanqui":[["lugano","p",null],["atlas","s",null]]};
+"yupanqui":[["lugano","p",null],["atlas","s",null]],
+"zapla":[]};
 const lado=(a,b)=>{const e=(RIV[a]||[]).find(x=>x[0]==b);return e?e[1]:null};
 // Nivel de un partido: 'c' clásico (principales mutuos) · 'p' pica (se nombran los dos, sin ser principales mutuos)
 // · 'r' rivales (solo uno nombra al otro) · null sin rivalidad.

@@ -24,17 +24,17 @@ const c1 = cerrar(car);
 const yo = c1.dtr['yo:Profe Test'];
 ok(yo && yo[0] === 'Profe Test' && yo[1] === 1 && yo[5] === 'racing' && yo[8] === 1, 'vos aparecés en el ranking con tu nombre de DT: ' + JSON.stringify(yo));
 const filas = Object.values(c1.dtr);
-ok(filas.length > 120 && filas.every(r => r[1] === 1 && r[6] >= -13 && r[6] <= 30 && r[7] === 2026), filas.length + ' técnicos con puntaje de la temporada 2026');
-const camp = c1.tit.find(x => x[0] === 2026 && x[3] === 'liga' && c1.dt && D.DTS[x[2]]);
+ok(filas.length > 120 && filas.every(r => r[1] === 1 && r[6] >= -13 && r[6] <= 30 && r[7] === 2027), filas.length + ' técnicos con puntaje de la temporada 2027');
+const camp = c1.tit.find(x => x[0] === 2027 && x[3] === 'liga' && c1.dt && D.DTS[x[2]]);
 if (camp) { const r = Object.values(c1.dtr).find(q => q[5] === camp[2] && !q[8]); ok(!r || r[3] >= 1 || c1.dtm.l.some(m => m[2] === camp[2]), 'el campeón de ' + camp[1] + ' suma un título a su DT'); }
-ok(c1.dtm && c1.dtm.y === 2026 && Array.isArray(c1.dtm.l), 'movimientos del cierre: ' + c1.dtm.l.length + ' (' + c1.dtm.l.filter(m => m[0] === 'd').length + ' despidos, ' + c1.dtm.l.filter(m => m[0] === 'c').length + ' contrataciones)');
+ok(c1.dtm && c1.dtm.y === 2027 && Array.isArray(c1.dtm.l), 'movimientos del cierre: ' + c1.dtm.l.length + ' (' + c1.dtm.l.filter(m => m[0] === 'd').length + ' despidos, ' + c1.dtm.l.filter(m => m[0] === 'c').length + ' contrataciones)');
 ok(sinRepetidos(c1.dt), 'después del cierre ningún DT está en dos clubes');
 ok(c1.dt.racing === null, 'tu club sigue sin DT de la IA');
 ok(c1.dtm.l.filter(m => m[0] === 'd').every(m => c1.dt[m[2]] !== m[1]), 'un club no vuelve a contratar al DT que acaba de echar');
 
 console.log('\n== Puntaje (caso armado)');
 const lista = E.careerCfg(car).teams.slice(), fz = Object.fromEntries(lista.map(id => [id, E.teamStrength(id, { teamAdj: E.careerTeamAdj(car) })]));
-const esp = lista.slice().sort((a, b) => fz[b] - fz[a] || (a < b ? -1 : 1)), id = lista.find(x => x !== 'racing' && D.DTS[x] && !c1.tit.some(t => t[0] === 2026 && t[2] === x)), n = lista.length;
+const esp = lista.slice().sort((a, b) => fz[b] - fz[a] || (a < b ? -1 : 1)), id = lista.find(x => x !== 'racing' && D.DTS[x] && !c1.tit.some(t => t[0] === 2027 && t[2] === x)), n = lista.length;
 const r = Object.values(c1.dtr).find(q => q[0] === D.DTS[id]);
 const p = Math.round(Math.max(-10, Math.min(10, (esp.indexOf(id) - lista.indexOf(id)) / (n - 1) * 20)) * 10) / 10;
 ok(r && Math.abs(r[6] - p) < 0.11, D.TM[id].name + ': esperado ' + (esp.indexOf(id) + 1) + '.º, terminó ' + (lista.indexOf(id) + 1) + '.º → ' + p + ' (motor: ' + (r && r[6]) + ')');

@@ -10,10 +10,10 @@ async function playSeason(car,tag){const room='cx'+tag,pid='yo';let last=null;
 (async()=>{
  console.log('== armado de la carrera');
  let c=E.careerNew({k:4,n:6,ud:2,fmt:'liga1',me:{club:'boca',cat:0},picks:[['river'],[],[]]});
- ok(!c.error&&c.season==2026&&c.cats.length==4&&c.cats.every(x=>x.teams.length==6)&&uniq(all(c)),'4 categorías de 6 equipos, 24 clubes distintos, temporada 2026');
+ ok(!c.error&&c.season==2027&&c.cats.length==4&&c.cats.every(x=>x.teams.length==6)&&uniq(all(c)),'4 categorías de 6 equipos, 24 clubes distintos, temporada 2027');
  ok(c.cats[0].teams.includes('boca')&&c.cats[0].teams.includes('river'),'respeta los equipos elegidos (tu club y River en la 1ª)');
  ok(c.cats.every((x,i)=>x.teams.filter(id=>D.DIVS.find(d=>d.id==x.div).teams.some(t=>t.id==id)).length==6),'el resto se completa al azar con clubes de esa misma categoría real');
- c=E.careerNew({k:6,n:20,ud:3,fmt:'liga2',me:{club:'boca',cat:0}});ok(!c.error&&c.cats.every(x=>x.teams.length==20)&&uniq(all(c))&&all(c).length==120,'6 categorías de 20: 120 clubes distintos (Promocional Amateur tiene 17 y se completa con otros)');
+ c=E.careerNew({k:6,n:20,ud:3,fmt:'liga2',me:{club:'boca',cat:0}});ok(!c.error&&c.cats.every(x=>x.teams.length==20)&&uniq(all(c))&&all(c).length==120,'6 categorías de 20: 120 clubes distintos (Promocional Amateur tiene 16 y se completa con otros)');
  ok(E.careerNew({k:4,n:7,ud:1,fmt:'liga1',me:{club:'boca',cat:0}}).error,'equipos impares: rechazado');
  ok(E.careerNew({k:4,n:6,ud:4,fmt:'liga1',me:{club:'boca',cat:0}}).error,'más ascensos que la mitad de la categoría: rechazado');
  ok(E.careerNew({k:4,n:6,ud:2,fmt:'copa',me:{club:'boca',cat:0}}).error,'mata-mata no es válido para ascensos: rechazado');
@@ -36,19 +36,19 @@ async function playSeason(car,tag){const room='cx'+tag,pid='yo';let last=null;
   const {car,table}=mk(mc,pos),r=E.careerClose(car,table),nc=r.car;
   // B Metro sube tantos como clubes metropolitanos bajaron de Nacional: si el que bajó es del interior, ese cupo lo usa Federal A
   const sinCupo=mc==2&&exp0=='sube'&&!r.summary.cats[1].down.some(E.isMetro),exp=sinCupo?'sigue':exp0,cat=sinCupo?2:cat0;
-  ok(!r.error&&r.summary.me.res==exp&&nc.me.cat==cat&&nc.season==2027,'categoría '+(mc+1)+', puesto '+(pos+1)+' → '+exp+' (pasa a la categoría '+(cat+1)+')');
+  ok(!r.error&&r.summary.me.res==exp&&nc.me.cat==cat&&nc.season==2028,'categoría '+(mc+1)+', puesto '+(pos+1)+' → '+exp+' (pasa a la categoría '+(cat+1)+')');
   ok(nc.cats.every(x=>x.teams.length==4)&&uniq(all(nc))&&all(nc).length==16&&all(nc).slice().sort().join()==all(car).slice().sort().join(),'   los 16 clubes siguen siendo los mismos y cada categoría tiene 4');
   if(exp=='sube'){const s=r.summary;ok(s.cats[mc].up.includes('boca')&&nc.cats[cat].teams.includes('boca')&&s.cats[cat].down.every(id=>nc.cats[mc].teams.includes(id)),'   el que sube y el que baja se cruzan entre las dos categorías')}}
  {const car=E.careerNew({k:4,n:6,ud:3,fmt:'liga1',me:{club:'boca',cat:1}}),t=car.cats[1].teams.filter(x=>x!='boca');t.splice(1,0,'boca');const r=E.careerClose(car,tbl(t));
   ok(!r.error&&r.car.cats.every(x=>x.teams.length==6)&&uniq(all(r.car)),'ud=3 con n=6 (categoría del medio: 3 suben y 3 bajan, nadie se repite)')}
- {const car=E.careerNew({k:1,n:6,ud:2,fmt:'liga1',me:{club:'boca',cat:0}}),r=E.careerClose(car,tbl(car.cats[0].teams));ok(!r.error&&r.car.season==2027&&r.car.cats[0].teams.slice().sort().join()==car.cats[0].teams.slice().sort().join(),'una sola categoría: pasa la temporada sin mover a nadie')}
+ {const car=E.careerNew({k:1,n:6,ud:2,fmt:'liga1',me:{club:'boca',cat:0}}),r=E.careerClose(car,tbl(car.cats[0].teams));ok(!r.error&&r.car.season==2028&&r.car.cats[0].teams.slice().sort().join()==car.cats[0].teams.slice().sort().join(),'una sola categoría: pasa la temporada sin mover a nadie')}
  ok(E.careerClose(mk(1,0).car,tbl(['a','b','c','d'])).error,'tabla que no es de tu categoría: error claro');
  console.log('\n== temporadas reales encadenadas (3 categorías de 4, suben/bajan 1)');
  let car=E.careerNew({k:4,n:4,ud:1,fmt:'liga1',me:{club:'boca',cat:1}});
  for(let s=0;s<2;s++){const p=await playSeason(car,'s'+s);ok(p.ok&&p.table.length==4,'temporada '+car.season+' jugada hasta el final (categoría '+(car.me.cat+1)+')');
   const t0=Date.now(),r=E.careerClose(car,p.table);ok(!r.error&&r.car.season==car.season+1&&uniq(all(r.car))&&r.car.cats.every(x=>x.teams.length==4),'   cierra bien (se simularon las otras 2 categorías en '+(Date.now()-t0)+' ms)');
   const m=r.summary.me;ok((m.res=='sube'?m.to==m.from-1:m.res=='baja'?m.to==m.from+1:m.to==m.from)&&r.car.me.cat==m.to&&r.car.cats[m.to].teams.includes('boca'),'   el resultado ('+m.res+', puesto '+m.pos+') coincide con la categoría donde queda Boca');car=r.car}
- ok(car.hist.length==2&&car.season==2028,'el historial guarda las 2 temporadas jugadas');
+ ok(car.hist.length==2&&car.season==2029,'el historial guarda las 2 temporadas jugadas');
  console.log('\n== vías paralelas B Metro / Federal A (6 categorías de 10, suben y bajan 3)');
 {let car=E.careerNew({k:6,n:10,ud:3,fmt:'liga1',me:{club:'boca',cat:0}}),good=true,msg='',base=all(car).slice().sort().join();
  ok(car.cats[2].div=='ar3'&&car.cats[3].div=='ar5','orden: 3.º B Metro y 4.º Federal A, paralelas');

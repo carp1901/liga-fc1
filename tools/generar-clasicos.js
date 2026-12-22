@@ -14,7 +14,10 @@ const CORRECCIONES = [['union', 1, 'newells'], ['velez', 1, 'huracan']];
 // Nombres de la lista que no coinciden literal con TM[id].name
 const ALIAS = { 'Estrella de Berisso': 'estrellaberisso', 'Leandro N. Alem': 'alem', 'Defensa y Justicia': 'defensa', 'Estrella del Sur': 'estrelladelsur', 'Villa San Carlos': 'villasancarlos', 'Defensores de Glew': 'defglew' };
 // Rivales de la lista que no están en el juego: se descartan (el casillero queda vacío)
-const FUERA = new Set(['Altos Hornos Zapla']);
+const FUERA = new Set(['Altos Hornos Zapla']);   // 2027: Zapla entró al Federal A; su cruce con Gimnasia (J) queda sin activar hasta que el dueño lo confirme
+// Ascendidos al Federal A 2027 que no están en la lista del dueño: sin rivales hasta que los agregue.
+const ARCHIVO_2027 = ['santamarina', 'sarmientores', 'soldemayo', 'tucumancentral', 'muniz'];
+const SIN_FILA = new Set(['huracaniw', 'juventudunidag', 'pacificoga', 'zapla']);
 // Nombre propio del clásico, cuando lo tiene (fuentes: clasicos-2026-12-15.md)
 const NOMBRES = {
   'boca|river': 'Superclásico', 'independiente|racing': 'Clásico de Avellaneda', 'newells|rosario': 'Clásico rosarino',
@@ -34,7 +37,8 @@ const NOMBRES = {
 const clave = (a, b) => [a, b].sort().join('|');
 
 function leer() {
-  const ids = DIVS.flatMap(d => d.teams.map(t => t.id)), en = new Set(ids), ar = {}, uy = {};
+  // Clubes del juego: los de las divisiones y los sin categoría en 2027 (ocultos en TM, planteles/archivo-2027.md), que conservan su fila.
+  const ids = [...DIVS.flatMap(d => d.teams.map(t => t.id)), ...ARCHIVO_2027.filter(id => TM[id])], en = new Set(ids), ar = {}, uy = {};
   for (const id of ids) (id.startsWith('uy_') ? uy : ar)[TM[id].name] = id;
   const txt = fs.readFileSync(LISTA, 'utf8'), L = {}, desc = [];
   let pais = 'ar';
@@ -53,6 +57,7 @@ function leer() {
     if (L[c]) throw Error('club repetido en la lista: ' + m[1]);
     L[c] = [resolver(m[2].trim(), m[1].trim()), resolver(m[3].trim(), m[1].trim())];
   }
+  for (const id of SIN_FILA) if (en.has(id) && !L[id]) L[id] = [null, null];
   const falta = ids.filter(id => !L[id]);
   if (falta.length) throw Error('clubes sin fila en la lista: ' + falta.join(', '));
   for (const [c, k, r] of CORRECCIONES) L[c][k] = r;
@@ -94,4 +99,4 @@ if (require.main === module) {
   fs.writeFileSync(out, txt);
   console.log('Escrito public/clasicos.js. Descartados (no están en el juego): ' + (leer().desc.join(', ') || 'ninguno'));
 }
-module.exports = { generar, leer, CORRECCIONES, NOMBRES };
+module.exports = { generar, leer, CORRECCIONES, NOMBRES, SIN_FILA, ARCHIVO_2027 };

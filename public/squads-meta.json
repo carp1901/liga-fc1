@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-16T16:34:44.000Z",
+  "updatedAt": "2026-12-17T23:54:08.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "2854 medias con fuente individual + 4130 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "2854 medias con fuente individual + 4211 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 32,
     "boca": 32,
@@ -129,6 +129,10 @@
     "kimberley": 24,
     "villamitre": 29,
     "sarmientores": 22,
+    "huracaniw": 20,
+    "juventudunidag": 21,
+    "pacificoga": 19,
+    "zapla": 21,
     "juventudunida": 30,
     "estrelladelsur": 30,
     "argentinorosario": 30,
@@ -6145,6 +6149,224 @@
         "Transfermarkt (https://www.transfermarkt.com.ar/club-atletico-sarmiento-resistencia/kader/verein/30838/saison_id/2025/plus/1, consultado 2026-12-10)"
       ]
     },
+    "huracaniw": {
+      "source": "https://www.soloascenso.com.ar/club/huracan-ingeniero-white/321",
+      "consulted": "2026-12-21",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/matias-salvarezza/26203",
+        "https://www.soloascenso.com.ar/perfil/hernan-herrera/18132",
+        "https://www.soloascenso.com.ar/perfil/fabian-dauwalder/7583",
+        "https://www.soloascenso.com.ar/perfil/facundo-aguirre/29028",
+        "https://www.soloascenso.com.ar/perfil/facundo-reynoso/25637",
+        "https://www.soloascenso.com.ar/perfil/leonel-navarro/6470",
+        "https://www.soloascenso.com.ar/perfil/matias-mayo/24917",
+        "https://www.soloascenso.com.ar/perfil/hector-zabala/20595",
+        "https://www.soloascenso.com.ar/perfil/walter-linares/7397",
+        "https://www.soloascenso.com.ar/perfil/antonio-andragnez/34089",
+        "https://www.soloascenso.com.ar/perfil/eric-lischeske/19292",
+        "https://www.soloascenso.com.ar/perfil/francisco-robles/26492",
+        "https://www.soloascenso.com.ar/perfil/julian-perez/34090",
+        "https://www.soloascenso.com.ar/perfil/kevin-tormann/34092",
+        "https://www.soloascenso.com.ar/perfil/brian-scalco/7575",
+        "https://www.soloascenso.com.ar/perfil/ivan-agudiak/5651",
+        "https://www.soloascenso.com.ar/perfil/lautaro-cerato/26204",
+        "https://www.soloascenso.com.ar/perfil/agustin-seisdedos/24918",
+        "https://www.soloascenso.com.ar/perfil/johan-munives-cortes/34091",
+        "https://www.soloascenso.com.ar/perfil/tomas-segovia/23735"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado."
+      ],
+      "ratingSource": "Estimación propia (ascendido del Regional Amateur 2026): titular en la final 47, suplente 44, otra presencia 2026 43, sin presencias 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/matias-salvarezza/26203",
+        "https://www.soloascenso.com.ar/perfil/hernan-herrera/18132",
+        "https://www.soloascenso.com.ar/perfil/fabian-dauwalder/7583 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/facundo-aguirre/29028 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/facundo-reynoso/25637 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/leonel-navarro/6470 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/matias-mayo/24917 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/hector-zabala/20595 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/walter-linares/7397 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/antonio-andragnez/34089",
+        "https://www.soloascenso.com.ar/perfil/eric-lischeske/19292",
+        "https://www.soloascenso.com.ar/perfil/francisco-robles/26492",
+        "https://www.soloascenso.com.ar/perfil/julian-perez/34090",
+        "https://www.soloascenso.com.ar/perfil/kevin-tormann/34092",
+        "https://www.soloascenso.com.ar/perfil/brian-scalco/7575 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/ivan-agudiak/5651 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/lautaro-cerato/26204 + dorsal titular en https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+        "https://www.soloascenso.com.ar/perfil/agustin-seisdedos/24918",
+        "https://www.soloascenso.com.ar/perfil/johan-munives-cortes/34091",
+        "https://www.soloascenso.com.ar/perfil/tomas-segovia/23735"
+      ],
+      "natSource": []
+    },
+    "juventudunidag": {
+      "source": "https://www.soloascenso.com.ar/club/juventud-unida-gualeguaychu/207",
+      "consulted": "2026-12-21",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/francisco-peralta-vazquez/34110",
+        "https://www.soloascenso.com.ar/perfil/franco-lopresti/27935",
+        "https://www.soloascenso.com.ar/perfil/cesar-horst/1250",
+        "https://www.soloascenso.com.ar/perfil/dante-veron/23982",
+        "https://www.soloascenso.com.ar/perfil/federico-lopez/8723",
+        "https://www.soloascenso.com.ar/perfil/leandro-gonzalez/34109",
+        "https://www.soloascenso.com.ar/perfil/luciano-maidana/27408",
+        "https://www.soloascenso.com.ar/perfil/matias-labaroni/29843",
+        "https://www.soloascenso.com.ar/perfil/bruno-garcia/34112",
+        "https://www.soloascenso.com.ar/perfil/alexis-reynoso/34111",
+        "https://www.soloascenso.com.ar/perfil/aramis-serafini/27104",
+        "https://www.soloascenso.com.ar/perfil/joaquin-acevedo/27927",
+        "https://www.soloascenso.com.ar/perfil/brian-de-freitas/34113",
+        "https://www.soloascenso.com.ar/perfil/santiago-benitez/25565",
+        "https://www.soloascenso.com.ar/perfil/gaston-palacios/25433",
+        "https://www.soloascenso.com.ar/perfil/damian-de-hoyos/11522",
+        "https://www.soloascenso.com.ar/perfil/jorge-rossi/22893",
+        "https://www.soloascenso.com.ar/perfil/agustin-benedetti/32660",
+        "https://www.soloascenso.com.ar/perfil/agustin-solis/34114",
+        "https://www.soloascenso.com.ar/perfil/sergio-olano/24931",
+        "https://www.soloascenso.com.ar/perfil/alan-murialdo/13177"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado."
+      ],
+      "ratingSource": "Estimación propia (ascendido del Regional Amateur 2026): titular en la final 47, suplente 44, otra presencia 2026 43, sin presencias 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/francisco-peralta-vazquez/34110",
+        "https://www.soloascenso.com.ar/perfil/franco-lopresti/27935",
+        "https://www.soloascenso.com.ar/perfil/cesar-horst/1250",
+        "https://www.soloascenso.com.ar/perfil/dante-veron/23982 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/federico-lopez/8723 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/leandro-gonzalez/34109 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/luciano-maidana/27408 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/matias-labaroni/29843 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/bruno-garcia/34112",
+        "https://www.soloascenso.com.ar/perfil/alexis-reynoso/34111 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/aramis-serafini/27104 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/joaquin-acevedo/27927 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/brian-de-freitas/34113",
+        "https://www.soloascenso.com.ar/perfil/santiago-benitez/25565",
+        "https://www.soloascenso.com.ar/perfil/gaston-palacios/25433",
+        "https://www.soloascenso.com.ar/perfil/damian-de-hoyos/11522 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/jorge-rossi/22893 + dorsal titular en https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+        "https://www.soloascenso.com.ar/perfil/agustin-benedetti/32660",
+        "https://www.soloascenso.com.ar/perfil/agustin-solis/34114",
+        "https://www.soloascenso.com.ar/perfil/sergio-olano/24931",
+        "https://www.soloascenso.com.ar/perfil/alan-murialdo/13177"
+      ],
+      "natSource": []
+    },
+    "pacificoga": {
+      "source": "https://www.soloascenso.com.ar/club/pacifico-gral-alvear-mendoza/446",
+      "consulted": "2026-12-21",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/maximiliano-diaz/15262",
+        "https://www.soloascenso.com.ar/perfil/mariano-rodriguez/10165",
+        "https://www.soloascenso.com.ar/perfil/lucas-galvan/30776",
+        "https://www.soloascenso.com.ar/perfil/mateo-vignolo/26304",
+        "https://www.soloascenso.com.ar/perfil/matias-godoy/29816",
+        "https://www.soloascenso.com.ar/perfil/valentin-robatto/24504",
+        "https://www.soloascenso.com.ar/perfil/leonardo-zolorza/26194",
+        "https://www.soloascenso.com.ar/perfil/martin-gomez/27042",
+        "https://www.soloascenso.com.ar/perfil/mauricio-dalseco/34132",
+        "https://www.soloascenso.com.ar/perfil/adriano-romero/25749",
+        "https://www.soloascenso.com.ar/perfil/diego-mendez/9187",
+        "https://www.soloascenso.com.ar/perfil/enzo-lopez/29789",
+        "https://www.soloascenso.com.ar/perfil/jonathan-perez/10151",
+        "https://www.soloascenso.com.ar/perfil/ramiro-riarte/34133",
+        "https://www.soloascenso.com.ar/perfil/lautaro-vasconsuelo/34134",
+        "https://www.soloascenso.com.ar/perfil/enzo-tejada/14696",
+        "https://www.soloascenso.com.ar/perfil/javier-penaloza/25644",
+        "https://www.soloascenso.com.ar/perfil/maximiliano-herrera/8742",
+        "https://www.soloascenso.com.ar/perfil/cristian-estigarribia/21068"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado."
+      ],
+      "ratingSource": "Estimación propia (ascendido del Regional Amateur 2026): titular en la final 47, suplente 44, otra presencia 2026 43, sin presencias 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/maximiliano-diaz/15262",
+        "https://www.soloascenso.com.ar/perfil/mariano-rodriguez/10165",
+        "https://www.soloascenso.com.ar/perfil/lucas-galvan/30776 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/mateo-vignolo/26304 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/matias-godoy/29816 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/valentin-robatto/24504 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/leonardo-zolorza/26194 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/martin-gomez/27042 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/mauricio-dalseco/34132 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/adriano-romero/25749",
+        "https://www.soloascenso.com.ar/perfil/diego-mendez/9187",
+        "https://www.soloascenso.com.ar/perfil/enzo-lopez/29789",
+        "https://www.soloascenso.com.ar/perfil/jonathan-perez/10151",
+        "https://www.soloascenso.com.ar/perfil/ramiro-riarte/34133",
+        "https://www.soloascenso.com.ar/perfil/lautaro-vasconsuelo/34134",
+        "https://www.soloascenso.com.ar/perfil/enzo-tejada/14696 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/javier-penaloza/25644 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/maximiliano-herrera/8742 + dorsal titular en https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+        "https://www.soloascenso.com.ar/perfil/cristian-estigarribia/21068"
+      ],
+      "natSource": []
+    },
+    "zapla": {
+      "source": "https://www.soloascenso.com.ar/club/altos-hornos-zapla/325",
+      "consulted": "2026-12-21",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/luis-rodriguez/21505",
+        "https://www.soloascenso.com.ar/perfil/octavio-vallejo/25081",
+        "https://www.soloascenso.com.ar/perfil/carlos-churquina/19661",
+        "https://www.soloascenso.com.ar/perfil/dardo-torres/27262",
+        "https://www.soloascenso.com.ar/perfil/esteban-cardozo/24571",
+        "https://www.soloascenso.com.ar/perfil/jorge-velazco/26248",
+        "https://www.soloascenso.com.ar/perfil/matias-zelaya/465",
+        "https://www.soloascenso.com.ar/perfil/willians-allende/31662",
+        "https://www.soloascenso.com.ar/perfil/agustin-herrera/19072",
+        "https://www.soloascenso.com.ar/perfil/juan-pablo-cordoba/26138",
+        "https://www.soloascenso.com.ar/perfil/sebastian-sanchez/411",
+        "https://www.soloascenso.com.ar/perfil/enzo-serrano/17869",
+        "https://www.soloascenso.com.ar/perfil/maximiliano-vargas/28940",
+        "https://www.soloascenso.com.ar/perfil/german-romay/20381",
+        "https://www.soloascenso.com.ar/perfil/marcos-coria/32575",
+        "https://www.soloascenso.com.ar/perfil/ricardo-gomez/15628",
+        "https://www.soloascenso.com.ar/perfil/mariano-costilla/34135",
+        "https://www.soloascenso.com.ar/perfil/gonzalo-puntano/28759",
+        "https://www.soloascenso.com.ar/perfil/julio-cesar-caceres/12896",
+        "https://www.soloascenso.com.ar/perfil/daniel-lucero/28132",
+        "https://www.soloascenso.com.ar/perfil/manuel-severich/28758"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "Estimación propia por posición y orden del plantel; no se encontró dorsal confirmado."
+      ],
+      "ratingSource": "Estimación propia (ascendido del Regional Amateur 2026): titular en la final 47, suplente 44, otra presencia 2026 43, sin presencias 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/luis-rodriguez/21505",
+        "https://www.soloascenso.com.ar/perfil/octavio-vallejo/25081",
+        "https://www.soloascenso.com.ar/perfil/carlos-churquina/19661 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/dardo-torres/27262 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/esteban-cardozo/24571 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/jorge-velazco/26248 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/matias-zelaya/465 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/willians-allende/31662 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/agustin-herrera/19072",
+        "https://www.soloascenso.com.ar/perfil/juan-pablo-cordoba/26138",
+        "https://www.soloascenso.com.ar/perfil/sebastian-sanchez/411",
+        "https://www.soloascenso.com.ar/perfil/enzo-serrano/17869 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/maximiliano-vargas/28940 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/german-romay/20381",
+        "https://www.soloascenso.com.ar/perfil/marcos-coria/32575",
+        "https://www.soloascenso.com.ar/perfil/ricardo-gomez/15628",
+        "https://www.soloascenso.com.ar/perfil/mariano-costilla/34135",
+        "https://www.soloascenso.com.ar/perfil/gonzalo-puntano/28759 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/julio-cesar-caceres/12896 + dorsal titular en https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+        "https://www.soloascenso.com.ar/perfil/daniel-lucero/28132",
+        "https://www.soloascenso.com.ar/perfil/manuel-severich/28758"
+      ],
+      "natSource": []
+    },
     "juventudunida": {
       "source": "https://www.soloascenso.com.ar/club/juventud-unida/284",
       "consulted": "2026-11-12",
@@ -9640,9 +9862,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 6435,
+    "assigned": 6516,
     "missing": 549,
-    "total": 6984,
+    "total": 7065,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -10269,6 +10491,26 @@
         "assigned": 22,
         "missing": 0
       },
+      "huracaniw": {
+        "total": 20,
+        "assigned": 20,
+        "missing": 0
+      },
+      "juventudunidag": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "pacificoga": {
+        "total": 19,
+        "assigned": 19,
+        "missing": 0
+      },
+      "zapla": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
       "juventudunida": {
         "total": 30,
         "assigned": 30,
@@ -10883,10 +11125,10 @@
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 5375,
+    "assigned": 5456,
     "missing": 1609,
-    "birthDates": 4170,
-    "total": 6984,
+    "birthDates": 4251,
+    "total": 7065,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -11513,6 +11755,26 @@
         "assigned": 22,
         "missing": 0
       },
+      "huracaniw": {
+        "total": 20,
+        "assigned": 20,
+        "missing": 0
+      },
+      "juventudunidag": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "pacificoga": {
+        "total": 19,
+        "assigned": 19,
+        "missing": 0
+      },
+      "zapla": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
       "juventudunida": {
         "total": 30,
         "assigned": 0,
@@ -12127,8 +12389,8 @@
   },
   "nationalityCoverage": {
     "assigned": 6498,
-    "missing": 486,
-    "total": 6984,
+    "missing": 567,
+    "total": 7065,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -12629,6 +12891,22 @@
       "sarmientores": {
         "total": 22,
         "assigned": 22
+      },
+      "huracaniw": {
+        "total": 20,
+        "assigned": 0
+      },
+      "juventudunidag": {
+        "total": 21,
+        "assigned": 0
+      },
+      "pacificoga": {
+        "total": 19,
+        "assigned": 0
+      },
+      "zapla": {
+        "total": 21,
+        "assigned": 0
       },
       "juventudunida": {
         "total": 30,
@@ -13121,9 +13399,9 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 5923,
-    "missing": 1061,
-    "total": 6984,
+    "assigned": 5972,
+    "missing": 1093,
+    "total": 7065,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -13624,6 +13902,22 @@
       "sarmientores": {
         "total": 22,
         "specific": 22
+      },
+      "huracaniw": {
+        "total": 20,
+        "specific": 12
+      },
+      "juventudunidag": {
+        "total": 21,
+        "specific": 13
+      },
+      "pacificoga": {
+        "total": 19,
+        "specific": 12
+      },
+      "zapla": {
+        "total": 21,
+        "specific": 12
       },
       "juventudunida": {
         "total": 30,
@@ -14117,8 +14411,8 @@
   },
   "ratingCoverage": {
     "rated": 2854,
-    "estimated": 4130,
-    "total": 6984,
+    "estimated": 4211,
+    "total": 7065,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -14871,6 +15165,30 @@
         "estimated": 22,
         "provisional": 0
       },
+      "huracaniw": {
+        "total": 20,
+        "verified": 0,
+        "estimated": 20,
+        "provisional": 0
+      },
+      "juventudunidag": {
+        "total": 21,
+        "verified": 0,
+        "estimated": 21,
+        "provisional": 0
+      },
+      "pacificoga": {
+        "total": 19,
+        "verified": 0,
+        "estimated": 19,
+        "provisional": 0
+      },
+      "zapla": {
+        "total": 21,
+        "verified": 0,
+        "estimated": 21,
+        "provisional": 0
+      },
       "juventudunida": {
         "total": 30,
         "verified": 0,
@@ -15609,22 +15927,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1060,
-    "derivedPlayers": 5924,
+    "derivedPlayers": 6005,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
-    "clubs": 247,
-    "players": 6984,
+    "clubs": 251,
+    "players": 7065,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1609,
     "playersMissingDorsal": 549,
     "verifiedRatings": 2854,
-    "estimatedRatings": 4130,
+    "estimatedRatings": 4211,
     "provisionalRatings": 0,
-    "playersMissingNationality": 486,
+    "playersMissingNationality": 567,
     "playersMissingFoot": 0,
-    "playersMissingSpecificRole": 1061,
-    "playersWithoutManualAttributes": 5924
+    "playersMissingSpecificRole": 1093,
+    "playersWithoutManualAttributes": 6005
   }
 }

@@ -54,7 +54,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
       post({ a: 'pause', v: 1 }); await new Promise(r => setTimeout(r, 600)); render(); return { round: R.round, phase: R.phase, thr } }, cond);
     const ini = await q.evaluate(async () => { ENG.CFG.fastWaits = true; CUR = { slot: 1 }; CAR = ENG.realNew({ me: { club: 'racing' } }); await cxSeason(); post({ a: 'pause', v: 1 }); render();
       return { st: CAR.sud && CAR.sud.st, lib: CAR.lib && CAR.lib.st, n: CAR.sud && CAR.sud.grupos.flat().length, k: IK(), aviso: !!document.querySelector('[data-lib=go]') } });
-    ok(ini.st === 'live' && ini.lib === 'done' && ini.n === 32 && ini.k === 'sud' && !ini.aviso, 'la carrera con Racing arranca con la Sudamericana 2026 en juego (y la Libertadores simulada), sin aviso antes de su turno');
+    ok(ini.st === 'live' && ini.lib === 'done' && ini.n === 32 && ini.k === 'sud' && !ini.aviso, 'la carrera con Racing arranca con la Sudamericana 2027 en juego (y la Libertadores simulada), sin aviso antes de su turno');
     const t1 = await avanza("R.phase == 'lobby' && R.round >= thr");
     await q.waitForSelector('[data-lib=go]', { timeout: 10000 }).catch(() => {});
     const aviso = await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); return b && b.closest('#cxend') && b.closest('#cxend').textContent });
@@ -68,7 +68,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     await q.click('[data-lib=go]');
     await q.waitForFunction(() => S && S.cfg && S.cfg.div === 'cup:sudamericana', null, { timeout: 15000 }).catch(() => {});
     const sala = await q.evaluate(() => S && S.cfg && { div: S.cfg.div, cup: S.cfg.cup, me: S.me && S.me.team, l3: Array.isArray(S.cfg.l3) && S.cfg.l3.length, grp: JSON.stringify(S.cfg.grp) === JSON.stringify(CAR.sud.grupos) });
-    ok(sala && sala.cup === 'Copa Sudamericana 2026' && sala.me === 'racing' && sala.l3 === 8 && sala.grp, 'la sala se llama «Copa Sudamericana 2026», con Racing, los grupos de la carrera y los 8 terceros de la Libertadores');
+    ok(sala && sala.cup === 'Copa Sudamericana 2027' && sala.me === 'racing' && sala.l3 === 8 && sala.grp, 'la sala se llama «Copa Sudamericana 2027», con Racing, los grupos de la carrera y los 8 terceros de la Libertadores');
     await avanza("R.phase == 'lobby' && (R.hist || []).length >= 1");
     await q.waitForSelector('[data-lib=back]', { timeout: 10000 }).catch(() => {});
     const vuelta = await q.evaluate(() => { const b = document.querySelector('[data-lib=back]'); return b && b.closest('#cxend').textContent });
