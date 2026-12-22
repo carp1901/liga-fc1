@@ -13,8 +13,8 @@ const seasons=Number(process.env.BALANCE_SEASONS||60);
 const tournaments=seasons*2;
 const stats=Object.fromEntries(clubs.map(id=>[id,{champ:0,top4:0,top8:0,pos:0}]));
 const CLASSICS={
- ar1:'boca-river,independiente-racing,sanlorenzo-huracan,estudiantes-gimnasia,rosario-newells,banfield-lanus,belgrano-talleres,argentinos-platense,tigre-velez,union-sarmiento,atletico-centralcba,aldosivi-defensa,barracas-riestra,estudiantesrc-instituto,gimnasiamza-rivadavia',
- ar2:'allboys-nuevachicago,ferro-defensoresbelgrano,madryn-santelmo,sanmartinsj-racingcba,chaco-rafaela,sanmartintuc-gimnasiajujuy,moron-almirantebrown,estudiantesba-almagro,losandes-temperley,mitre-guemes,tristansuarez-quilmes,ciudadbolivar-agropecuario,colon-patronato,centralnorte-gimnasiatiro,godoycruz-maipu,sanmiguel-midland,colegiales-acassuso,atlanta-chacarita'
+ ar1:'boca-river,independiente-racing,sanlorenzo-huracan,estudiantes-gimnasia,rosario-newells,banfield-lanus,belgrano-talleres,argentinos-platense,tigre-velez,union-sarmiento,atletico-centralcba,madryn-defensa,barracas-riestra,godoycruz-instituto,gimnasiamza-rivadavia',
+ ar2:'allboys-arsenal,ferro-defensoresbelgrano,aldosivi-santelmo,sanmartinsj-racingcba,chaco-rafaela,sanmartintuc-gimnasiajujuy,moron-almirantebrown,estudiantesba-almagro,losandes-temperley,mitre-sanmartinformosa,tristansuarez-quilmes,ciudadbolivar-agropecuario,colon-patronato,centralnorte-gimnasiatiro,estudiantesrc-maipu,excursionistas-midland,colegiales-cipolletti,atlanta-chacarita'
 };
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const CLP=Object.values(CLASSICS).flatMap(x=>x.split(',').map(p=>p.split('-')));
@@ -105,7 +105,7 @@ function makeTac(team,st=1,pr=1,formation){
  const pk=xi.reduce((best,i)=>sq[i].p==='DEL'&&(best<0||(sq[i].at?.rem||0)>(sq[best].at?.rem||0))?i:best,-1);
  return{f:b.f,st,pr,wing:0,sal:0,mk:0,auto:0,xi,cap,pk,k1:DATA.TM[team].c1,k2:DATA.TM[team].c2};
 }
-const tacticalMatchups=[['rosario','estudiantesrc'],['river','riestra'],['boca','banfield'],['estudiantes','newells'],['belgrano','sarmiento'],['lanus','gimnasia'],['racing','gimnasiamza'],['independiente','huracan'],['velez','aldosivi'],['talleres','tigre'],['argentinos','barracas'],['centralcba','rivadavia'],['atletico','instituto'],['defensa','union'],['sanlorenzo','platense']];
+const tacticalMatchups=[['rosario','godoycruz'],['river','riestra'],['boca','banfield'],['estudiantes','newells'],['belgrano','sarmiento'],['lanus','gimnasia'],['racing','gimnasiamza'],['independiente','huracan'],['velez','madryn'],['talleres','tigre'],['argentinos','barracas'],['centralcba','rivadavia'],['atletico','instituto'],['defensa','union'],['sanlorenzo','platense']];
 const tacticalClubs=tacticalMatchups.flat();
 if(tacticalClubs.length!==30||new Set(tacticalClubs).size!==30||clubs.some(id=>!tacticalClubs.includes(id)))throw new Error('La muestra táctica debe incluir exactamente los 30 clubes');
 function tacticalSample(label,st,pr,formation,n=450){
