@@ -43,7 +43,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     ok(c.p1 == '#7b2cbf' && c.s1 == '#101820', 'el color principal y el de fondo se aplican al instante');
     ok(cr(c.st, c.s1) >= 7 && cr(c.ac, c.s1) >= 3 && cr(c.pt, c.p1) >= 4.5, 'textos y acento con contraste suficiente sobre un fondo oscuro');
     await pon('palf', '#f2f2f2'); c = await cv();
-    ok(cr(c.st, c.s1) >= 7 && cr(c.ac, c.s1) >= 3, 'con un fondo claro, los textos pasan a oscuros y se siguen leyendo');
+    ok(cr(c.st, c.s1) >= 7 && cr(c.ac, '#244530') >= 4.5, 'con un fondo claro, los textos pasan a oscuros y el acento (que va sobre el verde del juego) se sigue leyendo');
     await pon('palf', '#101820');
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'ajustes-3-personalizada.png') });
     await p.reload(); await p.evaluate(() => CSTORE.whenReady); c = await cv();
