@@ -20,7 +20,7 @@ const delCuadro = p => p.evaluate(() => S.br[0].map(t => t.bye ? 'bye:' + TM[t.a
       // 1) Copa AUF suelta
       await p.addInitScript(() => { try { localStorage.lg = 'uy' } catch (e) {} });
       await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
-      await p.evaluate(() => { LG = 'uy'; return cupGo('uy_cerrito'); });
+      await p.evaluate(() => { LG = 'uy'; return cupGo('uy_danubio'); });
       await p.waitForFunction(() => !document.querySelector('#drw').hidden, null, { timeout: 15000 }).catch(() => {});
       ok(await abierta(p), 'Copa AUF suelta: se abre la escena de sorteo');
       ok(await p.evaluate(() => document.querySelectorAll('#drw .dw-pot').length == 2), 'dos bombos (Segunda y Primera)');

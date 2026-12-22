@@ -48,14 +48,14 @@ const caja = p => p.evaluate(() => { const b = document.querySelector('#cxend');
       await p.waitForFunction(() => /Cerrar temporada/.test(document.querySelector('#cxend').innerText), null, { timeout: 8000 }).catch(() => {});
       ok(/Cerrar temporada/.test(await caja(p)), 'después aparece el cierre de temporada');
       await clic(p, '[data-cs]');
-      await p.waitForFunction(() => CAR && CAR.season == 2027 && CAR.last, null, { timeout: 60000 }).catch(() => {});
+      await p.waitForFunction(() => CAR && CAR.season == 2028 && CAR.last, null, { timeout: 60000 }).catch(() => {});
       ok(await p.evaluate(c => CAR.last && CAR.last.uy.def.champ == c && CAR.last.uy.played && CAR.cats[0].teams.length == 16 && !CAR.uyd, campeon), 'el cierre usa el campeón de la definición jugada (' + campeon + ')');
       ok(!errs.length, 'Primera: sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
       await ctx.close(); }
     // ---- Segunda: playoffs del 3.er ascenso (3.º-6.º y 4.º-5.º)
     { const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, ...(SHOTS ? { deviceScaleFactor: 2 } : {}) }), p = await ctx.newPage(), errs = [];
       p.on('pageerror', e => errs.push(String(e)));
-      await carrera(p, 'uy_cerrito');
+      await carrera(p, 'uy_danubio');
       const an = await p.evaluate(() => {
         const r = ENG.rooms[room], me = S.me.team, o = Object.keys(r.table).filter(id => id != me), an = [o[0], o[1], me, ...o.slice(2)], z = () => ({ pj: 0, g: 0, e: 0, p: 0, gf: 0, ga: 0, pts: 0 }), S0 = {}, T = {};
         an.forEach((id, i) => { S0[id] = { ...z(), pj: 7, pts: 20 - i }; T[id] = { ...z(), pj: 33, pts: (an.length - i) * 4 }; });
@@ -81,7 +81,7 @@ const caja = p => p.evaluate(() => { const b = document.querySelector('#cxend');
       ok(await p.evaluate(t => CAR.uy2po && CAR.uy2po.third == t && CAR.uy2po.rds.length == 3, tercero), '«Continuar» vuelve a la liga y guarda el playoff jugado');
       await p.waitForSelector('[data-cs]', { timeout: 8000 }).catch(() => {});
       await clic(p, '[data-cs]');
-      await p.waitForFunction(() => CAR && CAR.season == 2027 && CAR.last, null, { timeout: 60000 }).catch(() => {});
+      await p.waitForFunction(() => CAR && CAR.season == 2028 && CAR.last, null, { timeout: 60000 }).catch(() => {});
       ok(await p.evaluate(([t, an]) => CAR.last && CAR.last.uy2.third == t && CAR.last.uy2.played && [an[0], an[1], t].every(id => CAR.cats[0].teams.includes(id)) && CAR.cats[1].teams.length == 14, [tercero, an]), 'el cierre asciende al ganador del playoff jugado y Segunda sigue con 14');
       ok(!errs.length, 'Segunda: sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
       await ctx.close(); }

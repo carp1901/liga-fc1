@@ -9,3 +9,5 @@ Siguen en el juego (`RX` en `public/data.js`: ocultos, con plantel) y no están 
 | Sol de Mayo (Viedma) | soldemayo | Federal A | Descenso al Torneo Argentino del Interior 2027 |
 | Tucumán Central | tucumancentral | Federal A | Descenso al Torneo Argentino del Interior 2027 |
 | Muñiz | muniz | Primera C | Desafiliado por una temporada (no es un descenso) |
+| Cerrito | uy_cerrito | Segunda División uruguaya | Descenso a la Divisional C 2027 |
+| Uruguay Montevideo | uy_uruguaymvd | Segunda División uruguaya | Descenso a la Divisional C 2027 |

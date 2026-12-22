@@ -3531,10 +3531,15 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": "Alejandro Cappuccio",
+   "dt": "Pablo De Ambrosio",
    "con": [
     "Wikipedia"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Alejandro Cappuccio",
+    "fuente": "https://ladiaria.com.uy/deporte/articulo/2026/12/cerro-anuncio-a-pablo-de-ambrosio-como-nuevo-tecnico/"
+   }
   },
   "uy_cerrolargo": {
    "club": "Cerro Largo",
@@ -3551,10 +3556,15 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": "Bruno Silva",
+   "dt": "José Esmorís",
    "con": [
     "Promiedos"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Bruno Silva",
+    "fuente": "https://es.wikipedia.org/wiki/Cerro_Largo_F%C3%BAtbol_Club"
+   }
   },
   "uy_danubio": {
    "club": "Danubio",
@@ -3586,10 +3596,15 @@
    "wp": null,
    "tm": null,
    "estado": "una",
-   "dt": "Mauricio Larriera",
+   "dt": "Andrés Rodríguez",
    "con": [
     "Promiedos"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Mauricio Larriera",
+    "fuente": "https://ladiaria.com.uy/deporte/articulo/2026/12/la-nueva-estructura-de-defensor-sporting-para-2027/"
+   }
   },
   "uy_maldonado": {
    "club": "Deportivo Maldonado",
@@ -3873,10 +3888,15 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": "Martin Siri",
+   "dt": "Pablo Marini",
    "con": [
     "Wikipedia"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Martin Siri",
+    "fuente": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2027"
+   }
   },
   "uy_laluz": {
    "club": "La Luz",
@@ -3890,8 +3910,13 @@
    },
    "tm": null,
    "estado": "sin",
-   "dt": null,
-   "con": []
+   "dt": "Rubén Silva",
+   "con": [],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": null,
+    "fuente": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2027"
+   }
   },
   "uy_miramar": {
    "club": "Miramar Misiones",
@@ -3905,10 +3930,15 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": "Eduardo Acevedo",
+   "dt": "Martín Siri",
    "con": [
     "Wikipedia"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Eduardo Acevedo",
+    "fuente": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2027"
+   }
   },
   "uy_oriental": {
    "club": "Oriental",
@@ -3939,10 +3969,15 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": "Pablo Marini",
+   "dt": "Julio Fuentes",
    "con": [
     "Wikipedia"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Pablo Marini",
+    "fuente": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2027"
+   }
   },
   "uy_plaza": {
    "club": "Plaza Colonia",
@@ -3956,10 +3991,15 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": "Juan Ignacio Ayaso",
+   "dt": null,
    "con": [
     "Wikipedia"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Juan Ignacio Ayaso",
+    "fuente": "https://www.elobservador.com.uy/futbol/las-altas-y-bajas-la-liga-auf-uruguaya-2027-mira-club-club-todos-los-fichajes-y-salidas-este-blog-vivo-n6067437"
+   }
   },
   "uy_rentistas": {
    "club": "Rentistas",
@@ -4007,10 +4047,15 @@
    },
    "tm": null,
    "estado": "una",
-   "dt": "Julio Cesar Fuentes",
+   "dt": "Nelson Olveira",
    "con": [
     "Wikipedia"
-   ]
+   ],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": "Julio Cesar Fuentes",
+    "fuente": "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Segunda_Divisi%C3%B3n_2027"
+   }
   },
   "uy_uruguaymvd": {
    "club": "Uruguay Montevideo",
@@ -5029,6 +5074,36 @@
    "con": [
     "Soloascenso"
    ]
+  },
+  "uy_bellavista": {
+   "club": "Bella Vista",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": "Pablo Gaglianone",
+   "con": [],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": null,
+    "fuente": "https://www.elobservador.com.uy/futbol/pablo-gaglianone-entrenador-bella-vista-campeon-la-c-el-quebranto-salud-la-gran-campana-y-un-segundo-ascenso-personal-n6062501"
+   }
+  },
+  "uy_bellaitalia": {
+   "club": "Bella Italia",
+   "division": "Segunda División (Uruguay)",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "estado": "una",
+   "dt": "Mario Szlafmyc",
+   "con": [],
+   "actualizado": {
+    "fecha": "2026-12-22",
+    "antes": null,
+    "fuente": "https://www.elobservador.com.uy/futbol/bella-italia-su-propietario-fernando-muslera-la-tribuna-ascendio-primera-vez-su-historia-la-segunda-division-profesional-vencer-deutscher-n6067089"
+   }
   }
  }
 }
