@@ -9,9 +9,9 @@ const sg = ids => [Object.fromEntries(ids.map((id, i) => [id, { pj: 16, gf: 20, 
 const tbl = ids => ids.map((id, i) => ({ id, pj: 0, gf: 100 - i, ga: i, pts: 1000 - i * 10, g: 50 - i, e: 0, p: 0 }));
 const arDe = ids => ids.filter(id => !TM[id].intl && !/^uy_/.test(id)), uyDe = ids => ids.filter(id => /^uy_/.test(id));
 
-console.log('== temporada 2026: los 32 reales');
+console.log('== primera temporada de la carrera (2027): los 32 y los grupos reales de 2026');
 let c = E.realNew({ me: { club: 'racing' } });
-ok(c.sud && c.sud.y === 2026 && c.sud.st === 'live' && c.sud.R === 15, 'Racing (clasificado real) juega la Sudamericana 2026');
+ok(c.sud && c.sud.y === 2027 && c.sud.st === 'live' && c.sud.R === 15, 'Racing (clasificado real) juega la Sudamericana en la temporada 2027');
 ok(JSON.stringify(c.sud.grupos) === JSON.stringify(SUD.grupos), 'con los grupos reales de 2026');
 c = E.realNew({ me: { club: 'rosario' } });
 ok(c.lib.st === 'live' && c.sud && c.sud.st === 'wait' && !c.sud.champ, 'Rosario juega la Libertadores: la Sudamericana espera (si sale 3.º entra al playoff)');
@@ -75,16 +75,16 @@ let car = E.realNew({ me: { club: 'lanus' } });
 car.sud = { ...car.sud, st: 'done', res: 'Octavos de final', champ: 'br_vasco' };
 const t = E.careerCfg(car).teams.filter(x => x !== 'lanus'); t.splice(7, 0, 'lanus');
 let r = E.careerClose(car, tbl(t), sg(t));
-ok(!r.error && r.car.sud && r.car.sud.y === 2027 && r.car.sud.grupos.flat().length === 32 && new Set(r.car.sud.grupos.flat()).size === 32, 'la temporada 2027 tiene su Sudamericana con 32 clubes' + (r.error ? ': ' + r.error : ''));
+ok(!r.error && r.car.sud && r.car.sud.y === 2028 && r.car.sud.grupos.flat().length === 32 && new Set(r.car.sud.grupos.flat()).size === 32, 'la temporada 2028 tiene su Sudamericana con 32 clubes' + (r.error ? ': ' + r.error : ''));
 const s27 = r.car.sud.grupos.flat(), l27 = r.car.lib.grupos.flat();
-ok(!s27.some(id => l27.includes(id)), 'ningún club juega las dos copas en 2027');
-ok(arDe(s27).length === 6 && arDe(s27).every(id => r.car.cats[0].teams.includes(id)) && uyDe(s27).length === uyDe(SUD.clubs).length, '6 argentinos de Primera 2027; los uruguayos, como en 2026');
+ok(!s27.some(id => l27.includes(id)), 'ningún club juega las dos copas en 2028');
+ok(arDe(s27).length === 6 && arDe(s27).every(id => r.car.cats[0].teams.includes(id)) && uyDe(s27).length === uyDe(SUD.clubs).length, '6 argentinos de Primera 2028; los uruguayos, como en 2026');
 ok(s27.filter(id => TM[id].intl).sort().join() === SUD.clubs.filter(id => TM[id].intl).sort().join(), 'los 23 extranjeros son los de 2026');
 const h = r.car.hist[r.car.hist.length - 1];
-ok(h.sud && h.sud.res === 'Octavos de final' && h.sud.champ === 'br_vasco', 'el historial guarda el resultado de la Sudamericana 2026');
-ok(JSON.stringify(E.intlGrupos({ season: 2027 }, 'sudamericana', arDe(s27), 'br_vasco')) === JSON.stringify(r.car.sud.grupos), 'el sorteo es fijo por temporada');
+ok(h.sud && h.sud.res === 'Octavos de final' && h.sud.champ === 'br_vasco', 'el historial guarda el resultado de la Sudamericana de la primera temporada');
+ok(JSON.stringify(E.intlGrupos({ season: 2028 }, 'sudamericana', arDe(s27), 'br_vasco')) === JSON.stringify(r.car.sud.grupos), 'el sorteo es fijo por temporada');
 car = E.realNew({ me: { club: 'lanus' } }); delete car.sud;
 r = E.careerClose(car, tbl(t), sg(t));
-ok(!r.error && r.car.sud && r.car.sud.y === 2027, 'una carrera vieja sin Sudamericana cierra bien y la arranca en 2027');
+ok(!r.error && r.car.sud && r.car.sud.y === 2028, 'una carrera vieja sin Sudamericana cierra bien y la arranca la temporada siguiente');
 
 console.log(fails ? '\nFALLAS: ' + fails : '\nTodo OK'); process.exit(fails ? 1 : 0);

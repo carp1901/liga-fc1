@@ -1,10 +1,11 @@
 const assert=require('assert');
 const DATA=require('./public/data');
 const EXPECTED=['boca','river','racing','independiente','sanlorenzo','estudiantes','velez','talleres','lanus','rosario','huracan','belgrano','argentinos','defensa','newells','union','tigre','platense','banfield','gimnasia','centralcba','rivadavia','instituto','atletico','barracas','riestra','sarmiento','aldosivi','gimnasiamza','estudiantesrc'];
-const NATIONAL=DATA.DIVS.find(d=>d.id==='ar2').teams.map(t=>t.id);
+// Control de calidad de los planteles 2026 de Primera Nacional (la lista de la temporada 2026; en 2027 cambian 6 clubes, ver test-ascensos-2027.js).
+const NATIONAL=['agropecuario','allboys','almirantebrown','almagro','atlanta','centralnorte','chaco','chacarita','colegiales','colon','defensoresbelgrano','madryn','maipu','moron','estudiantesba','ferro','gimnasiajujuy','gimnasiatiro','guemes','losandes','mitre','nuevachicago','patronato','quilmes','racingcba','sanmartintuc','sanmiguel','santelmo','temperley','tristansuarez','midland','rafaela','godoycruz','sanmartinsj','ciudadbolivar','acassuso'];
 const ATTRS=DATA.ATTRS;
 assert.strictEqual(EXPECTED.length,30);
-assert.strictEqual(NATIONAL.length,36,'Primera Nacional debe tener 36 clubes');
+assert.strictEqual(NATIONAL.length,36,'Primera Nacional 2026 tenía 36 clubes');
 const all=Object.keys(require('./public/squads.json'));
 const core=[...EXPECTED,...NATIONAL];
 assert(all.length>=core.length,'faltan planteles de Primera y Primera Nacional');

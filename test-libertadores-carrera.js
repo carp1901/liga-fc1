@@ -9,9 +9,9 @@ const ext = LIB.clubs.filter(id => TM[id].intl), uyIds = LIB.clubs.filter(id => 
 const sg = ids => [Object.fromEntries(ids.map((id, i) => [id, { pj: 16, gf: 20, ga: 10, pts: 30 - (i % 10), g: 9, e: 3, p: 4 }]))];
 const tbl = ids => ids.map((id, i) => ({ id, pj: 0, gf: 100 - i, ga: i, pts: 1000 - i * 10, g: 50 - i, e: 0, p: 0 }));
 
-console.log('== temporada 2026: los 32 reales');
+console.log('== primera temporada de la carrera (2027): los 32 y los grupos reales de 2026');
 const c = E.realNew({ me: { club: 'rosario' } });
-ok(c.lib && c.lib.y === 2026 && c.lib.st === 'live' && c.lib.R === 13, 'Rosario Central (clasificado real) juega la Libertadores 2026');
+ok(c.season === 2027 && c.lib && c.lib.y === 2027 && c.lib.st === 'live' && c.lib.R === 13, 'Rosario Central (clasificado real) juega la Libertadores en la temporada 2027');
 ok(JSON.stringify(c.lib.grupos) === JSON.stringify(LIB.grupos), 'con los grupos reales de 2026');
 const nq = E.realNew({ me: { club: 'huracan' } });
 ok(nq.lib && nq.lib.st === 'done' && nq.lib.res === 'No clasificó' && LIB.clubs.includes(nq.lib.champ), 'un club no clasificado: la copa se simula y hay campeón (' + (nq.lib.champ && TM[nq.lib.champ].name) + ')');
@@ -89,14 +89,14 @@ let car = E.realNew({ me: { club: 'rosario' } });
 car.lib.st = 'done'; car.lib.res = 'Cuartos de final'; car.lib.champ = 'br_flamengo';
 const t = E.careerCfg(car).teams.filter(x => x !== 'rosario'); t.unshift('rosario');
 let r = E.careerClose(car, tbl(t), sg(t));
-ok(!r.error && r.car.lib && r.car.lib.y === 2027 && r.car.lib.grupos.flat().length === 32 && new Set(r.car.lib.grupos.flat()).size === 32, 'la temporada 2027 tiene su Libertadores con 32 clubes' + (r.error ? ': ' + r.error : ''));
-ok(r.car.lib.st === 'live' && r.car.lib.grupos.flat().includes('rosario'), 'Rosario, 1.º de la tabla, clasificó a la 2027');
+ok(!r.error && r.car.lib && r.car.lib.y === 2028 && r.car.lib.grupos.flat().length === 32 && new Set(r.car.lib.grupos.flat()).size === 32, 'la temporada 2028 tiene su Libertadores con 32 clubes' + (r.error ? ': ' + r.error : ''));
+ok(r.car.lib.st === 'live' && r.car.lib.grupos.flat().includes('rosario'), 'Rosario, 1.º de la tabla, clasificó a la 2028');
 const h = r.car.hist[r.car.hist.length - 1];
-ok(h.lib && h.lib.res === 'Cuartos de final' && h.lib.champ === 'br_flamengo', 'el historial guarda el resultado de la Libertadores 2026');
+ok(h.lib && h.lib.res === 'Cuartos de final' && h.lib.champ === 'br_flamengo', 'el historial guarda el resultado de la Libertadores de la primera temporada');
 const ar27 = r.car.lib.grupos.flat().filter(id => !TM[id].intl && !/^uy_/.test(id));
-ok(ar27.length === 6 && ar27.every(id => r.car.cats[0].teams.includes(id)), '6 argentinos, todos de Primera 2027');
+ok(ar27.length === 6 && ar27.every(id => r.car.cats[0].teams.includes(id)), '6 argentinos, todos de Primera 2028');
 car = E.realNew({ me: { club: 'rosario' } }); delete car.lib;
 r = E.careerClose(car, tbl(t), sg(t));
-ok(!r.error && r.car.lib && r.car.lib.y === 2027, 'una carrera vieja sin Libertadores cierra bien y arranca a jugarla en 2027');
+ok(!r.error && r.car.lib && r.car.lib.y === 2028, 'una carrera vieja sin Libertadores cierra bien y arranca a jugarla la temporada siguiente');
 
 console.log(fails ? '\nFALLAS: ' + fails : '\nTodo OK'); process.exit(fails ? 1 : 0);

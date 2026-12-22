@@ -20,16 +20,16 @@ ok(pr.n === car.cats[0].name && pr.t.racing && pr.t.racing[0] === 1 && pr.t.raci
 const otra = c1.ht[car.cats[1].div || car.cats[1].name], o1 = Object.values(otra.t)[0];
 ok(o1[0] === 1 && o1[1] > 0 && o1[2] + o1[3] + o1[4] === o1[1] && o1[7] === o1[2] * 3 + o1[3], 'una división simulada tiene PJ = G + E + P y puntos = 3G + E');
 const tipos = new Set(c1.tit.map(x => x[3])), comps = c1.tit.map(x => x[1]);
-ok(c1.tit.every(x => x[0] === 2026 && TM[x[2]]), 'todos los títulos son de 2026 y de clubes que existen');
+ok(c1.tit.every(x => x[0] === 2027 && TM[x[2]]), 'todos los títulos son de 2027 (primera temporada) y de clubes que existen');
 ok(comps.some(c => /Apertura/.test(c)) && comps.some(c => /Clausura/.test(c)) && comps.some(c => /Tabla Anual/.test(c)) && comps.includes('Copa Libertadores') && comps.includes('Copa Sudamericana') === !!(car.sud && car.sud.champ), 'títulos de Primera (Apertura, Clausura, Tabla Anual) y Libertadores; la Sudamericana solo si terminó: ' + comps.slice(0, 4).join(', ') + '…');
 ok(tipos.has('liga') && tipos.has('torneo') && tipos.has('intl'), 'tipos de título: ' + [...tipos].join(', '));
 ok(car.cats.slice(1).every(c => comps.includes(c.name)), 'un campeón por cada división del ascenso');
 const c2 = cerrar(c1);
 const r2 = c2.ht[car.cats[0].div || car.cats[0].name].t;
 ok(Object.values(r2).some(r => r[0] === 2), 'la segunda temporada suma sobre la primera');
-ok(c2.tit.length > c1.tit.length && c2.tit.some(x => x[0] === 2027) && c2.tit.filter(x => x[0] === 2026).length === c1.tit.length, 'los títulos 2027 se agregan sin tocar los de 2026');
+ok(c2.tit.length > c1.tit.length && c2.tit.some(x => x[0] === 2028) && c2.tit.filter(x => x[0] === 2027).length === c1.tit.length, 'los títulos 2028 se agregan sin tocar los de 2027');
 ok(JSON.stringify({ ht: c2.ht, tit: c2.tit }).length < 60000, 'el guardado de extras queda chico: ' + JSON.stringify({ ht: c2.ht, tit: c2.tit }).length + ' bytes en 2 temporadas');
-ok(Array.isArray(pr.r) && pr.r[0] === 2026 && pr.r[2] === Math.max(...Object.values(pr.t).map(x => x[7])), 'récord de puntos en una temporada de Primera: ' + JSON.stringify(pr.r));
+ok(Array.isArray(pr.r) && pr.r[0] === 2027 && pr.r[2] === Math.max(...Object.values(pr.t).map(x => x[7])), 'récord de puntos en una temporada de Primera: ' + JSON.stringify(pr.r));
 ok(!c1.ht.__proto__.racing && c1.ht !== c2.ht, 'cada cierre arma copias nuevas');
 
 console.log('\n== Uruguay');

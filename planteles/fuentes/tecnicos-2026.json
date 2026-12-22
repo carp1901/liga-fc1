@@ -1718,10 +1718,11 @@
    },
    "tm": null,
    "estado": "difieren",
-   "dt": "Pablo Castro",
+   "dt": "Marco González",
    "con": [
-    "Promiedos"
-   ]
+    "Wikipedia"
+   ],
+   "nota": "Pablo Castro (Promiedos) dirigió a Rincón hasta el 31/05/2026 y pasó a Pacífico (GA): perfil de Soloascenso https://www.soloascenso.com.ar/perfil/pablo-castro/30190"
   },
   "douglashaig": {
    "club": "Douglas Haig",
@@ -4963,6 +4964,71 @@
    "estado": "sin",
    "dt": null,
    "con": []
+  },
+  "huracaniw": {
+   "club": "Huracán (IW)",
+   "division": "Federal A",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+    "nombre": "Mauro Brunelli"
+   },
+   "estado": "una",
+   "dt": "Mauro Brunelli",
+   "con": [
+    "Soloascenso"
+   ]
+  },
+  "juventudunidag": {
+   "club": "Juventud Unida (G)",
+   "division": "Federal A",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+    "nombre": "Adriel Bulay"
+   },
+   "estado": "una",
+   "dt": "Adriel Bulay",
+   "con": [
+    "Soloascenso"
+   ]
+  },
+  "pacificoga": {
+   "club": "Pacífico (GA)",
+   "division": "Federal A",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+    "nombre": "Pablo Castro",
+    "perfil": "https://www.soloascenso.com.ar/perfil/pablo-castro/30190"
+   },
+   "estado": "una",
+   "dt": "Pablo Castro",
+   "con": [
+    "Soloascenso"
+   ]
+  },
+  "zapla": {
+   "club": "Altos Hornos Zapla",
+   "division": "Federal A",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+    "nombre": "Martín Martos"
+   },
+   "estado": "una",
+   "dt": "Martín Martos",
+   "con": [
+    "Soloascenso"
+   ]
   }
  }
 }

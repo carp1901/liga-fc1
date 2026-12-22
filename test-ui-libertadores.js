@@ -67,7 +67,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
       await new Promise((r, j) => { const t0 = Date.now(), iv = setInterval(() => { if (S && S.phase == 'pre') { clearInterval(iv); r(); } else if (Date.now() - t0 > 20000) { clearInterval(iv); j(new Error('no llegó a pretemporada')); } }, 20); });
       post({ a: 'pause', v: 1 }); render(); return { st: CAR.lib && CAR.lib.st, y: CAR.lib && CAR.lib.y, n: CAR.lib && CAR.lib.grupos.flat().length, aviso: !!document.querySelector('[data-lib=go]') };
     });
-    ok(ini.st === 'live' && ini.y === 2026 && ini.n === 32 && !ini.aviso, 'la carrera con Rosario arranca con la Libertadores 2026 en juego, sin aviso antes de su turno');
+    ok(ini.st === 'live' && ini.y === 2027 && ini.n === 32 && !ini.aviso, 'la carrera con Rosario arranca con la Libertadores 2027 en juego, sin aviso antes de su turno');
     // adelantar la liga en el motor hasta el turno de la primera fecha de la copa
     const turno = await q.evaluate(async () => { post({ a: 'pause', v: 0 }); const R = ENG.rooms[room], me = R.order[0], thr = libThr({ total: R.total || (S && S.total) || 0 });
       for (let t = 0; t < 3e6 && !(R.phase == 'lobby' && R.round >= thr); t++) { if (R.phase == 'pre' || R.phase == 'lobby') ENG.act({ a: 'ready', room, pid: me, v: true }); for (const m of R.ms || []) { const x = m.pend; if (x && x.id != null) { x.sh = x.sh || 'C'; x.dv = x.dv || 'L' } } ENG.tickRoom(room) }
@@ -75,7 +75,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     });
     await q.waitForSelector('[data-lib=go]', { timeout: 10000 }).catch(() => {});
     const aviso = await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); return b && b.closest('#cxend') && b.closest('#cxend').textContent });
-    ok(turno.phase === 'lobby' && turno.round >= turno.thr && /Copa Libertadores 2026 · Fase de grupos · fecha 1 de 6/.test(aviso || '') && /Jugar la Libertadores/.test(aviso || ''), 'en la fecha ' + turno.round + ' de la liga aparece «Jugar la Libertadores · fecha 1 de 13»');
+    ok(turno.phase === 'lobby' && turno.round >= turno.thr && /Copa Libertadores 2027 · Fase de grupos · fecha 1 de 6/.test(aviso || '') && /Jugar la Libertadores/.test(aviso || ''), 'en la fecha ' + turno.round + ' de la liga aparece «Jugar la Libertadores · fecha 1 de 13»');
     await q.evaluate(() => { const b = document.querySelector('[data-lib=go]'); if (b) b.scrollIntoView({ block: 'center' }) }); await foto(q, '6-carrera-aviso');
     const lock = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Primero jugá/.test(x.textContent)); const r0 = S.me.ready; if (b) b.click();
       return { dis: !!(b && b.disabled), txt: b && b.textContent.trim(), dr: !!document.querySelector('#hd [data-r="1"]'), ready: r0 };
@@ -88,7 +88,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     await q.click('[data-lib=go]');
     await q.waitForFunction(() => S && S.cfg && S.cfg.div === 'cup:libertadores', null, { timeout: 15000 }).catch(() => {});
     const sala = await q.evaluate(() => S && S.cfg && { div: S.cfg.div, cup: S.cfg.cup, me: S.me && S.me.team, grp: JSON.stringify(S.cfg.grp) === JSON.stringify(CAR.lib.grupos), lin: CAR.lib.in });
-    ok(sala && sala.div === 'cup:libertadores' && sala.cup === 'Copa Libertadores 2026' && sala.me === 'rosario' && sala.grp && sala.lin === 1, 'la sala de la copa se llama «Copa Libertadores 2026», con Rosario y los grupos de la carrera');
+    ok(sala && sala.div === 'cup:libertadores' && sala.cup === 'Copa Libertadores 2027' && sala.me === 'rosario' && sala.grp && sala.lin === 1, 'la sala de la copa se llama «Copa Libertadores 2027», con Rosario y los grupos de la carrera');
     const tb = await q.evaluate(() => { render(); goPg(2, true); const t = document.querySelector('#tb'); return { h: [...t.querySelectorAll('h3')].map(x => x.textContent), ov: !!t.querySelector('[data-ovsel]'), filas: t.querySelectorAll('tr[data-k]').length } });
     ok(tb.h.length === 8 && /^Grupo [A-H] · tu grupo$/.test(tb.h[0]) && tb.filas === 32 && !tb.ov, 'la tabla de la copa va por grupo (el de Rosario primero) y sin el selector de divisiones de la liga');
     await q.waitForTimeout(400); await foto(q, '7-carrera-grupo');
@@ -123,7 +123,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
       const tbl = t.map((id, i) => ({ id, pj: 29, gf: 60 - i, ga: 10 + i, pts: 80 - i * 2, g: 25 - i, e: 3, p: i }));
       const sg = [Object.fromEntries(t.map((id, i) => [id, { pj: 16, gf: 20, ga: 10, pts: 30 - (i % 10), g: 9, e: 3, p: 4 }]))], r = ENG.careerClose(CAR, tbl, sg, null); if (r.error) return { err: r.error }; CAR = r.car; CAR.last = r.summary; render(); const b = document.querySelector('#libsea');
       if (b) b.scrollIntoView({ block: 'center' }); return { txt: b && b.textContent, y: CAR.lib && CAR.lib.y, in: !!(CAR.lib && CAR.lib.grupos.flat().includes('rosario')), h: CAR.hist[CAR.hist.length - 1].lib } });
-    ok(/Palmeiras/.test(fin.txt || '') && /Cuartos de final/.test(fin.txt || '') && /Clasificaste/.test(fin.txt || '') && fin.y === 2027 && fin.in && fin.h && fin.h.res === 'Cuartos de final', 'el resumen de temporada muestra la Libertadores y la clasificación a la 2027' + (fin.err ? ': ' + fin.err : fin.txt ? '' : ' (sin caja)'));
+    ok(/Palmeiras/.test(fin.txt || '') && /Cuartos de final/.test(fin.txt || '') && /Clasificaste/.test(fin.txt || '') && fin.y === 2028 && fin.in && fin.h && fin.h.res === 'Cuartos de final', 'el resumen de temporada muestra la Libertadores y la clasificación a la 2028' + (fin.err ? ': ' + fin.err : fin.txt ? '' : ' (sin caja)'));
     await q.waitForTimeout(300); await foto(q, '10-carrera-resumen');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   } catch (e) { ok(false, 'error: ' + e.message); }

@@ -29,9 +29,9 @@ atletico|Atl. Tucumán|#7fb3e0|#ffffff|68
 barracas|Barracas Central|#d1001f|#ffffff|67
 riestra|Dep. Riestra|#111111|#ffffff|66
 sarmiento|Sarmiento (J)|#0a7d3b|#ffffff|66
-aldosivi|Aldosivi|#f4d000|#0a7d3b|65
 gimnasiamza|Gimnasia (M)|#0b3d91|#ffffff|66
-estudiantesrc|Estudiantes (RC)|#7fb3e0|#ffffff|64`,R2=`agropecuario|Agropecuario|#1a8a3c|#ffffff|56
+godoycruz|Godoy Cruz|#0b3d91|#ffffff|64
+madryn|Dep. Madryn|#0b3d91|#ffffff|58`,R2=`agropecuario|Agropecuario|#1a8a3c|#ffffff|56
 allboys|All Boys|#f4f4f4|#111111|58
 almirantebrown|Alte. Brown|#f4d000|#111111|55
 almagro|Almagro|#1e4fa3|#ffffff|58
@@ -42,33 +42,32 @@ chacarita|Chacarita Jrs.|#d1001f|#111111|59
 colegiales|Colegiales|#0a7d3b|#ffffff|56
 colon|Colón|#d1001f|#111111|63
 defensoresbelgrano|Def. de Belgrano|#111111|#ffffff|55
-madryn|Dep. Madryn|#0b3d91|#ffffff|58
 maipu|Dep. Maipú|#d1001f|#ffffff|59
 moron|Dep. Morón|#ffffff|#d1001f|56
 estudiantesba|Estudiantes (BA)|#d1001f|#ffffff|55
 ferro|Ferro|#0a7d3b|#ffffff|62
 gimnasiajujuy|Gimnasia (J)|#ffffff|#0b2a5a|60
 gimnasiatiro|Gimnasia y Tiro|#ffffff|#0b2a5a|56
-guemes|Güemes|#111111|#ffffff|56
 losandes|Los Andes|#d1001f|#ffffff|57
 mitre|Mitre (SdE)|#f4d000|#111111|58
-nuevachicago|Nueva Chicago|#0a7d3b|#111111|59
 patronato|Patronato|#d1001f|#111111|59
 quilmes|Quilmes|#ffffff|#0b2a5a|59
 racingcba|Racing (Cba.)|#7fb3e0|#ffffff|60
 sanmartintuc|San Martín (T)|#d1001f|#ffffff|59
-sanmiguel|San Miguel|#0b3d91|#ffffff|54
 santelmo|San Telmo|#0b3d91|#ffffff|54
 temperley|Temperley|#7fb3e0|#ffffff|57
 tristansuarez|Tristán Suárez|#0b2a5a|#ffffff|57
 midland|Midland|#0a7d3b|#111111|58
 rafaela|Atl. Rafaela|#7fb3e0|#ffffff|58
-godoycruz|Godoy Cruz|#0b3d91|#ffffff|64
 sanmartinsj|San Martín (SJ)|#111111|#0a7d3b|61
 ciudadbolivar|C. de Bolívar|#ffffff|#d1001f|54
-acassuso|Acassuso|#ffffff|#0b3d91|55`,R3=`argentinomerlo|Argentino (M)|#d1001f|#111111|50
-argentinoquilmes|Argentino (Q)|#d1001f|#ffffff|47
+aldosivi|Aldosivi|#f4d000|#0a7d3b|65
+estudiantesrc|Estudiantes (RC)|#7fb3e0|#ffffff|64
 arsenal|Arsenal|#7fb3e0|#d1001f|53
+excursionistas|Excursionistas|#0b2a5a|#ffffff|49
+sanmartinformosa|San Martín (F)|#d1001f|#ffffff|48
+cipolletti|Cipolletti|#0b3d91|#ffffff|53`,R3=`argentinomerlo|Argentino (M)|#d1001f|#111111|50
+argentinoquilmes|Argentino (Q)|#d1001f|#ffffff|47
 brownadrogue|Brown (A)|#ffffff|#111111|52
 liniers|Liniers|#0b3d91|#ffffff|47
 comunicaciones|Comunicaciones|#0b2a5a|#d1001f|50
@@ -78,23 +77,24 @@ camioneros|Camioneros|#0b3d91|#ffffff|46
 laferrere|Laferrere|#0a7d3b|#ffffff|48
 deportivomerlo|Dep. Merlo|#d1001f|#ffffff|48
 docksud|Dock Sud|#0b2a5a|#f4d000|47
-excursionistas|Excursionistas|#0b2a5a|#ffffff|49
 flandria|Flandria|#f4d000|#0b2a5a|50
-ituzaingo|Ituzaingó|#d1001f|#ffffff|47
 realpilar|Real Pilar|#0b3d91|#ffffff|48
 sanmartinburzaco|San Martín (B)|#0b2a5a|#ffffff|47
 sportivoitaliano|Sp. Italiano|#0b3d91|#d1001f|50
 talleresre|Talleres (RE)|#0b2a5a|#ffffff|50
-uai|UAI Urquiza|#0b2a5a|#f4d000|50
 villadalmine|Villa Dálmine|#6a2c91|#ffffff|51
-villasancarlos|Villa S. Carlos|#0b3d91|#ffffff|48`,R4=`alem|L. N. Alem|#d1001f|#ffffff|42
+villasancarlos|Villa S. Carlos|#0b3d91|#ffffff|48
+acassuso|Acassuso|#ffffff|#0b3d91|55
+nuevachicago|Nueva Chicago|#0a7d3b|#111111|59
+sanmiguel|San Miguel|#0b3d91|#ffffff|54
+lujan|Luján|#0b3d91|#ffffff|40
+berazategui|Berazategui|#0a7d3b|#ffffff|44`,R4=`alem|L. N. Alem|#d1001f|#ffffff|42
 mercedes|Mercedes|#f4d000|#111111|42
 juventudunida|Juventud Unida|#0b3d91|#ffffff|41
 estrelladelsur|Estrella d. Sur|#d1001f|#ffffff|40
 argentinorosario|Argentino (R)|#0b2a5a|#ffffff|43
 victorianoarenas|V. Arenas|#d1001f|#ffffff|40
 sacachispas|Sacachispas|#d1001f|#ffffff|44
-berazategui|Berazategui|#0a7d3b|#ffffff|44
 paraguayo|Dep. Paraguayo|#d1001f|#0b3d91|39
 jjurquiza|J. J. Urquiza|#d1001f|#111111|40
 cambaceres|Def. de Cambaceres|#0a7d3b|#ffffff|42
@@ -107,36 +107,32 @@ centralballester|Central Ballester|#0b3d91|#ffffff|40
 centralcordobarosario|Central Cba. (R)|#111111|#ffffff|43
 claypole|Claypole|#0b2a5a|#ffffff|41
 espanol|Dep. Español|#d1001f|#f4d000|41
-muniz|Muñiz|#0a7d3b|#ffffff|39
 porvenir|El Porvenir|#111111|#ffffff|41
 fenix|Fénix|#d1001f|#111111|42
 lamadrid|Gral. Lamadrid|#0b2a5a|#ffffff|41
 leones|Leones|#111111|#d1001f|43
-lujan|Luján|#0b3d91|#ffffff|40
 sportivobarracas|Sp. Barracas|#0b2a5a|#ffffff|41
-yupanqui|Yupanqui|#0b3d91|#ffffff|40`;
+yupanqui|Yupanqui|#0b3d91|#ffffff|40
+ituzaingo|Ituzaingó|#d1001f|#ffffff|47
+uai|UAI Urquiza|#0b2a5a|#f4d000|50
+barrancas|Barrancas|#0a7d3b|#ffffff|37`;
 const R5=`nuevejulio|9 de Julio (R)|#1e4fa3|#ffffff|50
 alvarado|Alvarado|#d1001f|#ffffff|52
 atenas|Atenas (RC)|#7fb3e0|#ffffff|51
 atsanmartinmza|Atl. San Martín (M)|#0b3d91|#ffffff|50
 bmitre|Bartolomé Mitre|#f4d000|#0b2a5a|49
 bocaunidos|Boca Unidos|#0b3d91|#f4d000|52
-cipolletti|Cipolletti|#0b3d91|#ffffff|53
 defbelgranovr|Def. Belgrano (VR)|#111111|#ffffff|49
 rincon|Dep. Rincón|#d1001f|#ffffff|47
 soldeamerica|Sol de América (F)|#d1001f|#ffffff|48
-soldemayo|Sol de Mayo|#0b2a5a|#ffffff|50
-tucumancentral|Tucumán Central|#0a7d3b|#ffffff|48
 costabrava|Costa Brava|#d1001f|#111111|47
 circulo|Círculo Deportivo|#d1001f|#ffffff|48
 fadep|FADEP|#0b3d91|#ffffff|47
 germinal|Germinal|#0b2a5a|#ffffff|49
 gbrown|Guillermo Brown|#0b3d91|#ffffff|53
 juventudsl|Juventud Unida (SL)|#d1001f|#ffffff|50
-santamarina|Santamarina|#0b2a5a|#ffffff|53
 douglashaig|Douglas Haig|#d1001f|#111111|52
 gimchivilcoy|Gimnasia (Chiv.)|#0b3d91|#ffffff|49
-sanmartinformosa|San Martín (F)|#d1001f|#ffffff|48
 sarmientolb|Sarmiento (LB)|#0a7d3b|#ffffff|52
 sportivobelgrano|Sp. Belgrano|#0a7d3b|#ffffff|50
 huracanlh|Huracán (LH)|#ffffff|#d1001f|48
@@ -149,12 +145,15 @@ gimcdu|Gimnasia (CdU)|#0b3d91|#ffffff|50
 lasparejas|Sp. Las Parejas|#d1001f|#111111|50
 vilelas|Def. P. Vilelas|#0a7d3b|#ffffff|47
 argmontemaiz|Argentino (MM)|#0b3d91|#ffffff|48
-sarmientores|Sarmiento (R)|#0a7d3b|#ffffff|49
 kimberley|Kimberley|#ffffff|#0a7d3b|48
-villamitre|Villa Mitre|#0a7d3b|#ffffff|52`;
+villamitre|Villa Mitre|#0a7d3b|#ffffff|52
+guemes|Güemes|#111111|#ffffff|56
+huracaniw|Huracán (IW)|#ffffff|#d1001f|47
+juventudunidag|Juventud Unida (G)|#ffffff|#0082c6|47
+pacificoga|Pacífico (GA)|#111111|#ffffff|47
+zapla|Altos Hornos Zapla|#ffffff|#111111|48`;
 const R6=`alumni|Alumni (LH)|#d1001f|#ffffff|38
 atpilar|Atl. Pilar|#0b3d91|#ffffff|39
-barrancas|Barrancas|#0a7d3b|#ffffff|37
 belgranozarate|Belgrano (Z)|#6fb7e9|#ffffff|38
 bacity|Buenos Aires City|#0b2a5a|#f4d000|40
 controlorientado|Control Orientado|#d1001f|#111111|37
@@ -201,7 +200,12 @@ uy_paysandu|Paysandú FC|#ffffff|#0b3d91|41`,RX=`uy_rampla|Rampla Juniors|#d1001
 uy_sudamerica|Sud América|#d1001f|#ffffff|43
 uy_villaesp|Villa Española|#d1001f|#f4d000|43
 uy_canadian|Canadian|#d1001f|#111111|42
-uy_artigas|Artigas|#0b3d91|#ffffff|41`;
+uy_artigas|Artigas|#0b3d91|#ffffff|41
+santamarina|Santamarina|#0b2a5a|#ffffff|53
+sarmientores|Sarmiento (R)|#0a7d3b|#ffffff|49
+soldemayo|Sol de Mayo|#0b2a5a|#ffffff|50
+tucumancentral|Tucumán Central|#0a7d3b|#ffffff|48
+muniz|Muñiz|#0a7d3b|#ffffff|39`;
 const DIVS=[{id:'ar1',country:'Argentina',name:'Primera División',ok:true,teams:mk(R1)},{id:'ar2',country:'Argentina',name:'Primera Nacional',ok:true,teams:mk(R2)},
 {id:'ar5',country:'Argentina',name:'Federal A',ok:true,teams:mk(R5)},
 {id:'ar3',country:'Argentina',name:'Primera B Metropolitana',ok:true,teams:mk(R3)},{id:'ar4',country:'Argentina',name:'Primera C',ok:true,teams:mk(R4)},
@@ -215,9 +219,10 @@ const LEAGUES=[
  {id:'uy',name:'Uruguay',order:['uy1','uy2'],cup:'Copa AUF Uruguay',real:true,kl:{2:'(Primera y Segunda)'}}];
 const teams=DIVS.flatMap(x=>x.teams);
 // Técnicos reales 2026 (tools/dts-a-data.js); sin entrada = club sin DT confirmado.
-/*DTS*/const DTS={"acassuso":"Victor Ramondino","agropecuario":"Manuel Fernández","aldosivi":"Javier Sanguinetti","allboys":"Fabián Nardozza","almagro":"Carlos Mayor","almirantebrown":"Andrés Montenegro","alvarado":"Pablo Martel","antoniana":"Sergio Maza","argentinomerlo":"Cristian Tula","argentinoquilmes":"Marcos Flores","argentinorosario":"José Previti","argentinos":"Nicolás Diez","argmontemaiz":"Carlos Mazzola","armenio":"Ezequiel Ariel Giaccaglia Belzuz","arsenal":"Fabián Lisa","atenas":"Martin Gastón Leva","atlanta":"Cristian Pellerano","atlas":"Néstor Retamar","atletico":"Pedro Troglio","atsanmartinmza":"Alejandro Abaurre","bacity":"Jonathan Rodriguez","banfield":"Carlos Matheu","barracas":"Damián Ayude","belgrano":"Ricardo Zielinski","berazategui":"Nicolás Martínez","bmitre":"Miguel Ángel Salinas","bo_alwaysready":"Pablo Godoy","bo_blooming":"Cristian Paulucci","bo_bolivar":"Alejandro Restrepo","bo_petrolero":"Juan Pablo Grass","boca":"Rodolfo Arruabarrena","bocaunidos":"Cristian Núñez","br_atleticomg":"Eduardo Domínguez","br_bragantino":"Vágner Mancini","br_corinthians":"Clarence Seedorf","br_cruzeiro":"Artur Jorge","br_flamengo":"Joaquín Papa","br_fluminense":"Marcão","br_gremio":"Renato Gaúcho","br_mirassol":"Mozart","br_palmeiras":"Abel Ferreira","br_santos":"Cuca","br_vasco":"Pedro Emanuel","brownadrogue":"Adrián Czornomaz","cambaceres":"Agustín Costantini","camioneros":"Axel Omar Clazón","canuelas":"Bautista Pelorosso","centralcba":"Juan Contreras","centralcordobarosario":"Diego Acoglanis","centralnorte":"Alexis Matteo","centroespanol":"Sergio Geldstein","chacarita":"Sergio Rondina","chaco":"Daniel Cravero","cipolletti":"Fabián Alberto Enriquez","circulo":"Mariano Charlier","ciudadbolivar":"Diego Funes","cl_audax":"Patricio Graff","cl_coquimbo":"Hernán Caputto","cl_ohiggins":"Lucas Bovaglio","cl_palestino":"Francisco Meneghini","claypole":"Roque Drago","co_america":"David González","co_junior":"Jorge Bava","co_medellin":"Luis Perea","co_millonarios":"Alberto Gamero","co_santafe":"Pablo Repetto","co_tolima":"Luis Fernando Suarez","colegiales":"Leonardo Fernández","colon":"Iván Delfino","comunicaciones":"Agustín Castiglione","costabrava":"Rodrigo Romeo Villalonga","defbelgranovr":"Gabriel Pieralisi","defensa":"Julio Vaccari","defensoresbelgrano":"Ricardo Pancaldo","defensoresunidos":"Diego Sebastian Farias","deportivomerlo":"Ariel Silvio Zarate","docksud":"Miguel Ángel Elía","douglashaig":"Christian Sebastián Cejas","ec_cuenca":"Andrés Yllana","ec_idv":"Diego Martínez","ec_ldu":"Gustavo Álvarez","ec_macara":"Guillermo Sanguinetti","escobar":"Luciano Ábalos","espanol":"Néstor Fernández","estrelladelsur":"Agustín Wallasch","estudiantes":"Alexander Medina","estudiantesba":"Alfredo Grelak","estudiantesrc":"Gerardo Acuña","everton":"Gustavo Bianco","excursionistas":"Rodrigo Bilbao","fadep":"Diego Pozo","fenix":"Juan Ignacio Arias Navarro","ferro":"Juan Sara","flandria":"Jesús Díaz","gbrown":"Christián Corrales","germinal":"Andrés Iglesias","gimcdu":"Juan Luis Monge","gimchivilcoy":"Alberto Salvaggio","gimnasia":"Ariel Pereyra","gimnasiajujuy":"Leandro Romagnoli","gimnasiamza":"Luca Marcogiuseppe","gimnasiatiro":"Juan Azconzábal","godoycruz":"Pablo de Muner","guemes":"Mario Gómez","huracan":"Matías Biscay","huracanlh":"Sergio Mauricio Arias","indchivilcoy":"Héctor Olmedo","independiente":"Jádson Viera","instituto":"Diego Flores","ituzaingo":"Guillermo Szeszurak","juventudsl":"Hernán José Vázquez","juventudunida":"Guillermo Visiconde","kimberley":"Mariano Mignini","laferrere":"Cesar Carranza","lanus":"Mauricio Pellegrino","lasparejas":"Daniel Fagiani","liniers":"Diego H. Herrero","linqueno":"Claudio Sponton","losandes":"Leonardo Lemos","lugano":"Gabriel Cuenca","lujan":"Martín Pérez Bianchi","madryn":"Luis Garcia","maipu":"Mariano Echeverría","mercedes":"Fernando Presedo","midland":"Joaquín Iturrería","mitre":"Christian Salandin","moron":"Walter Otta","muniz":"Alberto Insaurralde","nuevachicago":"Fernando Quiroz","nuevejulio":"Marcelo Orlando Varela","olimpo":"Carlos María Mungo","paraguayo":"Fabián Mansilla","patronato":"Marcelo Fuentes","pe_alianza":"Federico Urciuoli","pe_cienciano":"Horacio Melgarejo","pe_cristal":"Roberto Mosquera","pe_cusco":"Javier Rabanal","pe_universitario":"Fabián Bustos","porvenir":"Horacio Fabregat","puertonuevo":"Cacho Robina","py_cerro":"Gustavo Costas","py_libertad":"Daniel Garnero","py_olimpia":"Pablo Sánchez","py_recoleta":"Jorge Osmar González","quilmes":"Fabian Cecconato","racing":"Sebastian Romero","racingcba":"Gustavo Coleoni","rafaela":"Franco Mendoza","realpilar":"Ariel Otermin","riestra":"Gustavo Benítez","rincon":"Pablo Castro","rivadavia":"Alfredo Berti","river":"Leonardo Ponzio","rosario":"Jorge Almirón","sacachispas":"Damian Troncoso","sanlorenzo":"Rubén Darío Insúa","sanmartinburzaco":"Federico Scurnik","sanmartinformosa":"Marcelo Rubino","sanmartinsj":"Alejandro Schiapparelli","sanmartintuc":"Alejandro Orfila","sanmiguel":"Alberto Bulleri","santamarina":"Duilio Botella","santelmo":"Aníbal Biggeri","sarmiento":"Facundo Sava","sarmientolb":"Víctor Riggio","sarmientores":"Roberto Gustavo Marioni","soldeamerica":"Pablo Ríos","soldemayo":"Diego Alberto Galván","sportivobarracas":"Claudio Vidal","sportivobelgrano":"Marcelo Vázquez","sportivoitaliano":"Matías Emanuel Giménez","talleres":"Omar De Felippe","talleresre":"Lucas Licht","temperley":"Nicolas Domingo","tigre":"Nelson Vivas","tristansuarez":"Jose Maria Martinez","tucumancentral":"Walter Arrieta","uai":"Federico Barrionuevo","uy_albion":"Diego Franco Peraza","uy_atenas":"José Antonio Castro","uy_boston":"Jorge Cazulo","uy_canadian":"Osvaldo Streccia","uy_central":"Antonio Pacheco","uy_cerrito":"Sebastián Denegri","uy_cerro":"Alejandro Cappuccio","uy_cerrolargo":"Bruno Silva","uy_colon":"Pedro Depablos","uy_danubio":"Leonel Rocco","uy_defensor":"Mauricio Larriera","uy_fenix":"Gonzalo Viña","uy_huracan":"Martin Siri","uy_juventud":"Sergio Blanco","uy_liverpool":"Jorge Fossati","uy_maldonado":"Gabriel Di Noia","uy_miramar":"Eduardo Acevedo","uy_nacional":"José Daniel Carreño","uy_oriental":"Darío Flores","uy_paysandu":"Pablo Marini","uy_penarol":"Marcelo Méndez","uy_plaza":"Juan Ignacio Ayaso","uy_progreso":"Tabaré Silva","uy_racing":"Cristian Chambian","uy_rampla":"Leonardo Medina","uy_rentistas":"Omar Asad","uy_riverplate":"Damián Santín","uy_tacuarembo":"Julio Cesar Fuentes","uy_uruguaymvd":"Richard Pellejero","uy_wanderers":"Mathias Corujo","ve_carabobo":"Daniel Farías","ve_caracas":"Noel Sanvicente","ve_laguaira":"Leo González","ve_puertocabello":"Bladimir Morales","ve_ucv":"Eduardo Saragó","victorianoarenas":"Joaquin Fasson","vilelas":"Joaquín Espíndola","villadalmine":"Ariel Fuscaldo","villamitre":"Diego Cochas","villasancarlos":"Miguel Ángel Restelli"};/*FIN DTS*/
+/*DTS*/const DTS={"acassuso":"Victor Ramondino","agropecuario":"Manuel Fernández","aldosivi":"Javier Sanguinetti","allboys":"Fabián Nardozza","almagro":"Carlos Mayor","almirantebrown":"Andrés Montenegro","alvarado":"Pablo Martel","antoniana":"Sergio Maza","argentinomerlo":"Cristian Tula","argentinoquilmes":"Marcos Flores","argentinorosario":"José Previti","argentinos":"Nicolás Diez","argmontemaiz":"Carlos Mazzola","armenio":"Ezequiel Ariel Giaccaglia Belzuz","arsenal":"Fabián Lisa","atenas":"Martin Gastón Leva","atlanta":"Cristian Pellerano","atlas":"Néstor Retamar","atletico":"Pedro Troglio","atsanmartinmza":"Alejandro Abaurre","bacity":"Jonathan Rodriguez","banfield":"Carlos Matheu","barracas":"Damián Ayude","belgrano":"Ricardo Zielinski","berazategui":"Nicolás Martínez","bmitre":"Miguel Ángel Salinas","bo_alwaysready":"Pablo Godoy","bo_blooming":"Cristian Paulucci","bo_bolivar":"Alejandro Restrepo","bo_petrolero":"Juan Pablo Grass","boca":"Rodolfo Arruabarrena","bocaunidos":"Cristian Núñez","br_atleticomg":"Eduardo Domínguez","br_bragantino":"Vágner Mancini","br_corinthians":"Clarence Seedorf","br_cruzeiro":"Artur Jorge","br_flamengo":"Joaquín Papa","br_fluminense":"Marcão","br_gremio":"Renato Gaúcho","br_mirassol":"Mozart","br_palmeiras":"Abel Ferreira","br_santos":"Cuca","br_vasco":"Pedro Emanuel","brownadrogue":"Adrián Czornomaz","cambaceres":"Agustín Costantini","camioneros":"Axel Omar Clazón","canuelas":"Bautista Pelorosso","centralcba":"Juan Contreras","centralcordobarosario":"Diego Acoglanis","centralnorte":"Alexis Matteo","centroespanol":"Sergio Geldstein","chacarita":"Sergio Rondina","chaco":"Daniel Cravero","cipolletti":"Fabián Alberto Enriquez","circulo":"Mariano Charlier","ciudadbolivar":"Diego Funes","cl_audax":"Patricio Graff","cl_coquimbo":"Hernán Caputto","cl_ohiggins":"Lucas Bovaglio","cl_palestino":"Francisco Meneghini","claypole":"Roque Drago","co_america":"David González","co_junior":"Jorge Bava","co_medellin":"Luis Perea","co_millonarios":"Alberto Gamero","co_santafe":"Pablo Repetto","co_tolima":"Luis Fernando Suarez","colegiales":"Leonardo Fernández","colon":"Iván Delfino","comunicaciones":"Agustín Castiglione","costabrava":"Rodrigo Romeo Villalonga","defbelgranovr":"Gabriel Pieralisi","defensa":"Julio Vaccari","defensoresbelgrano":"Ricardo Pancaldo","defensoresunidos":"Diego Sebastian Farias","deportivomerlo":"Ariel Silvio Zarate","docksud":"Miguel Ángel Elía","douglashaig":"Christian Sebastián Cejas","ec_cuenca":"Andrés Yllana","ec_idv":"Diego Martínez","ec_ldu":"Gustavo Álvarez","ec_macara":"Guillermo Sanguinetti","escobar":"Luciano Ábalos","espanol":"Néstor Fernández","estrelladelsur":"Agustín Wallasch","estudiantes":"Alexander Medina","estudiantesba":"Alfredo Grelak","estudiantesrc":"Gerardo Acuña","everton":"Gustavo Bianco","excursionistas":"Rodrigo Bilbao","fadep":"Diego Pozo","fenix":"Juan Ignacio Arias Navarro","ferro":"Juan Sara","flandria":"Jesús Díaz","gbrown":"Christián Corrales","germinal":"Andrés Iglesias","gimcdu":"Juan Luis Monge","gimchivilcoy":"Alberto Salvaggio","gimnasia":"Ariel Pereyra","gimnasiajujuy":"Leandro Romagnoli","gimnasiamza":"Luca Marcogiuseppe","gimnasiatiro":"Juan Azconzábal","godoycruz":"Pablo de Muner","guemes":"Mario Gómez","huracan":"Matías Biscay","huracaniw":"Mauro Brunelli","huracanlh":"Sergio Mauricio Arias","indchivilcoy":"Héctor Olmedo","independiente":"Jádson Viera","instituto":"Diego Flores","ituzaingo":"Guillermo Szeszurak","juventudsl":"Hernán José Vázquez","juventudunida":"Guillermo Visiconde","juventudunidag":"Adriel Bulay","kimberley":"Mariano Mignini","laferrere":"Cesar Carranza","lanus":"Mauricio Pellegrino","lasparejas":"Daniel Fagiani","liniers":"Diego H. Herrero","linqueno":"Claudio Sponton","losandes":"Leonardo Lemos","lugano":"Gabriel Cuenca","lujan":"Martín Pérez Bianchi","madryn":"Luis Garcia","maipu":"Mariano Echeverría","mercedes":"Fernando Presedo","midland":"Joaquín Iturrería","mitre":"Christian Salandin","moron":"Walter Otta","muniz":"Alberto Insaurralde","nuevachicago":"Fernando Quiroz","nuevejulio":"Marcelo Orlando Varela","olimpo":"Carlos María Mungo","pacificoga":"Pablo Castro","paraguayo":"Fabián Mansilla","patronato":"Marcelo Fuentes","pe_alianza":"Federico Urciuoli","pe_cienciano":"Horacio Melgarejo","pe_cristal":"Roberto Mosquera","pe_cusco":"Javier Rabanal","pe_universitario":"Fabián Bustos","porvenir":"Horacio Fabregat","puertonuevo":"Cacho Robina","py_cerro":"Gustavo Costas","py_libertad":"Daniel Garnero","py_olimpia":"Pablo Sánchez","py_recoleta":"Jorge Osmar González","quilmes":"Fabian Cecconato","racing":"Sebastian Romero","racingcba":"Gustavo Coleoni","rafaela":"Franco Mendoza","realpilar":"Ariel Otermin","riestra":"Gustavo Benítez","rincon":"Marco González","rivadavia":"Alfredo Berti","river":"Leonardo Ponzio","rosario":"Jorge Almirón","sacachispas":"Damian Troncoso","sanlorenzo":"Rubén Darío Insúa","sanmartinburzaco":"Federico Scurnik","sanmartinformosa":"Marcelo Rubino","sanmartinsj":"Alejandro Schiapparelli","sanmartintuc":"Alejandro Orfila","sanmiguel":"Alberto Bulleri","santamarina":"Duilio Botella","santelmo":"Aníbal Biggeri","sarmiento":"Facundo Sava","sarmientolb":"Víctor Riggio","sarmientores":"Roberto Gustavo Marioni","soldeamerica":"Pablo Ríos","soldemayo":"Diego Alberto Galván","sportivobarracas":"Claudio Vidal","sportivobelgrano":"Marcelo Vázquez","sportivoitaliano":"Matías Emanuel Giménez","talleres":"Omar De Felippe","talleresre":"Lucas Licht","temperley":"Nicolas Domingo","tigre":"Nelson Vivas","tristansuarez":"Jose Maria Martinez","tucumancentral":"Walter Arrieta","uai":"Federico Barrionuevo","uy_albion":"Diego Franco Peraza","uy_atenas":"José Antonio Castro","uy_boston":"Jorge Cazulo","uy_canadian":"Osvaldo Streccia","uy_central":"Antonio Pacheco","uy_cerrito":"Sebastián Denegri","uy_cerro":"Alejandro Cappuccio","uy_cerrolargo":"Bruno Silva","uy_colon":"Pedro Depablos","uy_danubio":"Leonel Rocco","uy_defensor":"Mauricio Larriera","uy_fenix":"Gonzalo Viña","uy_huracan":"Martin Siri","uy_juventud":"Sergio Blanco","uy_liverpool":"Jorge Fossati","uy_maldonado":"Gabriel Di Noia","uy_miramar":"Eduardo Acevedo","uy_nacional":"José Daniel Carreño","uy_oriental":"Darío Flores","uy_paysandu":"Pablo Marini","uy_penarol":"Marcelo Méndez","uy_plaza":"Juan Ignacio Ayaso","uy_progreso":"Tabaré Silva","uy_racing":"Cristian Chambian","uy_rampla":"Leonardo Medina","uy_rentistas":"Omar Asad","uy_riverplate":"Damián Santín","uy_tacuarembo":"Julio Cesar Fuentes","uy_uruguaymvd":"Richard Pellejero","uy_wanderers":"Mathias Corujo","ve_carabobo":"Daniel Farías","ve_caracas":"Noel Sanvicente","ve_laguaira":"Leo González","ve_puertocabello":"Bladimir Morales","ve_ucv":"Eduardo Saragó","victorianoarenas":"Joaquin Fasson","vilelas":"Joaquín Espíndola","villadalmine":"Ariel Fuscaldo","villamitre":"Diego Cochas","villasancarlos":"Miguel Ángel Restelli","zapla":"Martín Martos"};/*FIN DTS*/
 const TM={};teams.forEach(t=>TM[t.id]=t);
 // Clubes que ya no juegan en ninguna división cargada (p. ej. descendidos fuera de Segunda uruguaya): siguen en TM, ocultos, para que las carreras guardadas que los nombran no se rompan.
+// 2027: santamarina, sarmientores, soldemayo y tucumancentral bajan al Torneo Argentino del Interior; muniz, desafiliado por una temporada (planteles/archivo-2027.md).
 mk(RX).forEach(t=>{if(!TM[t.id]){t.hid=1;TM[t.id]=t}});
 // Copas internacionales (PR 9a, 15/12/2026): los 24 clubes extranjeros de la fase de grupos de la Copa Libertadores 2026.
 // No juegan ninguna liga del juego (no están en DIVS): van en TM ocultos (hid, fuera de carreras y del club favorito), marcados

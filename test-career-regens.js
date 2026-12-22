@@ -25,7 +25,7 @@ const table=car.cats[car.me.cat].teams.map((id,i)=>({id,pts:car.cats[car.me.cat]
 const closed=ENG.careerClose(car,table);
 assert(!closed.error&&closed.car,'debe cerrar la temporada');
 const next=closed.car;
-assert.equal(next.season,2027,'debe avanzar una temporada');
+assert.equal(next.season,2028,'debe avanzar una temporada');
 assert.equal(next.rosters[club].length,before,'debe conservar el tamaño del plantel');
 assert(next.regenLog.some(e=>e.club===club&&e.retired===field.n&&e.regen),'debe registrar el regen del jugador retirado');
 assert(next.regenLog.some(e=>e.club===club&&e.retired===keeper.n&&e.regen),'debe registrar el regen del arquero retirado');

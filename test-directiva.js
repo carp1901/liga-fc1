@@ -33,7 +33,7 @@ ok(E.dirOk('asc', { pos: 6, res: 'sube' }, 6) && !E.dirOk('asc', { pos: 5, res: 
 { const { c } = fuerte, club = c.me.club;
   let r = E.careerClose(c, conPos(c.cats[0].teams, club, 1)), x = r.summary.me.dir;
   ok(!r.error && x && x.ok && x.conf === 75 && !x.despido, 'campeón con objetivo de campeonato: cumplido y +25 de confianza (' + (x && x.conf) + ')');
-  ok(r.car.dir.obj && r.car.dir.obj.season === 2027 && r.car.dir.conf === 75, 'la temporada siguiente ya tiene objetivo');
+  ok(r.car.dir.obj && r.car.dir.obj.season === 2028 && r.car.dir.conf === 75, 'la temporada siguiente ya tiene objetivo');
   let c2 = r.car, me = c2.me; r = E.careerClose(c2, conPos(c2.cats[me.cat].teams, me.club, c2.cats[me.cat].teams.length - 1)); x = r.summary.me.dir;
   ok(x && !x.ok && x.strikes === 1 && !x.despido && x.conf === 50, 'no cumplir una vez: advertencia y −25');
   ok(r.car.dir.strikes === 1 && !r.car.dir.ofertas, 'la advertencia queda guardada');

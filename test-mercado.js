@@ -103,13 +103,14 @@ console.log('\n== Interés del jugador');
   ok(['alta', 'media', 'baja'].every(n => ps.includes(n)), 'hay de los tres niveles: ' + ['alta', 'media', 'baja'].map(n => n + ' ' + ps.filter(x => x === n).length).join(', ')); }
 
 console.log('\n== Pases entre clubes de la IA');
-{ const cA = E.realNew({ me: { club: 'racing' } }); E.mkInit(cA); const copia = JSON.stringify(cA); const yoA = cA.rosters.racing.map(p => p.uid).join();
+{ const cA = E.realNew({ me: { club: 'racing' } }); E.mkInit(cA); const copia = JSON.stringify(cA), tam0 = Object.fromEntries(Object.entries(cA.rosters).map(([id, r]) => [id, r.length])); const yoA = cA.rosters.racing.map(p => p.uid).join();
   const ch = E.mkIA(cA, 'pre'), L = cA.mk.log.filter(x => x[7] === 'pre');
   ok(L.length >= 20 && L.length <= 150 && ch.length > 0, L.length + ' pases en la pretemporada entre ' + ch.length + ' clubes');
   ok(E.mkIA(cA, 'pre').length === 0 && cA.mk.log.filter(x => x[7] === 'pre').length === L.length, 'se hacen una sola vez por ventana');
   ok(cA.rosters.racing.map(p => p.uid).join() === yoA && L.every(x => x[3] !== 'racing' && x[4] !== 'racing'), 'tu club no compra ni vende solo');
   const tam = Object.values(cA.rosters).map(r => r.length), cajas = Object.values(cA.mk.caja);
-  ok(Math.min(...tam) >= 20 && Math.max(...tam) <= 32 && cajas.every(c => c >= 0), 'planteles entre ' + Math.min(...tam) + ' y ' + Math.max(...tam) + ' y ninguna caja en negativo');
+  // Mínimo 20 (E5); un club que arranca con menos (Pacífico (GA), 19 reales en 2027) no baja de lo que tenía: la regla se aplica al cierre.
+  ok(Object.entries(cA.rosters).every(([id, r]) => r.length >= Math.min(20, tam0[id])) && Math.max(...tam) <= 32 && cajas.every(c => c >= 0), 'planteles entre ' + Math.min(...tam) + ' y ' + Math.max(...tam) + ', ninguno por debajo de 20 (o de lo que tenía) y ninguna caja en negativo');
   const lv = id => cA.cats.findIndex(c => c.teams.includes(id)); const LV = [0, 1, 2, 2, 3, 4];
   ok(L.every(x => Math.abs(LV[lv(x[3])] - LV[lv(x[4])]) <= 1 && x[6] && x[2]), 'cada pase es entre divisiones vecinas y queda anotado con el puesto');
   const cB = JSON.parse(copia); E.mkIA(cB, 'pre'); E.loadSquads && E.loadSquads(cA.rosters);
