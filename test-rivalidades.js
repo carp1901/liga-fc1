@@ -9,7 +9,7 @@ const R = C.RIV, ids = [...DIVS.flatMap(d => d.teams.map(t => t.id)), ...G.ARCHI
 
 ok(JSON.stringify(G.generar()) === JSON.stringify(R), 'public/clasicos.js está al día con la lista del dueño');
 ok(ids.length === 204 && ids.every(id => R[id]) && Object.keys(R).length === 204, 'los 204 clubes del juego están en la lista (y no hay clubes de más)');
-ok([...G.SIN_FILA].every(id => R[id] && R[id].length === 0), '3 de los ascendidos del Regional 2027 quedan sin rivales (no están en la lista del dueño)');
+ok([...G.SIN_FILA].every(id => R[id] && R[id].length === 0), '2 de los ascendidos del Regional 2027 quedan sin rivales: Huracán (IW) y Pacífico (GA)');
 ok(G.ARCHIVO_2027.every(id => TM[id] && TM[id].hid) && R.santamarina.length === 2 && R.muniz.length === 2, 'los archivados 2027 siguen ocultos y conservan sus rivales');
 ok(ids.every(id => R[id].length <= 2 && R[id].every(e => e[0] !== id && en.has(e[0]))), 'a lo sumo 2 rivales por club, nunca sí mismo y todos en el juego');
 ok(ids.every(id => !R[id][1] || R[id][0][0] !== R[id][1][0]), 'principal y secundario son clubes distintos');
@@ -18,6 +18,7 @@ const L = G.leer().L;
 ok(L.union[1] === 'newells' && L.velez[1] === 'huracan', 'correcciones del dueño: secundario de Unión = Newell\'s y de Vélez = Huracán');
 ok(R.uy_cerro.length === 0 && R.alumni.length === 0 && R.lasparejas.length === 0, '«—» queda vacío: no se completa por cercanía (Cerro, Alumni, Las Parejas)');
 ok(JSON.stringify(R.gimnasiajujuy) === '[["zapla","p",null],["gimnasiatiro","s",null]]' && JSON.stringify(R.zapla) === '[["gimnasiajujuy","p",null]]' && C.nivel('zapla', 'gimnasiajujuy') === 'c', 'Gimnasia (J)–Altos Hornos Zapla es clásico; Gimnasia y Tiro sigue de secundario');
+ok(C.nivel('juventudunidag', 'gimcdu') === 'c' && JSON.stringify(R.juventudunidag) === '[["gimcdu","p",null],["douglashaig","s",null]]' && JSON.stringify(R.gimcdu) === '[["juventudunidag","p",null],["defbelgranovr","s",null]]' && C.nivel('juventudunidag', 'douglashaig') === 'r', 'Juventud Unida (G)–Gimnasia (CdU) es clásico y Douglas Haig, su rival secundario');
 
 // niveles
 const N = C.nivel;
