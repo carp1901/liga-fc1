@@ -222,10 +222,11 @@ function segunda(lista) {
     c.jug.forEach(j => { if (j.relleno) j.base = Math.max(45, j.base - 4); });   // los juveniles de relleno quedan al fondo del plantel
     tope(c);
     rows.push(...filas(c));
-    prog[id] = { fuente: fijo ? c.url : LISTA, jugadores: c.jug.length, ...cuenta, arqueros: c.jug.filter(j => j.pos == 'POR').map(j => j.nombre), recortados_tope_32: c.recortados || [], descartados_sin_2026: c.descartados || [], media_promedio: +(c.jug.reduce((s2, j) => s2 + j.base + 10, 0) / c.jug.length).toFixed(1) };
+    prog[id] = { fuente: fijo ? c.url : LISTA, jugadores: c.jug.length, ...cuenta, arqueros: c.jug.filter(j => j.pos == 'POR').map(j => j.nombre), recortados_tope_32: c.recortados || [], descartados_sin_2026: c.descartados || [], media_promedio: +(c.jug.reduce((s2, j) => s2 + j.base, 0) / c.jug.length).toFixed(1) };
     console.log(id + ': ' + c.jug.length + ' jugadores (fuente ' + cuenta.fuente + ', lista ' + cuenta.lista + ', wiki 2025 ' + cuenta.wiki2025 + ', relleno ' + cuenta.relleno + ') · promedio ' + prog[id].media_promedio);
   }
   fs.writeFileSync(path.join(OUT, 'completo.csv'), CSV_HEAD + '\n' + rows.join('\n') + '\n');
   fs.writeFileSync(path.join(OUT, 'progreso.json'), JSON.stringify(prog, null, 2) + '\n');
 }
-main();
+module.exports = { estimar, clubBase, hash };   // los usa tools/uruguay-2027.js para estimar las altas con el mismo método
+if (require.main === module) main();

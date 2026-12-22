@@ -17,9 +17,10 @@ const ALIAS = { 'Estrella de Berisso': 'estrellaberisso', 'Leandro N. Alem': 'al
 // Rivales de la lista que no están en el juego: se descartan (el casillero queda vacío)
 const FUERA = new Set();   // hasta 2026: Altos Hornos Zapla, que entró al Federal A en 2027
 // Clubes sin categoría en 2027 (ocultos): conservan los rivales de la lista.
-const ARCHIVO_2027 = ['santamarina', 'sarmientores', 'soldemayo', 'tucumancentral', 'muniz'];
+const ARCHIVO_2027 = ['santamarina', 'sarmientores', 'soldemayo', 'tucumancentral', 'muniz', 'uy_cerrito', 'uy_uruguaymvd'];
 // Ascendidos al Federal A 2027 que no están en la lista: el dueño buscó y no encontró rivales (22/12).
-const SIN_FILA = new Set(['huracaniw', 'pacificoga']);
+// Bella Vista y Bella Italia, ascendidos de la Divisional C uruguaya, tampoco: quedan vacíos hasta que el dueño pase sus rivales.
+const SIN_FILA = new Set(['huracaniw', 'pacificoga', 'uy_bellavista', 'uy_bellaitalia']);
 // Zapla no tiene fila propia, pero la lista lo pone de principal de Gimnasia (J): el dueño confirmó el clásico el 22/12.
 // Juventud Unida (G): principal y secundario que pasó el dueño el 22/12.
 const FILAS_2027 = { zapla: ['gimnasiajujuy', null], juventudunidag: ['gimcdu', 'douglashaig'] };

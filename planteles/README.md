@@ -77,6 +77,16 @@ Plantel real para River Plate y Fénix (Wikipedia, plantel 2026) y Rentistas (ca
 
 Actualización 03/12/2026: los 14 clubes de la Segunda tienen plantel. Base: lista provista por el dueño (sin verificación individual), con los huecos tapados por el plantel 2025 de Wikipedia (Plaza Colonia, Paysandú) y juveniles de relleno identificados. Se corrigió además la lectura del puesto «VOL» (volante) de Wikipedia, que dejaba afuera a mediocampistas de River Plate, Cerro y Racing.
 
+## Uruguay 2027 (22/12/2026)
+
+- **Categorías:** suben a Primera Plaza Colonia, Rentistas y Colón; bajan Danubio, Progreso y Cerro Largo. En Segunda entran Bella Vista y Bella Italia (Divisional C) y salen Cerrito y Uruguay Montevideo, que quedan ocultos (`archivo-2027.md`).
+- **Herramienta:** `tools/uruguay-2027.js`, de una sola aplicación. Lista de cambios, jugador por jugador: `fuentes/uruguay-actualizacion-2026-12-22.md`.
+- **Primera:** bajas, pases y altas confirmados por El Observador y Wikipedia (`fuentes/uruguay-mercado-2027.csv`). Un contrato que termina no cuenta como baja hasta que se confirme.
+- **Segunda:** los 12 clubes que siguen de 2026 se compararon con su plantel de Transfermarkt (`fuentes/uruguay-segunda-tm-2026-12-22.json`). Entran los que faltaban; salen los «Juvenil» de relleno y los que no están en Transfermarkt ni en la lista del dueño. Los de la lista del dueño se respetan.
+- **Bella Vista y Bella Italia** (`borradores/uruguay-2027-ascensos/`): nombres y puestos de Sofascore (consultado mediante un buscador, sin fecha de actualización) y El Observador; la mayoría sin edad. Transfermarkt no tiene plantel de Bella Italia. Es el dato más flojo de Uruguay: revisarlo cuando presenten los planteles 2027.
+- **Medias:** estimaciones propias identificadas, con el método de `tools/uruguay-planteles.js`.
+- **Equilibrio** (`ajustes-2027.csv`): los que siguen en su categoría se acercan a mitad de camino de lo que hicieron en la Tabla Anual 2026, hasta 3 puntos; Nacional y Peñarol no se tocan (escala acordada con el dueño el 03/12/2026). Los que cambiaron usan el mismo criterio que en Argentina.
+
 ## Tope de 32 jugadores por plantel (03/12/2026)
 
 A pedido del dueño, ningún plantel cargado supera los 32 jugadores (el mismo máximo que el juego ya aplica entre temporadas). `tools/recortar-planteles.js` recortó 91 jugadores de 27 clubes argentinos (Tigre 46→32, San Lorenzo 40→32, Estudiantes y Rosario Central 38→32, etc.) y `tools/uruguay-planteles.js` aplica el mismo tope (River Plate uruguayo 43→32, Central Español 37→32, Peñarol, Rentistas y Fénix 35→32, Juventud 33→32). Criterio (`tools/recorte-32.js`): sale primero quien tiene menor media y menos partidos registrados (los juveniles de relleno y los «plantel 2025» antes que nadie), respetando 3-4 arqueros y mínimos de 9 defensores, 9 mediocampistas y 6 delanteros. Los recortados argentinos quedan archivados en `planteles/recortados-2026.csv` con su CSV de origen; los uruguayos, en `progreso.json` de cada carpeta.
@@ -91,6 +101,6 @@ Quien no tiene pie en las fuentes recibe uno al azar, determinista por club y no
 
 ## Ajuste por cambio de categoría — 22/12/2026
 
-Los 21 clubes que cambiaron de categoría en 2027 suman o restan los mismos puntos a todo el plantel (`planteles/ajustes-2027.csv`), para quedar acordes a la nueva: los que suben, cerca del percentil 10 de los clubes que siguen en ella; los que bajan, cerca del percentil 90 (promedio de los 11 mejores). Siete se corrigieron 1 o 2 puntos después de simular partidos contra su categoría, para que nadie quede siempre último o primero. Las medias originales no cambian en los CSV: `import-squads.js` aplica el ajuste al publicar y lo anota en `ratingSource`. Es una calibración de escala, no una nueva valoración individual.
+Los clubes que cambiaron de categoría en 2027 (21 argentinos y 8 uruguayos) suman o restan los mismos puntos a todo el plantel (`planteles/ajustes-2027.csv`), para quedar acordes a la nueva: los que suben, cerca del percentil 10 de los clubes que siguen en ella; los que bajan, cerca del percentil 90 (promedio de los 11 mejores). Siete se corrigieron 1 o 2 puntos después de simular partidos contra su categoría, para que nadie quede siempre último o primero. Las medias originales no cambian en los CSV: `import-squads.js` aplica el ajuste al publicar y lo anota en `ratingSource`. Es una calibración de escala, no una nueva valoración individual.
 
 Los puntos se calcularon cuando Primera y la Primera Nacional tenían el +10. Al pasar a la escala real, los 8 clubes que cruzaron entre la Nacional y las categorías de abajo se corrigieron en 10 (Arsenal, +14 → +4; Acassuso, −15 → −5): la diferencia con su nueva categoría es la misma.

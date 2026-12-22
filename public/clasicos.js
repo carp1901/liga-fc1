@@ -170,6 +170,8 @@ const RIV={
 "uribelarrea":[],
 "uy_albion":[["uy_oriental","p",null]],
 "uy_atenas":[["uy_maldonado","p","Clásico de Maldonado"],["uy_cerrolargo","s",null]],
+"uy_bellaitalia":[],
+"uy_bellavista":[],
 "uy_boston":[["uy_plaza","p",null],["uy_maldonado","s",null]],
 "uy_central":[["uy_miramar","p","Clásico del muro"],["uy_colon","s",null]],
 "uy_cerrito":[["uy_rentistas","p","Clásico del Cerrito"],["uy_oriental","s",null]],
