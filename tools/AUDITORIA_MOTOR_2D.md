@@ -1084,3 +1084,20 @@ Reporte del dueño, a x5:
   - el que entra tarde, recarga o vuelve a la pestaña juega los penales viejos en silencio y apura el último hasta alcanzar a los demás.
 - **Vale para todas las tandas online,** también las de partidos por encima de `SERVER_2D_MAX`. Offline no cambia.
 - **Test:** `test-tanda-online.js`: avisos y decisiones a destiempo, y uno que entra con la tanda empezada; huella igual en cada paso.
+
+### 18.26 Preparado para el plan pago: servidor más liviano y velocidad máxima por sala
+- **Grabación más liviana:** el grabador revisaba los objetos compartidos antes de cada paso (120 por minuto de partido), un tercio de la CPU del servidor. Entre paso y paso el motor no interviene, así que ahora revisa una vez por tanda (`Sim.steps`). La reproducción sigue idéntica (`test-una-simulacion-2d.js`).
+- **ms por tick** (todos los partidos con 2D, en este contenedor; incluye la fecha 1, con el JIT en frío):
+
+| Partidos con 2D | Promedio | p95 | Velocidad máxima |
+|---|---:|---:|---|
+| 2 | 74 | 130 | x5 |
+| 6 | 174 | 348 | x3 |
+| 8 | 191 | 455 | x2 |
+| 10 (liga de 20) | 230 | 542 | x2 |
+| 16 (copa de 32) | 316 | 889 | x1 |
+
+- **Velocidad máxima (`spdMax`, `engine.js`):** hasta 3 partidos con 2D, x5; hasta 6, x3; hasta 10, x2; más, x1. `r.spdW` guarda la que eligió el anfitrión y `r.spd` la que corre: en un mata-mata sube sola a medida que quedan menos partidos. El selector solo ofrece las posibles y avisa el máximo.
+- **Con el tope actual (`SERVER_2D_MAX=2`) no cambia nada:** el máximo es x5 en todas las salas.
+- **Al pagar el plan:** poner `SERVER_2D_MAX` en `"16"` en `wrangler.jsonc` y publicar el Worker. Las salas aleatorias comparten un reloj: entre todas quedan en 8 (`srvMaxR`).
+- **Pendiente de confirmar:** la CPU real de Cloudflare; si rinde menos que este contenedor, ajustar los cortes de `spdMax`.
