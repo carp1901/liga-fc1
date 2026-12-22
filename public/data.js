@@ -79,7 +79,7 @@ deportivomerlo|Dep. Merlo|#d1001f|#ffffff|48
 docksud|Dock Sud|#0b2a5a|#f4d000|47
 flandria|Flandria|#f4d000|#0b2a5a|50
 realpilar|Real Pilar|#0b3d91|#ffffff|48
-sanmartinburzaco|San Martín (B)|#0b2a5a|#ffffff|47
+sanmartinburzaco|San Martín (B)|#0b2a5a|#ffffff|50
 sportivoitaliano|Sp. Italiano|#0b3d91|#d1001f|50
 talleresre|Talleres (RE)|#0b2a5a|#ffffff|50
 villadalmine|Villa Dálmine|#6a2c91|#ffffff|51
