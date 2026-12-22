@@ -50,9 +50,22 @@ const confirmar = async p => { await p.waitForSelector('[data-uicf="1"]'); await
     await p.selectOption('#extras [data-mkf=p]', 'DEL'); await p.waitForTimeout(250);
     await p.selectOption('#extras [data-mkf=r]', '70'); await p.waitForTimeout(250);
     await p.selectOption('#extras [data-mkf=e]', '23'); await p.waitForTimeout(250);
-    const bu = await p.evaluate(() => [...document.querySelectorAll('#extras .mkr')].map(r => ({ p: r.querySelector('.mkl2').textContent.slice(0, 3), a: +r.querySelector('.mkl2').textContent.match(/(\d+) años/)[1], r: +r.querySelector('.mkov').textContent })));
+    const bu = await p.evaluate(() => [...document.querySelectorAll('#extras .mkr')].map(r => ({ p: r.querySelector('.mkps').classList[1], a: +r.querySelector('.mkl2').textContent.match(/(\d+) años/)[1], r: +r.querySelector('.mkov').textContent })));
     ok(bu.length > 3 && bu.length <= 50 && bu.every(x => x.p === 'DEL' && x.r >= 70 && x.a <= 23), 'buscar delanteros de 70 o más y hasta 23 años: ' + bu.length + ' resultados');
     await foto(p, '3-buscar');
+    // puesto exacto y búsqueda por nombre (sin acentos, en cualquier club y también en el propio)
+    for (const [k, v] of [['r', ''], ['e', '']]) { await p.selectOption('#extras [data-mkf=' + k + ']', v); await p.waitForTimeout(150); }
+    await p.selectOption('#extras [data-mkf=p]', 'EXI'); await p.waitForTimeout(250);
+    const exi = await p.evaluate(() => [...document.querySelectorAll('#extras .mkr .mkps')].map(x => x.textContent));
+    ok(exi.length > 10 && exi.every(x => x === 'EXI'), 'filtro por puesto exacto: ' + exi.length + ' extremos izquierdos');
+    await p.selectOption('#extras [data-mkf=p]', ''); await p.waitForTimeout(150);
+    await p.click('#extras [data-mkn]'); await p.type('#extras [data-mkn]', 'ARÁMBARRI', { delay: 30 }); await p.waitForTimeout(400);
+    const no = await p.evaluate(() => ({ t: [...document.querySelectorAll('#mkres .mkl1 b')].map(x => x.textContent), pos: (document.querySelector('#mkres .mkps') || {}).textContent, foco: document.activeElement.dataset.mkn != null }));
+    ok(no.t.length === 1 && /Arambarri/.test(no.t[0]) && no.pos === 'MCD' && no.foco, 'buscar «ARÁMBARRI» encuentra a ' + no.t.join(', ') + ' (' + no.pos + ') sin perder el foco al escribir');
+    const mio = await p.evaluate(() => { const x = CAR.rosters.racing.find(y => y.p === 'POR'); MKT.q = x.n; mkRe(); return [...document.querySelectorAll('#mkres .mkl2')].some(y => /Tu plantel/.test(y.textContent)); });
+    ok(mio, 'con un nombre escrito también aparecen los de tu plantel');
+    await p.click('#extras [data-mknx]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => document.querySelector('[data-mkn]').value === '' && document.querySelectorAll('#mkres .mkr').length === 50), 'la cruz borra la búsqueda');
     // pases del resto de los clubes
     await p.click('.mkbar [data-mkt="mv"]'); await p.waitForTimeout(300);
     const mv = await p.evaluate(() => ({ n: document.querySelectorAll('#extras .mkmv li:not(.mkmh)').length, me: document.querySelectorAll('#extras .mkmv li.me').length, ia: CAR.mk.ia, w: document.documentElement.scrollWidth <= innerWidth + 1 }));
@@ -65,7 +78,7 @@ const confirmar = async p => { await p.waitForSelector('[data-uicf="1"]'); await
     await p.selectOption('#extras [data-mkf=div]', ''); await p.waitForTimeout(200);
     // vender
     await p.click('.mkbar [data-mkt="yo"]'); await p.waitForTimeout(300);
-    const yo = await p.evaluate(() => { const b = [...document.querySelectorAll('#extras [data-mko]')].find(x => /DEF/.test(x.textContent)); return b.dataset.mko; });
+    const yo = await p.evaluate(() => { const b = [...document.querySelectorAll('#extras [data-mko]')].find(x => x.querySelector('.mkps.DEF')); return b.dataset.mko; });
     await p.click('#extras [data-mko="' + yo + '"]'); await p.waitForTimeout(200);
     await p.click('#extras [data-mkv="' + yo + '"]'); await p.waitForTimeout(300);
     const of = await p.evaluate(() => document.querySelectorAll('#extras .mkof [data-mks]').length);
