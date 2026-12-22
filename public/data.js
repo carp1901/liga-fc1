@@ -415,11 +415,12 @@ const PHIL_OPTS=['rustica','lirica','ofensiva'];
 const PHIL={
  rustica:{nombre:'Rústica',desc:'Muralla y juego directo: más marca, fuerza y arquero, y pelota larga; a cambio, menos pase en el medio, menos gol arriba, más faltas y menos llegadas.',off:{POR:{ref:2,par:3,sal:2},DEF:{mar:4,ant:3,fue:3,cab:3},MED:{mar:3,ant:2,pas:-4,ctl:-3},DEL:{rem:-3,des:-3}},ev:{atk:-.008,oppAtk:0,lostDef:.021,lostAtk:0,foul:1.18,direct:.3,guard:.98}},
  lirica:{nombre:'Lírica',desc:'Toque y circulación: mejor pase, salida y control, menos pérdidas y faltas; a cambio, menos marca y fuerza atrás, tarda más en llegar y sufre más la contra.',off:{POR:{pie:4,pas:3},DEF:{pas:3,ctl:3,mar:-4,ant:-3,fue:-3},MED:{pas:5,ctl:5,fue:-3},DEL:{pas:2,ctl:2}},ev:{atk:-.008,oppAtk:.003,lostDef:0,lostAtk:-.018,foul:.9,direct:0,guard:1}},
- ofensiva:{nombre:'Ofensiva',desc:'Vértigo y área rival: delanteros más veloces, desmarque, gambeta y más llegadas; a cambio, menos marca atrás y en el medio, arquero con menos reflejos y el rival también llega más.',off:{POR:{ref:-2,par:-2},DEF:{mar:-4,ant:-4},MED:{mar:-3},DEL:{rem:4,des:5,reg:3,vel:2,ace:2}},ev:{atk:.022,oppAtk:.016,lostDef:0,lostAtk:0,foul:1,direct:0,guard:1.02}}};
+ ofensiva:{nombre:'Ofensiva',desc:'Vértigo y área rival: delanteros más veloces, desmarque, gambeta y más llegadas; a cambio, menos marca atrás y en el medio, arquero con menos reflejos y el rival también llega más.',off:{POR:{ref:-2,par:-2},DEF:{mar:-4,ant:-4},MED:{mar:-3},DEL:{rem:4,des:5,reg:3,vel:2,ace:2}},off2d:{DEL:{rem:2,des:3,reg:2}},ev:{atk:.022,oppAtk:.016,lostDef:0,lostAtk:0,foul:1,direct:0,guard:1.02}}};
 const validPhil=x=>PHIL_OPTS.includes(x)?x:'equilibrada';
 const phOff=(ph,line,a)=>{const o=PHIL[ph];return o&&o.off[line]?o.off[line][a]||0:0};
 const phDelta=(ph,line)=>{const o=PHIL[ph],w=(PROFILES[line]||PROFILES.MED).w;let s=0;if(o&&o.off[line])for(const a in w)s+=w[a]*(o.off[line][a]||0);return s};
-const phApply=(at,line,ph)=>{const o=PHIL[ph]&&PHIL[ph].off[line];if(!o)return at;const n={...at};for(const a in o)n[a]=clampA(n[a]+o[a]);return n};
+// off2d: reemplaza esos ajustes solo en el 2D que decide el partido (medido: ahí los delanteros de la ofensiva pesaban mucho más que en el motor minuto a minuto, que ya estaba parejo).
+const phApply=(at,line,ph,en2d)=>{const f=PHIL[ph],o0=f&&f.off[line],o2=en2d&&f&&f.off2d&&f.off2d[line],o=o2?{...o0,...o2}:o0;if(!o)return at;const n={...at};for(const a in o)n[a]=clampA(n[a]+o[a]);return n};
 // Fuerza efectiva en el modo normal: las diferencias reales entre jugadores se atenúan (K) alrededor de C al calcular el partido; los datos no se modifican.
 const NORMAL={K:.5,C:62};
 // Torneos barriales: región y formatos que ofrece cada competición (liga1/liga2 = todos contra todos, copa = eliminación directa).
