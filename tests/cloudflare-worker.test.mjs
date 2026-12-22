@@ -74,6 +74,9 @@ const post = (url, body) => new Request(url, {
   body: JSON.stringify(body)
 });
 
+// Estado completo de una sala, directo del objeto (no hay ruta pública que lo devuelva).
+const roomState = (env, code) => env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request("https://game.test/room/" + code + "/state"));
+
 test("Worker health endpoint reports the integrated room runtime", async () => {
   const { env } = mockEnv();
   const response = await worker.fetch(new Request("https://game.test/health"), env);
@@ -109,9 +112,7 @@ test("online engine creates a room inside its Durable Object and persists it", a
   assert.deepEqual(await create.json(), { ok: true });
   assert.ok(storages.get("testroom").alarm);
 
-  const state = await worker.fetch(new Request(
-    "https://game.test/__cf/rooms/state?room=testroom"
-  ), env);
+  const state = await roomState(env, "testroom");
   assert.equal(state.status, 200);
   const data = await state.json();
   assert.equal(data.snapshot.code, "testroom");
@@ -136,12 +137,43 @@ test("player actions use the original engine and survive persistence", async () 
   }), env);
   assert.equal(pick.status, 200);
 
-  const state = await worker.fetch(new Request(
-    "https://game.test/__cf/rooms/state?room=" + room
-  ), env);
+  const state = await roomState(env, room);
   const data = await state.json();
   assert.equal(data.snapshot.pl.player1.team, team);
   assert.equal(data.snapshot.phase, "pick");
+});
+
+test("SEG-09: changing the pid does not dodge the action limit nor write the room state", async () => {
+  const { env, storages } = mockEnv();
+  const act = (body, ip) => worker.fetch(new Request("https://game.test/act", { method: "POST",
+    headers: { "content-type": "application/json", "cf-connecting-ip": ip }, body: JSON.stringify(body) }), env);
+  await act({ a: "create", room: "flood2", pid: "player1", name: "DT", cfg: { div: "ar1", fmt: "liga1", n: 8 } }, "203.0.113.1");
+  const storage = storages.get("flood2");
+  let puts = 0; const put = storage.put.bind(storage); storage.put = (...a) => { puts++; return put(...a); };
+  const codes = {};
+  for (let i = 0; i < 300; i++) { const r = await act({ a: "chat", room: "flood2", pid: "falso" + i, text: "x" }, "203.0.113.9"); codes[r.status] = (codes[r.status] || 0) + 1; }
+  assert.equal(codes[429], 60, "after 240 actions from one IP the rest are rejected");
+  assert.equal(codes[200], 7, "in the pick phase a newcomer's first action takes one of the 7 free seats");
+  assert.equal(puts, 7, "only those joins are saved; rejected actions from outsiders are not");
+  // cuatro amigos en la misma red, cada uno con 50 acciones, siguen jugando
+  await act({ a: "create", room: "amigos1", pid: "player1", name: "DT", cfg: { div: "ar1", fmt: "liga1", n: 8 } }, "203.0.113.1");
+  for (const p of ["a1", "a2", "a3"]) assert.equal((await act({ a: "join", room: "amigos1", pid: p, name: p }, "203.0.113.1")).status, 200);
+  for (let i = 0; i < 50; i++) for (const p of ["player1", "a1", "a2", "a3"]) assert.notEqual((await act({ a: "chat", room: "amigos1", pid: p, text: "hola " + i }, "203.0.113.1")).status, 429);
+});
+
+test("SEG-10: the full room state is not reachable from the public entry", async () => {
+  const { env } = mockEnv();
+  await worker.fetch(post("https://game.test/act", { a: "create", room: "privada1", pid: "player1", name: "DT", cfg: { div: "ar1", fmt: "liga1", n: 8 } }), env);
+  for (const path of ["/__cf/rooms/state?room=privada1", "/room/privada1/state"]) {
+    const r = await worker.fetch(new Request("https://game.test" + path), env);
+    assert.equal(r.status, 404); assert.ok(!(await r.text()).includes("player1"));
+  }
+});
+
+test("SRV-11: oversized bodies are rejected", async () => {
+  const { env } = mockEnv();
+  const r = await worker.fetch(post("https://game.test/act", { a: "create", room: "grande1", pid: "player1", name: "x".repeat(40000), cfg: { div: "ar1", fmt: "liga1", n: 8 } }), env);
+  assert.equal(r.status, 400); assert.ok(!Engine.rooms.grande1);
 });
 
 test("a player who floods a room with actions gets 429 and nothing more is saved", async () => {
@@ -191,9 +223,7 @@ test("client-supplied account IDs are stripped before the engine receives action
   }), env);
   assert.equal(response.status, 200);
 
-  const state = await worker.fetch(new Request(
-    "https://game.test/__cf/rooms/state?room=secure1"
-  ), env);
+  const state = await roomState(env, "secure1");
   const data = await state.json();
   assert.equal(data.snapshot.pl.player1.uid, undefined);
 });
@@ -409,9 +439,7 @@ test("only a validated Neon session can attribute an account to an online player
   }), env);
   assert.equal(response.status, 200);
 
-  const state = await worker.fetch(new Request(
-    "https://game.test/__cf/rooms/state?room=authroom"
-  ), env);
+  const state = await roomState(env, "authroom");
   const snapshot = (await state.json()).snapshot;
   assert.equal(snapshot.pl.player1.uid, 1);
   assert.notEqual(snapshot.pl.player1.uid, 888888);
@@ -1144,7 +1172,7 @@ test("public lobby creates, lists, joins and closes rooms through Durable Object
   assert.equal(create.status, 200);
   const created = await create.json();
   assert.match(created.room, /^pub[a-z0-9]{5}$/);
-  const createdState = await worker.fetch(new Request("https://game.test/__cf/rooms/state?room=" + created.room), env);
+  const createdState = await roomState(env, created.room);
   const createdSnapshot = (await createdState.json()).snapshot;
   assert.equal(createdSnapshot.pl["host-player"].uid, undefined);
 
