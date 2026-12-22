@@ -1044,7 +1044,7 @@ Reporte del dueño, a x5:
   - la grabación ocupa unos 40–60 KB por tiempo.
 - **Se mantiene:**
   - offline, el 2D sigue siendo el origen del partido (modo anfitrión);
-  - la tanda de penales sigue con el 2D propio de la página;
+  - la tanda de penales no se graba: la conduce cada página con pasos idénticos (18.25);
   - el servidor no juega las repeticiones de gol; las arma cada página (ver 18.23).
 - **Test:** `test-una-simulacion-2d.js`:
   - dos partidos completos con cambios de táctica y de jugadores;
@@ -1074,3 +1074,13 @@ Reporte del dueño, a x5:
   - la grabación que llega de golpe no cuenta para calcular el ritmo (dejaba el 2D lento un instante tras ponerse al día).
 - **Se mantiene:** los partidos sin 2D en el servidor (los de dos IA y los que superan `SERVER_2D_MAX`) siguen con el 2D propio de la página. El que entra a una sala pública solo a mirar ve resultados y tabla, sin 2D, como antes.
 - **Test:** `test-una-simulacion-2d.js`: un jugador mira el otro partido y vuelve al suyo.
+
+### 18.25 Tanda de penales online: los mismos movimientos para todos
+- **Problema:** el servidor decide cada penal (quién patea, adónde y qué pasa), pero cada navegador lo animaba desde su propio estado y a destiempo: el resultado era el mismo y los movimientos no.
+- **Solución (`PsoRun`, `sim2d.js`), sin 2D en el servidor ni más datos:**
+  - la tanda arranca en un 2D nuevo, con la semilla del partido;
+  - lo que llega en distinto momento a cada página (el aviso, la decisión) nunca cambia cuántos pasos se dan: la cancha se detiene en puntos fijos (24 pasos después de cada penal; con el pateador listo y la fila acomodada) y sigue cuando llega el dato;
+  - el que vuelve a la fila lo hace al trote, para que la espera no se note;
+  - el que entra tarde, recarga o vuelve a la pestaña juega los penales viejos en silencio y apura el último hasta alcanzar a los demás.
+- **Vale para todas las tandas online,** también las de partidos por encima de `SERVER_2D_MAX`. Offline no cambia.
+- **Test:** `test-tanda-online.js`: avisos y decisiones a destiempo, y uno que entra con la tanda empezada; huella igual en cada paso.
