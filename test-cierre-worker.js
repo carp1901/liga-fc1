@@ -95,7 +95,7 @@ async function equivalencia(nombre, makeCar) {
       const t1 = performance.now(); ENG.careerClose(car, last.table, last.segT, last.champ || null); const msMain = performance.now() - t1;
       return { err: r && r.error, season: r && r.car && r.car.season, rosters: !!(r && r.car && r.car.rosters), ms, msMain, ticks, maxGap };
     });
-    ok(!res.err && res.season === 2027 && res.rosters, 'closeInWorker devuelve la temporada siguiente con planteles');
+    ok(!res.err && res.season === 2028 && res.rosters, 'closeInWorker devuelve la temporada siguiente con planteles');
     ok(res.maxGap < 250, 'la página siguió respondiendo durante el cierre (' + res.ticks + ' ticks; pausa máxima ' + Math.round(res.maxGap) + ' ms; cierre ' + Math.round(res.ms) + ' ms en el Worker, ' + Math.round(res.msMain) + ' ms en la página)');
     ok(errs.length === 0, 'sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
     // P0-4 (fase 1 del motor 2D): el worker carga los mismos scripts del juego que usa el motor en la página, sim2d.js incluido

@@ -149,7 +149,7 @@ kimberley|Kimberley|#ffffff|#0a7d3b|48
 villamitre|Villa Mitre|#0a7d3b|#ffffff|52
 guemes|Güemes|#111111|#ffffff|56
 huracaniw|Huracán (IW)|#ffffff|#d1001f|47
-juventudunidag|Juventud Unida (G)|#ffffff|#2b7de9|47
+juventudunidag|Juventud Unida (G)|#ffffff|#0082c6|47
 pacificoga|Pacífico (GA)|#111111|#ffffff|47
 zapla|Altos Hornos Zapla|#ffffff|#111111|48`;
 const R6=`alumni|Alumni (LH)|#d1001f|#ffffff|38
