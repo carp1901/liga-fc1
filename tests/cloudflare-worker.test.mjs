@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker, { RoomCoordinator, ChatHub, LobbyCoordinator, RandomCoordinator } from "../src/worker.mjs";
+import { PRESENCIA_MS } from "../src/chat-hub.mjs";
 import Data from "../public/data.js";
 import Desafio from "../public/desafio.js";
 import Engine from "../public/engine.js";
@@ -706,6 +707,19 @@ test("friends API supports request, receive, accept, list and remove", async () 
   assert.equal(accepted.amigos.length, 1);
   assert.equal(accepted.amigos[0].usuario, "TecnicoB");
   assert.ok("club" in accepted.amigos[0], "la lista trae el club elegido por el amigo");
+
+  // presencia: en línea quien consultó hace poco; sin el servidor en vivo, la lista sale igual y sin el dato
+  assert.equal("enLinea" in accepted.amigos[0], false);
+  const hub = new ChatHub({}), conHub = { ...env, CHAT: { idFromName: name => name, get: () => hub } };
+  const lista = async (e, token) => (await (await worker.fetch(new Request("https://game.test/api/amigos", { headers: auth(token) }), e)).json()).amigos[0];
+  assert.equal((await lista(conHub, alice.token)).enLinea, false);
+  assert.equal((await lista(conHub, bob.token)).enLinea, true);
+  assert.equal((await lista(conHub, alice.token)).enLinea, true);
+  for (const id of hub.vistos.keys()) hub.vistos.set(id, Date.now() - PRESENCIA_MS - 1);
+  assert.equal((await lista(conHub, alice.token)).enLinea, false);
+  assert.equal(hub.vistos.size, 1, "los vencidos se olvidan");
+  const roto = { ...env, CHAT: { idFromName: name => name, get: () => { throw new Error("sin hub"); } } };
+  assert.equal((await lista(roto, alice.token)).usuario, "TecnicoB");
 
   const remove = await worker.fetch(new Request("https://game.test/api/amigos/quitar", {
     method: "POST", headers: auth(alice.token), body: JSON.stringify({ id: 2 })

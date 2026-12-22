@@ -43,7 +43,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
     ok(!!g, 'en el partido aparece una marca guía: «' + g.replace('Entendido', '').trim() + '»');
     await foto(p, 'guia');
     if (g) { await p.click('.guia button'); await sleep(200); }
-    ok(await p.evaluate(() => !document.querySelector('.guia')), '«Entendido» la cierra');
+    ok(await p.evaluate(g => { const x = document.querySelector('.guia'); return !x || x.textContent !== g; }, g), '«Entendido» la cierra');   // enseguida puede salir la guía siguiente
     ok(await p.evaluate(() => { const d = DESAFIO.desafioDe(DESAFIO.hoyAR(), DATA); return dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n, mix: 1 }) === d.fecha && !dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n + 1, mix: 1 }) && !dsfDe({ comp: d.comp, fmt: d.fmt, n: d.n }); }), 'la carrera informada lleva la fecha del desafío solo si coincide');
     // termina el torneo con mi club campeón (el motor está probado aparte)
     await p.evaluate(() => { drawClose(); const r = ENG.rooms[room]; r.phase = 'end'; r.ms = []; r.champ = S.me.team; r.tid = 'prueba-desafio'; return post({ a: 'pause', v: 1 }); });

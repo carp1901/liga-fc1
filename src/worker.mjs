@@ -159,6 +159,24 @@ async function publishChat(env, tipo, data) {
   }));
 }
 
+// Anota que esta cuenta está en línea y marca cuáles de SUS amigos lo están. Si falla, la lista sale igual, sin ese dato.
+async function conPresencia(env, uid, lista) {
+  if (!env.CHAT || !Array.isArray(lista.amigos)) return lista;
+  try {
+    const res = await env.CHAT.get(env.CHAT.idFromName("global")).fetch(new Request("https://chat.internal/presencia", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: uid, ids: lista.amigos.map(amigo => amigo.id) })
+    }));
+    const { enLinea } = await res.json();
+    if (!Array.isArray(enLinea)) return lista;
+    return { ...lista, amigos: lista.amigos.map(amigo => ({ ...amigo, enLinea: enLinea.includes(Number(amigo.id)) })) };
+  } catch (error) {
+    console.error("Presence failed:", error?.message || error);
+    return lista;
+  }
+}
+
 async function routeRequest(request, env) {
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/health") {
@@ -312,7 +330,7 @@ async function routeRequest(request, env) {
         const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body));
         if (!user) return json({ error: "Iniciá sesión para usar Amigos" }, 401);
         if (request.method === "GET" && route === "") {
-          return json(await Social.friends(env, user.id));
+          return json(await conPresencia(env, user.id, await Social.friends(env, user.id)));
         }
         if (request.method !== "POST") return json({ error: "No existe" }, 404);
         if (!allowAuthAttempt("friends:" + user.id, 200)) {

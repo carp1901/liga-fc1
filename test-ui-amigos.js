@@ -29,12 +29,14 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.click('#bamg'); await espera('Todavía no tenés amigos');
     ok(await p.evaluate(() => document.querySelector('#amyo').textContent === 'Dueño'), 'muestra tu usuario para compartirlo'); await foto('1-vacia');
 
-    D.amigos.push({ id: 2, usuario: 'Beto', club: 'independiente', desde: '2026-12-01T12:00:00Z' }, { id: 3, usuario: 'Carla<b>', club: null, desde: '2026-12-10T12:00:00Z' });
+    D.amigos.push({ id: 3, usuario: 'Carla<b>', club: null, desde: '2026-12-10T12:00:00Z', enLinea: false }, { id: 2, usuario: 'Beto', club: 'independiente', desde: '2026-12-01T12:00:00Z', enLinea: true });
     D.recibidas.push({ sol: 7, id: 4, usuario: 'Dani', club: 'boca', fecha: '2026-12-21T12:00:00Z' });
     await p.evaluate(() => amgLoad()); await espera('Beto');
     const l = await p.evaluate(() => ({ n: [...document.querySelectorAll('#amb .amr')].map(e => e.className), esc: !!document.querySelector('#amb .amr:nth-of-type(1) .cw, #amb .amr .cw'), ini: [...document.querySelectorAll('#amb .amv')].map(e => e.textContent), b: document.querySelectorAll('#amb b b').length, badge: document.querySelector('#bamg .nb').textContent, fuera: [...document.querySelectorAll('#m21 *')].filter(e => e.getBoundingClientRect().right > innerWidth + 1).length }));
     ok(l.n.length === 3 && /pide/.test(l.n[0]) && l.esc && l.ini.join() === 'C', 'solicitud arriba, escudo del club de cada uno y la inicial si no eligió');
     ok(l.b === 0 && /Carla<b>/.test(await txt()), 'los nombres se muestran como texto'); ok(l.badge === '1' && l.fuera === 0, 'avisa 1 solicitud pendiente y nada se sale de la pantalla');
+    const el = await p.evaluate(() => [...document.querySelectorAll('#amb .amr:not(.pide)')].map(e => [e.querySelector('b').textContent, e.querySelector('.amon').textContent, !!e.querySelector('.ama.on')].join('/')));
+    ok(el.join() === 'Beto/En línea/true,Carla<b>/Desconectado/false' && /1 en línea/.test(await txt()), 'muestra quién está en línea, primero los conectados');
     ok(/Independiente · desde 01\/12\/26/.test(await txt()), 'cada amigo muestra su club y desde cuándo'); await foto('2-lista');
 
     await p.click('#amb [data-pc="Beto"]'); await p.waitForSelector('#pcard:not([hidden]) .pcs', { timeout: 5000 });
