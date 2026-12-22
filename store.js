@@ -110,6 +110,12 @@ CREATE TABLE IF NOT EXISTS chat_sanciones(
  por_id INTEGER REFERENCES usuarios(id) ON DELETE SET NULL,
  creada TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS cuentas_baneadas(
+ usuario_id INTEGER PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
+ razon TEXT NOT NULL,
+ por_id INTEGER REFERENCES usuarios(id) ON DELETE SET NULL,
+ creado TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS chat_moderadores(
  usuario_id INTEGER PRIMARY KEY REFERENCES usuarios(id) ON DELETE CASCADE,
  por_id INTEGER REFERENCES usuarios(id) ON DELETE SET NULL,
@@ -252,6 +258,7 @@ async function login(usuario,clave){
   const r=await pool.query(`SELECT id,usuario,pass_hash FROM usuarios WHERE usuario_lc=$1`,[usuario.toLowerCase()]),u=r.rows[0];
   const ok=await checkPw(clave,u?u.pass_hash:DUMMY_HASH);   // el cálculo se hace siempre, exista o no el usuario: mismo tiempo y mismo mensaje
   if(!u||!ok)return{error:'Usuario o contraseña incorrectos'};
+  const bn=await pool.query(`SELECT razon FROM cuentas_baneadas WHERE usuario_id=$1`,[u.id]);if(bn.rowCount)return{error:'Esta cuenta está suspendida. Motivo: '+bn.rows[0].razon};
   await pool.query(`UPDATE usuarios SET ultimo_ingreso=now() WHERE id=$1`,[u.id]);pool.query(`DELETE FROM sesiones WHERE vence<now()`).catch(()=>{});
   return{token:await newSession(u.id),usuario:u.usuario}}
 async function userByToken(tok){
