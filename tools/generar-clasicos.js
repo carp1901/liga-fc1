@@ -14,10 +14,12 @@ const CORRECCIONES = [['union', 1, 'newells'], ['velez', 1, 'huracan']];
 // Nombres de la lista que no coinciden literal con TM[id].name
 const ALIAS = { 'Estrella de Berisso': 'estrellaberisso', 'Leandro N. Alem': 'alem', 'Defensa y Justicia': 'defensa', 'Estrella del Sur': 'estrelladelsur', 'Villa San Carlos': 'villasancarlos', 'Defensores de Glew': 'defglew' };
 // Rivales de la lista que no están en el juego: se descartan (el casillero queda vacío)
-const FUERA = new Set(['Altos Hornos Zapla']);   // 2027: Zapla entró al Federal A; su cruce con Gimnasia (J) queda sin activar hasta que el dueño lo confirme
+const FUERA = new Set();   // hasta 2026: Altos Hornos Zapla, que entró al Federal A en 2027
 // Ascendidos al Federal A 2027 que no están en la lista del dueño: sin rivales hasta que los agregue.
 const ARCHIVO_2027 = ['santamarina', 'sarmientores', 'soldemayo', 'tucumancentral', 'muniz'];
-const SIN_FILA = new Set(['huracaniw', 'juventudunidag', 'pacificoga', 'zapla']);
+const SIN_FILA = new Set(['huracaniw', 'juventudunidag', 'pacificoga']);
+// Zapla no tiene fila propia, pero la lista lo pone de principal de Gimnasia (J): el dueño confirmó el clásico el 22/12.
+const FILAS_2027 = { zapla: ['gimnasiajujuy', null] };
 // Nombre propio del clásico, cuando lo tiene (fuentes: clasicos-2026-12-15.md)
 const NOMBRES = {
   'boca|river': 'Superclásico', 'independiente|racing': 'Clásico de Avellaneda', 'newells|rosario': 'Clásico rosarino',
@@ -58,6 +60,7 @@ function leer() {
     L[c] = [resolver(m[2].trim(), m[1].trim()), resolver(m[3].trim(), m[1].trim())];
   }
   for (const id of SIN_FILA) if (en.has(id) && !L[id]) L[id] = [null, null];
+  for (const [id, f] of Object.entries(FILAS_2027)) if (en.has(id) && !L[id]) L[id] = f.slice();
   const falta = ids.filter(id => !L[id]);
   if (falta.length) throw Error('clubes sin fila en la lista: ' + falta.join(', '));
   for (const [c, k, r] of CORRECCIONES) L[c][k] = r;

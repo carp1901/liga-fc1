@@ -82,7 +82,7 @@ const RIV={
 "gimcdu":[["defbelgranovr","p",null],["douglashaig","s",null]],
 "gimchivilcoy":[["indchivilcoy","p",null],["douglashaig","s",null]],
 "gimnasia":[["estudiantes","p","Clásico platense"],["velez","s",null]],
-"gimnasiajujuy":[["gimnasiatiro","s",null]],
+"gimnasiajujuy":[["zapla","p",null],["gimnasiatiro","s",null]],
 "gimnasiamza":[["rivadavia","p","Clásico mendocino"],["godoycruz","s",null]],
 "gimnasiatiro":[["centralnorte","p",null],["antoniana","s",null]],
 "godoycruz":[["rivadavia","p",null],["sanmartinsj","s","Clásico de Cuyo"]],
@@ -205,7 +205,7 @@ const RIV={
 "villamitre":[["olimpo","p",null],["santamarina","s",null]],
 "villasancarlos":[["cambaceres","p",null],["estrellaberisso","s",null]],
 "yupanqui":[["lugano","p",null],["atlas","s",null]],
-"zapla":[]};
+"zapla":[["gimnasiajujuy","p",null]]};
 const lado=(a,b)=>{const e=(RIV[a]||[]).find(x=>x[0]==b);return e?e[1]:null};
 // Nivel de un partido: 'c' clásico (principales mutuos) · 'p' pica (se nombran los dos, sin ser principales mutuos)
 // · 'r' rivales (solo uno nombra al otro) · null sin rivalidad.
