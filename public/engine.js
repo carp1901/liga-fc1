@@ -954,23 +954,31 @@ function mkRetac(code,pid,mv){const r=rooms[code];if(!r)return'Sala inexistente'
 // de DT (car.dtn, lo pone la interfaz). La IA despide con puntaje ≤ −4 (60 %) o descenso (80 %) y contrata entre los libres.
 const h01=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)/4294967296};
 function dtInit(car){if(!car||!Array.isArray(car.cats))return car;if(!car.dt){const dt={},usados=new Set();car.cats.forEach(c=>c.teams.forEach(id=>{const n=D.DTS&&D.DTS[id];dt[id]=n&&!usados.has(n)?n:null;if(n)usados.add(n)}));car.dt=dt;car.dtl=car.dtl||[];car.dtr=car.dtr||{};const m=car.me&&car.me.club;if(m&&dt[m]){car.dtl.push(dt[m]);dt[m]=null}}return car}
+// Puntos del ranking (car.dtv=2). Por temporada: % de los puntos de liga ganados (0 a 100, así no pesa cuántas fechas tiene cada categoría), hasta 30 por terminar mejor de
+// lo esperado, 40 por la liga, 25 por cada torneo y 30 por ascender, todo por el valor de la categoría; más 40 por la copa nacional y 80 por la internacional. Solo suman.
+const DTK={ar1:1,uy1:1,ar2:.8,uy2:.7,ar3:.65,ar5:.65,ar4:.5,ar6:.4},dtCat=(c,i)=>DTK[c&&c.div]||[1,.8,.65,.65,.5,.4][i]||.4;
+function dtPuntos(k,q){return Math.round(k*(100*(q.pj?q.pts/(3*q.pj):0)+3*Math.max(0,q.rend||0)+40*(q.liga||0)+25*(q.torneo||0)+30*(q.asc||0))+40*(q.copa||0)+80*(q.intl||0))}
+// Carreras con el puntaje anterior (rendimiento, títulos ×5, ascensos ×4): se pasan a la escala nueva con lo que guarda cada fila, tomando la mitad de los puntos en juego por temporada.
+function dtFilas(car){const R=car.dtr||{};if(car.dtv==2)return R;const k={},out={};car.cats.forEach((c,i)=>c.teams.forEach(id=>k[id]=dtCat(c,i)));
+ for(const[n,v]of Object.entries(R)){const r=v.slice(),c=k[r[5]]||.5;r[2]=Math.round(c*(50*r[1]+3*Math.max(0,r[2]-5*r[3]-4*r[4])+40*r[3]+30*r[4]));r[6]=Math.round(c*(50+3*Math.max(0,Math.min(10,r[6]))));out[n]=r}return out}
 function dtClose(car,nc,o){dtInit(car);const y=car.season,adj=careerTeamAdj(car),dt={...car.dt},dtl=(car.dtl||[]).slice(),dtr={},mov=[],me=car.me.club,yo='yo:'+(String(car.dtn||'').trim().slice(0,24)||'Vos');
- for(const[k,v]of Object.entries(car.dtr||{}))dtr[k]=v.slice();
- const pts={},tit={},asc={};
+ for(const[k,v]of Object.entries(dtFilas(car)))dtr[k]=v.slice();
+ const pts={},tit={},asc={},np={},tp0={},rd0={};   // pts: rendimiento (decide los despidos); np: puntos del ranking
  o.st.forEach((ord,i)=>{const n=ord.length;if(n<2)return;const fz={};ord.forEach(id=>{try{fz[id]=teamStrength(id,{teamAdj:adj})}catch(e){fz[id]=0}});
-  const esp=ord.slice().sort((a,b)=>fz[b]-fz[a]||(a<b?-1:1));ord.forEach((id,real)=>{pts[id]=Math.max(-10,Math.min(10,(esp.indexOf(id)-real)/(n-1)*20))});
+  const esp=ord.slice().sort((a,b)=>fz[b]-fz[a]||(a<b?-1:1));ord.forEach((id,real)=>{rd0[id]=pts[id]=Math.max(-10,Math.min(10,(esp.indexOf(id)-real)/(n-1)*20))});
   (o.up[i]||[]).forEach(id=>{if(i>0){pts[id]=(pts[id]||0)+4;asc[id]=1}});(o.down[i]||[]).forEach(id=>pts[id]=(pts[id]||0)-3)});
- (nc.tit||[]).forEach(([yy,,id,tp])=>{if(yy!=y||pts[id]==null)return;pts[id]+=tp=='intl'?8:tp=='copa'?3:5;tit[id]=(tit[id]||0)+1});
+ (nc.tit||[]).forEach(([yy,,id,tp])=>{if(yy!=y||pts[id]==null)return;(tp0[id]=tp0[id]||{})[tp]=(tp0[id][tp]||0)+1;pts[id]+=tp=='intl'?8:tp=='copa'?3:5;tit[id]=(tit[id]||0)+1});
+ car.cats.forEach((c,i)=>{const h=c.div||c.name,A=((nc.ht||{})[h]||{t:{}}).t,B=((car.ht||{})[h]||{t:{}}).t;c.teams.forEach(id=>{const a=A[id]||[],b=B[id]||[];np[id]=dtPuntos(dtCat(c,i),{pj:(a[1]||0)-(b[1]||0),pts:(a[7]||0)-(b[7]||0),rend:rd0[id],asc:asc[id],...tp0[id]})})});
  const bajo=new Set(o.down.flat());
  for(const id of Object.keys(pts)){const nom=id==me?yo.slice(3):dt[id];if(!nom)continue;const k=id==me?yo:nom,p=Math.round(pts[id]*10)/10,r=dtr[k]||[nom,0,0,0,0,id,0,y,id==me?1:0];
-  r[1]++;r[2]=Math.round((r[2]+p)*10)/10;r[3]+=tit[id]||0;r[4]+=asc[id]||0;r[5]=id;r[6]=p;r[7]=y;dtr[k]=r;
+  r[1]++;r[2]+=np[id]||0;r[3]+=tit[id]||0;r[4]+=asc[id]||0;r[5]=id;r[6]=np[id]||0;r[7]=y;dtr[k]=r;
   if(id!=me&&(p<=-4||bajo.has(id))&&h01(y+'|d|'+id)<(bajo.has(id)?.8:.6)){mov.push(['d',nom,id]);dtl.push(nom);dt[id]=null}}
  const nme=nc.me&&nc.me.club,echados=new Set(mov.map(m=>m[2]));
  if(nme&&dt[nme]){mov.push(['l',dt[nme],nme]);dtl.push(dt[nme]);dt[nme]=null}
  if(me!=nme&&dt[me]===undefined)dt[me]=null;
  nc.cats.forEach(c=>c.teams.forEach(id=>{if(dt[id]===undefined)dt[id]=null;if(id==nme||dt[id]||!dtl.length)return;const ok=dtl.filter(n=>!(echados.has(id)&&mov.some(m=>m[0]=='d'&&m[1]==n&&m[2]==id)));if(!ok.length)return;const n=ok[Math.floor(h01(y+'|c|'+id)*ok.length)];dtl.splice(dtl.indexOf(n),1);dt[id]=n;mov.push(['c',n,id])}));
- nc.dt=dt;nc.dtl=dtl;nc.dtr=dtr;nc.dtm={y,l:mov}}
-function dtView(car){dtInit(car);return{dt:car.dt,dtr:car.dtr||{},dtm:car.dtm||null,dtl:car.dtl||[]}}
+ nc.dt=dt;nc.dtl=dtl;nc.dtr=dtr;nc.dtv=2;nc.dtm={y,l:mov}}
+function dtView(car){dtInit(car);return{dt:car.dt,dtr:dtFilas(car),dtm:car.dtm||null,dtl:car.dtl||[]}}
 function careerClose(car,table,segT,winner){
  car={...car};   // copia superficial: el cierre completa datos (técnicos) sin tocar la carrera recibida
  if(!car||!Array.isArray(car.cats)||!car.cats.length||!CXKS.includes(car.cats.length))return{error:'Carrera inválida'};
