@@ -803,7 +803,7 @@ let preStrengthCache={},preStrengthRev=-1;
 const preNum=(id,adj)=>{const s=preRate(id,adj);return s.a+s.m+s.d};
 const preRate=(id,adj)=>{const rev=D.squadsRev?D.squadsRev():0;if(rev!==preStrengthRev){preStrengthCache={};preStrengthRev=rev}const f=Number(adj&&adj[id])||1,k=id+'|'+f;return preStrengthCache[k]||(preStrengthCache[k]=teamStrength(id,{mix:false,teamAdj:adj}))};
 const preGoals=lambda=>{const lim=Math.exp(-lambda);let p=1,k=0;do{k++;p*=rnd()}while(p>lim&&k<9);return k-1};
-const preZ=(ids,fmt,adj)=>{const R=rrRounds(shuf(ids)),RR=fmt=='liga2'?[...R,...R.map(x=>x.map(([p,q])=>[q,p]))]:R,rate={};ids.forEach(id=>rate[id]=preRate(id,adj));return RR.map(f=>f.filter(p=>p[0]&&p[1]).map(([a,b])=>{const A=rate[a],B=rate[b],mid=clamp(Math.pow((A.m||65)/(B.m||65),.22),.9,1.1),ga=preGoals(clamp(1.08*Math.pow((A.a||65)/(B.d||65),1.18)*mid*1.045,.16,3.1)),gb=preGoals(clamp(1.08*Math.pow((B.a||65)/(A.d||65),1.18)/mid*.96,.14,2.85));return[a,b,ga,gb]}))};
+const preZ=(ids,fmt,adj)=>{const R=rrRounds(shuf(ids.slice())),RR=fmt=='liga2'?[...R,...R.map(x=>x.map(([p,q])=>[q,p]))]:R,rate={};ids.forEach(id=>rate[id]=preRate(id,adj));return RR.map(f=>f.filter(p=>p[0]&&p[1]).map(([a,b])=>{const A=rate[a],B=rate[b],mid=clamp(Math.pow((A.m||65)/(B.m||65),.22),.9,1.1),ga=preGoals(clamp(1.08*Math.pow((A.a||65)/(B.d||65),1.18)*mid*1.045,.16,3.1)),gb=preGoals(clamp(1.08*Math.pow((B.a||65)/(A.d||65),1.18)/mid*.96,.14,2.85));return[a,b,ga,gb]}))};
 function preTab(res,ids,k){const T={};ids.forEach(id=>T[id]={id,pj:0,g:0,e:0,p:0,gf:0,ga:0,pts:0});(k==null?res:res.slice(0,k)).forEach(f=>f.forEach(([a,b,x,y])=>{const A=T[a],B=T[b];A.pj++;B.pj++;A.gf+=x;A.ga+=y;B.gf+=y;B.ga+=x;if(x>y){A.pts+=3;A.g++;B.p++}else if(x<y){B.pts+=3;B.g++;A.p++}else{A.pts++;B.pts++;A.e++;B.e++}}));return Object.values(T).sort(cmpT)}
 function preGen(car){const o={},adj=careerTeamAdj(car);car.cats.forEach((c,i)=>{if(i==car.me.cat)return;const Z=car.zones&&car.zones[c.div];if(c.div=='ar1'&&Z)o[i]={a:Z.map(z=>preZ(z,'liga1',adj)),c:Z.map(z=>preZ(z,'liga1',adj))};else if(Z)o[i]={z:Z.map(z=>preZ(z,'liga2',adj))};else o[i]={z:[preZ(c.teams,car.fmts?car.fmts[i]:car.fmt,adj)]}});return o}
 const preZone=(car,i,j,z,fmt)=>{const p=car.pre&&car.pre[i];return p&&p.z&&p.z[j]?preTab(p.z[j],z).map(q=>q.id):simSeason(z,fmt,careerTeamAdj(car))};
@@ -977,6 +977,7 @@ function dtClose(car,nc,o){dtInit(car);const y=car.season,adj=careerTeamAdj(car)
  nc.dt=dt;nc.dtl=dtl;nc.dtr=dtr;nc.dtm={y,l:mov}}
 function dtView(car){dtInit(car);return{dt:car.dt,dtr:car.dtr||{},dtm:car.dtm||null,dtl:car.dtl||[]}}
 function careerClose(car,table,segT,winner){
+ car={...car};   // copia superficial: el cierre completa datos (técnicos) sin tocar la carrera recibida
  if(!car||!Array.isArray(car.cats)||!car.cats.length||!CXKS.includes(car.cats.length))return{error:'Carrera inválida'};
  if(!car.pre)car={...car,pre:preGen(car)};   // las otras divisiones se simulan partido a partido (sus puntos van a la tabla histórica)
  const adj=careerTeamAdj(car);
