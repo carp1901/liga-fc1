@@ -30,8 +30,8 @@ barracas|Barracas Central|#d1001f|#ffffff|67
 riestra|Dep. Riestra|#111111|#ffffff|66
 sarmiento|Sarmiento (J)|#0a7d3b|#ffffff|66
 gimnasiamza|Gimnasia (M)|#0b3d91|#ffffff|66
-godoycruz|Godoy Cruz|#0b3d91|#ffffff|64
-madryn|Dep. Madryn|#0b3d91|#ffffff|58`,R2=`agropecuario|Agropecuario|#1a8a3c|#ffffff|56
+godoycruz|Godoy Cruz|#0b3d91|#ffffff|67
+madryn|Dep. Madryn|#0b3d91|#ffffff|67`,R2=`agropecuario|Agropecuario|#1a8a3c|#ffffff|56
 allboys|All Boys|#f4f4f4|#111111|58
 almirantebrown|Alte. Brown|#f4d000|#111111|55
 almagro|Almagro|#1e4fa3|#ffffff|58
@@ -61,12 +61,12 @@ midland|Midland|#0a7d3b|#111111|58
 rafaela|Atl. Rafaela|#7fb3e0|#ffffff|58
 sanmartinsj|San Martín (SJ)|#111111|#0a7d3b|61
 ciudadbolivar|C. de Bolívar|#ffffff|#d1001f|54
-aldosivi|Aldosivi|#f4d000|#0a7d3b|65
-estudiantesrc|Estudiantes (RC)|#7fb3e0|#ffffff|64
-arsenal|Arsenal|#7fb3e0|#d1001f|53
-excursionistas|Excursionistas|#0b2a5a|#ffffff|49
-sanmartinformosa|San Martín (F)|#d1001f|#ffffff|48
-cipolletti|Cipolletti|#0b3d91|#ffffff|53`,R3=`argentinomerlo|Argentino (M)|#d1001f|#111111|50
+aldosivi|Aldosivi|#f4d000|#0a7d3b|60
+estudiantesrc|Estudiantes (RC)|#7fb3e0|#ffffff|60
+arsenal|Arsenal|#7fb3e0|#d1001f|55
+excursionistas|Excursionistas|#0b2a5a|#ffffff|55
+sanmartinformosa|San Martín (F)|#d1001f|#ffffff|55
+cipolletti|Cipolletti|#0b3d91|#ffffff|55`,R3=`argentinomerlo|Argentino (M)|#d1001f|#111111|50
 argentinoquilmes|Argentino (Q)|#d1001f|#ffffff|47
 brownadrogue|Brown (A)|#ffffff|#111111|52
 liniers|Liniers|#0b3d91|#ffffff|47
@@ -84,11 +84,11 @@ sportivoitaliano|Sp. Italiano|#0b3d91|#d1001f|50
 talleresre|Talleres (RE)|#0b2a5a|#ffffff|50
 villadalmine|Villa Dálmine|#6a2c91|#ffffff|51
 villasancarlos|Villa S. Carlos|#0b3d91|#ffffff|48
-acassuso|Acassuso|#ffffff|#0b3d91|55
-nuevachicago|Nueva Chicago|#0a7d3b|#111111|59
-sanmiguel|San Miguel|#0b3d91|#ffffff|54
-lujan|Luján|#0b3d91|#ffffff|40
-berazategui|Berazategui|#0a7d3b|#ffffff|44`,R4=`alem|L. N. Alem|#d1001f|#ffffff|42
+acassuso|Acassuso|#ffffff|#0b3d91|50
+nuevachicago|Nueva Chicago|#0a7d3b|#111111|50
+sanmiguel|San Miguel|#0b3d91|#ffffff|50
+lujan|Luján|#0b3d91|#ffffff|47
+berazategui|Berazategui|#0a7d3b|#ffffff|47`,R4=`alem|L. N. Alem|#d1001f|#ffffff|42
 mercedes|Mercedes|#f4d000|#111111|42
 juventudunida|Juventud Unida|#0b3d91|#ffffff|41
 estrelladelsur|Estrella d. Sur|#d1001f|#ffffff|40
@@ -113,9 +113,9 @@ lamadrid|Gral. Lamadrid|#0b2a5a|#ffffff|41
 leones|Leones|#111111|#d1001f|43
 sportivobarracas|Sp. Barracas|#0b2a5a|#ffffff|41
 yupanqui|Yupanqui|#0b3d91|#ffffff|40
-ituzaingo|Ituzaingó|#d1001f|#ffffff|47
-uai|UAI Urquiza|#0b2a5a|#f4d000|50
-barrancas|Barrancas|#0a7d3b|#ffffff|37`;
+ituzaingo|Ituzaingó|#d1001f|#ffffff|43
+uai|UAI Urquiza|#0b2a5a|#f4d000|43
+barrancas|Barrancas|#0a7d3b|#ffffff|40`;
 const R5=`nuevejulio|9 de Julio (R)|#1e4fa3|#ffffff|50
 alvarado|Alvarado|#d1001f|#ffffff|52
 atenas|Atenas (RC)|#7fb3e0|#ffffff|51
@@ -147,7 +147,7 @@ vilelas|Def. P. Vilelas|#0a7d3b|#ffffff|47
 argmontemaiz|Argentino (MM)|#0b3d91|#ffffff|48
 kimberley|Kimberley|#ffffff|#0a7d3b|48
 villamitre|Villa Mitre|#0a7d3b|#ffffff|52
-guemes|Güemes|#111111|#ffffff|56
+guemes|Güemes|#111111|#ffffff|52
 huracaniw|Huracán (IW)|#ffffff|#d1001f|47
 juventudunidag|Juventud Unida (G)|#ffffff|#0082c6|47
 pacificoga|Pacífico (GA)|#111111|#ffffff|47

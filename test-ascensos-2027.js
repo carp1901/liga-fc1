@@ -65,6 +65,12 @@ ok(E.realNew({ me: { club: 'muniz' } }).error, 'Muñiz no se puede elegir para u
 
 { const S = require('./public/squads.json'), mal = ['huracaniw', 'juventudunidag', 'pacificoga', 'zapla'].filter(id => { const n = S[id].map(p => p.number); return n.some(x => !x) || new Set(n).size !== n.length; });
   ok(!mal.length, 'los 4 ascendidos del Regional tienen dorsales completos y sin repetir' + (mal.length ? ': ' + mal : '')); }
+{ // Nivel: los 11 mejores de cada club movido quedan dentro del rango de los que siguen en su categoría (± 0,25: los ajustes son enteros).
+  const { MOVIDOS } = require('./tools/ajustes-nivel'), mov = new Set(MOVIDOS.map(m => m.id)), S = require('./public/squads.json');
+  const xi = id => S[id].map(p => p.r).sort((a, b) => b - a).slice(0, 11).reduce((a, b) => a + b, 0) / 11, mal = [];
+  for (const m of MOVIDOS) { const d = D.DIVS.find(x => x.id === m.hasta), q = d.teams.map(t => t.id).filter(id => !mov.has(id)), v = q.map(xi), r = q.map(id => D.TM[id].r);
+    if (!en(m.id, m.hasta) || xi(m.id) < Math.min(...v) - .25 || xi(m.id) > Math.max(...v) + .25 || D.TM[m.id].r < Math.min(...r) || D.TM[m.id].r > Math.max(...r)) mal.push(m.id + ' ' + xi(m.id).toFixed(1)); }
+  ok(MOVIDOS.length === 21 && !mal.length, 'los 21 clubes que cambiaron de categoría tienen un nivel acorde a la nueva' + (mal.length ? ': ' + mal.join(', ') : '')); }
 console.log('\n== Carreras guardadas antes del cambio (tamaños de 2026)');
 { // B Metro 22, Federal A 37 y Promocional 17, con los clubes que hoy están archivados: tienen que seguir cerrando temporadas.
   let car = E.realNew({ me: { club: 'quilmes' } }); const cat = d => car.cats.find(c => c.div === d), hoy = { ...car.rosters };
