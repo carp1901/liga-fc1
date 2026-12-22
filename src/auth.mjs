@@ -55,6 +55,15 @@ async function verifyPassword(password, encoded) {
   const actual = await derivePassword(password, hexToBytes(saltText), rounds);
   return constantTimeEqual(actual, hexToBytes(hashText));
 }
+// Código de recuperación: 12 caracteres al azar (sin 0/O ni 1/I/L), unos 59 bits. Se muestra una sola vez y en la base queda solo el hash.
+const REC_ABC = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+export function newRecoveryCode() {
+  let out = "";
+  while (out.length < 12) for (const b of crypto.getRandomValues(new Uint8Array(16))) if (b < 248 && out.length < 12) out += REC_ABC[b % 31];
+  return out.replace(/(.{4})(?=.)/g, "$1-");
+}
+const recHash = code => sha256("rec:" + String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""));
+
 async function createSession(env, userId) {
   const token = randomHex(32);
   await dbQuery(env,
@@ -71,14 +80,47 @@ export async function register(env, username, password) {
   if (RESERVED.test(usuario)) return { error: "Ese nombre está reservado; elegí otro" };
   if (clave.length < 6 || clave.length > 72) return { error: "La contraseña debe tener entre 6 y 72 caracteres" };
 
-  const encoded = await hashPassword(clave);
+  const encoded = await hashPassword(clave), codigo = newRecoveryCode();
   const result = await dbQuery(env,
-    "INSERT INTO usuarios(usuario, usuario_lc, pass_hash) VALUES($1,$2,$3) ON CONFLICT (usuario_lc) DO NOTHING RETURNING id, usuario",
-    [usuario, usuario.toLowerCase(), encoded]
+    "INSERT INTO usuarios(usuario, usuario_lc, pass_hash, rec_hash) VALUES($1,$2,$3,$4) ON CONFLICT (usuario_lc) DO NOTHING RETURNING id, usuario",
+    [usuario, usuario.toLowerCase(), encoded, await recHash(codigo)]
   );
   const user = result.rows[0];
   if (!user) return { error: "Ese usuario ya existe" };
-  return { token: await createSession(env, user.id), usuario: user.usuario };
+  return { token: await createSession(env, user.id), usuario: user.usuario, codigo };
+}
+
+// Contraseña nueva con el código de recuperación. El código sirve una sola vez: se cambia por otro en la misma consulta y se cierran las sesiones abiertas.
+export async function recover(env, username, code, password) {
+  const clave = String(password || ""), limpio = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (clave.length < 6 || clave.length > 72) return { error: "La contraseña debe tener entre 6 y 72 caracteres" };
+  if (limpio.length !== 12) return { error: "Usuario o código incorrectos" };
+  const encoded = await hashPassword(clave), codigo = newRecoveryCode();
+  const result = await dbQuery(env,
+    "UPDATE usuarios SET pass_hash=$3, rec_hash=$4, ultimo_ingreso=now() WHERE usuario_lc=$1 AND rec_hash=$2 RETURNING id, usuario",
+    [String(username || "").trim().toLowerCase(), await recHash(limpio), encoded, await recHash(codigo)]
+  );
+  const user = result.rows[0];
+  if (!user) return { error: "Usuario o código incorrectos" };
+  await dbQuery(env, "DELETE FROM sesiones WHERE usuario_id=$1", [user.id]);
+  forgetUser(user.id);
+  // Una cuenta suspendida tampoco entra por acá (mismo orden que en login: primero la sesión, después el baneo).
+  const token = await createSession(env, user.id), ban = await banOf(env, user.id);
+  if (ban) {
+    await dbQuery(env, "DELETE FROM sesiones WHERE usuario_id=$1", [user.id]);
+    return { error: "Esta cuenta está suspendida. Motivo: " + ban.razon, baneada: true };
+  }
+  return { token, usuario: user.usuario, codigo };
+}
+
+// Código nuevo para una cuenta con la sesión abierta (las creadas antes de que existiera, o si lo perdió). Pide la contraseña.
+export async function renewRecoveryCode(env, userId, password) {
+  const result = await dbQuery(env, "SELECT id, usuario, pass_hash FROM usuarios WHERE id=$1", [userId]);
+  const user = result.rows[0], valid = await verifyPassword(String(password || ""), user ? user.pass_hash : "");
+  if (!user || !valid) return { error: "Contraseña incorrecta" };
+  const codigo = newRecoveryCode();
+  await dbQuery(env, "UPDATE usuarios SET rec_hash=$2 WHERE id=$1", [user.id, await recHash(codigo)]);
+  return { codigo };
 }
 
 export async function login(env, username, password) {

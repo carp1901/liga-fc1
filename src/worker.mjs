@@ -10,6 +10,7 @@ import * as Chat from "./chat.mjs";
 import * as Careers from "./careers.mjs";
 import * as Metricas from "./metricas.mjs";
 import * as Cuentas from "./cuentas.mjs";
+import * as Respaldo from "./respaldo.mjs";
 import { ChatHub } from "./chat-hub.mjs";
 
 const JSON_HEADERS = {
@@ -140,6 +141,14 @@ async function readJson(request) {
 }
 
 export default {
+  // Copia diaria de la base (horario en wrangler.jsonc, «triggers»). Al registro va solo la cantidad de filas, nunca datos ni direcciones.
+  async scheduled(event, env) {
+    try {
+      const r = await Respaldo.copiar(env);
+      if (r.ok) console.log("Respaldo listo: " + r.tablas + " tablas, " + r.filas + " filas"); else console.error("Respaldo no hecho: " + r.motivo);
+      if (r.ok) await Metricas.sumar(env, { respaldo: 1 });
+    } catch (error) { console.error("Respaldo falló:", String(error?.code || error?.name || "error")); }
+  },
   async fetch(request, env, ctx) {
     applyServer2d(env);
     const origin = request.headers.get("origin") || "";
@@ -232,6 +241,24 @@ async function routeRequest(request, env) {
           ? await Auth.register(env, body.usuario, body.clave)
           : await Auth.login(env, body.usuario, body.clave);
         return json(result, result.error ? (result.baneada ? 403 : authPath.endsWith("/login") ? 401 : 400) : 200);
+      } catch (error) {
+        console.error("Auth database error:", error?.message || error);
+        return json({ error: "Base de datos no disponible" }, 503);
+      }
+    }
+    if (request.method === "POST" && (authPath === "/api/auth/recuperar" || authPath === "/api/auth/codigo")) {
+      const body = await readJson(request.clone()), nuevo = authPath.endsWith("/codigo");
+      if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+      const ip = request.headers.get("cf-connecting-ip") || "unknown";
+      if (!allowAuthAttempt((nuevo ? "code:" : "recover:") + ip, 20)) return json({ error: "Demasiados intentos; probá más tarde" }, 429);
+      try {
+        let result;
+        if (nuevo) {
+          const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body));
+          if (!user) return json({ error: "Sesión inválida o vencida" }, 401);
+          result = await Auth.renewRecoveryCode(env, user.id, body.clave);
+        } else result = await Auth.recover(env, body.usuario, body.codigo, body.clave);
+        return json(result, result.error ? (result.baneada ? 403 : 400) : 200);
       } catch (error) {
         console.error("Auth database error:", error?.message || error);
         return json({ error: "Base de datos no disponible" }, 503);

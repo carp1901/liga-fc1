@@ -21,6 +21,8 @@
     // Salas oficiales del sistema (B Nacional, Promocional Amateur, Copa Capo del Sur): "1" las abre en Salas públicas. Apagado hasta el lanzamiento.
     "SALAS_OFICIALES": "0"
   },
+  // Copia diaria de la base al segundo proyecto de Neon (src/respaldo.mjs), a las 5:17 de Argentina. Necesita el secreto DATABASE_URL_RESPALDO; sin él no hace nada.
+  "triggers": { "crons": ["17 8 * * *"] },
   "durable_objects": {
     "bindings": [
       {

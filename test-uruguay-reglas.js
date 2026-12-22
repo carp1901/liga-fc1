@@ -18,6 +18,11 @@ ok(t2.slice(2).every((id, i) => (i % 2 == 0) == c2.cats[1].teams.includes(id)) &
   const cl = E.careerClose(cs, cs.cats[1].teams.map((id, i, a) => ({ id, pj: 34, pts: (a.length - i) * 3, g: 0, e: 0, p: 0, gf: 0, ga: 0 })), []);
   ok(!cl.error && cl.car.uyPrev && cl.car.uyPrev.length == 16 && cl.car.cp.teams[0] == cl.car.uyPrev.find(id => cl.car.cats[0].teams.includes(id)), 'al cerrar la temporada: la Tabla Anual queda guardada y define los pases libres de la Copa siguiente');
   ok(Object.values(cl.car.uyh).every(([, pj]) => pj == 37), 'al cerrar la temporada: el promedio arrastra los 37 partidos jugados (y nada inventado)'); }
+// El campeón puede descender por promedio: antes aparecía dos veces en el orden final y la temporada no cerraba (1 de cada 300, más o menos).
+{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_danubio' } }), ids = cs.cats[0].teams, medio = Object.fromEntries(ids.map(id => [id, [60, 37]])); let u, c;
+  // Se le da a un club una historia pésima (0 puntos en 370 partidos) y se repite hasta que justo ese club sale campeón.
+  for (let k = 0; k < 600; k++) { c = ids[k % ids.length]; u = E.uyClose({ ...cs, uyh: { ...medio, [c]: [0, 370] }, pre: null }, [], [], 1); if (u.info.def.champ === c) break; }
+  ok(u.info.def.champ === c && u.info.desc.includes(c) && u.order.length === 16 && new Set(u.order).size === 16 && u.order.slice(-3).includes(c), 'campeón que desciende por promedio: 16 clubes sin repetir y baja igual'); }
 const ts = E.copaLiga('uy').teams;
 ok(ts.length == 30 && ts[0] == 'uy_penarol' && ts[1] == 'uy_torque', 'Copa suelta: mismos pases libres (Tabla Anual 2026)');
 // cuadro: los 2 pases libres en mitades opuestas, solo pueden cruzarse en la final
