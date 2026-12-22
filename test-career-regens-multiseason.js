@@ -34,7 +34,7 @@ for(let year=0;year<6;year++){
   forcedEvents+=2;
   events.forEach(e=>assert(car.rosters[club].some(p=>p.regen&&p.n===e.regen),'cada juvenil recién generado debe quedar en el plantel'));
 
-  assert.equal(car.season,2027+year,'el calendario debe avanzar año a año');
+  assert.equal(car.season,2028+year,'el calendario debe avanzar año a año');
   assert.equal(car.rosters[club].length,initialSize,'el plantel debe conservar su tamaño');
   assert((car.regenLog||[]).filter(e=>e.club===club).length>=initialClubLog+forcedEvents,'el historial del club debe acumular los retiros');
   const uids=car.rosters[club].map(p=>p.uid);
