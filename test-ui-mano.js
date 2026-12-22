@@ -19,6 +19,9 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     // jugar rápido hasta el final: los dos dan «listo» en cada pausa
     const fin = async () => { for (let i = 0; i < 900; i++) { const ph = await A.evaluate(() => S && S.phase); if (ph == 'end') return true; await Promise.all([A, B].map(p => p.evaluate(() => { if (!document.querySelector('#drw').hidden) drawClose(); if (S && S.phase != 'end') post({ a: 'ready', v: true }); }))); await A.waitForTimeout(150); } return false; };
     ok(await fin(), 'se juega el mano a mano hasta el final');
+    // al terminar, cada técnico ve la tapa del diario de su partido (después de la consagración) y la cierra con «Continuar»
+    const tapa = p => p.waitForFunction(() => { if (CHS) champNext(); else if (PZ) pzClose(); return !$('#shm').hidden && TAPON && $('#shi img'); }, null, { timeout: 30000, polling: 300 }).then(() => p.click('#shx'));
+    await Promise.all([tapa(A), tapa(B)]); ok(await A.evaluate(() => $('#shm').hidden), 'los dos técnicos ven la tapa del partido y la cierran');
     await A.waitForFunction(() => document.querySelector('[data-rm="1"]'), null, { timeout: 15000 });
     const l1 = await A.evaluate(() => ({ tid: S.ct, home: S.br && S.br[0] && S.br[0][0] && S.br[0][0].a }));
     ok(await A.evaluate(() => /Revancha/.test(document.querySelector('[data-rm="1"]').textContent)), 'al final aparece el botón «Revancha»');

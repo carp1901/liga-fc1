@@ -979,6 +979,7 @@ function dtClose(car,nc,o){dtInit(car);const y=car.season,adj=careerTeamAdj(car)
 function dtView(car){dtInit(car);return{dt:car.dt,dtr:car.dtr||{},dtm:car.dtm||null,dtl:car.dtl||[]}}
 function careerClose(car,table,segT,winner){
  if(!car||!Array.isArray(car.cats)||!car.cats.length||!CXKS.includes(car.cats.length))return{error:'Carrera inválida'};
+ car={...car,cats:car.cats.map(c=>({...c,teams:c.teams.slice()})),zones:car.zones&&Object.fromEntries(Object.entries(car.zones).map(([k,z])=>[k,z.map(a=>a.slice())]))};   // copia de lo que el cierre reordena o completa: la carrera recibida no se toca
  if(!car.pre)car={...car,pre:preGen(car)};   // las otras divisiones se simulan partido a partido (sus puntos van a la tabla histórica)
  const adj=careerTeamAdj(car);
  const k=car.cats.length,ud=k>1?car.ud:0,cp=car.cup||[ud,ud,ud,ud],sz=car.cats.map(c=>c.teams.length),mc=car.me.cat,club=car.me.club,zc=car.zones&&car.zones[car.cats[mc].div],zi=zc?zc.findIndex(a=>a.includes(club)):-1;
