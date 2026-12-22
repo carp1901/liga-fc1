@@ -229,7 +229,13 @@ function l3Seed(r){const G=(r.grp||[]).map(z=>z.map(id=>tabSub(r.table,null,id))
 const l3Ok=(a,cup)=>Array.isArray(a)&&a.length==8&&new Set(a).size==8&&a.every(id=>TM[id]&&!cup.clubs.includes(id));
 function grpSeed(r){const G=(r.grp||[]).map(z=>z.map(id=>tabSub(r.table,null,id)).sort(cmpT)),W=G.map(z=>z[0].id),U=G.map(z=>z[1].id);
  if(G.length%2==0){const P=G.map((_,i)=>[W[i],U[i^1]]),ord=[...P.filter((_,i)=>i%2==0),...P.filter((_,i)=>i%2==1)];return ord.flat()}
- const th=G.map(z=>z[2]).filter(Boolean).sort(cmpT),need=koSize(G.length*2)-G.length*2,q=[...G.map(z=>z[0]).sort(cmpT),...G.map(z=>z[1]).sort(cmpT),...th.slice(0,need)].map(x=>x.id);return bracketOrd(q)}
+ const th=G.map(z=>z[2]).filter(Boolean).sort(cmpT),need=koSize(G.length*2)-G.length*2,q=[...G.map(z=>z[0]).sort(cmpT),...G.map(z=>z[1]).sort(cmpT),...th.slice(0,need)].map(x=>x.id);return sinRevancha(bracketOrd(q),r.grp)}
+// Con grupos impares (12 equipos) la siembra puede cruzar a dos del mismo grupo en la primera ronda: se cambian los rivales (el segundo de cada cruce) moviendo la siembra lo menos posible.
+function sinRevancha(o,grp){const g=id=>grp.findIndex(z=>z.includes(id)),A=o.filter((_,i)=>i%2==0),B=o.filter((_,i)=>i%2);if(A.every((a,i)=>g(a)!=g(B[i])))return o;
+ let best=null,bc=1/0;const rec=(i,used,c)=>{if(c>=bc)return;if(i==A.length){bc=c;best=used.slice();return}B.forEach((b,j)=>{if(!used.includes(j)&&g(b)!=g(A[i])){used.push(j);rec(i+1,used,c+(j!=i));used.pop()}})};rec(0,[],0);
+ return best?A.flatMap((a,i)=>[a,B[best[i]]]):o}
+// Espera antes de la primera ronda de la llave (después de los grupos o la liga): si ya no queda ninguna persona en la copa, arranca antes (15 s: alcanza para ver el sorteo).
+function koLobby(r){r.phase='lobby';r.t=60;r.ms=[];r.order.forEach(p=>r.pl[p].ready=!!r.pl[p].bot);if(r.order.every(p=>r.pl[p].bot||!r.alive.includes(r.pl[p].team)))r.t=15}
 function koBuild(r){const t=[...r.seedOrder],P=koSize(t.length),nb=P-t.length,R=Math.log2(P),mk=(a,b,by)=>({a,b,l:[],g:null,w:by?a:null,pen:null,bye:!!by});
  let r0=[];if(r.cfg.l3&&t.length==24){for(let i=0;i<8;i++){const[x,y,w]=t.slice(3*i,3*i+3);r0.push(mk(x,y),mk(w,null,1))}}   // Sudamericana: playoff (3.º de la Libertadores vs 2.º, que define de local) y el 1.º del grupo espera en octavos
  else{for(let i=0;i<nb;i++)r0.push(mk(t.shift(),null,1));while(t.length)r0.push(mk(t.shift(),t.shift()))}
@@ -338,8 +344,8 @@ function endRound(r){if((r.cfg.fmt=='copa'||uyFinalRound(r))&&!r.psoOK){const ne
  if(r.cfg.seg){let c=0;if(r.cfg.seg.some(x=>(c+=x)==r.round))(r.segT=r.segT||[]).push(JSON.parse(JSON.stringify(r.table)))}
  if(r.cfg.uy||r.cfg.uy2){uyStep(r,res);if(r.psoOK){r.psoItems=null;r.psoOK=false;r.pw=null}}
  if(r.cfg.fmt=='copa'){const fin=koResolve(r,res);r.psoItems=null;r.psoOK=false;r.pw=null;if(fin){r.phase='end';r.champ=r.alive[0];regTitle(r);recCareer(r);return}}
- else if(r.cfg.fmt=='grupos'&&r.round>=r.total){r.cfg.displayFmt='grupos';r.cfg.fmt='copa';r.seedOrder=r.cfg.l3?l3Seed(r):grpSeed(r);r.alive=r.seedOrder.slice();r.rd=0;r.leg=0;r.round=0;koBuild(r);r.phase='lobby';r.t=60;r.ms=[];r.order.forEach(p=>r.pl[p].ready=!!r.pl[p].bot);return}
- else if(r.cfg.fmt=='mixto'&&r.round>=r.total){const ranked=Object.entries(r.table).map(([id,q])=>({id,...q})).sort(cmpT),q=Math.max(2,Math.min(ranked.length,r.cfg.playoff||4));r.cfg.displayFmt='mixto';r.cfg.fmt='copa';r.seedOrder=bracketOrd(ranked.slice(0,q).map(x=>x.id));r.alive=r.seedOrder.slice();r.rd=0;r.leg=0;r.round=0;koBuild(r);r.phase='lobby';r.t=60;r.ms=[];r.order.forEach(p=>r.pl[p].ready=!!r.pl[p].bot);return}
+ else if(r.cfg.fmt=='grupos'&&r.round>=r.total){r.cfg.displayFmt='grupos';r.cfg.fmt='copa';r.seedOrder=r.cfg.l3?l3Seed(r):grpSeed(r);r.alive=r.seedOrder.slice();r.rd=0;r.leg=0;r.round=0;koBuild(r);koLobby(r);return}
+ else if(r.cfg.fmt=='mixto'&&r.round>=r.total){const ranked=Object.entries(r.table).map(([id,q])=>({id,...q})).sort(cmpT),q=Math.max(2,Math.min(ranked.length,r.cfg.playoff||4));r.cfg.displayFmt='mixto';r.cfg.fmt='copa';r.seedOrder=bracketOrd(ranked.slice(0,q).map(x=>x.id));r.alive=r.seedOrder.slice();r.rd=0;r.leg=0;r.round=0;koBuild(r);koLobby(r);return}
  else if(r.round>=r.total){r.phase='end';{const mt=(r.order.map(p=>r.pl[p]).find(P=>!P.bot)||{}).team,zz=r.cfg.zone&&r.cfg.zones&&(r.cfg.zones.find(a=>a.includes(mt))||r.cfg.zones[0]);r.champ=Object.entries(r.table).filter(([id])=>!zz||zz.includes(id)).map(([id,q])=>({id,...q})).sort(cmpT)[0].id;if(r.cfg.uy&&r.segT&&r.segT[1])r.champ=uyEnd(r)}regTitle(r);recCareer(r);return}
  r.phase='lobby';r.t=r.cfg.fmt=='copa'&&r.alive&&r.order.every(p=>r.pl[p].bot||!r.alive.includes(r.pl[p].team))?6:r.offline?60:30;r.ms=[];r.order.forEach(p=>r.pl[p].ready=!!r.pl[p].bot);applyClaims(r)}
 // Equipo de la fecha: más goles; si empatan, mejor diferencia; si siguen igualados, mejores estadísticas (posesión, remates, a puerta, córners, menos faltas y tarjetas)
