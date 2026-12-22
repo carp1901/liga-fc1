@@ -27,12 +27,12 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.click('#gearm .gx'); await p.waitForSelector('[data-uicf="1"]', { timeout: 5000 });
     ok(await p.evaluate(() => /guardado hasta la fecha 2/.test(document.body.innerText)), 'salir en medio de un partido avisa hasta dónde queda guardado');
     await Promise.all([p.waitForNavigation(), p.click('[data-uicf="1"]')]); await p.evaluate(() => CSTORE.whenReady); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => /CONTINUAR COPA/.test($('#bof').textContent) && /2\/27/.test($('#bof').textContent)), 'el inicio ofrece «Continuar copa» con la fecha');
-    await p.click('#bof'); await p.waitForFunction(() => S && S.phase, null, { timeout: 10000 });
+    ok(await p.evaluate(() => /Tu copa/.test($('#bcont').textContent) && /2\/27/.test($('#bcont').textContent) && /Próximo · (Local|Visitante)/.test($('#bcont').textContent)), 'el inicio ofrece continuar la copa, con la fecha y el próximo rival');
+    await p.click('#bcont'); await p.waitForFunction(() => S && S.phase, null, { timeout: 10000 });
     ok(await p.evaluate(t => S.phase == 'lobby' && S.round == 2 && JSON.stringify(ENG.rooms[room].table) == t, tabla), 'se retoma en la fecha 2 con la misma tabla');
     // un invitado que salió campeón offline deja el título pendiente de envío: al volver a abrir el juego tiene que andar igual (antes el script se cortaba y no abría más)
     await p.evaluate(() => { localStorage.pendTit = JSON.stringify([{ tid: 'x1', club: 'boca' }]); }); await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => $('#bof').dataset.slot === '0' && JSON.parse(localStorage.pendTit).length === 1), 'con un título offline pendiente y sin cuenta el juego abre y lo conserva');
+    ok(await p.evaluate(() => $('#bcont').dataset.slot === '0' && JSON.parse(localStorage.pendTit).length === 1), 'con un título offline pendiente y sin cuenta el juego abre y lo conserva');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
   } finally { await browser.close(); srv.kill(); }
   console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);

@@ -36,7 +36,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.waitForSelector('#shm:not([hidden]) #shi img', { timeout: 15000 });
     ok(await p.evaluate(() => __N === 3 && __MD.k === 2), 'y después la tapa de la última fecha');
     // al recargar: el torneo terminado y, después, una copa guardada en la ranura 2 y vista hasta su primera entre fecha
-    const seguir = async () => { await p.reload(); await p.evaluate(() => CSTORE.whenReady); await p.waitForFunction(() => $('#bof').dataset.slot, null, { timeout: 10000 }); await p.click('#bof'); await p.waitForFunction(() => S && S.phase, null, { timeout: 10000 }); await p.waitForTimeout(1500); };
+    const seguir = async () => { await p.reload(); await p.evaluate(() => CSTORE.whenReady); await p.waitForFunction(() => $('#bcont').dataset.slot, null, { timeout: 10000 }); await p.click('#bcont'); await p.waitForFunction(() => S && S.phase, null, { timeout: 10000 }); await p.waitForTimeout(1500); };
     await seguir(); ok(await p.evaluate(() => S.phase == 'end' && $('#shm').hidden), 'al recargar y abrir el torneo terminado no se repite');
     await p.reload(); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => { slotsDraw(); goM('m8'); }); await p.click('[data-sn="1"]'); await p.click('#btb'); await p.click('[data-cup="oeste"]'); await p.click('#cg [data-tm]');
     await p.waitForFunction(() => S && S.phase == 'pre', null, { timeout: 15000 }); await p.evaluate(() => { ENG.CFG.fastWaits = true; if (DRW) drawClose(); }); await hasta("r=>r.phase=='lobby'&&r.round==1");

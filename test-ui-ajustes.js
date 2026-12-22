@@ -60,18 +60,29 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     ok(await p.evaluate(() => !document.querySelector('#m0').hidden), '‹ volver de la barra vuelve al inicio');
     await p.click('#bon'); await p.click('#bcr').catch(() => {}); await p.click('.sc:not([hidden]) .tb .hm');
     ok(await p.evaluate(() => !document.querySelector('#m0').hidden), 'el botón de inicio de la barra vuelve directo al menú principal');
+    // detalles: tarjetas separadas, «+» centrado, chat con el mismo marco y contraseña visible a pedido
+    const det = await p.evaluate(async () => { const R = s => document.querySelector(s).getBoundingClientRect(), o = {}, w = () => new Promise(r => setTimeout(r, 80));
+      goM('m22'); await w(); const f = R('#menu .bd'); o.sep = R('#bcopa').top - R('#breal').bottom; goM('m26'); await w(); o.sep2 = R('#bsolo').top - R('#bcareer').bottom;
+      setDraw(); goM('m40'); await w(); o.tit = R('#m40 .sws').top - R('#m40 .sl').bottom;
+      goM('m29'); await w(); const c = R('#menu .bd'), b = R('#m29 .tb .bk'); o.chat = ['left', 'top', 'width', 'height'].every(k => Math.abs(c[k] - f[k]) < 1) && b.top > c.top + 12;
+      goM('m19'); await w(); $('#apv').click(); o.ver = $('#ap').type; goHome(); o.oculta = $('#ap').type; return o; });
+    ok(det.sep >= 6 && det.sep2 >= 6 && det.tit >= 4, 'las tarjetas no se pegan y el título de Ajustes no queda tapado');
+    ok(det.chat, 'el Chat usa el mismo marco que las otras pantallas'); ok(det.ver === 'text' && det.oculta === 'password', 'la contraseña se puede ver y se vuelve a ocultar al salir');
     // continuar carrera
     await p.evaluate(async () => { await CSTORE.put(1, { club: 'river', clubName: 'River Plate', comp: 'Liga Profesional', txt: '2.º · Fecha 12', season: 2026, pct: 40, at: Date.now(), state: { roto: 1 } }); goM('m6'); goHome(); });
-    ok(await p.evaluate(() => { const b = $('#bof'); return b.classList.contains('cont') && !b.querySelector('.tag').hidden && /River Plate · 2\.º · Fecha 12/.test(b.textContent) && b.dataset.slot == '1' && !$('#bofl').hidden; }), 'con una carrera guardada, la tarjeta Offline dice «Continuar carrera» con el club');
+    ok(await p.evaluate(() => { const b = $('#bcont'); return !b.hidden && /River Plate.*2\.º · Fecha 12.*Continuar/.test(b.textContent) && b.dataset.slot == '1' && !$('#bon').classList.contains('pri') && b.getBoundingClientRect().top < $('#dsf').getBoundingClientRect().top; }), 'con algo guardado, «Continuar» es la primera tarjeta, con el club y cómo viene');
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'ajustes-3-continuar.png') });
-    ok(await p.evaluate(() => { const g = [...document.querySelectorAll('#sl3g .s3')]; return !$('#sl3').hidden && g.length == 3 && g[1].dataset.s3 == '1' && g[0].classList.contains('e') && g[2].classList.contains('e'); }), 'debajo están las 3 ranuras: la guardada y dos libres');
-    await p.click('#sl3g [data-s3n="2"]');
+    ok(await p.evaluate(() => { return $('#sl3').hidden; }), 'con una sola partida no aparece la fila de las otras');
+    await p.evaluate(async () => { const c = careerGet()[1]; await CSTORE.put(1, { ...c, nx: { o: 'boca', h: true } }); await CSTORE.put(0, { ...c, club: 'racing', clubName: 'Racing Club', at: 5 }); homeDraw(); });
+    ok(await p.evaluate(() => $('#bcont .cnx small').textContent == 'Próximo · Local' && $('#bcont .cnx b').textContent == TM.boca.name && !$('#sl3').hidden && [...document.querySelectorAll('#sl3 [data-s3]')].map(b => b.dataset.s3 + b.lastElementChild.textContent).join() == '0Racing Club'), '«Continuar» muestra el próximo rival y al lado quedan las otras partidas');
+    ok(await p.evaluate(() => { const r = $('#bchat').getBoundingClientRect(), m = $('#menu .bd').getBoundingClientRect(); return r.bottom <= m.bottom && $('#menu .bd').scrollWidth <= $('#menu .bd').clientWidth; }), 'todo el inicio entra en la primera pantalla');
+    await p.evaluate(() => CSTORE.put(0, null)); await p.click('#bof'); await p.click('#slots [data-sn="2"]');
     ok(await p.evaluate(() => !document.querySelector('#m18').hidden && /Ranura 3/.test($('#nsl').textContent)), 'tocar una ranura libre arranca una carrera nueva en esa ranura');
     await p.evaluate(() => goHome());
-    await p.click('#bof');
+    await p.click('#bcont');
     ok(await p.evaluate(() => !document.querySelector('#m8').hidden && /No se pudo cargar|inválida/.test($('#slm').textContent)), 'si la carrera no se puede abrir, lleva a la lista de carreras con el aviso');
-    await p.evaluate(() => goHome()); await p.click('#bofl');
-    ok(await p.evaluate(() => !document.querySelector('#m8').hidden), '«Administrar» abre la lista de carreras');
+    await p.evaluate(() => goHome()); await p.click('#bof');
+    ok(await p.evaluate(() => !document.querySelector('#m8').hidden), '«Offline» abre la lista de carreras');
     // crear sala privada: chips sincronizados con los selectores y código al azar
     await p.evaluate(() => { goHome(); goM('m1'); });
     await p.click('#m1 .segc button[data-sv="16"]'); await p.click('#m1 .segc button[data-sv=copa]'); await p.waitForTimeout(500);
