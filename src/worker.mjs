@@ -118,8 +118,22 @@ function addCors(response, origin) {
     headers
   });
 }
+// Tope de tamaño (SRV-11): el pedido más grande del juego no llega a 4 KB. Se corta mientras se lee, sin confiar en content-length.
+const BODY_MAX = 16 * 1024;
 async function readJson(request) {
-  try { return await request.json(); } catch { return null; }
+  try {
+    if (Number(request.headers.get("content-length")) > BODY_MAX || !request.body) return null;
+    const reader = request.body.getReader(), decoder = new TextDecoder();
+    let size = 0, text = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > BODY_MAX) { reader.cancel().catch(() => {}); return null; }
+      text += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(text + decoder.decode());
+  } catch { return null; }
 }
 
 export default {
@@ -670,10 +684,6 @@ async function routeRequest(request, env) {
       path = "/room/" + roomId + "/session?pid=" + encodeURIComponent(url.searchParams.get("pid") || "");
     } else if (!randomRequest && request.method === "GET" && url.pathname === "/teams.json") {
       return json(Data.DIVS);
-    } else if (!randomRequest && request.method === "GET" && url.pathname === "/__cf/rooms/state") {
-      roomId = String(url.searchParams.get("room") || "").toLowerCase();
-      if (!validRoomId(roomId)) return json({ error: "Código de sala inválido" }, 400);
-      path = "/room/" + roomId + "/state";
     } else if (!randomRequest) {
       return json({ error: "Ruta no disponible" }, 404);
     }
@@ -854,13 +864,20 @@ const SAVE_EVERY_MS = 5000;
 // Límite de acciones por jugador dentro de una sala: cada acción guarda el estado, así que un cliente que manda
 // pedidos sin parar gastaría escrituras. 60 cada 30 s alcanza de sobra (la pizarra avisa cada ~1,5 s y el chat
 // tiene su propia pausa). Por encima: 429, sin tocar el motor ni guardar.
-const ACT_MAX = 60, ACT_WINDOW_MS = 30000;
-function actAllowed(map, key, now = Date.now()) {
+// SEG-09: el pid lo manda el navegador, así que cambiarlo esquivaba el tope. Se suma uno por IP real (alcanza para varios amigos en la misma red).
+const ACT_MAX = 60, ACT_IP_MAX = 240, ACT_WINDOW_MS = 30000;
+function actAllowed(map, key, max = ACT_MAX, now = Date.now()) {
   if (map.size > 2000) for (const [k, v] of map) if (now - v.t > ACT_WINDOW_MS) map.delete(k);
   const e = map.get(key);
   if (!e || now - e.t > ACT_WINDOW_MS) { map.set(key, { t: now, n: 1 }); return true; }
-  return ++e.n <= ACT_MAX;
+  return ++e.n <= max;
 }
+function actFlood(owner, request, key) {
+  const acts = owner.acts || (owner.acts = new Map()), ip = request.headers.get("cf-connecting-ip");
+  return (ip && !actAllowed(acts, "ip|" + ip, ACT_IP_MAX)) || !actAllowed(acts, "pid|" + key);
+}
+// Una acción rechazada de alguien que no está en la sala no cambió nada: no hace falta guardar.
+const inRoom = (code, pid) => { const r = Engine.rooms[code], p = String(pid || "").slice(0, 40); return !r || !!(r.pl[p] || (r.spec && r.spec[p])); };
 const alarmDelay = room => Math.max(250, Math.round(1000 / Math.max(0.5, Math.min(5, Number(room && room.spd) || 1))));
 // Programa la próxima alarma del reloj. Desde el tick siempre (la alarma ya se consumió). Desde una acción de un jugador solo si no hay
 // una alarma antes: si cada acción la corriera hacia adelante, con varios jugadores mandando avisos (la pizarra avisa cada ~1,5 s) el reloj
@@ -988,13 +1005,13 @@ export class RoomCoordinator {
       if (String(body.room || "").toLowerCase() !== code) return json({ error: "La sala no coincide" }, 400);
       // Only the outer Worker can set this internal header after validating a session in Neon.
       const { uid: clientUid, tok: clientToken, ...safeBody } = body;
-      if (!actAllowed(this.acts || (this.acts = new Map()), String(body.pid || "").slice(0, 40))) return json({ error: "Demasiadas acciones; esperá unos segundos" }, 429);
+      if (actFlood(this, request, String(body.pid || "").slice(0, 40))) return json({ error: "Demasiadas acciones; esperá unos segundos" }, 429);
       const trustedUid = Number(request.headers.get("x-clash-auth-user-id"));
       const action = { ...safeBody, room: code };
       if (Number.isSafeInteger(trustedUid) && trustedUid > 0) action.uid = trustedUid;
       const error = Engine.act(action);
       if (error) {
-        await this.persist(code);
+        if (inRoom(code, body.pid)) await this.persist(code);
         return json({ error }, 400);
       }
       await this.persist(code);
@@ -1220,12 +1237,12 @@ export class RandomCoordinator {
       if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
       if (String(body.room || "").toLowerCase() !== code) return json({ error: "La sala no coincide" }, 400);
       const { uid: ignoredUid, tok: ignoredToken, ...safeBody } = body;
-      if (!actAllowed(this.acts || (this.acts = new Map()), code + "|" + String(body.pid || "").slice(0, 40))) return json({ error: "Demasiadas acciones; esperá unos segundos" }, 429);
+      if (actFlood(this, request, code + "|" + String(body.pid || "").slice(0, 40))) return json({ error: "Demasiadas acciones; esperá unos segundos" }, 429);
       const trustedUid = Number(request.headers.get("x-clash-auth-user-id"));
       const actionBody = { ...safeBody, room: code };
       if (Number.isSafeInteger(trustedUid) && trustedUid > 0) actionBody.uid = trustedUid;
       const error = Engine.act(actionBody);
-      await this.persistAll();
+      if (!error || inRoom(code, body.pid)) await this.persistAll();
       return error ? json({ error }, 400) : json({ ok: true });
     }
 

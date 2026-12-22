@@ -7,6 +7,20 @@
 > - **Cómo se armó:** solo lectura. No se modificó código, datos ni tests, no se reimportó nada y no se hizo commit ni push.
 > - **Estados:** cada uno se volvió a comprobar en el código o con tests el 26/11/2026, salvo donde se indica otra fecha.
 
+## Actualización 22/12/2026: cierre de los críticos y altos
+
+Se volvió a mirar el código después de los PR #176 a #206. Los arreglos de los críticos y altos de código siguen en su lugar: dueño del chat por id, IP real, topes de salas y de títulos, ranking por cuentas distintas, carreras en IndexedDB, estado de las salas, cierre en Web Worker, versiones por hash e importador. El tráfico online con el 2D del servidor activo es de 1,7 KB por envío (45 KB sin deltas).
+
+| Ficha | Gravedad | Hallazgo | Estado |
+|---|---|---|---|
+| SEG-09 | Media | El tope de acciones de SEG-08 se contaba solo por `pid`, que lo manda el navegador: cambiándolo en cada pedido no se frenaba nada y cada pedido guardaba la sala (300 pedidos, 300 escrituras). | **Resuelto.** Se suma un tope por IP real de 240 acciones cada 30 s, y una acción rechazada de alguien que no está en la sala no se guarda. |
+| SEG-10 | Media (sin acceso en producción) | `/__cf/rooms/state` devolvía la sala entera, con los `pid` de los demás, sin pedir permiso. El Worker es privado y Pages no reenvía esa dirección, así que no se llegaba desde la web. | **Resuelto.** Se quitó de la entrada pública; los tests leen el estado del objeto de la sala. |
+| SRV-11 | Baja | El Worker no limitaba el tamaño de los pedidos (`server.js` corta en 8 KB). | **Resuelto.** Tope de 16 KB, que se aplica mientras se lee. |
+| REA-06 | Baja | `careerClose` modificaba la carrera que recibe: desordenaba las zonas y completaba los técnicos. Solo podía importar si fallaba el Web Worker y se cerraba en la página. | **Resuelto.** Trabaja sobre una copia. `test-cierre-worker` vuelve a pasar completo. |
+| TST-11 | Baja | `test-ui` fallaba porque su navegador simulado no tenía `style.setProperty`. | **Resuelto.** |
+
+**Quedan aceptados, sin tocar:** los puestos y las nacionalidades sin fuente de Primera C y la Promocional (PLA-05), los 29 choques de puesto que el dueño decidió dejar y REN-05 (después de la beta). Con esto no queda ningún crítico ni alto de código abierto.
+
 ## Actualización 15/12/2026: revisión prelanzamiento
 
 Revisión del código que entró entre el 10 y el 15/12 (PR #166 a #174), con arreglos y tests en el mismo PR.
