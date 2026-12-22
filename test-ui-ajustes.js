@@ -24,9 +24,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.click('#bset');
     ok(await p.evaluate(() => !document.querySelector('#m40').hidden && document.querySelector('#menu .bd').classList.contains('inner') && getComputedStyle(document.querySelector('h1.tt')).display == 'none'), 'el engranaje abre Ajustes y en pantallas internas no se repite el título del juego');
     ok(await p.evaluate(() => document.querySelectorAll('#m40 [data-pal]').length == 6 && document.querySelectorAll('#m40 [data-pk=spd]').length == 7), 'Ajustes ofrece 5 paletas, la personalizada y todas las velocidades del juego');
+    const gr = await p.evaluate(() => { const o = { g: [...document.querySelectorAll('#m40 .gsec .gl')].map(x => x.firstChild.textContent.trim()).join(), sw: document.querySelectorAll('#m40 .gsw[role=switch]').length, col: document.querySelector('#m40 .gl b').textContent }, d = PREF.dec; const c = () => document.querySelector('#m40 [data-pk=dec]').click(); c(); o.dec = PREF.dec != d; c(); o.vuelve = PREF.dec == d; return o; });
+    ok(gr.g == 'Color del menú y del partido,Sonido,Partido,Pantalla y ayuda' && gr.sw == 3 && gr.col == 'Tiza y madera' && gr.dec && gr.vuelve, 'Ajustes agrupado en tarjetas, con interruptores como la Configuración del partido ' + JSON.stringify(gr));
     await p.click('#m40 [data-pal=bordo]'); s = await st();
     ok(s.pal == 'bordo' && s.p1 == '#c8384f', 'elegir «Bordó» cambia la paleta al instante');
-    await p.click('#m40 [data-pk=vib]'); await p.click('#m40 [data-pk=spd][data-av="3"]'); await p.click('#m40 [data-pk=rp][data-av=no]'); await p.click('#m40 [data-pk=mov][data-av=r]');
+    await p.click('#m40 [data-pk=vib]'); await p.click('#m40 [data-pk=spd][data-av="3"]'); await p.click('#m40 [data-pk=rp][data-av=no]'); await p.click('#m40 [data-pk=mov]');
     ok(await p.evaluate(() => PREF.vib && PREF.spd == 3 && $('#osp').value == '3' && $('#csp').value == '3' && SIM.noRp == 1 && document.documentElement.classList.contains('rm')), 'vibración, velocidad inicial (selectores offline en x3), sin repetición (SIM.noRp) y movimiento reducido se aplican');
     await p.click('#m40 [data-pk=rp][data-av=corta]');
     ok(await p.evaluate(() => SIM.noRp == 0 && SIM.rpLen == 150), 'repetición corta: ventana más chica');
@@ -63,7 +65,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     // detalles: tarjetas separadas, «+» centrado, chat con el mismo marco y contraseña visible a pedido
     const det = await p.evaluate(async () => { const R = s => document.querySelector(s).getBoundingClientRect(), o = {}, w = () => new Promise(r => setTimeout(r, 80));
       goM('m22'); await w(); const f = R('#menu .bd'); o.sep = R('#bcopa').top - R('#breal').bottom; goM('m26'); await w(); o.sep2 = R('#bsolo').top - R('#bcareer').bottom;
-      setDraw(); goM('m40'); await w(); o.tit = R('#m40 .sws').top - R('#m40 .sl').bottom;
+      setDraw(); goM('m40'); await w(); o.tit = R('#m40 .sws').top - R('#m40 .gl').bottom;
       goM('m29'); await w(); const c = R('#menu .bd'), b = R('#m29 .tb .bk'); o.chat = ['left', 'top', 'width', 'height'].every(k => Math.abs(c[k] - f[k]) < 1) && b.top > c.top + 12;
       goM('m19'); await w(); $('#apv').click(); o.ver = $('#ap').type; goHome(); o.oculta = $('#ap').type; return o; });
     ok(det.sep >= 6 && det.sep2 >= 6 && det.tit >= 4, 'las tarjetas no se pegan y el título de Ajustes no queda tapado');
@@ -107,6 +109,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     // Online: filosofías con 4 ventajas y 4 desventajas, y la elegida marcada
     await p.evaluate(() => { goHome(); goM('m6'); });
     ok(await p.evaluate(() => { const c = [...document.querySelectorAll('#m6 .phk')]; return c.length == 3 && c.every(x => x.querySelectorAll('.up li').length == 4 && x.querySelectorAll('.dn li').length == 4); }), 'Online: 3 filosofías, cada una con 4 ventajas y 4 desventajas');
+    // resumidas: un punto a favor y uno en contra a la vista; el detalle se abre de a uno y no elige
+    const fl = await p.evaluate(() => { const v = () => [...document.querySelectorAll('#m6 .phdt')].filter(x => x.offsetHeight).length, c = k => document.querySelector('#m6 [data-phv=' + k + ']').click(), b = $('#menu .bd'), o = {};
+      o.res = [...document.querySelectorAll('#m6 .phk')].every(x => x.querySelector('.phr.up').textContent && x.querySelector('.phr.dn').textContent && x.offsetHeight < 125); o.cerrados = v() == 0; o.entra = b.scrollHeight <= b.clientHeight + 1;
+      const ph = PHL; c('rustica'); o.uno = v() == 1; c('ofensiva'); o.deAUno = v() == 1 && PHA == 'ofensiva' && PHL === ph; c('ofensiva'); o.cierra = v() == 0; return o; });
+    ok(Object.values(fl).every(Boolean), 'filosofías resumidas con «Ver detalles» y todo Online en una pantalla ' + JSON.stringify(fl));
     await p.click('#m6 [data-ph=lirica]');
     ok(await p.evaluate(() => PHL == 'lirica' && /ELEGIDA/.test(document.querySelector('#m6 [data-ph=lirica]').textContent) && !/opcional|obligatori/i.test($('#m6').textContent)), 'tocar una filosofía la marca como elegida (sin decir «opcional» ni «obligatoria»)');
     // crear sala / unirse con el estilo nuevo
@@ -162,6 +169,16 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.waitForFunction(() => document.querySelectorAll('#rkb .rkpd').length == 3, null, { timeout: 5000 }).catch(() => {});
     const rk = await p.evaluate(() => ({ pod: document.querySelectorAll('#rkb .rkpd').length, filas: document.querySelectorAll('#rkb .rkrows .rkr').length, mine: !!document.querySelector('#rkb .rkmine .rkr.me'), orden: [...document.querySelectorAll('#rkb .rkpd .rkbl')].map(x => x.textContent).join('') }));
     ok(rk.pod == 3 && rk.orden == '213' && rk.filas == 11 && rk.mine, 'ranking: podio 2-1-3, filas desde el 4.º y fila fija de tu club');
+    // filtros en un solo botón: lo puesto se cuenta, se ve como etiquetas y se saca de a uno
+    let ult = ''; p.on('request', q => { if (/api\/ranking\?/.test(q.url())) ult = q.url(); }); const pide = async si => { await p.waitForTimeout(250); const u = new URL(ult).searchParams; return Object.entries(si).every(([k, v]) => (u.get(k) || '') === v); };
+    const act = () => p.evaluate(() => [...document.querySelectorAll('#rkfact [data-rkx]')].filter(b => b.offsetParent).map(b => b.dataset.rkx).join()), anio = String(new Date().getFullYear());
+    ok(await p.evaluate(() => $('#rkfpan').hidden && $('#rkfact').hidden && $('#rkfn').hidden && $('#rkb').getBoundingClientRect().top < 260), 'Rankings: sin filtros abiertos, los datos empiezan arriba');
+    await p.click('#rkfbtn'); await p.click('#rkSubtabs [data-sub=clasico]'); await p.click('#rkperiod + .segc [data-sv=temporada]'); await p.click('#rkf + .segc [data-sv=copa]'); await p.click('#rkcountryOptions [data-country=Argentina]'); await p.selectOption('#rkc', 'copaarg');
+    ok(await pide({ mod: 'clasico', year: anio, fmt: 'copa', country: 'Argentina', comp: 'copaarg' }) && await p.evaluate(() => $('#rkfn').textContent == '5' && /^Ver 14 clubes$/.test($('#rkfok').textContent)), 'el panel aplica modalidad, período, tipo, país y competición, y cuenta 5 filtros');
+    await p.click('#rkfok'); ok(await p.evaluate(() => $('#rkfpan').hidden) && await act() == 'sub,per,tipo,pais,comp,todo', 'al cerrar quedan las etiquetas de lo elegido');
+    await p.click('#rkfact [data-rkx=sub]'); ok(await pide({ mod: 'online', year: anio, fmt: 'copa', country: 'Argentina', comp: 'copaarg' }) && await act() == 'per,tipo,pais,comp,todo', 'sacar una etiqueta conserva las demás');
+    await p.click('#rkfact [data-rkx=pais]'); await p.click('#rkfact [data-rkx=tipo]'); ok(await pide({ fmt: '', country: '', comp: 'copaarg' }), 'se sacan país y tipo sin perder la competición');
+    await p.click('#rkfact [data-rkx=todo]'); ok(await pide({ mod: 'online', year: '', fmt: '', country: '', comp: '' }) && await act() == '', '«Limpiar» deja el ranking como al entrar');
     await p.unroute('**/api/ranking?*'); await p.evaluate(() => { FAVC = ''; });
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
