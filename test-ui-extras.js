@@ -115,8 +115,13 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     // ranking de técnicos
     await p.evaluate(() => { EXV = 'dt'; EXF.dtp = ''; EXA = 0; extrasUI(S, 1); scrollTo(0, 0) }); await p.waitForTimeout(300);
     const rk = await p.evaluate(() => { const f = [...document.querySelectorAll('#extras .exdt tr')].slice(1); const me = document.querySelector('#extras .exdt tr.me'); return { n: f.length, me: me && me.textContent, mov: document.querySelectorAll('#extras .exmv li').length, sel: !!document.querySelector('#extras [data-exf="dtp"]') }; });
-    ok(rk.n === 60 && /Profe Test/.test(rk.me || '') && /Racing/.test(rk.me || '') && rk.mov > 0 && rk.sel, 'ranking de técnicos: 60 filas, tu fila marcada (' + (rk.me || '').replace(/\s+/g, ' ').trim() + ') y ' + rk.mov + ' movimientos');
+    ok((rk.n === 60 || rk.n === 61) && /Profe Test/.test(rk.me || '') && /Racing/.test(rk.me || '') && rk.mov > 0 && rk.sel, 'ranking de técnicos: ' + rk.n + ' filas, tu fila marcada (' + (rk.me || '').replace(/\s+/g, ' ').trim() + ') y ' + rk.mov + ' movimientos');
     await foto(p, '6-tecnicos');
+    // si estás más abajo del puesto 60, tu fila aparece igual, al final y con tu puesto real
+    const bajo = await p.evaluate(() => { const c = CAR, k = 'yo:Profe Test', r = c.dtr[k].slice(); r[2] = 0; CAR = { ...c, dtr: { ...c.dtr, [k]: r } }; cache['#extras'] = ''; EXV = ''; extrasUI(S, 1); EXV = 'dt'; extrasUI(S, 1); const f = [...document.querySelectorAll('#extras .exdt tr')].slice(1), u = f[f.length - 1], o = { n: f.length, me: u.className.includes('me'), pos: +u.querySelector('.tps').textContent, tot: Object.keys(c.dtr).length }; window.__car = c; return o; });
+    ok(bajo.n === 61 && bajo.me && bajo.pos === bajo.tot, 'abajo del 60 tu fila se ve al final con tu puesto (' + bajo.pos + '.º de ' + bajo.tot + ')');
+    if (SHOTS) { await p.evaluate(() => { const u = document.querySelector('#extras .exdt tr.me'); u.scrollIntoView({ block: 'center' }) }); await p.waitForTimeout(200); await p.screenshot({ path: path.join(SHOTS, 'extras-6b-tecnicos-abajo.png') }); }
+    await p.evaluate(() => { CAR = window.__car; EXV = ''; extrasUI(S, 1); EXV = 'dt'; extrasUI(S, 1); scrollTo(0, 0) });
     await p.selectOption('#extras [data-exf="dtp"]', 'u'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => /Temporada 2028/.test(document.querySelector('#extras [data-exf="dtp"]').selectedOptions[0].textContent) && document.querySelectorAll('#extras .exdt tr').length > 1), 'el filtro muestra la última temporada (2028)');
     // antes del primer cierre: los DT de tu división

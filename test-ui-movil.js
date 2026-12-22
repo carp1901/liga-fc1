@@ -16,7 +16,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
   try {
     const ctx = await browser.newContext({ ...devices['Pixel 5'] }), p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e)));
-    await p.addInitScript(() => { window.confirm = () => { window.__usoConfirm = true; return false; }; });
+    await p.addInitScript(() => { window.confirm = () => { sessionStorage.setItem('__usoConfirm', '1'); return false; }; });
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
 
     console.log('== UI-01: uiConfirm');
@@ -36,10 +36,10 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.evaluate(() => { window.__posts = []; OFF = false; S = { phase: 'lobby' }; post = b => { window.__posts.push(b); sessionStorage.setItem('__posts', JSON.stringify(window.__posts)); return Promise.resolve(null); }; exitGm(); });
     await p.locator('.uicf [data-uicf="0"]').click();
     ok((await p.evaluate(() => window.__posts.length)) === 0, '«Seguir jugando» no abandona');
-    await p.evaluate(() => exitGm()); await p.locator('.uicf [data-uicf="1"]').click(); await p.waitForTimeout(500);
+    // al abandonar, la página se recarga: se espera la carga completa antes de mirarla (un tiempo fijo fallaba con la máquina cargada)
+    await p.evaluate(() => exitGm()); await Promise.all([p.waitForEvent('load'), p.locator('.uicf [data-uicf="1"]').click()]); await p.waitForFunction(() => typeof CSTORE != 'undefined'); await p.evaluate(() => CSTORE.whenReady);
     ok(await p.evaluate(() => JSON.parse(sessionStorage.getItem('__posts') || '[]').some(b => b.a == 'quit') && !document.querySelector('#menu').hidden), '«Abandonar» envía quit y vuelve al menú');
-    await p.waitForLoadState('load'); await p.waitForFunction(() => typeof CSTORE != 'undefined'); await p.evaluate(() => CSTORE.whenReady); // al abandonar, la página se recarga
-    ok(!(await p.evaluate(() => window.__usoConfirm)), 'no se llamó a confirm()');
+    ok(!(await p.evaluate(() => sessionStorage.getItem('__usoConfirm'))), 'no se llamó a confirm()');
 
     console.log('\n== UI-04: guardar al ocultar la página');
     const p2 = await ctx.newPage(); p2.on('pageerror', e => errs.push(String(e)));

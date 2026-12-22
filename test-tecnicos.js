@@ -24,7 +24,7 @@ const c1 = cerrar(car);
 const yo = c1.dtr['yo:Profe Test'];
 ok(yo && yo[0] === 'Profe Test' && yo[1] === 1 && yo[5] === 'racing' && yo[8] === 1, 'vos aparecés en el ranking con tu nombre de DT: ' + JSON.stringify(yo));
 const filas = Object.values(c1.dtr);
-ok(filas.length > 120 && filas.every(r => r[1] === 1 && r[6] >= -13 && r[6] <= 30 && r[7] === 2027), filas.length + ' técnicos con puntaje de la temporada 2027');
+ok(filas.length > 120 && filas.every(r => r[1] === 1 && Number.isInteger(r[6]) && r[6] >= 0 && r[6] <= 400 && r[2] === r[6] && r[7] === 2027), filas.length + ' técnicos con puntaje de la temporada 2027');
 const camp = c1.tit.find(x => x[0] === 2027 && x[3] === 'liga' && c1.dt && D.DTS[x[2]]);
 if (camp) { const r = Object.values(c1.dtr).find(q => q[5] === camp[2] && !q[8]); ok(!r || r[3] >= 1 || c1.dtm.l.some(m => m[2] === camp[2]), 'el campeón de ' + camp[1] + ' suma un título a su DT'); }
 ok(c1.dtm && c1.dtm.y === 2027 && Array.isArray(c1.dtm.l), 'movimientos del cierre: ' + c1.dtm.l.length + ' (' + c1.dtm.l.filter(m => m[0] === 'd').length + ' despidos, ' + c1.dtm.l.filter(m => m[0] === 'c').length + ' contrataciones)');
@@ -36,8 +36,20 @@ console.log('\n== Puntaje (caso armado)');
 const lista = E.careerCfg(car).teams.slice(), fz = Object.fromEntries(lista.map(id => [id, E.teamStrength(id, { teamAdj: E.careerTeamAdj(car) })]));
 const esp = lista.slice().sort((a, b) => fz[b] - fz[a] || (a < b ? -1 : 1)), id = lista.find(x => x !== 'racing' && D.DTS[x] && !c1.tit.some(t => t[0] === 2027 && t[2] === x)), n = lista.length;
 const r = Object.values(c1.dtr).find(q => q[0] === D.DTS[id]);
-const p = Math.round(Math.max(-10, Math.min(10, (esp.indexOf(id) - lista.indexOf(id)) / (n - 1) * 20)) * 10) / 10;
-ok(r && Math.abs(r[6] - p) < 0.11, D.TM[id].name + ': esperado ' + (esp.indexOf(id) + 1) + '.º, terminó ' + (lista.indexOf(id) + 1) + '.º → ' + p + ' (motor: ' + (r && r[6]) + ')');
+const rend = Math.max(0, Math.min(10, (esp.indexOf(id) - lista.indexOf(id)) / (n - 1) * 20)), h = c1.ht.ar1.t[id];
+const p = Math.round(100 * h[7] / (3 * h[1]) + 3 * rend);
+ok(r && r[6] === p && r[2] === p, D.TM[id].name + ' (Primera, sin títulos): ' + h[7] + ' puntos de ' + 3 * h[1] + ', esperado ' + (esp.indexOf(id) + 1) + '.º, terminó ' + (lista.indexOf(id) + 1) + '.º → ' + p + ' (motor: ' + (r && r[6]) + ')');
+const prom = div => { const ids = new Set(car.cats.find(x => x.div === div).teams), v = filas.filter(q => ids.has(q[5])).map(q => q[6]); return v.reduce((a, b) => a + b, 0) / v.length; };
+ok(prom('ar1') > prom('ar2') && prom('ar2') > prom('ar4'), 'la Primera vale más: promedio ' + ['ar1', 'ar2', 'ar4'].map(x => prom(x).toFixed(0)).join(' > '));
+
+console.log('\n== Carreras con el puntaje anterior');
+const vieja = JSON.parse(JSON.stringify(c1)); delete vieja.dtv; vieja.dtr = { 'yo:Profe Test': ['Profe Test', 2, 19.5, 1, 1, 'racing', -4.2, 2027, 1], 'Malo': ['Malo', 3, -25.4, 0, 0, 'racing', -8, 2027, 0] };
+const kr = { ar1: 1, ar2: .8 }[c1.cats.find(x => x.teams.includes('racing')).div];
+const antes = JSON.stringify(vieja.dtr), vv = E.dtView(vieja).dtr;
+ok(vv['yo:Profe Test'][2] === Math.round(kr * (100 + 3 * 10.5 + 40 + 30)) && vv['yo:Profe Test'][6] === kr * 50 && vv.Malo[2] === kr * 150, 'se pasan a la escala nueva sin negativos (' + vv['yo:Profe Test'][2] + ' y ' + vv.Malo[2] + ')');
+ok(JSON.stringify(vieja.dtr) === antes, 'mirar el ranking no cambia el guardado');
+vieja.dtn = 'Profe Test'; const v2 = cerrar(vieja), fy = v2.dtr['yo:Profe Test'];
+ok(v2.dtv === 2 && fy[1] === 3 && fy[2] === vv['yo:Profe Test'][2] + fy[6] && E.dtView(v2).dtr['yo:Profe Test'][2] === fy[2], 'al cerrar se convierte una sola vez y suma la temporada nueva');
 
 console.log('\n== Varias temporadas');
 let c = c1, desp = c1.dtm.l.filter(m => m[0] === 'd').length, contr = c1.dtm.l.filter(m => m[0] === 'c').length;

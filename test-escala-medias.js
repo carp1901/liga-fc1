@@ -35,4 +35,11 @@ ok(JSON.stringify(vieja.rosters[cr].slice(0, 5)) === bm && vieja.rosters[cr].fin
 ok(vieja.rosters.boca.find(y => y.regen).r === 48, 'los juveniles regenerados no bajan: ya nacían en la escala real');
 { const d = vieja.dev.boca[p0.uid]; ok(d.r === r0 - 9 && d.profile.ca === r0 - 9 && d.profile.pot === r0 - 4, 'la evolución del jugador (media, actual y potencial) también baja 10'); }
 { const una = JSON.stringify(vieja); E.careerEscala(vieja); ok(JSON.stringify(vieja) === una, 'abrir la carrera de nuevo no la vuelve a bajar'); }
+{ // Las dos versiones que estuvieron publicadas con el +10: antes y después del ajuste por cambio de categoría (planteles/ajustes-2027.csv)
+  const { AJUSTE } = require('./tools/ajustes-nivel'), C = D.CRUZA10, ids = Object.keys(C), arma = con => { const c = JSON.parse(JSON.stringify(nueva)); delete c.esc; delete c.last;
+    Object.entries(c.rosters).forEach(([t, sq]) => sq.forEach(p => { p.r += C[t] ? (con ? (C[t] > 0 ? 10 : 0) : (D.MAS10.has(t) ? 10 : 0) - C[t]) : D.MAS10.has(t) ? 10 : 0; })); return E.careerEscala(c); };
+  ok(ids.every(i => AJUSTE[i] === C[i]) && ids.length === 8, 'data.js y el CSV de ajustes coinciden en los 8 clubes que cruzaron de escala');
+  const con = arma(true), sin = arma(false), r = (c, t) => c.rosters[t].map(p => p.r).join();
+  ok(Object.keys(nueva.rosters).every(t => r(con, t) === r(nueva, t)), 'una carrera creada con el ajuste ya aplicado queda igual a una nueva (Arsenal baja 10, Acassuso no)');
+  ok(ids.every(t => sin.rosters[t].every((p, i) => p.r === nueva.rosters[t][i].r - C[t])) && r(sin, 'boca') === r(nueva, 'boca'), 'una anterior conserva el nivel que tenían esos clubes (Acassuso baja 10, Arsenal no)'); }
 console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);

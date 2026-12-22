@@ -6,6 +6,7 @@
 // Los atributos estimados se guardan en CSV; los no observados se derivan en public/data.js según puesto y media.
 const fs=require('fs'),path=require('path');
 const file=process.argv[2],REQUIRE_PRIMERA=process.argv.includes('--require-primera-complete'),REQUIRE_BOTH=process.argv.includes('--require-both-divisions'),REQUIRE_UY1=process.argv.includes('--require-uy1-complete'),DRY_RUN=process.argv.includes('--dry-run');
+const {AJUSTE,ajustar}=require('./tools/ajustes-nivel');   // clubes que cambiaron de categoría en 2027
 const AGE_REFERENCE_DATE='2026-11-06';
 if(!file){console.error('Uso: node import-squads.js archivo.csv [--dry-run] [--require-primera-complete | --require-both-divisions | --require-uy1-complete]');process.exit(1)}
 function parseCSV(s){const rows=[];let row=[],v='',q=false;for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c=='"'&&s[i+1]=='"'){v+='"';i++}else if(c=='"')q=false;else v+=c}else if(c=='"')q=true;else if(c==','){row.push(v);v=''}else if(c=='\n'){row.push(v.replace(/\r$/,''));rows.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v.replace(/\r$/,''));rows.push(row)}return rows}
@@ -34,7 +35,7 @@ rows.forEach((r,i)=>{
  if(!get('rating_source')){errors.push('Fila '+(i+2)+': falta rating_source; usar OVR oficial o una estimación propia identificada, no dejar 60 por defecto');return}
  const key=club+'|'+name.toLowerCase();if(seen[key]){errors.push('Fila '+(i+2)+': jugador duplicado en '+club+': '+name);return}seen[key]=1;
  if(number!=null){const nk=club+'|'+number;if(seenNumbers[nk]){errors.push('Fila '+(i+2)+': dorsal duplicado en '+club+': '+number);return}seenNumbers[nk]=1}
- const player={n:name,p:pos,r:Math.round(rating),role:get('rol')||raw};
+ const player={n:name,p:pos,r:ajustar(club,rating),role:get('rol')||raw};
  if(get('abreviatura')&&!/^[A-Z]{3}$/.test(get('abreviatura'))&&get('abreviatura')!==get('nat'))player.short=get('abreviatura');   // 'ARG' (código de país copiado por error) no es un nombre corto: se ignora y se deriva del nombre
  if(get('nat'))player.nat=get('nat');if(get('nat_source'))player.natSource=get('nat_source');if(get('id'))player.id=get('id');
  if(age!=null)player.age=age;if(birth)player.birthDate=birth;if(get('fuente_edad'))player.ageSource=get('fuente_edad');
@@ -44,10 +45,10 @@ rows.forEach((r,i)=>{
  if(get('posiciones_secundarias')){const alt=[];for(const raw of get('posiciones_secundarias').split(/[;|,]/).map(x=>x.trim()).filter(Boolean)){const r=roleNorm(raw);if(ROLES.includes(r)){if(!alt.includes(r))alt.push(r)}else if(GRUPOS.includes(r))avisos.push('Fila '+(i+2)+' ('+name+'): secundaria «'+raw+'» es un grupo, no un puesto; se descarta');else errors.push('Fila '+(i+2)+': posición secundaria desconocida «'+raw+'» (vocabulario en PLANTELES.md)')}if(alt.length)player.alt=alt}
  if(get('rol_especifico')&&!ROLES.includes(roleNorm(get('rol_especifico'))))errors.push('Fila '+(i+2)+': rol_especifico desconocido «'+get('rol_especifico')+'» (vocabulario en PLANTELES.md)');
  if(get('rol_especifico'))player.specificRole=roleNorm(get('rol_especifico'));if(get('fuente_rol'))player.roleSource=get('fuente_rol');
- const at={};ATTR.forEach(a=>{if(get(a)!==''){const n=Number(get(a));if(!Number.isFinite(n)||n<15||n>99)errors.push('Fila '+(i+2)+': atributo '+a+' fuera de rango');else at[a]=Math.round(n)}});if(Object.keys(at).length)player.at=at;
+ const at={};ATTR.forEach(a=>{if(get(a)!==''){const n=Number(get(a));if(!Number.isFinite(n)||n<15||n>99)errors.push('Fila '+(i+2)+': atributo '+a+' fuera de rango');else at[a]=ajustar(club,n,15)}});if(Object.keys(at).length)player.at=at;
  if(get('match_rating_2026')){const n=Number(get('match_rating_2026'));if(!Number.isFinite(n)||n<0||n>10)errors.push('Fila '+(i+2)+': match_rating_2026 inválido');else player.matchRating2026=n}
  if(get('rating_apps_2026')){const n=Number(get('rating_apps_2026'));if(!Number.isInteger(n)||n<0)errors.push('Fila '+(i+2)+': rating_apps_2026 inválido');else player.ratingApps2026=n}
- if(get('rating_source'))player.ratingSource=get('rating_source');
+ if(get('rating_source'))player.ratingSource=get('rating_source')+(AJUSTE[club]?' · ajuste 2027 '+(AJUSTE[club]>0?'+':'')+AJUSTE[club]:'');
  (out[club]||(out[club]=[])).push(player);
  const src=sources[club]||(sources[club]={source:[],consulted:[],ageSource:[],numberSource:[],ratingSource:[],roleSource:[],natSource:[]});
  [['source','fuente'],['consulted','consultado'],['ageSource','fuente_edad'],['numberSource','dorsal_source'],['ratingSource','rating_source'],['roleSource','fuente_rol'],['natSource','nat_source']].forEach(([a,b])=>{const v=get(b);if(v&&!src[a].includes(v))src[a].push(v)});

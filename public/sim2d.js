@@ -389,11 +389,14 @@ class Sim{
  rollStep(){const S=this,B=S.B,r=S.sc.rt,dx=r.x-B.x,dy=r.y-B.y,d=dhyp(dx,dy);B.own=null;B.recv=null;if(d<=r.v){B.x=r.x;B.y=r.y;S.sc.rt=null;if(r.fr)B.free=false}else{B.x+=dx/d*r.v;B.y+=dy/d*r.v}B.vx=B.vy=0}   // la pelota que se pidió reponer rueda hasta el lugar en lugar de aparecer ahí
  // Repetición de goles: se graba cada cuadro (últimos ~5 s) y, tras el festejo, se reproduce la jugada del gol más lenta antes del saque del medio (solo a velocidad normal)
  recF(){const S=this,P=S.P,NF=700,N=P.length*6+4;if(!S.rb||S.rb.length!==NF*N){S.rb=new Float32Array(NF*N);S.rbn=new Int32Array(NF).fill(-1)}const i=S.n%NF,o=i*N,B=S.B;S.rbn[i]=S.n;let k=o;for(const p of P){S.rb[k++]=p.x;S.rb[k++]=p.y;S.rb[k++]=p.vx;S.rb[k++]=p.vy;S.rb[k++]=p.fx||0;S.rb[k++]=p.fy||0}S.rb[k++]=B.x;S.rb[k++]=B.y;S.rb[k++]=B.vx;S.rb[k++]=B.vy}
- startReplay(sc){const S=this,B=S.B,NF=700;if(S.noRp||(!S.auto&&S.q.some(it=>S.goalIt(it)))){S.kickoff(1-sc.side,true);return}const f2=Math.min(S.n-1,(sc.t2||S.n)+30),f1=Math.max(f2-(S.rpLen||(S.lag2?150:200)),S.n-NF+2);   /* repetición más corta (pruebas del dueño: entre el gol y el saque se perdían ~7 s): la jugada final y la definición */if(f2-f1<60){S.kickoff(1-sc.side,true);return}
+ startReplay(sc){const S=this,B=S.B,NF=700;if(S.noRp&&S.onRp)S.onRp(sc.t2||S.n);   /* fase E: con la grabación del servidor (que no hace repeticiones) la página arma la suya, solo visual */if(S.noRp||(!S.auto&&S.q.some(it=>S.goalIt(it)))){S.kickoff(1-sc.side,true);return}const f2=Math.min(S.n-1,(sc.t2||S.n)+30),f1=Math.max(f2-(S.rpLen||(S.lag2?150:200)),S.n-NF+2);   /* repetición más corta (pruebas del dueño: entre el gol y el saque se perdían ~7 s): la jugada final y la definición */if(f2-f1<60){S.kickoff(1-sc.side,true);return}
   S.rp={f1,f2,pos:f1,save:{P:S.P.map(p=>[p.x,p.y,p.vx,p.vy,p.fx,p.fy]),B:{x:B.x,y:B.y,vx:B.vx,vy:B.vy,own:B.own,recv:B.recv,free:B.free}}};S.rpN=(S.rpN||0)+1;S.fx=null;S.trail=[]}
+ // repetición solo visual para el 2D reproducido (online): usa los cuadros guardados y, al terminar, rpStep deja todo exactamente como estaba; no avanza el 2D ni usa el azar
+ rpView(t2,len){const S=this,B=S.B,NF=700;if(S.rp||!S.rbn)return false;const f2=Math.min(S.n-1,t2+30),f1=Math.max(f2-(len||200),S.n-NF+2,1);if(f2-f1<60||S.rbn[f1%NF]!==f1)return false;
+  S.rp={f1,f2,pos:f1,save:{P:S.P.map(p=>[p.x,p.y,p.vx,p.vy,p.fx,p.fy]),B:{x:B.x,y:B.y,vx:B.vx,vy:B.vy,own:B.own,recv:B.recv,free:B.free},trail:S.trail}};return true}
  skipRp(){if(this.rp)this.rp.pos=this.rp.f2+1}   // pruebas del dueño: «Omitir repetición» salta al final; el próximo paso deja todo como estaba antes de la repetición
  rpStep(){const S=this,r=S.rp,P=S.P,B=S.B,NF=700,N=P.length*6+4;r.pos+=.9;const f=Math.floor(r.pos);
-  if(f>r.f2){P.forEach((p,i)=>{const a=r.save.P[i];p.x=a[0];p.y=a[1];p.vx=a[2];p.vy=a[3];p.fx=a[4];p.fy=a[5]});Object.assign(B,r.save.B);S.rp=null;return}
+  if(f>r.f2){P.forEach((p,i)=>{const a=r.save.P[i];p.x=a[0];p.y=a[1];p.vx=a[2];p.vy=a[3];p.fx=a[4];p.fy=a[5]});Object.assign(B,r.save.B);if(r.save.trail)S.trail=r.save.trail;S.rp=null;return}
   const i=f%NF;if(S.rbn[i]!==f)return;let k=i*N;for(const p of P){p.x=S.rb[k++];p.y=S.rb[k++];p.vx=S.rb[k++];p.vy=S.rb[k++];p.fx=S.rb[k++];p.fy=S.rb[k++]}B.x=S.rb[k++];B.y=S.rb[k++];B.vx=S.rb[k++];B.vy=S.rb[k++];B.own=null;B.recv=null;S.trail=[]}
  corPre(e,as){const S=this,B=S.B;if(S.pso||B.own&&B.own.s===as&&0)return false;const {gx,dir,ds}=S.geo(as),top=rnd()<.5,ty=top?Y0+(GY0-Y0)*.5:GY1+(Y0+FH-GY1)*.5,tx=gx+dir*34;
   if(!(B.x>X0&&B.x<X0+FW&&B.y>Y0&&B.y<Y0+FH)||dhyp(B.x-gx,B.y-ty)<70)return false;   // lejos del fondo no se patea 40 m a propósito: el córner se arma directo
@@ -899,7 +902,7 @@ function sjRecord(S,J){const C=sjCodec(S),T=S;J.ops=J.ops||[];J.tick=J.tick||0;l
   const ea=a.map(x=>C.enc(x,J.tick)),outer=tgt,inner=[];tgt=inner;let ret;try{ret=fn.apply(this,a)}finally{tgt=outer}
   const rec=['cb',k,ea,null,inner,null];rec[3]=C.enc(ret,J.tick);rec[5]=C.check(J.tick,[]).map(m=>[m[1],m[2]]);push(rec);clean=true;return ret};
  const fns=new Map();
- const P=new Proxy(T,{get(t,k){const v=t[k];if(typeof v=='function'&&typeof k=='string'&&Object.getPrototypeOf(t)[k]===v){let w=fns.get(k);if(!w){w=k=='step'?function(){if(!clean)pre();const r=t.step();push(['st',1]);clean=false;return r}:function(...a){pre();push(['c',k,a.map(x=>C.enc(x,J.tick))]);const r=t[k](...a);clean=false;return r};fns.set(k,w)}return w}return v},
+ const P=new Proxy(T,{get(t,k){const v=t[k];if(typeof v=='function'&&typeof k=='string'&&Object.getPrototypeOf(t)[k]===v){let w=fns.get(k);if(!w){w=k=='step'?function(){if(!clean)pre();const r=t.step();push(['st',1]);clean=false;return r}:k=='steps'?function(n){if(!clean)pre();for(let i=0;i<n;i++){t.step();push(['st',1])}clean=false}:function(...a){pre();push(['c',k,a.map(x=>C.enc(x,J.tick))]);const r=t[k](...a);clean=false;return r};fns.set(k,w)}return w}return v},
   set(t,k,v){pre();if(typeof v=='function'){t[k]=wrapCb(k,v);push(['s',k,{$f:1}])}else{t[k]=v;push(['s',k,C.enc(v,J.tick)])}clean=false;return true}});
  J.mark=()=>{pre();push(['h',sjHash(T)]);J.tick++;clean=false};
  return P}
@@ -925,6 +928,34 @@ class SimReplay{
  advance(max){let n=0;while(n<max){if(this.left>0){this.S.step();this.left--;this.steps++;n++;continue}if(this.i>=this.ops.length)break;const op=this.ops[this.i++];if(op[0]=='st')this.left=op[1];else this.run(op)}return n}
  pending(){let k=this.left;for(let j=this.i;j<this.ops.length;j++)if(this.ops[j][0]=='st')k+=this.ops[j][1];return k}
 }
-Sim.rec=sjRecord;Sim.Replay=SimReplay;
+// Tanda de penales online: todos los navegadores (los dos que patean y los que miran) ven los mismos movimientos sin que el servidor corra un 2D.
+// El servidor ya decide quién patea, adónde y qué pasa; la animación sale de una semilla. Para que además coincida paso a paso, lo que cada página
+// recibe en distinto momento (el aviso del penal, la decisión) nunca cambia cuántos pasos da el 2D: la cancha se detiene en puntos fijos y sigue cuando llega.
+//  - entre un penal y otro: siempre PSO_GAP pasos y recién ahí arranca el siguiente;
+//  - con el pateador listo: la fila termina de acomodarse (tope PSO_SET) y se detiene hasta saber el resultado, también si ya se sabía.
+const PSO_GAP=24,PSO_SET=200;
+class PsoRun{
+ constructor(S,seed){this.S=S;S.mseed=seed>>>0;S._rg=sdRng(S.mseed+7);S.pso=true;this.ks=[];this.i=0;this.shown=0;this.idle=0;this.on=false;this.hold=0;this.steps=0}
+ // penal n: con e.ask todavía no se sabe el resultado (solo quién patea); después se completa
+ put(n,e,as){const k=this.ks[n];if(k&&!k.e.ask)return;this.ks[n]={e,as}}
+ known(){let n=0;for(const k of this.ks)if(k&&!k.e.ask)n++;return n}
+ busy(){return this.on||this.i<this.ks.length}
+ go(){const S=this.S;S.ctx={min:120,sc:[0,0]};S.step();this.steps++;return true}
+ // un paso del 2D; false si no hay nada para mostrar o se espera una decisión
+ step(){const S=this.S,sc=S.sc;
+  if(this.on&&!sc&&!S.q.length){this.on=false;this.shown=this.i;this.idle=0}
+  if(!this.on){if(this.idle<PSO_GAP){this.idle++;return this.go()}
+   const k=this.ks[this.i];if(!k)return false;this.i++;this.on=true;this.hold=0;S.event({...k.e,x:undefined,sd:undefined,dd:undefined,ak:undefined,ask:1,fin:0},k.as);return this.go()}
+  if(sc&&sc.k=='pen'&&sc.ph=='set')S.P.forEach(p=>{if(p.pl&&p.tg)p.vmx=dhyp(p.tg.x-p.x,p.tg.y-p.y)>40?2.5:1.7});   /* el que vuelve a la fila lo hace al trote: llega antes del remate siguiente */
+  if(sc&&sc.k=='pen'&&sc.ph=='wait'&&sc.x==null&&sc.hw){const mv=S.P.some(p=>!p.off&&p!==sc.taker&&(dhyp(p.vx,p.vy)>.05||(p.tg&&dhyp(p.tg.x-p.x,p.tg.y-p.y)>3)));
+   if(mv&&this.hold<PSO_SET){this.hold++;return this.go()}
+   const k=this.ks[this.i-1];if(k.e.ask)return false;S.event({...k.e,ak:k.e.id},k.as)}
+  return this.go()}
+ // se pone al día (entró tarde, recargó o la pestaña estuvo oculta): juega los penales viejos hasta el último; devuelve true cuando terminó
+ skip(max){const to=this.known()-1;let n=0;while(this.shown<to&&n++<max)if(!this.step())break;return this.shown>=to}
+}
+// n pasos seguidos sin que el motor intervenga en el medio (salvo por los avisos, que se graban solos): el grabador revisa los objetos compartidos una vez por tanda y no antes de cada paso (era un tercio de la CPU del servidor)
+Sim.prototype.steps=function(n){for(let i=0;i<n;i++)this.step()};
+Sim.rec=sjRecord;Sim.Replay=SimReplay;Sim.Pso=PsoRun;
 const wideSlots=f=>{const o=[];for(let k=1;k<11;k++){const h=hom(f,k);if(h&&(h.wide||h.fb))o.push(k)}return o},API={roleLayout,wideSlots,Sim,sjRecord,SimReplay,sjHash,W,H,X0,Y0,FW,FH,GY0,GY1,R,BR};if(typeof module!=='undefined')module.exports=API;else window.SIM2D=API;
 })();

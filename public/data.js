@@ -30,8 +30,8 @@ barracas|Barracas Central|#d1001f|#ffffff|67
 riestra|Dep. Riestra|#111111|#ffffff|66
 sarmiento|Sarmiento (J)|#0a7d3b|#ffffff|66
 gimnasiamza|Gimnasia (M)|#0b3d91|#ffffff|66
-godoycruz|Godoy Cruz|#0b3d91|#ffffff|64
-madryn|Dep. Madryn|#0b3d91|#ffffff|58`,R2=`agropecuario|Agropecuario|#1a8a3c|#ffffff|56
+godoycruz|Godoy Cruz|#0b3d91|#ffffff|67
+madryn|Dep. Madryn|#0b3d91|#ffffff|67`,R2=`agropecuario|Agropecuario|#1a8a3c|#ffffff|56
 allboys|All Boys|#f4f4f4|#111111|58
 almirantebrown|Alte. Brown|#f4d000|#111111|55
 almagro|Almagro|#1e4fa3|#ffffff|58
@@ -61,12 +61,12 @@ midland|Midland|#0a7d3b|#111111|58
 rafaela|Atl. Rafaela|#7fb3e0|#ffffff|58
 sanmartinsj|San Martín (SJ)|#111111|#0a7d3b|61
 ciudadbolivar|C. de Bolívar|#ffffff|#d1001f|54
-aldosivi|Aldosivi|#f4d000|#0a7d3b|65
-estudiantesrc|Estudiantes (RC)|#7fb3e0|#ffffff|64
-arsenal|Arsenal|#7fb3e0|#d1001f|53
-excursionistas|Excursionistas|#0b2a5a|#ffffff|49
-sanmartinformosa|San Martín (F)|#d1001f|#ffffff|48
-cipolletti|Cipolletti|#0b3d91|#ffffff|53`,R3=`argentinomerlo|Argentino (M)|#d1001f|#111111|50
+aldosivi|Aldosivi|#f4d000|#0a7d3b|60
+estudiantesrc|Estudiantes (RC)|#7fb3e0|#ffffff|60
+arsenal|Arsenal|#7fb3e0|#d1001f|55
+excursionistas|Excursionistas|#0b2a5a|#ffffff|55
+sanmartinformosa|San Martín (F)|#d1001f|#ffffff|55
+cipolletti|Cipolletti|#0b3d91|#ffffff|55`,R3=`argentinomerlo|Argentino (M)|#d1001f|#111111|50
 argentinoquilmes|Argentino (Q)|#d1001f|#ffffff|47
 brownadrogue|Brown (A)|#ffffff|#111111|52
 liniers|Liniers|#0b3d91|#ffffff|47
@@ -79,16 +79,16 @@ deportivomerlo|Dep. Merlo|#d1001f|#ffffff|48
 docksud|Dock Sud|#0b2a5a|#f4d000|47
 flandria|Flandria|#f4d000|#0b2a5a|50
 realpilar|Real Pilar|#0b3d91|#ffffff|48
-sanmartinburzaco|San Martín (B)|#0b2a5a|#ffffff|47
+sanmartinburzaco|San Martín (B)|#0b2a5a|#ffffff|50
 sportivoitaliano|Sp. Italiano|#0b3d91|#d1001f|50
 talleresre|Talleres (RE)|#0b2a5a|#ffffff|50
 villadalmine|Villa Dálmine|#6a2c91|#ffffff|51
 villasancarlos|Villa S. Carlos|#0b3d91|#ffffff|48
-acassuso|Acassuso|#ffffff|#0b3d91|55
-nuevachicago|Nueva Chicago|#0a7d3b|#111111|59
-sanmiguel|San Miguel|#0b3d91|#ffffff|54
-lujan|Luján|#0b3d91|#ffffff|40
-berazategui|Berazategui|#0a7d3b|#ffffff|44`,R4=`alem|L. N. Alem|#d1001f|#ffffff|42
+acassuso|Acassuso|#ffffff|#0b3d91|50
+nuevachicago|Nueva Chicago|#0a7d3b|#111111|50
+sanmiguel|San Miguel|#0b3d91|#ffffff|50
+lujan|Luján|#0b3d91|#ffffff|47
+berazategui|Berazategui|#0a7d3b|#ffffff|47`,R4=`alem|L. N. Alem|#d1001f|#ffffff|42
 mercedes|Mercedes|#f4d000|#111111|42
 juventudunida|Juventud Unida|#0b3d91|#ffffff|41
 estrelladelsur|Estrella d. Sur|#d1001f|#ffffff|40
@@ -113,9 +113,9 @@ lamadrid|Gral. Lamadrid|#0b2a5a|#ffffff|41
 leones|Leones|#111111|#d1001f|43
 sportivobarracas|Sp. Barracas|#0b2a5a|#ffffff|41
 yupanqui|Yupanqui|#0b3d91|#ffffff|40
-ituzaingo|Ituzaingó|#d1001f|#ffffff|47
-uai|UAI Urquiza|#0b2a5a|#f4d000|50
-barrancas|Barrancas|#0a7d3b|#ffffff|37`;
+ituzaingo|Ituzaingó|#d1001f|#ffffff|43
+uai|UAI Urquiza|#0b2a5a|#f4d000|43
+barrancas|Barrancas|#0a7d3b|#ffffff|40`;
 const R5=`nuevejulio|9 de Julio (R)|#1e4fa3|#ffffff|50
 alvarado|Alvarado|#d1001f|#ffffff|52
 atenas|Atenas (RC)|#7fb3e0|#ffffff|51
@@ -147,7 +147,7 @@ vilelas|Def. P. Vilelas|#0a7d3b|#ffffff|47
 argmontemaiz|Argentino (MM)|#0b3d91|#ffffff|48
 kimberley|Kimberley|#ffffff|#0a7d3b|48
 villamitre|Villa Mitre|#0a7d3b|#ffffff|52
-guemes|Güemes|#111111|#ffffff|56
+guemes|Güemes|#111111|#ffffff|52
 huracaniw|Huracán (IW)|#ffffff|#d1001f|47
 juventudunidag|Juventud Unida (G)|#ffffff|#0082c6|47
 pacificoga|Pacífico (GA)|#111111|#ffffff|47
@@ -464,6 +464,9 @@ function venueFor(kind,year,key){if(kind==='uy:copa'){const o=vYear(VENUES.uycop
 const UY_ANUAL_2025=['uy_nacional','uy_penarol','uy_liverpool','uy_juventud','uy_defensor','uy_boston','uy_racing','uy_torque','uy_cerrolargo','uy_cerro','uy_danubio','uy_progreso','uy_plaza','uy_wanderers','uy_riverplate','uy_miramar'];
 // Clubes cuyas medias tenían sumado un +10 hasta el 22/12/2026 (planteles/escala-medias.json). Solo se usa para pasar a la escala real las carreras guardadas antes.
 const MAS10=new Set('acassuso agropecuario aldosivi allboys almagro almirantebrown argentinos atlanta atletico banfield barracas belgrano bo_alwaysready bo_blooming bo_bolivar bo_petrolero boca br_atleticomg br_botafogo br_bragantino br_corinthians br_cruzeiro br_flamengo br_fluminense br_gremio br_mirassol br_palmeiras br_santos br_saopaulo br_vasco centralcba centralnorte chacarita chaco ciudadbolivar cl_audax cl_coquimbo cl_ohiggins cl_palestino cl_ucatolica co_america co_junior co_medellin co_millonarios co_santafe co_tolima colegiales colon defensa defensoresbelgrano ec_barcelona ec_cuenca ec_idv ec_ldu ec_macara estudiantes estudiantesba estudiantesrc ferro gimnasia gimnasiajujuy gimnasiamza gimnasiatiro godoycruz guemes huracan independiente instituto lanus losandes madryn maipu midland mitre moron newells nuevachicago patronato pe_alianza pe_cienciano pe_cristal pe_cusco pe_universitario platense py_cerro py_libertad py_olimpia py_recoleta quilmes racing racingcba rafaela riestra rivadavia river rosario sanlorenzo sanmartinsj sanmartintuc sanmiguel santelmo sarmiento talleres temperley tigre tristansuarez union uy_albion uy_atenas uy_boston uy_central uy_cerrito uy_cerro uy_cerrolargo uy_colon uy_danubio uy_defensor uy_fenix uy_huracan uy_juventud uy_laluz uy_liverpool uy_maldonado uy_miramar uy_nacional uy_oriental uy_paysandu uy_penarol uy_plaza uy_progreso uy_racing uy_rentistas uy_riverplate uy_tacuarembo uy_torque uy_uruguaymvd uy_wanderers ve_carabobo ve_caracas ve_laguaira ve_puertocabello ve_ucv velez'.split(' '));
-const API={MAS10,normalizeRole,roleGroup,DTS,INTL,UY_ANUAL_2025,VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,fmtAzar,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
+// Puntos (en la escala real) de los clubes que en 2027 cruzaron entre la Nacional, que tenía el +10, y las categorías que no: una carrera creada con ese ajuste
+// ya aplicado guarda a los que subieron con el +10 y a los que bajaron sin él, al revés que MAS10.
+const CRUZA10={arsenal:4,excursionistas:5,sanmartinformosa:7,cipolletti:6,acassuso:-5,nuevachicago:-5,sanmiguel:-6,guemes:-7};
+const API={MAS10,CRUZA10,normalizeRole,roleGroup,DTS,INTL,UY_ANUAL_2025,VENUES,venueFor,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,fmtAzar,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
 
 })();
