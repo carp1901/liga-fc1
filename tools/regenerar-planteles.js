@@ -25,7 +25,8 @@ const ETAPAS = [
   ...[1, 2, 3, 4].map(n => ({ csv: `planteles/borradores/primera-c-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-primera-c.json' : null })),
   ...[1, 2].map(n => ({ csv: `planteles/borradores/promocional-amateur-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-promocional.json' : null })),
   { csv: 'planteles/borradores/uruguay-primera-2026/completo.csv', extra: ['--require-uy1-complete'] },   // Uruguay: Primera 2026 (medias estimadas e identificadas)
-  { csv: 'planteles/borradores/uruguay-segunda-2026/completo.csv' },   // Uruguay: Segunda 2026, solo los clubes con fuente 2026 (River Plate, Fénix, Rentistas)
+  { csv: 'planteles/borradores/uruguay-segunda-2026/completo.csv' },   // Uruguay: Segunda 2026, al día con Transfermarkt (tools/uruguay-2027.js)
+  { csv: 'planteles/borradores/uruguay-2027-ascensos/completo.csv' },   // Uruguay: Segunda 2027, los 2 ascendidos de la Divisional C (Bella Vista y Bella Italia)
   // Copa Libertadores 2026: los 24 extranjeros (TM + ESPN/Promiedos, media por valor de mercado; tools/plantel-libertadores.js)
   ...['bolivia', 'brasil', 'chile', 'colombia', 'ecuador', 'paraguay', 'peru', 'venezuela'].map(p => ({ csv: `planteles/libertadores/${p}.csv` })),
   // Copa Sudamericana 2026: los 23 extranjeros, mismo método (TM + ESPN/Wikipedia; tools/plantel-libertadores.js --copa sudamericana)

@@ -7,24 +7,24 @@ E.CFG.offline = true; E.CFG.externalClock = true; E.CFG.fastWaits = true;
 // 1) promedio desde cero
 const car = E.realNew({ lg: 'uy', me: { club: 'uy_central' } });
 ok(!car.error && car.uyh && Object.keys(car.uyh).length === 0, 'carrera nueva: la tabla del descenso (promedios) arranca sin partidos de una temporada anterior');
-// 2) Copa: pases libres por la Tabla Anual 2025 real y participantes de la carrera
-ok(car.cp && car.cp.teams.length == 30 && car.cp.teams[0] == 'uy_nacional' && car.cp.teams[1] == 'uy_penarol', 'Copa 2026: pases libres a Nacional y Peñarol (1.º y 2.º de la Tabla Anual 2025)');
+// 2) Copa: pases libres por la Tabla Anual 2026 real y participantes de la carrera
+ok(car.cp && car.cp.teams.length == 30 && car.cp.teams[0] == 'uy_penarol' && car.cp.teams[1] == 'uy_torque', 'Copa 2027: pases libres a Peñarol y Torque (1.º y 2.º de la Tabla Anual 2026)');
 ok(car.cp.teams.slice(2).every((id, i) => (i % 2 == 0) == car.cats[1].teams.includes(id)), 'ronda preliminar: 14 cruces Segunda (local) contra Primera');
 const c2 = JSON.parse(JSON.stringify(car)); c2.cats[0].teams = c2.cats[0].teams.filter(x => x != 'uy_torque').concat('uy_paysandu'); c2.cats[1].teams = c2.cats[1].teams.filter(x => x != 'uy_paysandu').concat('uy_torque'); c2.uyPrev = ['uy_liverpool', 'uy_paysandu', 'uy_nacional'];
 const t2 = E.copaInit(c2).teams;
 ok(t2[0] == 'uy_liverpool' && t2[1] == 'uy_paysandu', 'temporadas siguientes: los pases libres salen de la tabla anterior de la carrera, no de la valoración');
 ok(t2.slice(2).every((id, i) => (i % 2 == 0) == c2.cats[1].teams.includes(id)) && t2.includes('uy_torque') && t2.includes('uy_paysandu'), 'temporadas siguientes: la Copa usa las divisiones de la carrera (ascendidos y descendidos en su lugar)');
-{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_cerrito' } }); cs.pre = cs.pre || E.preparePre(cs);
+{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_danubio' } }); cs.pre = cs.pre || E.preparePre(cs);
   const cl = E.careerClose(cs, cs.cats[1].teams.map((id, i, a) => ({ id, pj: 34, pts: (a.length - i) * 3, g: 0, e: 0, p: 0, gf: 0, ga: 0 })), []);
   ok(!cl.error && cl.car.uyPrev && cl.car.uyPrev.length == 16 && cl.car.cp.teams[0] == cl.car.uyPrev.find(id => cl.car.cats[0].teams.includes(id)), 'al cerrar la temporada: la Tabla Anual queda guardada y define los pases libres de la Copa siguiente');
   ok(Object.values(cl.car.uyh).every(([, pj]) => pj == 37), 'al cerrar la temporada: el promedio arrastra los 37 partidos jugados (y nada inventado)'); }
 // El campeón puede descender por promedio: antes aparecía dos veces en el orden final y la temporada no cerraba (1 de cada 300, más o menos).
-{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_cerrito' } }), ids = cs.cats[0].teams, medio = Object.fromEntries(ids.map(id => [id, [60, 37]])); let u, c;
+{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_danubio' } }), ids = cs.cats[0].teams, medio = Object.fromEntries(ids.map(id => [id, [60, 37]])); let u, c;
   // Se le da a un club una historia pésima (0 puntos en 370 partidos) y se repite hasta que justo ese club sale campeón.
   for (let k = 0; k < 600; k++) { c = ids[k % ids.length]; u = E.uyClose({ ...cs, uyh: { ...medio, [c]: [0, 370] }, pre: null }, [], [], 1); if (u.info.def.champ === c) break; }
   ok(u.info.def.champ === c && u.info.desc.includes(c) && u.order.length === 16 && new Set(u.order).size === 16 && u.order.slice(-3).includes(c), 'campeón que desciende por promedio: 16 clubes sin repetir y baja igual'); }
 const ts = E.copaLiga('uy').teams;
-ok(ts.length == 30 && ts[0] == 'uy_nacional' && ts[1] == 'uy_penarol', 'Copa suelta: mismos pases libres (Tabla Anual 2025)');
+ok(ts.length == 30 && ts[0] == 'uy_penarol' && ts[1] == 'uy_torque', 'Copa suelta: mismos pases libres (Tabla Anual 2026)');
 // cuadro: los 2 pases libres en mitades opuestas, solo pueden cruzarse en la final
 let separados = true, finales = 0;
 for (let k = 0; k < 40; k++) {
@@ -50,6 +50,12 @@ for (let s = 0; s < 30 && !visto; s++) {
 }
 ok(!!visto, 'se encontró una final del Competencia empatada para probar');
 if (visto) ok(visto.pso && !!visto.f.pen && visto.cw == visto.f.pen, 'final empatada: tanda de penales y campeón = ganador de los penales (' + visto.f.a + ' ' + visto.f.ga + '-' + visto.f.gb + ' ' + visto.f.b + ', penales: ' + visto.f.pen + ')');
+// 4 bis) la Primera que se simula de fondo (jugando en Segunda) respeta el nivel de los planteles como los partidos del motor
+{ const c = E.realNew({ lg: 'uy', me: { club: 'uy_oriental' } }), ids = c.cats[0].teams, P = {}; let ult = 0; const N = 300; ids.forEach(i => { P[i] = 0; });
+  for (let k = 0; k < N; k++) { const T = {}; for (let j = 0; j < 2; j++) { c.pre = null; E.preTab(E.preparePre(c)[0].z[0], ids).forEach(q => { T[q.id] = (T[q.id] || 0) + q.pts; P[q.id] += q.pts / q.pj / 2 / N; }); } if (ids.slice().sort((a, b) => T[a] - T[b]).slice(0, 3).some(i => i == 'uy_nacional' || i == 'uy_penarol')) ult++; }
+  const v = ids.map(i => P[i]), m = v.reduce((a, b) => a + b) / v.length, sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / v.length);
+  ok(sd > .13 && sd < .26, 'Primera simulada: los puntos por partido se separan entre clubes como en el motor (desvío ' + sd.toFixed(3) + '; motor 0,19; antes 0,06)');
+  ok(ult / N < .03, 'Primera simulada: Nacional y Peñarol casi nunca terminan entre los 3 últimos (' + (100 * ult / N).toFixed(1) + '% de las temporadas)'); }
 // 5) definición del Campeonato jugable: si el club del jugador está en la definición, la sala de la liga no fija campeón (queda pendiente)
 { const ids = D.DIVS.find(d => d.id == 'uy1').teams.map(x => x.id), z = () => ({ pj: 0, g: 0, e: 0, p: 0, gf: 0, ga: 0, pts: 0 });
   const S0 = {}, S1 = {}, T = {}; ids.forEach((id, i) => { S0[id] = { ...z(), pts: i == 0 ? 40 : 10 + i % 5 }; S1[id] = { ...S0[id], pts: S0[id].pts + (i == 2 ? 60 : 3) }; T[id] = { ...S1[id], pts: S1[id].pts + (i == 1 ? 30 : 2) } });
@@ -68,7 +74,7 @@ if (visto) ok(visto.pso && !!visto.f.pen && visto.cw == visto.f.pen, 'final empa
   ok(!cl.error && cl.summary.uy.def.champ == ids[1] && cl.summary.uy.played && cl.summary.me.champ, 'cierre: el campeón uruguayo es el de la definición jugada (no el simulado)');
   ok(!cl.error && cl.car.uyd === undefined && cl.car.po === undefined, 'cierre: la definición jugada no pasa a la temporada siguiente'); }
 // 6) playoffs del 3.er ascenso jugados y Segunda sin descensos
-{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_cerrito' } }); cs.pre = cs.pre || E.preparePre(cs); const T2 = cs.cats[1].teams, tab = T2.map((id, i, a) => ({ id, pj: 34, pts: (a.length - i) * 3, g: 0, e: 0, p: 0, gf: 0, ga: 0 }));
+{ const cs = E.realNew({ lg: 'uy', me: { club: 'uy_danubio' } }); cs.pre = cs.pre || E.preparePre(cs); const T2 = cs.cats[1].teams, tab = T2.map((id, i, a) => ({ id, pj: 34, pts: (a.length - i) * 3, g: 0, e: 0, p: 0, gf: 0, ga: 0 }));
   const sd = E.uy2Seeds(tab, []);
   ok(sd.pool.join() == T2.slice(2, 6).join(), 'playoffs del 3.er ascenso: 3.º a 6.º de la Tabla Anual');
   ok(E.uy2Seeds(tab, [{ cw: T2[9] }]).pool[3] == T2[9], 'playoffs: el campeón del Competencia fuera de los 6 desplaza al 6.º');
@@ -79,7 +85,7 @@ if (visto) ok(visto.pso && !!visto.f.pen && visto.cw == visto.f.pen, 'final empa
   ok(!cl.error && T2.filter(id => ![T2[0], T2[1], T2[5]].includes(id)).every(id => cl.car.cats[1].teams.includes(id)), 'Segunda sin descensos: ningún club de Segunda queda afuera de la carrera'); }
 // 7) salas chicas de la definición (3 equipos, pase libre del 1.º de la Anual a la final; sede Centenario) y del playoff (4)
 { const u = D.DIVS.find(d => d.id == 'uy1').teams.map(x => x.id), run = (code, cfg, me) => { let e = E.act({ a: 'create', pid: 'h', name: 'x', room: code, uid: 'u', off: 1, cfg }); if (!e) e = E.act({ a: 'pick', room: code, pid: 'h', team: me }); const R = E.rooms[code]; for (let i = 0; i < 80 && R && !(R.ms && R.ms.length && R.br); i++) { if (['pre', 'lobby'].includes(R.phase)) E.act({ a: 'ready', room: code, pid: 'h', v: true }); E.tickRoom(code) } return { e, R } };
-  const d3 = run('uyx3', { div: 'custom', fmt: 'copa', n: 3, teams: [u[2], u[0], u[1]], rk: { [u[2]]: 1, [u[0]]: 2, [u[1]]: 3 }, fixed: 1, legs: 1, uyx: 1, sede: 'uy:def', sy: 2026 }, u[0]);
+  const d3 = run('uyx3', { div: 'custom', fmt: 'copa', n: 3, teams: [u[2], u[0], u[1]], rk: { [u[2]]: 1, [u[0]]: 2, [u[1]]: 3 }, fixed: 1, legs: 1, uyx: 1, sede: 'uy:def', sy: 2027 }, u[0]);
   ok(!d3.e && d3.R.br[0][0].bye && d3.R.br[0][0].a == u[2] && [d3.R.br[0][1].a, d3.R.br[0][1].b].join() == [u[0], u[1]].join(), 'definición de 3: semifinal Apertura-Clausura y pase libre a la final del 1.º de la Anual');
   ok(!d3.e && d3.R.ms.every(m => m.vn && /Centenario/.test(m.vn.n)), 'definición: se juega en el Estadio Centenario (cancha neutral)');
   if (!d3.e) { E.copaFast('uyx3'); const x = E.uyFromRoom('uyx3'); ok(x && x.rds.length == 2 && x.rds[1].n == 'Final' && [x.rds[1].a, x.rds[1].b].includes(u[2]) && x.champ == x.rds[1].w, 'definición de 3: resultado con semifinal y final contra el 1.º de la Anual') }
