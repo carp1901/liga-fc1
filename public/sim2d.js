@@ -103,7 +103,8 @@ class Sim{
   if(S.snd)S.snd('shot');S.shots=(S.shots||0)+1;S.kick(ex,ey,sp,null,0);S.shot={x0,y0:y00,x1:ex,y1:ey,n:S.n,k:'g'};
   const lp=S.lp,l0=S.lp0,par=(lp&&lp.to===o&&l0&&l0.from===o&&l0.to===lp.from&&S.n-l0.n<260)||(S.runner&&S.runner.p===o&&S.n<S.runner.t)||(S.third&&S.third.r===o&&S.n<S.third.t+60),gen=S.counter&&S.counter.s===o.s&&S.n<S.counter.t+90?'cnt':par?'par':o.engT>S.n-40?'eng':q.dm>17?'lej':'pos';S.genN=S.genN||{};S.genN[gen]=(S.genN[gen]||0)+1;   // de dónde nace el remate: contra, pared/triangulación, extremo que engancha, de afuera del área o jugada elaborada
   S.sh2={s:o.s,p:o,k:o.k,t:S.n,x0,y0:y00,xg:q.v,dm:q.dm,as,hi,gen,lg:lgS?1:0,oo:oo?1:0,gk:gk||null,react:Math.round(clamp(10-(gk?S.sv(gk,'ref')-60:0)*.1,4,12))+(oo?(S.ooR||3):0),dv:0,res:null};
-  if(hi){S.crossT=S.n;S.crossD=Math.max(14,Math.round(L/(sp*.9)));S.airH=13;S.hiN=(S.hiN||0)+1}o.shC=S.n+90}
+  if(hi){S.crossT=S.n;S.crossD=Math.max(14,Math.round(L/(sp*.9)));S.airH=13;S.hiN=(S.hiN||0)+1}else S.crossD=0;   /* el remate raso va raso: kick() le daba a todo golpe largo la altura de un pelotazo y, desde más de 28 m, la pelota atravesaba al arquero (29 de 30 goles de lejos) */
+  o.shC=S.n+90}
  aerial(p){const S=this,B=S.B,sb=S.sb,c=S.P.filter(z=>z.s!==p.s&&!z.off&&z.k>0&&dist(z,p)<(S.aeD||28)).sort((a,b)=>dist(a,p)-dist(b,p))[0];if(!c)return false;sb.hd=1;
    const ae=z=>S.sv(z,'cab')*.6+S.sv(z,'fue')*.4,pw=clamp(.5+(ae(p)-ae(c))/(S.aeK||60)+(p.s===sb.s?-.04:.04),.2,.8),w=rnd()<pw?p:c,l=w===p?c:p;
    [w,l].forEach(z=>{z.jp=S.n;z.fx=B.x-z.x;z.fy=B.y-z.y});l.cool=Math.max(l.cool||0,14);w.cool=Math.max(w.cool||0,8);S.prev=w;B.own=null;B.recv=null;B.free=false;S.aeN=(S.aeN||0)+1;
