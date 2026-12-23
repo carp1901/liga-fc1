@@ -1101,6 +1101,7 @@ Reporte del dueño, a x5:
 - **Con el tope actual (`SERVER_2D_MAX=2`) no cambia nada:** el máximo es x5 en todas las salas.
 - **Al pagar el plan:** poner `SERVER_2D_MAX` en `"16"` en `wrangler.jsonc` y publicar el Worker. Las salas aleatorias comparten un reloj: entre todas quedan en 8 (`srvMaxR`).
 - **23/12/2026:** plan pago activo; `SERVER_2D_MAX` pasa a `"16"` y se agrega `limits.cpu_ms` (30 s).
+- **Medido en producción (23/12/2026), salas de 6 personas con 3 partidos:** 3 de 3 en 2D, 0 errores `exceededCpu`, unos 160 ms de CPU por segundo de sala (89,7 s de CPU en unos 554 s de sala, con el lobby incluido). Con dos salas a la vez, el mayor hueco entre mensajes fue de 1,3 s. Las esperas largas del minuto (hasta 18 s) son las decisiones de pelota parada sin contestar (6 s cada una) y el cierre del tiempo, que espera la última jugada y a los otros partidos.
 - **Pendiente de confirmar:** la CPU real de Cloudflare; si rinde menos que este contenedor, ajustar los cortes de `spdMax`.
 
 ### 18.27 Las filosofías online, parejas (lírica y ofensiva)

@@ -1,0 +1,1875 @@
+{
+ "consultado": "2026-12-22",
+ "fuentes": "Promiedos (ficha del club) y Wikipedia en español (ficha del club)",
+ "clubes": {
+  "argentinos": {
+   "club": "Argentinos Jrs.",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentinos-juniors/ihb",
+    "estadio": "Estadio Diego Armando Maradona",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Asociaci%C3%B3n_Atl%C3%A9tica_Argentinos_Juniors",
+    "estadio": "Diego Armando Maradona",
+    "otro": "Estadio Diego Armando Maradona",
+    "ubicacion": "Gavilán 2151,"
+   }
+  },
+  "atletico": {
+   "club": "Atl. Tucumán",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/atletico-tucuman/gbfc",
+    "estadio": "Estadio Monumental Presidente José Fierro",
+    "ciudad": "San Miguel de Tucumán, Provincia de Tucumán",
+    "zona": "San Miguel de Tucumán, Provincia de Tucumán"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Tucum%C3%A1n",
+    "estadio": "Monumental José Fierro",
+    "otro": "Complejo José Salmoiraghi",
+    "ubicacion": "25 de mayo de 1351"
+   }
+  },
+  "banfield": {
+   "club": "Banfield",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/banfield/ihi",
+    "estadio": "Estadio Florencio Solá",
+    "ciudad": "Lomas de Zamora, Provincia de Buenos Aires",
+    "zona": "Lomas de Zamora, Provincia de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Banfield",
+    "estadio": "Florencio Sola",
+    "otro": "Campo de Deportes",
+    "ubicacion": "Peña y Arenales,"
+   }
+  },
+  "barracas": {
+   "club": "Barracas Central",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/barracas-central/jafb",
+    "estadio": "Estadio Claudio Fabián Tapia",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Barracas_Central",
+    "estadio": "Claudio Chiqui Tapia",
+    "otro": null,
+    "ubicacion": "Luna 1211, Buenos Aires, Argentina"
+   }
+  },
+  "belgrano": {
+   "club": "Belgrano",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/belgrano/fhid",
+    "estadio": "Estadio Julio César Villagra",
+    "ciudad": "Ciudad de Córdoba, Provincia de Córdoba",
+    "zona": "Ciudad de Córdoba, Provincia de Córdoba"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Belgrano",
+    "estadio": "[[Estadio Julio César Villagra|Julio César Villagra",
+    "otro": null,
+    "ubicacion": "Arturo Orgaz 510"
+   }
+  },
+  "boca": {
+   "club": "Boca Juniors",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/boca-juniors/igg",
+    "estadio": "Estadio Alberto José Armando",
+    "ciudad": "Ciudad de Buenos Aires",
+    "zona": "Ciudad de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Boca_Juniors",
+    "estadio": "[[Estadio Alberto J. Armando|Alberto José Armando",
+    "otro": "* Complejo Pedro Pompilio",
+    "ubicacion": "Brandsen 805 C1161AAQ, La Boca"
+   }
+  },
+  "centralcba": {
+   "club": "Central Cba. (SdE)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-cordoba-sde/beafh",
+    "estadio": "Estadio Alfredo Terrera",
+    "ciudad": "Santiago del Estero, Provincia de Santiago del Est",
+    "zona": "Santiago del Estero, Provincia de Santiago del Est"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Central_C%C3%B3rdoba_(Santiago_del_Estero)",
+    "estadio": "Alfredo Terrera",
+    "otro": null,
+    "ubicacion": "Granadero Saavedra y San Martín"
+   }
+  },
+  "defensa": {
+   "club": "Defensa y J.",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensa-y-justicia/hcbh",
+    "estadio": "Estadio Norberto Tito Tomaghello",
+    "ciudad": "Florencio Varela, Provincia de Buenos Aires",
+    "zona": "Florencio Varela, Provincia de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Social_y_Deportivo_Defensa_y_Justicia",
+    "estadio": "Norberto Tomaghello",
+    "otro": "Predio de Bosques «José Lemme»",
+    "ubicacion": "Av. Humahuaca 244 y Calle 501"
+   }
+  },
+  "madryn": {
+   "club": "Dep. Madryn",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/dep.-madryn/bbjbh",
+    "estadio": "Estadio Abel Sastre",
+    "ciudad": "Puerto Madryn, Provincia de Chubut",
+    "zona": "Puerto Madryn, Provincia de Chubut"
+   }
+  },
+  "riestra": {
+   "club": "Dep. Riestra",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/riestra/bbjea",
+    "estadio": "Estadio Guillermo Laza",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "estudiantes": {
+   "club": "Estudiantes (LP)",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Estudiantes_de_La_Plata",
+    "estadio": null,
+    "otro": null,
+    "ubicacion": "Avenida 1 entre 55 y 57"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estudiantes-de-la-plata/igh",
+    "estadio": "Jorge Luis Hirschi",
+    "ciudad": "La Plata, Provincia de Buenos Aires",
+    "zona": "La Plata, Provincia de Buenos Aires"
+   }
+  },
+  "gimnasia": {
+   "club": "Gimnasia (LP)",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_de_Gimnasia_y_Esgrima_La_Plata",
+    "estadio": "Juan Carmelo Zerillo",
+    "otro": "Estancia Chica",
+    "ubicacion": "Avenida 60 y calle 118, La Plata, Buenos Aires, Argentina."
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-la-plata/iia",
+    "estadio": "Estadio Juan Carmelo Zerillo",
+    "ciudad": "La Plata, Provincia de Buenos Aires",
+    "zona": "La Plata, Provincia de Buenos Aires"
+   }
+  },
+  "gimnasiamza": {
+   "club": "Gimnasia (M)",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Gimnasia_y_Esgrima_(Mendoza)",
+    "estadio": "Víctor Antonio Legrotaglie",
+    "otro": "Predio del Aeropuerto",
+    "ubicacion": "Av. Carlos Washington Lencinas 1051, Mendoza, Argentina"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-mendoza/bbjbf",
+    "estadio": "Estadio Víctor Antonio Legrotaglie",
+    "ciudad": "Mendoza, Provincia de Mendoza",
+    "zona": "Mendoza, Provincia de Mendoza"
+   }
+  },
+  "godoycruz": {
+   "club": "Godoy Cruz",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Godoy_Cruz_Antonio_Tomba",
+    "estadio": "Feliciano Gambarte",
+    "otro": null,
+    "ubicacion": "Balcarce 477, Godoy Cruz, Mendoza, Argentina"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/godoy-cruz/ihd",
+    "estadio": "Feliciano Gambarte",
+    "ciudad": "Mendoza, Provincia de Mendoza",
+    "zona": "Mendoza, Provincia de Mendoza"
+   }
+  },
+  "huracan": {
+   "club": "Huracán",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Hurac%C3%A1n",
+    "estadio": "Tomás Adolfo Ducó",
+    "otro": "* Sede",
+    "ubicacion": "Av. Amancio Alcorta 2570,"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/huracan/iie",
+    "estadio": "Estadio Tomás Adolfo Ducó",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "rivadavia": {
+   "club": "Indep. Rivadavia",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Independiente_Rivadavia",
+    "estadio": null,
+    "otro": "Ciudad Deportiva",
+    "ubicacion": "Boulogne Sur Mer 788, Mendoza, Argentina"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/independiente-rivadavia/hcch",
+    "estadio": "Estadio Bautista Gargantini",
+    "ciudad": "Mendoza, Provincia de Mendoza",
+    "zona": "Mendoza, Provincia de Mendoza"
+   }
+  },
+  "independiente": {
+   "club": "Independiente",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Independiente",
+    "estadio": "Libertadores de América-Ricardo Enrique Bochini",
+    "otro": "Complejo de Wilde",
+    "ubicacion": "Ricardo Bochini 751"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/independiente/ihe",
+    "estadio": "Estadio Libertadores de América",
+    "ciudad": "Avellaneda, Provincia de Buenos Aires",
+    "zona": "Avellaneda, Provincia de Buenos Aires"
+   }
+  },
+  "instituto": {
+   "club": "Instituto",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/instituto-ac-cordoba/hchc",
+    "estadio": "Estadio Juan Domingo Perón",
+    "ciudad": "Ciudad de Córdoba, Provincia de Córdoba",
+    "zona": "Ciudad de Córdoba, Provincia de Córdoba"
+   }
+  },
+  "lanus": {
+   "club": "Lanús",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Lan%C3%BAs",
+    "estadio": "Ciudad de Lanús-Néstor Díaz Pérez",
+    "otro": "Microestadio Antonio Rotili",
+    "ubicacion": "Ramón Cabrero 2007, B1825ASI"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/lanus/igj",
+    "estadio": "Estadio Ciudad de Lanús",
+    "ciudad": "Lanús, Provincia de Buenos Aires",
+    "zona": "Lanús, Provincia de Buenos Aires"
+   }
+  },
+  "newells": {
+   "club": "Newell's",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Newell's_Old_Boys",
+    "estadio": "Marcelo Bielsa",
+    "otro": "Complejo Integral Educativo Newell’s Old Boys (CIENOB),",
+    "ubicacion": "Parque Independencia, Rosario, Provincia de Santa Fe, Argentina"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/newell's-old-boys/ihh",
+    "estadio": "Estadio Marcelo Alberto Bielsa",
+    "ciudad": "Rosario, Provincia de Santa Fe",
+    "zona": "Rosario, Provincia de Santa Fe"
+   }
+  },
+  "platense": {
+   "club": "Platense",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Platense",
+    "estadio": "Ciudad de Vicente López",
+    "otro": "Predio Alejandro Mariani Dolan",
+    "ubicacion": "Estadio principal de fútbol: Juan Zufriategui 2021 Florida, Vicente López, Provincia de Buenos Aires, Argentina"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/platense/hcah",
+    "estadio": "Estadio Ciudad de Vicente López",
+    "ciudad": "Vicente López, Provincia de Buenos Aires",
+    "zona": "Vicente López, Provincia de Buenos Aires"
+   }
+  },
+  "racing": {
+   "club": "Racing Club",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Racing_Club",
+    "estadio": "Presidente Perón",
+    "otro": "Sede Avellaneda",
+    "ubicacion": "Mozart y Corbatta B1870"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/racing-club/ihg",
+    "estadio": "Estadio Presidente Juan Domingo Perón",
+    "ciudad": "Avellaneda, Provincia de Buenos Aires",
+    "zona": "Avellaneda, Provincia de Buenos Aires"
+   }
+  },
+  "river": {
+   "club": "River Plate",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/River_Plate_(desambiguaci%C3%B3n)",
+    "estadio": null,
+    "otro": null,
+    "ubicacion": null
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/river-plate/igi",
+    "estadio": "Estadio Mâs Monumental",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "rosario": {
+   "club": "Rosario Central",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Rosario_Central",
+    "estadio": "Gigante de Arroyito",
+    "otro": null,
+    "ubicacion": "Bv. Avellaneda y Av. Génova"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/rosario-central/ihf",
+    "estadio": "Estadio Gigante de Arroyito",
+    "ciudad": "Rosario, Provincia de Santa Fe",
+    "zona": "Rosario, Provincia de Santa Fe"
+   }
+  },
+  "sanlorenzo": {
+   "club": "San Lorenzo",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_San_Lorenzo_de_Almagro",
+    "estadio": "[[Estadio Pedro Bidegain|Pedro Bidegain",
+    "otro": null,
+    "ubicacion": "Avenida Perito Moreno y avenida Varela"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-lorenzo/igf",
+    "estadio": "Estadio Pedro Bidegaín",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "sarmiento": {
+   "club": "Sarmiento (J)",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Sarmiento_(Jun%C3%ADn)",
+    "estadio": "Eva Perón",
+    "otro": "Centro de Alto Rendimiento",
+    "ubicacion": "Necochea 25"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sarmiento-junin/hbbh",
+    "estadio": "Estadio Eva Perón de Junín",
+    "ciudad": "Junín, Provincia de Buenos Aires",
+    "zona": "Junín, Provincia de Buenos Aires"
+   }
+  },
+  "talleres": {
+   "club": "Talleres (C)",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Talleres_(C%C3%B3rdoba)",
+    "estadio": "Francisco Cabasés",
+    "otro": "*Predio Amadeo Nuccetelli",
+    "ubicacion": "Av. Pablo Ricchieri 1595, Jardín Espinosa,"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/talleres-cordoba/jche",
+    "estadio": "Estadio Mario Alberto Kempes",
+    "ciudad": "Ciudad de Córdoba, Provincia de Córdoba",
+    "zona": "Ciudad de Córdoba, Provincia de Córdoba"
+   }
+  },
+  "tigre": {
+   "club": "Tigre",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Tigre",
+    "estadio": "[[Estadio José Dellagiovanna|José Dellagiovanna",
+    "otro": "Predio Rincón de Milberg",
+    "ubicacion": "Guido y Spano 1053"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/tigre/iid",
+    "estadio": "Estadio José Dellagiovanna",
+    "ciudad": "San Fernando, Provincia de Buenos Aires",
+    "zona": "San Fernando, Provincia de Buenos Aires"
+   }
+  },
+  "union": {
+   "club": "Unión (SF)",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Uni%C3%B3n_(Santa_Fe)",
+    "estadio": "15 de abril",
+    "otro": "Complejo La Tatenguita",
+    "ubicacion": "Av. López y Planes 3553, S3002 Santa Fe, Argentina"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/union-santa-fe/hcag",
+    "estadio": "15 de Abril",
+    "ciudad": "Ciudad de Santa Fe, Provincia de Santa Fe",
+    "zona": "Ciudad de Santa Fe, Provincia de Santa Fe"
+   }
+  },
+  "velez": {
+   "club": "Vélez",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_V%C3%A9lez_Sarsfield",
+    "estadio": "José Amalfitani",
+    "otro": "Polideportivo José Ramón Feijóo",
+    "ubicacion": "Avda. Juan B. Justo 9200,"
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/velez-sarsfield/ihc",
+    "estadio": "Estadio José Amalfitani",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "agropecuario": {
+   "club": "Agropecuario",
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Agropecuario_Argentino",
+    "estadio": null,
+    "otro": null,
+    "ubicacion": null
+   },
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/agropecuario/bbjce",
+    "estadio": "Estadio Ofelia Rosenzuaig",
+    "ciudad": "Carlos Casares, Provincia de Buenos Aires",
+    "zona": "Carlos Casares, Provincia de Buenos Aires"
+   }
+  },
+  "aldosivi": {
+   "club": "Aldosivi",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/aldosivi/hccd",
+    "estadio": "Estadio José María Minella",
+    "ciudad": "Mar del Plata, Provincia de Buenos Aires",
+    "zona": "Mar del Plata, Provincia de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Aldosivi",
+    "estadio": "José María Minella",
+    "otro": "Sede Social: El Cano 3321",
+    "ubicacion": "Av. de las Olimpíadas y Ortiz de Zárate,"
+   }
+  },
+  "allboys": {
+   "club": "All Boys",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/all-boys/hhij",
+    "estadio": "Islas Malvinas",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_All_Boys",
+    "estadio": "Islas Malvinas",
+    "otro": "Predio Don Fernando Sánchez",
+    "ubicacion": "Mercedes 1951,"
+   }
+  },
+  "almagro": {
+   "club": "Almagro",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/almagro/hbag",
+    "estadio": "Estadio Tres de Febrero",
+    "ciudad": "Tres de Febrero, Provincia de Buenos Aires",
+    "zona": "Tres de Febrero, Provincia de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_San_Lorenzo_de_Almagro",
+    "estadio": "[[Estadio Pedro Bidegain|Pedro Bidegain",
+    "otro": null,
+    "ubicacion": "Avenida Perito Moreno y avenida Varela"
+   }
+  },
+  "almirantebrown": {
+   "club": "Alte. Brown",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/almirante-brown/hbbc",
+    "estadio": "Estadio Fragata Presidente Sarmiento",
+    "ciudad": "La Matanza, Provincia de Buenos Aires",
+    "zona": "La Matanza, Provincia de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Almirante_Brown",
+    "estadio": "Fragata Presidente Sarmiento",
+    "otro": "*Sede social, San Justo Centro. Acceso Entre Ríos 3255 CP B1754 AWE.",
+    "ubicacion": "José Mármol 5400 esq. José I.Rucci CP B1754 IZH"
+   }
+  },
+  "arsenal": {
+   "club": "Arsenal",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/arsenal-sarandi/fjbd",
+    "estadio": "Estadio Julio Humberto Grondona",
+    "ciudad": "Avellaneda, Provincia de Buenos Aires",
+    "zona": "Avellaneda, Provincia de Buenos Aires"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Arsenal_F%C3%BAtbol_Club",
+    "estadio": "Julio Humberto Grondona",
+    "otro": null,
+    "ubicacion": "Julio Humberto Grondona 3660, Sarandí, Avellaneda, Argentina"
+   }
+  },
+  "rafaela": {
+   "club": "Atl. Rafaela",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/atletico-rafaela/fjgi",
+    "estadio": "Estadio Nuevo Monumental",
+    "ciudad": "Rafaela, Provincia de Santa Fe",
+    "zona": "Rafaela, Provincia de Santa Fe"
+   }
+  },
+  "atlanta": {
+   "club": "Atlanta",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/atlanta/hbae",
+    "estadio": "Estadio Don León Kolbovski",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "ciudadbolivar": {
+   "club": "C. de Bolívar",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ciudad-de-bolivar/ghjha",
+    "estadio": "Estadio Municipal Eva Perón",
+    "ciudad": "Bolívar, Provincia de Buenos Aires",
+    "zona": "Bolívar, Provincia de Buenos Aires"
+   }
+  },
+  "centralnorte": {
+   "club": "Central Norte",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-norte/jiaj",
+    "estadio": "Estadio Dr. Luis Güemes",
+    "ciudad": "Salta, Provincia de Salta",
+    "zona": "Salta, Provincia de Salta"
+   }
+  },
+  "chacarita": {
+   "club": "Chacarita Jrs.",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/chacarita-juniors/gbjg",
+    "estadio": "Estadio de Chacarita Juniors",
+    "ciudad": "General San Martín, Provincia de buenos Aires",
+    "zona": "General San Martín, Provincia de buenos Aires"
+   }
+  },
+  "chaco": {
+   "club": "Chaco For Ever",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/chaco-for-ever/bdiha",
+    "estadio": "Estadio Juan Alberto García",
+    "ciudad": "Resistencia, Provincia del Chaco",
+    "zona": "Resistencia, Provincia del Chaco"
+   }
+  },
+  "cipolletti": {
+   "club": "Cipolletti",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/cipolletti/jcia",
+    "estadio": "Estadio La Visera de Cemento",
+    "ciudad": "Cipolletti, Provincia de Río Negro",
+    "zona": "Cipolletti, Provincia de Río Negro"
+   }
+  },
+  "colegiales": {
+   "club": "Colegiales",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/colegiales/hbaf",
+    "estadio": "Estadio de Colegiales",
+    "ciudad": "Vicente López, Provincia de Buenos Aires",
+    "zona": "Vicente López, Provincia de Buenos Aires"
+   }
+  },
+  "colon": {
+   "club": "Colón",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/colon/iha",
+    "estadio": "Estadio Brigadier General Estanislao López",
+    "ciudad": "Ciudad de Santa Fe, Provincia de Santa Fe",
+    "zona": "Ciudad de Santa Fe, Provincia de Santa Fe"
+   }
+  },
+  "defensoresbelgrano": {
+   "club": "Def. de Belgrano",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-de-belgrano/hbid",
+    "estadio": "Estadio Juan Pasquale",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "maipu": {
+   "club": "Dep. Maipú",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-maipu/jcid",
+    "estadio": "Estadio Omar Higinio Sperdutti",
+    "ciudad": "Maipú, Provincia de Mendoza",
+    "zona": "Maipú, Provincia de Mendoza"
+   }
+  },
+  "moron": {
+   "club": "Dep. Morón",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-moron/hbba",
+    "estadio": "Estadio Nuevo Francisco Urbano",
+    "ciudad": "Morón, Provincia de Buenos Aires",
+    "zona": "Morón, Provincia de Buenos Aires"
+   }
+  },
+  "estudiantesba": {
+   "club": "Estudiantes (BA)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estudiantes-buenos-aires/hbbg",
+    "estadio": "Estadio Ciudad de Caseros",
+    "ciudad": "Caseros, Provincia de Buenos Aires",
+    "zona": "Caseros, Provincia de Buenos Aires"
+   }
+  },
+  "estudiantesrc": {
+   "club": "Estudiantes (RC)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estudiantes-rio-cuarto/bheaf",
+    "estadio": "Estadio Ciudad de Río Cuarto",
+    "ciudad": "Ciudad de Río Cuarto, Provincia de Córdoba",
+    "zona": "Ciudad de Río Cuarto, Provincia de Córdoba"
+   }
+  },
+  "excursionistas": {
+   "club": "Excursionistas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/excursionistas/baheh",
+    "estadio": "Estadio de Excursionistas",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "ferro": {
+   "club": "Ferro",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ferro-carril-oeste/hcbi",
+    "estadio": "Arq. Ricardo Etcheverry (Buenos Aires)",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "gimnasiajujuy": {
+   "club": "Gimnasia (J)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-jujuy/iib",
+    "estadio": "23 de Agosto (San Salvador de Jujuy)",
+    "ciudad": "San Salvador de Jujuy, Provincia de Jujuy",
+    "zona": "San Salvador de Jujuy, Provincia de Jujuy"
+   }
+  },
+  "gimnasiatiro": {
+   "club": "Gimnasia y Tiro",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-y-tiro/jchi",
+    "estadio": "Estadio El Gigante del Norte",
+    "ciudad": "Salta, Provincia de Salta",
+    "zona": "Salta, Provincia de Salta"
+   }
+  },
+  "losandes": {
+   "club": "Los Andes",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/los-andes/hbai",
+    "estadio": "Estadio Eduardo Gallardón",
+    "ciudad": "Lomas de Zamora, Provincia de Buenos Aires",
+    "zona": "Lomas de Zamora, Provincia de Buenos Aires"
+   }
+  },
+  "midland": {
+   "club": "Midland",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ferrocarril-midland/bbjcj",
+    "estadio": "Estadio Ferrocarril Midland",
+    "ciudad": "Libertad, Provincia de Buenos Aires",
+    "zona": "Libertad, Provincia de Buenos Aires"
+   }
+  },
+  "mitre": {
+   "club": "Mitre (SdE)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/mitre-sde/bbjcd",
+    "estadio": "Estadio Aurinegro",
+    "ciudad": "Santiago del Estero, Prov. de Santiago del Estero",
+    "zona": "Santiago del Estero, Prov. de Santiago del Estero"
+   }
+  },
+  "patronato": {
+   "club": "Patronato",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/patronato/iche",
+    "estadio": "Estadio Presbítero Bartolomé Grella",
+    "ciudad": "Paraná, Provincia de Entre Ríos",
+    "zona": "Paraná, Provincia de Entre Ríos"
+   }
+  },
+  "quilmes": {
+   "club": "Quilmes",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/quilmes/hccf",
+    "estadio": "Estadio Centenario Ciudad de Quilmes",
+    "ciudad": "Quilmes, Provincia de Buenos Aires",
+    "zona": "Quilmes, Provincia de Buenos Aires"
+   }
+  },
+  "racingcba": {
+   "club": "Racing (Cba.)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/racing-cordoba/jcih",
+    "estadio": "Estadio Miguel Sancho",
+    "ciudad": "Ciudad de Córdoba, Provincia de Córdoba",
+    "zona": "Ciudad de Córdoba, Provincia de Córdoba"
+   }
+  },
+  "sanmartinformosa": {
+   "club": "San Martín (F)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-de-formosa/cijea",
+    "estadio": "Estadio 17 de Octubre",
+    "ciudad": "Ciudad de Formosa, Provincia de Formosa",
+    "zona": "Ciudad de Formosa, Provincia de Formosa"
+   }
+  },
+  "sanmartinsj": {
+   "club": "San Martín (SJ)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin/hcai",
+    "estadio": "Estadio Ingeniero Hilario Sánchez",
+    "ciudad": "San Juan, Provincia de San Juan",
+    "zona": "San Juan, Provincia de San Juan"
+   }
+  },
+  "sanmartintuc": {
+   "club": "San Martín (T)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-de-tucuman/hchb",
+    "estadio": "La Ciudadela",
+    "ciudad": "San Miguel de Tucumán, Provincia de Tucumán",
+    "zona": "San Miguel de Tucumán, Provincia de Tucumán"
+   }
+  },
+  "santelmo": {
+   "club": "San Telmo",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-telmo/hbbb",
+    "estadio": "Estadio Dr. Osvaldo Francisco Baletto",
+    "ciudad": "Avellaneda, Provincia de Buenos Aires",
+    "zona": "Avellaneda, Provincia de Buenos Aires"
+   }
+  },
+  "temperley": {
+   "club": "Temperley",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/temperley/hbac",
+    "estadio": "Estadio Alfredo Martín Beranger",
+    "ciudad": "Temperley, Provincia de Buenos Aires",
+    "zona": "Temperley, Provincia de Buenos Aires"
+   }
+  },
+  "tristansuarez": {
+   "club": "Tristán Suárez",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/tristan-suarez/hbbd",
+    "estadio": "Estadio 20 de Octubre",
+    "ciudad": "Ezeiza, Provincia de Buenos Aires",
+    "zona": "Ezeiza, Provincia de Buenos Aires"
+   }
+  },
+  "nuevejulio": {
+   "club": "9 de Julio (R)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/9-de-julio-rafaela/hdffa",
+    "estadio": "Estadio Germán Malacho Soltermam",
+    "ciudad": "Rafaela, Provincia de Santa Fe",
+    "zona": "Rafaela, Provincia de Santa Fe"
+   }
+  },
+  "zapla": {
+   "club": "Altos Hornos Zapla"
+  },
+  "alvarado": {
+   "club": "Alvarado",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/alvarado/badei",
+    "estadio": "Estadio José María Minella",
+    "ciudad": "Mar del Plata, Provincia de Buenos Aires",
+    "zona": "Mar del Plata, Provincia de Buenos Aires"
+   }
+  },
+  "argmontemaiz": {
+   "club": "Argentino (MM)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-mm/gjfcc",
+    "estadio": "Estadio Modesto Marrone",
+    "ciudad": "Monte Maiz, Córdoba",
+    "zona": "Monte Maiz, Córdoba"
+   }
+  },
+  "atenas": {
+   "club": "Atenas (RC)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/scyb-atenas/hdggf",
+    "estadio": "Estadio 9 de Julio",
+    "ciudad": "Río Cuarto, Provincia de Córdoba",
+    "zona": "Río Cuarto, Provincia de Córdoba"
+   }
+  },
+  "atsanmartinmza": {
+   "club": "Atl. San Martín (M)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-mendoza/bbjbg",
+    "estadio": "Estadio General José de San Martín",
+    "ciudad": "San Martín, Provincia de Mendoza",
+    "zona": "San Martín, Provincia de Mendoza"
+   }
+  },
+  "bmitre": {
+   "club": "Bartolomé Mitre",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-bartolome-mitre-(posadas)/iebih",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "bocaunidos": {
+   "club": "Boca Unidos",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/boca-unidos/hcce",
+    "estadio": "Estadio Leoncio Benítez",
+    "ciudad": "Corrientes, Provincia de Corrientes",
+    "zona": "Corrientes, Provincia de Corrientes"
+   }
+  },
+  "circulo": {
+   "club": "Círculo Deportivo",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/circulo-deportivo/fhagc",
+    "estadio": "Estadio Guillermo Trama",
+    "ciudad": "Comandante Nicanor Otamendi, Pr. de Buenos Aires",
+    "zona": "Comandante Nicanor Otamendi, Pr. de Buenos Aires"
+   }
+  },
+  "costabrava": {
+   "club": "Costa Brava",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/costa-brava-(gral-pico)/ieddg",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "defbelgranovr": {
+   "club": "Def. Belgrano (VR)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-belgrano-(vr)/beafg",
+    "estadio": "Estadio Salomón Boeseldín",
+    "ciudad": "Villa Ramallo, Provincia de Buenos Aires",
+    "zona": "Villa Ramallo, Provincia de Buenos Aires"
+   }
+  },
+  "vilelas": {
+   "club": "Def. P. Vilelas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-de-vilelas-(puerto-vilelas)/jbifb",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "rincon": {
+   "club": "Dep. Rincón",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-rincon/fajej",
+    "estadio": "Estadio Elías Moisés Gómez",
+    "ciudad": "Rincón de Los Sauces, Provincia del Neuquén",
+    "zona": "Rincón de Los Sauces, Provincia del Neuquén"
+   }
+  },
+  "douglashaig": {
+   "club": "Douglas Haig",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/douglas-haig/jcig",
+    "estadio": "Estadio Miguel Morales",
+    "ciudad": "Pergamino, Provincia de Buenos Aires",
+    "zona": "Pergamino, Provincia de Buenos Aires"
+   }
+  },
+  "linqueno": {
+   "club": "El Linqueño",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/el-linqueno/bbjcf",
+    "estadio": "Estadio Leonardo Costa",
+    "ciudad": "Lincoln, Provincia de Buenos Aires",
+    "zona": "Lincoln, Provincia de Buenos Aires"
+   }
+  },
+  "escobar": {
+   "club": "Escobar FC",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/escobar-fc-(ing.-maschwitz)/jbiaa",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "fadep": {
+   "club": "FADEP",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/fundacion-amigos-por-el-deporte/iebea",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "germinal": {
+   "club": "Germinal",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/germinal/cijfa",
+    "estadio": "Estadio El Fortín",
+    "ciudad": "Rawson, Provincia del Chubut",
+    "zona": "Rawson, Provincia del Chubut"
+   }
+  },
+  "gimcdu": {
+   "club": "Gimnasia (CdU)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/gimnasia-de-concepcion-del-uruguay/jcif",
+    "estadio": "Estadio Manuel y Ramón Núñez",
+    "ciudad": "Concepción del Uruguay, Provincia de Entre Rios",
+    "zona": "Concepción del Uruguay, Provincia de Entre Rios"
+   }
+  },
+  "gimchivilcoy": {
+   "club": "Gimnasia (Chiv.)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/cscyd-gimnasia-y-esgrima-(chivilcoy)/ieega",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "guemes": {
+   "club": "Güemes",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-atletico-guemes/cijej",
+    "estadio": "Estadio Arturo Jiya Miranda",
+    "ciudad": "Santiago del Estero, Prov. de Santiago del Estero",
+    "zona": "Santiago del Estero, Prov. de Santiago del Estero"
+   }
+  },
+  "gbrown": {
+   "club": "Guillermo Brown",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/guillermo-brown/igeh",
+    "estadio": "Estadio Raúl Conti",
+    "ciudad": "Puerto Madryn, Provincia de Chubut",
+    "zona": "Puerto Madryn, Provincia de Chubut"
+   }
+  },
+  "huracaniw": {
+   "club": "Huracán (IW)"
+  },
+  "huracanlh": {
+   "club": "Huracán (LH)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/huracan-las-heras/cdbje",
+    "estadio": "Estadio General San Martín",
+    "ciudad": "Las Heras, Provincia de Mendoza",
+    "zona": "Las Heras, Provincia de Mendoza"
+   },
+   "wp": {
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Hurac%C3%A1n",
+    "estadio": "Tomás Adolfo Ducó",
+    "otro": "* Sede",
+    "ubicacion": "Av. Amancio Alcorta 2570,"
+   }
+  },
+  "indchivilcoy": {
+   "club": "Independiente (Ch.)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/independiente-chivilcoy/cbjbf",
+    "estadio": "Estadio Raúl Orlando Lungarzo",
+    "ciudad": "Chivilcoy, Provincia de Buenos Aires",
+    "zona": "Chivilcoy, Provincia de Buenos Aires"
+   }
+  },
+  "antoniana": {
+   "club": "Juv. Antoniana",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-antoniana/jchh",
+    "estadio": "Estadio Fray Honorato Pistoia",
+    "ciudad": "Ciudad de Salta, Provincia de Salta",
+    "zona": "Ciudad de Salta, Provincia de Salta"
+   }
+  },
+  "juventudunidag": {
+   "club": "Juventud Unida (G)"
+  },
+  "juventudsl": {
+   "club": "Juventud Unida (SL)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-unida-san-luis/jcib",
+    "estadio": "Estadio Mario Sebastián Diez",
+    "ciudad": "San Luis, Provincia de San Luis",
+    "zona": "San Luis, Provincia de San Luis"
+   }
+  },
+  "kimberley": {
+   "club": "Kimberley",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/kimberley-mar-del-plata/ehbej",
+    "estadio": "Estadio José Alberto Valle",
+    "ciudad": "Mar del Plata, Provincia de Buenos Aires",
+    "zona": "Mar del Plata, Provincia de Buenos Aires"
+   }
+  },
+  "olimpo": {
+   "club": "Olimpo",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/olimpo-de-bahia-blanca/hcbg",
+    "estadio": "Estadio Roberto Natalio Carminatti",
+    "ciudad": "Bahía Blanca, Provincia de Buenos Aires",
+    "zona": "Bahía Blanca, Provincia de Buenos Aires"
+   }
+  },
+  "pacificoga": {
+   "club": "Pacífico (GA)"
+  },
+  "sarmientolb": {
+   "club": "Sarmiento (LB)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sarmiento-de-la-banda/hjffj",
+    "estadio": "Estadio Ciudad de la Banda",
+    "ciudad": "La Banda, Provincia de Santiago del Estero",
+    "zona": "La Banda, Provincia de Santiago del Estero"
+   }
+  },
+  "soldeamerica": {
+   "club": "Sol de América (F)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sol-de-america/cbjca",
+    "estadio": "Estadio Club Sol de América Formosa",
+    "ciudad": "Ciudad de Formosa, Provincia de Formosa",
+    "zona": "Ciudad de Formosa, Provincia de Formosa"
+   }
+  },
+  "sportivobelgrano": {
+   "club": "Sp. Belgrano",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-belgrano/jcie",
+    "estadio": "Estadio Juan Pablo Francia",
+    "ciudad": "San Francisco, Provincia de Córdoba",
+    "zona": "San Francisco, Provincia de Córdoba"
+   }
+  },
+  "lasparejas": {
+   "club": "Sp. Las Parejas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-las-parejas/ceeaj",
+    "estadio": "Estadio La Perrera",
+    "ciudad": "Las Parejas, Provincia de Santa Fe",
+    "zona": "Las Parejas, Provincia de Santa Fe"
+   }
+  },
+  "villamitre": {
+   "club": "Villa Mitre",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/villa-mitre/bbjaf",
+    "estadio": "Estadio El Fortín",
+    "ciudad": "Bahía Blanca, Provincia de Buenos Aires",
+    "zona": "Bahía Blanca, Provincia de Buenos Aires"
+   }
+  },
+  "acassuso": {
+   "club": "Acassuso",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/acassuso/hbbi",
+    "estadio": "Estadio La Quema",
+    "ciudad": "San Isidro, Provincia de Buenos Aires",
+    "zona": "San Isidro, Provincia de Buenos Aires"
+   }
+  },
+  "argentinomerlo": {
+   "club": "Argentino (M)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-merlo/bdgid",
+    "estadio": "Estadio Juan Carlos Brieva",
+    "ciudad": "Merlo, Provincia de Buenos Aires",
+    "zona": "Merlo, Provincia de Buenos Aires"
+   }
+  },
+  "argentinoquilmes": {
+   "club": "Argentino (Q)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-quilmes/bbjdg",
+    "estadio": "Doctor Isidoro Iriarte",
+    "ciudad": "Quilmes, Provincia de Buenos Aires",
+    "zona": "Quilmes, Provincia de Buenos Aires"
+   }
+  },
+  "berazategui": {
+   "club": "Berazategui",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/berazategui/bbiia",
+    "estadio": "Estadio Norman Lee",
+    "ciudad": "Berazategui, Provincia de Buenos Aires",
+    "zona": "Berazategui, Provincia de Buenos Aires"
+   }
+  },
+  "brownadrogue": {
+   "club": "Brown (A)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/brown-adrogue/hbbj",
+    "estadio": "Lorenzo Arandilla (Almirante Brown)",
+    "ciudad": "Almirante Brown, Provincia de Buenos Aires",
+    "zona": "Almirante Brown, Provincia de Buenos Aires"
+   }
+  },
+  "camioneros": {
+   "club": "Camioneros",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/camioneros/bheac",
+    "estadio": "Estadio Hugo Moyano",
+    "ciudad": "Estéban Echeverría, Provincia de Buenos Aires",
+    "zona": "Estéban Echeverría, Provincia de Buenos Aires"
+   }
+  },
+  "comunicaciones": {
+   "club": "Comunicaciones",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/comunicaciones/hbca",
+    "estadio": "Estadio Alfredo Ramos",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "defensoresunidos": {
+   "club": "Def. Unidos",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-unidos/bbjdc",
+    "estadio": "Estadio Gigante de Villa Fox",
+    "ciudad": "Zárate, Provincia de Buenos Aires",
+    "zona": "Zárate, Provincia de Buenos Aires"
+   }
+  },
+  "armenio": {
+   "club": "Dep. Armenio",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-armenio/hbaj",
+    "estadio": "Estadio Armenia",
+    "ciudad": "Ingeniero Maschwitz, Provincia de Buenos Aires",
+    "zona": "Ingeniero Maschwitz, Provincia de Buenos Aires"
+   }
+  },
+  "deportivomerlo": {
+   "club": "Dep. Merlo",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-merlo/hccc",
+    "estadio": "Estadio José Manuel Moreno",
+    "ciudad": "Parque San Martín, Provincia de Buenos Aires",
+    "zona": "Parque San Martín, Provincia de Buenos Aires"
+   }
+  },
+  "docksud": {
+   "club": "Dock Sud",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-dock-sud/bbiie",
+    "estadio": "Estadio de los Inmigrantes",
+    "ciudad": "Avellaneda, Provincia de Buenos Aires",
+    "zona": "Avellaneda, Provincia de Buenos Aires"
+   }
+  },
+  "flandria": {
+   "club": "Flandria",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/flandria/hbbe",
+    "estadio": "Estadio Carlos V",
+    "ciudad": "Luján, Provincia de Buenos Aires",
+    "zona": "Luján, Provincia de Buenos Aires"
+   }
+  },
+  "laferrere": {
+   "club": "Laferrere",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-laferrere/bbiic",
+    "estadio": "Estadio Deportivo Laferrere",
+    "ciudad": "Gregorio de Laferrere, Provincia de Buenos Aires",
+    "zona": "Gregorio de Laferrere, Provincia de Buenos Aires"
+   }
+  },
+  "liniers": {
+   "club": "Liniers",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/liniers/bbjdi",
+    "estadio": "Estadio Juan Antonio Arias",
+    "ciudad": "La Matanza, Provincia de Buenos Aires",
+    "zona": "La Matanza, Provincia de Buenos Aires"
+   }
+  },
+  "lujan": {
+   "club": "Luján",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-lujan/bbjaa",
+    "estadio": "Primero de Abril",
+    "ciudad": "Luján, Provincia de Buenos Aires",
+    "zona": "Luján, Provincia de Buenos Aires"
+   }
+  },
+  "nuevachicago": {
+   "club": "Nueva Chicago",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/nueva-chicago/bcai",
+    "estadio": "Estadio República de Mataderos",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "realpilar": {
+   "club": "Real Pilar",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/real-pilar/ejhdc",
+    "estadio": "Estadio Municipal de Pilar",
+    "ciudad": "Partido de Pilar, Provincia de Buenos Aires",
+    "zona": "Partido de Pilar, Provincia de Buenos Aires"
+   }
+  },
+  "sanmartinburzaco": {
+   "club": "San Martín (B)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/san-martin-burzaco/bedhe",
+    "estadio": "Estadio Francisco Boga",
+    "ciudad": "Burzaco, Provincia de Buenos Aires",
+    "zona": "Burzaco, Provincia de Buenos Aires"
+   }
+  },
+  "sanmiguel": {
+   "club": "San Miguel",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-san-miguel/bbiji",
+    "estadio": "Complejo Olímpico del Club Atlético San Miguel",
+    "ciudad": "Los Polvorines, Provincia de Buenos Aires",
+    "zona": "Los Polvorines, Provincia de Buenos Aires"
+   }
+  },
+  "sportivoitaliano": {
+   "club": "Sp. Italiano",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-italiano/hccg",
+    "estadio": "Estadio República de Italia",
+    "ciudad": "La Matanza, Provincia de Buenos Aires",
+    "zona": "La Matanza, Provincia de Buenos Aires"
+   }
+  },
+  "talleresre": {
+   "club": "Talleres (RE)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/talleres-re/bbijj",
+    "estadio": "Estadio Pablo Comelli",
+    "ciudad": "Remedios Escalada, Provincia de Buenos Aires",
+    "zona": "Remedios Escalada, Provincia de Buenos Aires"
+   }
+  },
+  "villadalmine": {
+   "club": "Villa Dálmine",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/villa-dalmine/jiai",
+    "estadio": "Estadio El Coliseo de Mitre y Puccini",
+    "ciudad": "Campana, Provincia de Buenos Aires",
+    "zona": "Campana, Provincia de Buenos Aires"
+   }
+  },
+  "villasancarlos": {
+   "club": "Villa S. Carlos",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/villa-san-carlos/hbah",
+    "estadio": "Estadio Genancio Sálice",
+    "ciudad": "Berisso, Provincia de Buenos Aires",
+    "zona": "Berisso, Provincia de Buenos Aires"
+   }
+  },
+  "argentinorosario": {
+   "club": "Argentino (R)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/argentino-rosario/bbjdj",
+    "estadio": "Estadio José María Olaeta",
+    "ciudad": "Rosario, Provincia de Santa Fe",
+    "zona": "Rosario, Provincia de Santa Fe"
+   }
+  },
+  "atlas": {
+   "club": "Atlas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-atlas/bbjde",
+    "estadio": "Estadio Ricardo Puga",
+    "ciudad": "General Rodríguez, Provincia de Buenos Aires",
+    "zona": "General Rodríguez, Provincia de Buenos Aires"
+   }
+  },
+  "barrancas": {
+   "club": "Barrancas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/barrancas-futbol-club/hjbef",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "canuelas": {
+   "club": "Cañuelas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/canuelas/bbjef",
+    "estadio": "Estadio Jorge Alfredo Arín",
+    "ciudad": "Cañuelas, Provincia de Buenos Aires",
+    "zona": "Cañuelas, Provincia de Buenos Aires"
+   }
+  },
+  "centralballester": {
+   "club": "Central Ballester",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-ballester/bedhc",
+    "estadio": "Estadio de Central Ballester",
+    "ciudad": "José León Suárez, Provincia de Buenos Aires",
+    "zona": "José León Suárez, Provincia de Buenos Aires"
+   }
+  },
+  "centralcordobarosario": {
+   "club": "Central Cba. (R)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-cordoba-de-rosario/hbbf",
+    "estadio": "Estadio Gabino Sosa",
+    "ciudad": "Rosario, Provincia de Santa Fe",
+    "zona": "Rosario, Provincia de Santa Fe"
+   }
+  },
+  "centroespanol": {
+   "club": "Centro Español",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/centro-espanol/bbjee",
+    "estadio": "Estadio de Ituzaingó",
+    "ciudad": "Ituzaingó, Provincia de Buenos Aires",
+    "zona": "Ituzaingó, Provincia de Buenos Aires"
+   }
+  },
+  "claypole": {
+   "club": "Claypole",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/claypole/bbijh",
+    "estadio": "Estadio Rodolfo Vicente Capocasa",
+    "ciudad": "Claypole, Provincia de Buenos Aires",
+    "zona": "Claypole, Provincia de Buenos Aires"
+   }
+  },
+  "cambaceres": {
+   "club": "Def. de Cambaceres",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-cambaceres/bbijg",
+    "estadio": "Estadio 12 de Octubre",
+    "ciudad": "Ensenada, Provincia de Buenos Aires",
+    "zona": "Ensenada, Provincia de Buenos Aires"
+   }
+  },
+  "espanol": {
+   "club": "Dep. Español",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-espanol/hbad",
+    "estadio": "Estadio Nueva España",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "paraguayo": {
+   "club": "Dep. Paraguayo",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-paraguayo/bbjed",
+    "estadio": "Estadio de Deportivo Paraguayo",
+    "ciudad": "Gonzalez Catán, Provincia de Buenos Aires",
+    "zona": "Gonzalez Catán, Provincia de Buenos Aires"
+   }
+  },
+  "porvenir": {
+   "club": "El Porvenir",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/el-porvenir/bbjec",
+    "estadio": "Estadio Gildo Francisco Ghersinich",
+    "ciudad": "Gerli, Provincia de Buenos Aires",
+    "zona": "Gerli, Provincia de Buenos Aires"
+   }
+  },
+  "estrelladelsur": {
+   "club": "Estrella d. Sur",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estrella-del-sur/hjbfb",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "fenix": {
+   "club": "Fénix",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-fenix/bdgjd",
+    "estadio": "Estadio José Manuel Moreno",
+    "ciudad": "Parque San Martín, Provincia de Buenos Aires",
+    "zona": "Parque San Martín, Provincia de Buenos Aires"
+   }
+  },
+  "lamadrid": {
+   "club": "Gral. Lamadrid",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/general-lamadrid/jaff",
+    "estadio": "Estadio Enrique VI",
+    "ciudad": "Capital Federal, Ciudad de Buenos Aires",
+    "zona": "Capital Federal, Ciudad de Buenos Aires"
+   }
+  },
+  "ituzaingo": {
+   "club": "Ituzaingó",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ituzaingo/bbjdd",
+    "estadio": "Estadio de Ituzaingó",
+    "ciudad": "Ituzaingó, Provincia de Buenos Aires",
+    "zona": "Ituzaingó, Provincia de Buenos Aires"
+   }
+  },
+  "jjurquiza": {
+   "club": "J. J. Urquiza",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/justo-jose-urquiza/bfjej",
+    "estadio": "Estadio Ramón Roque Martín",
+    "ciudad": "Loma Hermosa, Provincia de Buenos Aires",
+    "zona": "Loma Hermosa, Provincia de Buenos Aires"
+   }
+  },
+  "juventudunida": {
+   "club": "Juventud Unida",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-unida-sm/bejfe",
+    "estadio": "Ciudad de San Miguel",
+    "ciudad": "Muñiz",
+    "zona": "Muñiz"
+   }
+  },
+  "alem": {
+   "club": "L. N. Alem",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/leandro-n.-alem/bbjac",
+    "estadio": "Estadio Leandro Nicéforo Alem",
+    "ciudad": "General Rodríguez, Provincia de Buenos Aires",
+    "zona": "General Rodríguez, Provincia de Buenos Aires"
+   }
+  },
+  "leones": {
+   "club": "Leones",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/leones-de-rosario-fc/jcbji",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "lugano": {
+   "club": "Lugano",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/ca-lugano/bedhd",
+    "estadio": "Estadio José María Moraños",
+    "ciudad": "La Matanza, Provincia de Buenos Aires",
+    "zona": "La Matanza, Provincia de Buenos Aires"
+   }
+  },
+  "mercedes": {
+   "club": "Mercedes",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/mercedes/gjiac",
+    "estadio": "Estadio Liga Mercedes",
+    "ciudad": "Mercedes, Provincia de Buenos Aires",
+    "zona": "Mercedes, Provincia de Buenos Aires"
+   }
+  },
+  "puertonuevo": {
+   "club": "Puerto Nuevo",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/puerto-nuevo/bbjab",
+    "estadio": "Estadio Rubén Carlos Vallejos",
+    "ciudad": "Campana, Provincia de Buenos Aires",
+    "zona": "Campana, Provincia de Buenos Aires"
+   }
+  },
+  "sacachispas": {
+   "club": "Sacachispas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sacachispas/bbihj",
+    "estadio": "Estadio Beto Larrosa",
+    "ciudad": "Villa Soldati, CABA",
+    "zona": "Villa Soldati, CABA"
+   }
+  },
+  "sportivobarracas": {
+   "club": "Sp. Barracas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/sportivo-barracas/bedhb",
+    "estadio": "Estadio Nuevo Francisco Urbano",
+    "ciudad": "Morón, Provincia de Buenos Aires",
+    "zona": "Morón, Provincia de Buenos Aires"
+   }
+  },
+  "uai": {
+   "club": "UAI Urquiza",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/uai-urquiza/bbgcj",
+    "estadio": "Estadio Monumental de Villa Lynch",
+    "ciudad": "General San Martín, Provincia de buenos Aires",
+    "zona": "General San Martín, Provincia de buenos Aires"
+   }
+  },
+  "victorianoarenas": {
+   "club": "V. Arenas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/victoriano-arenas/bbjdh",
+    "estadio": "Estadio Saturnino Moure",
+    "ciudad": "Avellaneda, Provincia de Buenos Aires",
+    "zona": "Avellaneda, Provincia de Buenos Aires"
+   }
+  },
+  "yupanqui": {
+   "club": "Yupanqui",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/yupanqui/bbjdf",
+    "estadio": "Estadio Ciudad Evita",
+    "ciudad": "Ciudad Evita, Buenos Aires",
+    "zona": "Ciudad Evita, Buenos Aires"
+   }
+  },
+  "alumni": {
+   "club": "Alumni (LH)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/alumni-(los-hornos)/jejdg",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "atpilar": {
+   "club": "Atl. Pilar",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-atletico-pilar/hjbei",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "belgranozarate": {
+   "club": "Belgrano (Z)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-atletico-belgrano-(zarate)/hjbeg",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "bacity": {
+   "club": "Buenos Aires City",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/buenos-aires-city-fc/jejdh",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "controlorientado": {
+   "club": "Control Orientado",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/academia-control-orientado/jdjed",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "defglew": {
+   "club": "Def. de Glew",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensores-de-glew/hjbeh",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "metalurgico": {
+   "club": "Dep. Metalúrgico",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-deportivo-metalurgico/hjbej",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "estrellaberisso": {
+   "club": "Estrella (Berisso)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/estrella-de-berisso/hjbfa",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "everton": {
+   "club": "Everton (LP)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/everton-de-la-plata/hjbfc",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "fcezeiza": {
+   "club": "FC Ezeiza",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/futbol-club-ezeiza/hjbfg",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "juventudbernal": {
+   "club": "Juventud (Bernal)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud-de-bernal/hjbfe",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "mandarinas": {
+   "club": "Las Mandarinas",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/las-mandarinas-(brandsen)/jbiaj",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "hacoaj": {
+   "club": "Náutico Hacoaj",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/club-nautico-hacoaj/hjbfd",
+    "estadio": "Estadio Shimon Peres",
+    "ciudad": "Tigre, Provincia de Buenos Aires",
+    "zona": "Tigre, Provincia de Buenos Aires"
+   }
+  },
+  "sat": {
+   "club": "SAT",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/social-atletico-television/hjbfh",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "udprovincial": {
+   "club": "U. D. Provincial",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/union-deportivo-provincial/hjbff",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "uribelarrea": {
+   "club": "Uribelarrea FC",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/uribelarrea-fc-(uribelarrea)/jbiaf",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "uy_albion": {
+   "club": "Albion",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/albion/fbfcc",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "uy_boston": {
+   "club": "Boston River",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/boston-river/bcghd",
+    "estadio": "Estadio Municipal Parque Artigas",
+    "ciudad": "Las Piedras",
+    "zona": "Las Piedras"
+   }
+  },
+  "uy_central": {
+   "club": "Central Español",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/central-espanol/babjd",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "uy_cerro": {
+   "club": "Cerro",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/cerro/hehh",
+    "estadio": "Estadio Monumental Luis Tróccoli",
+    "ciudad": "Montevideo",
+    "zona": "Montevideo"
+   }
+  },
+  "uy_cerrolargo": {
+   "club": "Cerro Largo"
+  },
+  "uy_danubio": {
+   "club": "Danubio"
+  },
+  "uy_defensor": {
+   "club": "Defensor Sporting",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/defensor-sporting/hgdj",
+    "estadio": "Estadio Luis Franzini",
+    "ciudad": "Montevideo",
+    "zona": "Montevideo"
+   }
+  },
+  "uy_maldonado": {
+   "club": "Deportivo Maldonado",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/deportivo-maldonado/beagc",
+    "estadio": "Estadio Domingo Burgueño Miguel",
+    "ciudad": "Maldonado",
+    "zona": "Maldonado"
+   }
+  },
+  "uy_juventud": {
+   "club": "Juventud (UY)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/juventud/babjc",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "uy_liverpool": {
+   "club": "Liverpool (UY)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/liverpool-montevideo/idfi",
+    "estadio": "Estadio Belvedere",
+    "ciudad": "Montevideo",
+    "zona": "Montevideo"
+   }
+  },
+  "uy_torque": {
+   "club": "Montevideo City Torque",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/montevideo-city-torque/bcghf",
+    "estadio": null,
+    "ciudad": null,
+    "zona": null
+   }
+  },
+  "uy_wanderers": {
+   "club": "Montevideo Wanderers",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/montevideo-wanderers/igbe",
+    "estadio": "Parque Alfredo Víctor Viera",
+    "ciudad": "Montevideo",
+    "zona": "Montevideo"
+   }
+  },
+  "uy_nacional": {
+   "club": "Nacional (UY)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/nacional/hehi",
+    "estadio": "Estadio Gran Parque Central",
+    "ciudad": "Montevideo",
+    "zona": "Montevideo"
+   }
+  },
+  "uy_penarol": {
+   "club": "Peñarol",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/penarol/hhgg",
+    "estadio": "Estadio Campeón del Siglo",
+    "ciudad": "Montevideo",
+    "zona": "Montevideo"
+   }
+  },
+  "uy_progreso": {
+   "club": "Progreso"
+  },
+  "uy_racing": {
+   "club": "Racing (UY)",
+   "pr": {
+    "url": "https://www.promiedos.com.ar/team/racing-club-montevideo/haih",
+    "estadio": "Parque Osvaldo Roberto",
+    "ciudad": "Montevideo",
+    "zona": "Montevideo"
+   }
+  },
+  "uy_atenas": {
+   "club": "Atenas (UY)"
+  },
+  "uy_cerrito": {
+   "club": "Cerrito"
+  },
+  "uy_colon": {
+   "club": "Colón (UY)"
+  },
+  "uy_fenix": {
+   "club": "Fénix"
+  },
+  "uy_huracan": {
+   "club": "Huracán (UY)"
+  },
+  "uy_laluz": {
+   "club": "La Luz"
+  },
+  "uy_miramar": {
+   "club": "Miramar Misiones"
+  },
+  "uy_oriental": {
+   "club": "Oriental"
+  },
+  "uy_paysandu": {
+   "club": "Paysandú FC"
+  },
+  "uy_plaza": {
+   "club": "Plaza Colonia"
+  },
+  "uy_rentistas": {
+   "club": "Rentistas"
+  },
+  "uy_riverplate": {
+   "club": "River Plate (UY)"
+  },
+  "uy_tacuarembo": {
+   "club": "Tacuarembó"
+  },
+  "uy_uruguaymvd": {
+   "club": "Uruguay Montevideo"
+  }
+ }
+}
