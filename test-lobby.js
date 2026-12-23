@@ -46,7 +46,7 @@ const T=D.DIVS.find(d=>d.id=='ar1').teams.map(t=>t.id);
   let hv=null;E.listen(room,'h',v=>hv=v);ok(hv&&hv.pr===1&&hv.pls[0].me===1,'la vista avisa si la sala es privada y marca tu lugar');}
  console.log('\n== filosofía online');
  {const room='lb8';E.act({a:'create',pid:'h',name:'Host',room,cfg:{div:'ar1',fmt:'liga1',n:4},phil:'rustica'});const r=E.rooms[room];
-  E.act({a:'phil',pid:'h',room,v:''});ok(r.pl.h.phil=='rustica','una vez elegida no vuelve a «sin filosofía»');E.act({a:'phil',pid:'h',room,v:'ofensiva'});ok(r.pl.h.phil=='ofensiva','se puede cambiar por otra');}
+  E.act({a:'phil',pid:'h',room,v:''});ok(r.pl.h.phil=='rustica','una vez elegida no vuelve a «sin filosofía»');E.act({a:'phil',pid:'h',room,v:'ofensiva'});ok(r.pl.h.phil=='ofensiva','se puede cambiar por otra');r.phase='pre';E.act({a:'phil',pid:'h',room,v:'lirica'});ok(r.pl.h.phil=='ofensiva','después de la sala de espera ya no se cambia');r.phase='pick';}
  console.log('\n== salas oficiales: arrancan solas desde 2 personas');
  {E.CFG.ofWait=0.4;const abre=pid=>E.pubApi({op:'create',pid,name:pid,div:'ar2',fmt:'liga1',n:8,title:'B Nacional',oficial:'bnac'}).room,entra=(room,pid)=>E.pubApi({op:'play',room,pid,name:pid}),oye=(room,pid)=>E.listen(room,pid,()=>{});
   const T2=D.DIVS.find(d=>d.id=='ar2').teams.map(t=>t.id);let room=abre('o1'),r=E.rooms[room];oye(room,'o1');await sleep(700);

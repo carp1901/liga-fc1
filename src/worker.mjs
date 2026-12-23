@@ -1185,12 +1185,12 @@ export class RoomCoordinator {
     const spd = Math.max(0.5, Math.min(5, Number(room.spd) || 1)), now = Date.now();
     const elapsed = Math.max(0, Math.min(5000, now - (room.lastTickAt || now - 1000)));
     room.lastTickAt = now;
-    room.tickAcc = (room.tickAcc || 0) + elapsed * spd / 1000;
+    room.tk = Math.max(.05, Math.min(3, elapsed * spd / 1000));   // tiempo que representa este tick: el 2D y las esperas avanzan según el reloj real
+    room.tickAcc = Engine.CFG.auth2dServer ? 0 : (room.tickAcc || 0) + elapsed * spd / 1000;
     // Con el 2D en el servidor, un solo tick por alarma: repartir el trabajo para no pasar el límite de CPU por invocación (plan gratuito).
     const maxTicks = Engine.CFG.auth2dServer ? 1 : 8;
     const nTicks = Math.max(1, Math.min(maxTicks, Math.floor(room.tickAcc + 1e-6)));
     room.tickAcc = Math.max(0, room.tickAcc - nTicks);
-    if (Engine.CFG.auth2dServer) room.tickAcc = Math.min(1, room.tickAcc); // sin atrasos acumulados: el reloj sigue al ritmo de las alarmas
     for (let i = 0; i < nTicks; i++) Engine.tickRoom(code);
     await this.persist(code, true);
     for (const client of this.clients.values()) {

@@ -2007,6 +2007,7 @@ test("SERVER_2D=\"1\": el 2D del servidor juega por alarmas, sobrevive a un rein
         const p = m.pend;
         if (p && p.id != null) { if (p.sh == null) p.sh = p.kind ? "-" : "C"; if (p.dv == null) p.dv = p.kind ? "-" : "L"; }
       }
+      if (r) r.lastTickAt = Date.now() - 1000;   // el partido avanza según el tiempo real: acá pasó un segundo entre alarmas
       await coordinator.alarm();
     };
     const first = env.ROOMS.get(room).instance;
