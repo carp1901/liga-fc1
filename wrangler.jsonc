@@ -8,6 +8,8 @@
   // Workers Logs: guarda los console.error del Worker y de los Durable Objects (plan gratis: 200.000 registros por día, 3 días).
   // Se ven en el panel de Cloudflare: Workers → clash-futbol-edge → Logs. Nunca loguear datos personales ni CHAT_OWNER_ID.
   "observability": { "enabled": true },
+  // Tope de procesador por ejecución (30 s): un error no puede gastar de más. Solo existe en el plan pago.
+  "limits": { "cpu_ms": 30000 },
   // CHAT_OWNER_ID (id numérico de usuarios.id del propietario del chat) y DATABASE_URL son SECRETOS:
   // se cargan en el panel de Cloudflare o con "wrangler secret put", nunca acá. Sin CHAT_OWNER_ID válido nadie es propietario.
   // SERVER_2D: "1" activa el 2D autoritativo del servidor (unificación online/offline: el online usa el mismo motor que tu partido offline).
@@ -15,9 +17,9 @@
   "vars": {
     "FRONTEND_ORIGINS": "",
     "SERVER_2D": "1",
-    // Plan gratuito: tope de partidos con 2D por alarma (los demás, motor minuto a minuto). En "2" desde el 04/12/2026 para la prueba con amigos; volver a "1" si aparecen errores exceededCpu.
-    // PLAN PAGO DE WORKERS: poner "16" (cubre la liga de 20 y la copa de 32 completas) y publicar. La velocidad máxima de cada sala se ajusta sola (spdMax en public/engine.js).
-    "SERVER_2D_MAX": "2",
+    // Tope de partidos con 2D a la vez por sala (los demás, motor minuto a minuto). "16" cubre la liga de 20 y la copa de 32 completas. Plan pago desde el 23/12/2026.
+    // Vuelta atrás: "2" (lo que entraba en el plan gratis). La velocidad máxima de cada sala se ajusta sola (spdMax en public/engine.js).
+    "SERVER_2D_MAX": "16",
     // Salas oficiales del sistema (B Nacional, Promocional Amateur, Copa Capo del Sur): "1" las abre en Salas públicas y "0" las apaga.
     "SALAS_OFICIALES": "1"
   },

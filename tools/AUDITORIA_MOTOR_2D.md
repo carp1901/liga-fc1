@@ -1100,6 +1100,7 @@ Reporte del dueño, a x5:
 - **Velocidad máxima (`spdMax`, `engine.js`):** hasta 3 partidos con 2D, x5; hasta 6, x3; hasta 10, x2; más, x1. `r.spdW` guarda la que eligió el anfitrión y `r.spd` la que corre: en un mata-mata sube sola a medida que quedan menos partidos. El selector solo ofrece las posibles y avisa el máximo.
 - **Con el tope actual (`SERVER_2D_MAX=2`) no cambia nada:** el máximo es x5 en todas las salas.
 - **Al pagar el plan:** poner `SERVER_2D_MAX` en `"16"` en `wrangler.jsonc` y publicar el Worker. Las salas aleatorias comparten un reloj: entre todas quedan en 8 (`srvMaxR`).
+- **23/12/2026:** plan pago activo; `SERVER_2D_MAX` pasa a `"16"` y se agrega `limits.cpu_ms` (30 s).
 - **Pendiente de confirmar:** la CPU real de Cloudflare; si rinde menos que este contenedor, ajustar los cortes de `spdMax`.
 
 ### 18.27 Las filosofías online, parejas (lírica y ofensiva)
