@@ -18,8 +18,8 @@
     // Plan gratuito: tope de partidos con 2D por alarma (los demás, motor minuto a minuto). En "2" desde el 04/12/2026 para la prueba con amigos; volver a "1" si aparecen errores exceededCpu.
     // PLAN PAGO DE WORKERS: poner "16" (cubre la liga de 20 y la copa de 32 completas) y publicar. La velocidad máxima de cada sala se ajusta sola (spdMax en public/engine.js).
     "SERVER_2D_MAX": "2",
-    // Salas oficiales del sistema (B Nacional, Promocional Amateur, Copa Capo del Sur): "1" las abre en Salas públicas. Apagado hasta el lanzamiento.
-    "SALAS_OFICIALES": "0"
+    // Salas oficiales del sistema (B Nacional, Promocional Amateur, Copa Capo del Sur): "1" las abre en Salas públicas y "0" las apaga.
+    "SALAS_OFICIALES": "1"
   },
   // Copia diaria de la base al segundo proyecto de Neon (src/respaldo.mjs), a las 5:17 de Argentina. Necesita el secreto DATABASE_URL_RESPALDO; sin él no hace nada.
   "triggers": { "crons": ["17 8 * * *"] },

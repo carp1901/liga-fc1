@@ -1,17 +1,5 @@
 name: Regens - pruebas de carrera
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'public/player-regens.js'
-      - 'public/player-development.js'
-      - 'public/engine.js'
-      - 'public/data.js'
-      - 'public/squads.json'
-      - 'test-player-regens.js'
-      - 'test-career-regens.js'
-      - 'test-career-regens-multiseason.js'
-      - '.github/workflows/regens.yml'
   pull_request:
     branches: [main]
     paths:
@@ -22,6 +10,7 @@ on:
       - 'public/squads.json'
       - 'test-player-regens.js'
       - 'test-career-regens.js'
+      - 'test-career-regens-multiseason.js'
       - '.github/workflows/regens.yml'
 jobs:
   test:

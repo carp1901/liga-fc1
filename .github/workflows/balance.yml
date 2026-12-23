@@ -1,29 +1,7 @@
 name: Balance audit - Primera Nacional y Primera
+# Solo a mano: tarda unos 15 minutos y sus tests ya están en la batería completa que se corre antes de publicar.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'test-balance.js'
-      - 'test-promotion-balance.js'
-      - 'test-national-career-balance.js'
-      - 'test-auto-xi.js'
-      - '.github/workflows/balance.yml'
-      - 'public/engine.js'
-      - 'public/data.js'
-      - 'public/squads.js'
-  pull_request:
-    types: [opened, synchronize, reopened, edited]
-    branches: [main]
-    paths:
-      - 'public/engine.js'
-      - 'public/data.js'
-      - 'public/squads.js'
-      - 'test-balance.js'
-      - 'test-promotion-balance.js'
-      - 'test-national-career-balance.js'
-      - 'test-auto-xi.js'
-      - '.github/workflows/balance.yml'
 permissions:
   contents: read
 concurrency:
