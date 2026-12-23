@@ -6,6 +6,7 @@ let f = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (
 
 // 1) motor: ritmo y entretiempo propio (ver más abajo) y saque: la primera vista de cada tiempo ya trae la grabación del 2D (si no, la página saca por su cuenta y el saque se ve dos veces)
 { const E = require('./public/engine'); Object.assign(E.CFG, { offline: false, externalClock: true, auth2dServer: true, Sim: require('./public/sim2d').Sim });
+  { const P = E.CFG.Sim.prototype, mu = P.muerta; P.muerta = function () { const x = mu.call(this); this.presu = (this.presu || 0) + (x ? 1 / this.deadV : 1); return x; }; }   // la pelota parada se arma deadV veces más rápido: cada paso cuenta por el tiempo que ocupa
   const pid = ['a1', 'a2'], sin = [], vistos = new Set(); let R;
   E.act({ a: 'create', pid: 'a1', name: 'Uno', room: 'saque', cfg: { div: 'ar2', fmt: 'liga1', n: 4 } }); E.act({ a: 'join', pid: 'a2', name: 'Dos', room: 'saque' }); E.act({ a: 'join', pid: 'a3', name: 'Tres', room: 'saque' }); E.act({ a: 'join', pid: 'a4', name: 'Cuatro', room: 'saque' });
   E.listen('saque', 'a1', v => { if (['m1', 'm2'].includes(v.phase) && !vistos.has(v.phase)) { vistos.add(v.phase); const m = v.ms.find(x => x.a === v.me.team || x.b === v.me.team); if (!m || !m.sj) sin.push(v.phase); } });
@@ -20,7 +21,7 @@ let f = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (
     T.forEach((t, i) => { E.act({ a: i ? 'join' : 'create', room: c, pid: 'r' + i, name: 'R' + i, cfg: { div: 'ar2', fmt: 'liga1', n: 4 } }); E.listen(c, 'r' + i, x => { vs[i] = x; }); }); T.forEach((t, i) => E.act({ a: 'pick', room: c, pid: 'r' + i, team: t }));
     const r = E.rooms[c]; clearInterval(r.timer); r.spd = r.spdW = spd; T.forEach((t, i) => E.act({ a: 'ready', room: c, pid: 'r' + i, v: true })); let pasos = 0, ms = 0;
     for (let g = 0; g < 3000 && r.phase !== 'fin'; g++) { const dt = Math.max(250, 1000 / spd) + 60; now += dt; r.tk = dt * spd / 1000;
-      const a = (r.ms || []).map(m => [m.sim, m.sim && m.sim.n, m.rh > 0, m]); E.tickRoom(c); for (const [s, n, h, m] of a) { if (s && !h && s.n > n) { pasos += s.n - n; ms += dt; } else if (s && s.n !== n) mal.push('no esperó la repetición'); if (!h && m.rh > 0) pausas++; }
+      const a = (r.ms || []).map(m => [m.sim, m.sim && m.sim.n, m.rh > 0, m]); E.tickRoom(c); for (const [s, n, h, m] of a) { const pres = s ? s.presu || 0 : 0; if (s) s.presu = 0; if (s && !h && s.n > n) { pasos += pres; ms += dt; } else if (s && s.n !== n) mal.push('no esperó la repetición'); if (!h && m.rh > 0) pausas++; }
       if (r.phase === 'm1') for (const m of r.ms) if (m.halfDone) { const i = +m.a.slice(1); if (vs[i].phase === 'ht') propio++; else colgado++; }
       if (r.ms && r.ms.every(m => m.limit) && r.phase === 'm1' && new Set(r.ms.map(m => m.limit)).size > 1) addDist++; }
     if (r.phase !== 'fin') mal.push('x' + spd + ' no terminó'); if (Math.abs(pasos / ms * 1000 / (66 * spd) - 1) > .05) mal.push('x' + spd + ': ' + (pasos / ms * 1000).toFixed(0) + ' pasos/s'); goles += r.ms.reduce((s, m) => s + m.ga + m.gb, 0); E.removeRoom(c); }
