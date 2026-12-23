@@ -27,7 +27,8 @@ const caja = p => p.evaluate(() => { const b = document.querySelector('#cxend');
       await carrera(p, 'uy_wanderers');
       const ids = await p.evaluate(() => {
         const r = ENG.rooms[room], me = S.me.team, ids = Object.keys(r.table).sort((a, b) => a == me ? -1 : b == me ? 1 : 0), z = () => ({ pj: 0, g: 0, e: 0, p: 0, gf: 0, ga: 0, pts: 0 }), S0 = {}, S1 = {}, T = {};
-        ids.forEach((id, i) => { S0[id] = { ...z(), pj: 15, pts: i == 0 ? 40 : 10 + i % 5 }; S1[id] = { ...S0[id], pj: 22, pts: S0[id].pts + (i == 2 ? 60 : 3) }; T[id] = { ...S1[id], pj: 37, pts: S1[id].pts + (i == 1 ? 30 : 2) }; });
+        ids.forEach((id, i) => { S0[id] = { ...z(), pj: 7, pts: i == 2 ? 60 : 3 }; S1[id] = { ...S0[id], pj: 22, pts: S0[id].pts + (i == 0 ? 40 : 10 + i % 5) };   // Inicial, Apertura y Clausura
+          T[id] = { ...S1[id], pj: 37, pts: S1[id].pts + (i == 1 ? 30 : 2) }; });
         r.table = T; r.segT = [S0, S1]; r.round = r.total; r.phase = 'end'; r.ms = []; r.champ = ENG._uyEnd(r); post({ a: 'pause', v: 1 }); return ids.slice(0, 3);
       });
       await p.waitForFunction(() => /Jugar la definición/.test(document.querySelector('#cxend').innerText), null, { timeout: 8000 }).catch(() => {});

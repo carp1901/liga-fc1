@@ -1,12 +1,33 @@
-// Uruguay: promedio del descenso desde cero, Copa AUF (participantes de la carrera, pases libres por la tabla anterior y en mitades
+// Uruguay: formato 2027 (Torneo Inicial, Apertura, Clausura), promedio del descenso con los puntos de 2026, Copa AUF (participantes de la carrera, pases libres por la tabla anterior y en mitades
 // opuestas del cuadro) y finales de liga (Competencia/Intermedio) definidas por penales. node test-uruguay-reglas.js
 'use strict';
 const E = require('./public/engine'), D = require('./public/data');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
 E.CFG.offline = true; E.CFG.externalClock = true; E.CFG.fastWaits = true;
-// 1) promedio desde cero
+// 1) promedio: arrastra 2026 (dato real) y los ascendidos no traen nada
 const car = E.realNew({ lg: 'uy', me: { club: 'uy_central' } });
-ok(!car.error && car.uyh && Object.keys(car.uyh).length === 0, 'carrera nueva: la tabla del descenso (promedios) arranca sin partidos de una temporada anterior');
+ok(!car.error && Object.keys(car.uyh).length === 13 && car.uyh.uy_penarol.join() == '69,37' && car.uyh.uy_boston.join() == '40,37' && !['uy_plaza', 'uy_rentistas', 'uy_colon'].some(id => car.uyh[id]), 'carrera nueva: el promedio arrastra los puntos reales de 2026 de los 13 que siguen; los 3 ascendidos promedian solo esta temporada');
+// 1 bis) grupos del Torneo Inicial: los oficiales de 2027 y, después, los que salen de la Tabla Anual de la carrera
+{ const [A, B] = E.uySeries(E.uySeed(car)), eq = (a, b) => a.slice().sort().join() == b.split(' ').map(x => 'uy_' + x).sort().join();
+  ok(eq(A, 'penarol maldonado liverpool albion central juventud boston colon') && eq(B, 'torque racing nacional wanderers defensor cerro plaza rentistas'), 'Torneo Inicial 2027: los dos grupos son los oficiales');
+  const c = E.realNew({ lg: 'uy', me: { club: 'uy_danubio' } }); c.pre = c.pre || E.preparePre(c); const cl = E.careerClose(c, c.cats[1].teams.map((id, i) => ({ id, pj: 32, pts: 90 - i * 3, g: 0, e: 0, p: 0, gf: 0, ga: 0 })), []).car, s = E.uySeed(cl), nu = cl.cats[0].teams.filter(id => !cl.uyPrev.includes(id));
+  ok(s.length == 16 && new Set(s).size == 16 && s.every(id => cl.cats[0].teams.includes(id)) && nu.length == 3 && s.every((id, i) => nu.includes(id) || cl.uyPrev[i] == id) && s.filter(id => nu.includes(id)).join() == cl.uyAsc.join(), 'temporada siguiente: orden de la Tabla Anual, con los ascendidos en los lugares de los que bajaron');
+  delete cl.uyAsc; ok(new Set(E.uySeed(cl)).size == 16, 'carrera guardada antes de este cambio: también arma los grupos'); }
+// 1 ter) temporada completa con cada formato: el nuevo y el anterior (temporadas ya empezadas)
+for (const f of [2, 1]) { const c = E.realNew({ lg: 'uy', me: { club: 'uy_wanderers' } }), room = 'uyf' + f, A = o => E.act({ room, pid: 'yo', name: 'Yo', ...o }), F = f == 2 ? 7 : 22;
+  A({ a: 'create', off: 1, speed: 100, cfg: { ...E.careerCfg(c), uy: f } }); A({ a: 'pick', team: 'uy_wanderers' }); A({ a: 'skipend', auto: 1 }); const R = E.rooms[room], et = {}, pj = {}; let mk = [];
+  for (let i = 0; i < 400000 && R.phase != 'end'; i++) { if (['pre', 'lobby'].includes(R.phase)) { if (!et[R.round]) { let v; E.listen(room, 'yo', x => { v = x; }); et[R.round] = v && v.ug; pj[R.round] = Object.values(R.table).map(q => q.pj); if (E.mkWindow({ phase: R.phase, round: R.round, total: R.total, cfg: R.cfg }) == 'rec') mk.push(R.round); } A({ a: 'ready', v: true }); } if (R.phase == 'cer' || R.phase == 'ht') A({ a: 'skip' }); if ((R.phase == 'psel' || R.phase == 'pso') && R.ps) R.ps.items.forEach(it => { it.ok = [true, true]; }); E.tickRoom(room); }
+  const T = R.table, ids = Object.keys(T), n = f == 2 ? 'Torneo Inicial' : 'Intermedio', d = (a, b) => ids.map(id => a[id].pj - (b ? b[id].pj : 0));
+  ok(R.phase == 'end' && R.total == 38 && ids.every(id => T[id].pj == 37), n + ': 38 fechas y 37 partidos para cada club');
+  ok(et[F] == 'Final del ' + n && (f == 2 ? et[0] == n && et[6] == n && et[8] == 'Apertura' && et[22] == 'Apertura' : et[0] == 'Apertura' && et[15] == n) && et[23] == 'Clausura', n + ': las etapas salen en orden');
+  ok(d(R.segT[0]).every(x => x == (f == 2 ? 7 : 15)) && d(R.segT[1], R.segT[0]).every(x => x == (f == 2 ? 15 : 7)) && d(T, R.segT[1]).every(x => x == 15), n + ': la final no suma puntos y cada tramo queda separado');
+  ok(R.uyF && R.uyG.every((g, j) => g.includes([R.uyF.a, R.uyF.b][j])) && [R.uyF.a, R.uyF.b].includes(R.uyF.w), n + ': lo define el 1.º de cada grupo');
+  ok(mk.join() == (f == 2 ? '23' : '19'), n + ': el mercado abre en el receso (' + mk + ')');
+  const l = E.careerClose(c, ids.map(id => ({ id, ...T[id] })), R.segT, R.champ), u = l.summary && l.summary.uy, S = R.segT, best = (a, b) => ids.slice().sort((x, y) => (a[y].pts - b(y).pts) - (a[x].pts - b(x).pts) || ((a[y].gf - a[y].ga) - (b(y).gf - b(y).ga)) - ((a[x].gf - a[x].ga) - (b(x).gf - b(x).ga)))[0], Z = () => ({ pts: 0, gf: 0, ga: 0 }), ap = f == 2 ? best(S[1], id => S[0][id]) : best(S[0], Z), P = (id, a, b) => a[id].pts - b(id).pts;
+  ok(!l.error && u.int == R.uyF.w && !!u.ini == (f == 2) && (f == 2 ? P(u.ap, S[1], id => S[0][id]) == P(ap, S[1], id => S[0][id]) : P(u.ap, S[0], Z) == P(ap, S[0], Z)) && u.cl && l.car.cats.map(x => x.teams.length).join() == '16,14', n + ': el cierre reconoce a los campeones de cada torneo');
+  const pr = id => { const h = c.uyh[id] || [0, 0]; return (T[id].pts + h[0]) / (37 + h[1]); }, peor = u.desc.map(pr), resto = ids.filter(id => !u.desc.includes(id)).map(pr);
+  ok(u.desc.length == 3 && Math.max(...peor) <= Math.min(...resto) + 1e-9, n + ': bajan los 3 peores promedios contando 2026');
+  ok(l.car.tit.some(t => t[1].endsWith(n)), n + ': el título queda en el historial con su nombre'); clearInterval(R.timer); delete E.rooms[room]; }
 // 2) Copa: pases libres por la Tabla Anual 2026 real y participantes de la carrera
 ok(car.cp && car.cp.teams.length == 30 && car.cp.teams[0] == 'uy_penarol' && car.cp.teams[1] == 'uy_torque', 'Copa 2027: pases libres a Peñarol y Torque (1.º y 2.º de la Tabla Anual 2026)');
 ok(car.cp.teams.slice(2).every((id, i) => (i % 2 == 0) == car.cats[1].teams.includes(id)), 'ronda preliminar: 14 cruces Segunda (local) contra Primera');
