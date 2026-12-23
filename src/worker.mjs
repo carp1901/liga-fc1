@@ -692,7 +692,7 @@ async function routeRequest(request, env) {
     let verifiedUid = null;
     let forwardedBody = null;
     let randomRequest = false;
-    if (request.method === "POST" && url.pathname === "/api/random") {
+    if (request.method === "POST" && (url.pathname === "/api/random" || url.pathname === "/api/mano")) {
       const body = await readJson(request.clone());
       if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
       const ip = request.headers.get("cf-connecting-ip") || "unknown";
@@ -712,7 +712,7 @@ async function routeRequest(request, env) {
       const { uid: clientUid, tok: clientToken, ...safeBody } = body;
       forwardedBody = safeBody;
       roomId = "rnd-global";
-      path = "/join";
+      path = url.pathname === "/api/mano" ? "/mano" : "/join";
       randomRequest = true;
     }
     if (!randomRequest && request.method === "POST" && url.pathname === "/act") {
@@ -941,7 +941,8 @@ function actFlood(owner, request, key) {
 }
 // Una acción rechazada de alguien que no está en la sala no cambió nada: no hace falta guardar.
 const inRoom = (code, pid) => { const r = Engine.rooms[code], p = String(pid || "").slice(0, 40); return !r || !!(r.pl[p] || (r.spec && r.spec[p])); };
-const alarmDelay = room => Math.max(250, Math.round(1000 / Math.max(0.5, Math.min(5, Number(room && room.spd) || 1))));
+// Mientras se busca rival (mano a mano al azar) no hay nada que mover: una alarma cada 10 s, o justo al vencer la espera, para no gastar escrituras.
+const alarmDelay = room => room && room.phase === "mmq" && !room.closed ? Math.max(250, Math.min(10000, room.mm.until - Date.now() + 50)) : Math.max(250, Math.round(1000 / Math.max(0.5, Math.min(5, Number(room && room.spd) || 1))));
 // Programa la próxima alarma del reloj. Desde el tick siempre (la alarma ya se consumió). Desde una acción de un jugador solo si no hay
 // una alarma antes: si cada acción la corriera hacia adelante, con varios jugadores mandando avisos (la pizarra avisa cada ~1,5 s) el reloj
 // casi no avanzaba (prueba con 8 jugadores en producción: ~2 s por minuto de partido en vez de 0,67 s). Además ahorra filas escritas.
@@ -1028,7 +1029,7 @@ export class RoomCoordinator {
 
   async handle(request) {
     const url = new URL(request.url);
-    const match = url.pathname.match(/^\/room\/([a-z0-9]{3,12})\/(act|ev|state|session|public|public-list|public-player|info)$/i);
+    const match = url.pathname.match(/^\/room\/([a-z0-9]{3,12})\/(act|ev|state|session|public|public-list|public-player|info|mano)$/i);
     if (!match) return json({ error: "Ruta no disponible" }, 404);
     const code = match[1].toLowerCase();
     const action = match[2];
@@ -1060,6 +1061,15 @@ export class RoomCoordinator {
       const result = Engine.pubApi(body);
       await this.persist(code);
       return json(result, result.error ? 400 : 200);
+    }
+
+    // Mano a mano al azar: solo lo llama el emparejador (RandomCoordinator); el Worker de afuera no arma esta ruta.
+    if (action === "mano" && request.method === "POST") {
+      const body = await readJson(request);
+      if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+      const result = Engine.mano({ ...body, room: code });
+      if (!result.error) await this.persist(code);
+      return json(result);
     }
 
     if (action === "act" && request.method === "POST") {
@@ -1253,6 +1263,51 @@ export class RandomCoordinator {
     else if (!codes.length && this.state.storage.deleteAlarm) await this.state.storage.deleteAlarm();
   }
 
+  // Mano a mano contra un rival al azar: acá solo se empareja. Cada partido corre en su propia sala (RoomCoordinator, código mm…), con su reloj y su 2D.
+  // "mano-open" guarda las salas que esperan rival (casi siempre una): se prueba entrar en orden y la que ya no sirve se descarta.
+  async manoSala(code, body) {
+    const res = await this.env.ROOMS.get(this.env.ROOMS.idFromName(code)).fetch(new Request("https://room.internal/room/" + code + "/mano", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+    }));
+    return res.json();
+  }
+
+  async mano(request) {
+    const body = await readJson(request);
+    if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+    const pid = String(body.pid || "").slice(0, 40), name = body.name, trusted = Number(request.headers.get("x-clash-auth-user-id"));
+    if (!pid) return json({ error: "Falta id" }, 400);
+    const uid = Number.isSafeInteger(trusted) && trusted > 0 ? trusted : undefined;
+    let aviso;
+    if (uid && this.env.LOBBY) {
+      const checked = await this.env.LOBBY.get(this.env.LOBBY.idFromName("global")).fetch(new Request("https://lobby.internal/check", {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ uid })
+      }));
+      const status = await checked.json();
+      if (status.blocked) return json({ error: status.error }, 403);
+      aviso = status.aviso || undefined;
+    }
+    const before = (await this.state.storage.get("mano-open")) || [], keep = [];
+    let room = null;
+    for (const code of before) {
+      if (room) { keep.push(code); continue; }
+      const result = await this.manoSala(code, { op: "join", pid, name, uid });
+      if (result.room) room = code;                       // entró: esa sala deja de esperar
+      else if (result.propio) { keep.push(code); if (result.pid === pid) room = code; }   // es la suya (volvió a tocar el botón) o la de su misma cuenta en otro lado
+    }
+    if (!room) {
+      for (let i = 0; i < 5 && !room; i++) {
+        const code = "mm" + Array.from(crypto.getRandomValues(new Uint8Array(8)), n => "abcdefghijkmnpqrstuvwxyz23456789"[n % 32]).join("");
+        const result = await this.manoSala(code, { op: "create", pid, name, uid });
+        if (result.room) { room = code; keep.push(code); }
+      }
+      if (!room) return json({ error: "No se pudo abrir la sala; probá de nuevo" }, 503);
+    }
+    const after = keep.slice(-20);
+    if (after.join() !== before.join()) await this.state.storage.put("mano-open", after);
+    return json({ room, aviso });
+  }
+
   async handle(request) {
     await this.loadAll();
     this.installCallbacks();
@@ -1288,6 +1343,8 @@ export class RandomCoordinator {
       await this.persistAll();
       return json(result, result.error ? 400 : 200);
     }
+
+    if (request.method === "POST" && url.pathname === "/mano") return this.mano(request);
 
     const match = url.pathname.match(/^\/room\/(rnd[a-z0-9]{5,9})\/(act|ev|session)$/i);
     if (!match) return json({ error: "Ruta no disponible" }, 404);

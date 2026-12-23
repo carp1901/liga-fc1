@@ -4,7 +4,7 @@ Desactivados hasta nuevo aviso del dueño, porque el lanzamiento todavía no tie
 
 ## Lanzamiento
 - **Salas oficiales:** encender `SALAS_OFICIALES`. La variable está en `wrangler.jsonc` y hoy vale `"0"`.
-- **Partida aleatoria:** encenderla cuando el dueño lo decida.
+- **Partida aleatoria (8 personas):** encenderla cuando el dueño lo decida. Por ahora su botón en Unirse lo ocupa el Mano a mano contra un rival al azar; el código y sus tests siguen guardados.
 
 ## Clubes secundarios (aprobado)
 - Hasta 3 clubes secundarios por cuenta. Son optativos.
