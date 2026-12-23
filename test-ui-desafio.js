@@ -32,7 +32,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'desafio-' 
     ok(await p.evaluate(() => localStorage.intro === '1'), 'la bienvenida queda vista');
     await p.waitForSelector('#pk [data-p]', { timeout: 10000 }); await sleep(300);
     const hd = await p.evaluate(() => ({ t: document.querySelector('#hd').textContent, h2: document.querySelector('#hd h2').textContent, mix: S.cfg.mix }));
-    ok(!/esperando jugador|La pretemporada empieza sola/.test(hd.t) && hd.h2 === hoy.nombre && !/Paso/.test(hd.t) && /planteles parejos: gana la táctica/.test(hd.t), 'encabezado offline: «' + hd.h2 + '» y chip del desafío, sin la lista del lobby');
+    ok(!/esperando jugador|La pretemporada empieza sola/.test(hd.t) && hd.h2.includes(hoy.nombre) && !/Paso/.test(hd.t) && /planteles parejos: gana la táctica/.test(hd.t), 'encabezado offline: «' + hd.h2 + '» y chip del desafío, sin la lista del lobby');
     ok(hd.mix === 1, 'el desafío se juega con planteles parejos (mix = 1)');
     await foto(p, 'eleccion');
     await p.evaluate(() => { const b = document.querySelector('#pk [data-p]'); if (b) b.click(); });

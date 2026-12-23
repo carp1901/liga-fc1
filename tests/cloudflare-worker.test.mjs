@@ -2007,6 +2007,7 @@ test("SERVER_2D=\"1\": el 2D del servidor juega por alarmas, sobrevive a un rein
         const p = m.pend;
         if (p && p.id != null) { if (p.sh == null) p.sh = p.kind ? "-" : "C"; if (p.dv == null) p.dv = p.kind ? "-" : "L"; }
       }
+      if (r) r.lastTickAt = Date.now() - 1000;   // el partido avanza según el tiempo real: acá pasó un segundo entre alarmas
       await coordinator.alarm();
     };
     const first = env.ROOMS.get(room).instance;
@@ -2158,34 +2159,53 @@ test("official rooms stay hidden until SALAS_OFICIALES is on, then open on first
   const { env: on } = mockEnv();on.SALAS_OFICIALES = "1";
   rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
   const off = rooms.filter(r => r.oficial);
-  assert.deepEqual(off.map(r => r.code).sort(), ["of:bnac", "of:capo", "of:promo"]);
-  const bnac = off.find(r => r.code === "of:bnac");
-  assert.equal(bnac.n, 8);assert.equal(bnac.h, 0);assert.equal(bnac.status, "esperando");
-  assert.ok(["liga1", "liga2", "copa", "mixto", "grupos"].includes(bnac.fmt), bnac.fmt);
-  const capo = off.find(r => r.code === "of:capo");assert.equal(capo.fmt, "liga1");assert.equal(capo.n, 12);
+  assert.deepEqual(off.map(r => r.code).sort(), ["of:of10", "of:of12", "of:of8"]);
+  assert.equal(new Set(off.map(r => r.name)).size, 3, "tres torneos distintos a la vez");
+  const of8 = off.find(r => r.code === "of:of8");
+  assert.equal(of8.n, 8);assert.equal(of8.h, 0);assert.equal(of8.status, "esperando");
+  assert.ok(off.every(r => ["liga1", "copa", "mixto", "grupos"].includes(r.fmt)), JSON.stringify(off.map(r => r.fmt)));
   // entra el primero: se abre la sala real, con el mismo formato sorteado y marcada oficial
-  const j1 = await (await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:bnac", pid: "of-p1", name: "Uno" }), on)).json();
+  const j1 = await (await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:of8", pid: "of-p1", name: "Uno" }), on)).json();
   assert.match(j1.room || "", /^pub[a-z0-9]{5}$/, JSON.stringify(j1));
   rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
   const real = rooms.find(r => r.code === j1.room);
-  assert.equal(real.oficial, 1);assert.equal(real.name, "B Nacional");assert.equal(real.h, 1);assert.equal(real.fmt, bnac.fmt);
-  assert.equal(rooms.filter(r => r.tpl === "bnac").length, 1, "mientras espera jugadores no se duplica");
+  assert.equal(real.oficial, 1);assert.equal(real.name, of8.name);assert.equal(real.h, 1);assert.equal(real.fmt, of8.fmt);
+  assert.equal(rooms.filter(r => r.tpl === "of8").length, 1, "mientras espera jugadores no se duplica");
   // el segundo que toca la entrada oficial cae en la misma sala
-  const j2 = await (await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:bnac", pid: "of-p2", name: "Dos" }), on)).json();
+  const j2 = await (await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:of8", pid: "of-p2", name: "Dos" }), on)).json();
   assert.equal(j2.room, j1.room);
   // el anfitrión no puede cerrarla
   const cl = await (await worker.fetch(post("https://game.test/api/pub", { op: "close", room: j1.room, pid: "of-p1", name: "Uno" }), on)).json();
   assert.match(cl.error || "", /oficiales/);
   // se llena: arranca y la plantilla vuelve a aparecer vacía
-  for (let i = 3; i <= 8; i++) await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:bnac", pid: "of-p" + i, name: "DT " + i }), on);
+  for (let i = 3; i <= 8; i++) await worker.fetch(post("https://game.test/api/pub", { op: "play", room: "of:of8", pid: "of-p" + i, name: "DT " + i }), on);
   rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
   assert.equal(rooms.find(r => r.code === j1.room).status !== "esperando", true);
-  assert.ok(rooms.find(r => r.code === "of:bnac" && r.h === 0), "se repone la sala oficial");
+  assert.ok(rooms.find(r => r.code === "of:of8" && r.h === 0), "se repone la sala oficial");
+  const otra = rooms.filter(r => r.code.startsWith("of:"));
+  assert.notEqual(otra.find(r => r.code === "of:of8").name, of8.name, "no repite el torneo que acaba de salir");
+  assert.equal(new Set(otra.map(r => r.name)).size, 3, "siguen siendo tres torneos distintos");
   // un cliente no puede marcar como oficial una sala propia
   const entry = Data.catalog().find(item => item.sizes.liga1 && item.sizes.liga1.includes(10));
-  const own = await (await worker.fetch(post("https://game.test/api/pub", { op: "create", pid: "fake", name: "Falso", div: entry.key, fmt: "liga1", n: 10, oficial: "bnac" }), on)).json();
+  const own = await (await worker.fetch(post("https://game.test/api/pub", { op: "create", pid: "fake", name: "Falso", div: entry.key, fmt: "liga1", n: 10, oficial: "of8" }), on)).json();
   rooms = await (await worker.fetch(new Request("https://game.test/api/salas"), on)).json();
   assert.equal(rooms.find(r => r.code === own.room).oficial, 0);
+});
+
+test("official draw: never two rounds, only valid sizes, every competition comes up and old saved draws are dropped", () => {
+  for (const t of Data.SALAS_OFICIALES) {
+    const vistos = new Set(), fmts = new Set();
+    for (let i = 0; i < 4000; i++) {
+      const s = Data.sorteoOficial(t, ["ar1", "cup:sur"]), e = Data.catalog().find(x => x.key === s.div);
+      assert.ok(e.sizes[s.fmt].includes(t.n), s.div + " " + s.fmt + " de " + t.n);
+      assert.ok(s.div !== "ar1" && s.div !== "cup:sur", "evita los que ya se ven");
+      vistos.add(s.div);fmts.add(s.fmt);
+    }
+    assert.ok(!fmts.has("liga2"));
+    assert.equal(vistos.size, Data.catalog().filter(e => e.key !== "ar1" && e.key !== "cup:sur" && e.fmts.some(f => f !== "liga2" && e.sizes[f].includes(t.n))).length, "salen todos los torneos posibles");
+    for (const viejo of ["liga2", "liga1", null, { div: "ar2", fmt: "liga2" }, { div: "nada", fmt: "liga1" }]) assert.equal(Data.sorteoVale(t, viejo), false);
+    assert.equal(Data.sorteoVale(t, { div: "ar2", fmt: "liga1" }), true);
+  }
 });
 
 test("chat: foros por país (solo hinchas de ese país escriben), invitaciones a sala cada 30 s y palabras repetidas", async () => {

@@ -819,17 +819,24 @@ export class LobbyCoordinator {
   officialOn() { return String(this.env?.SALAS_OFICIALES || "") === "1"; }
   // Salas oficiales: si una plantilla no tiene sala esperando jugadores, se muestra una entrada «virtual» (código of:<id>).
   // El primero que entra la abre de verdad; cuando esa sala arranca (o se cierra), la entrada vuelve a aparecer: siempre hay una disponible.
+  // Lo que se ve en la lista (torneo y formato) es lo que se abre. Un sorteo guardado con el formato anterior (solo el texto del formato) se descarta.
+  officialNext(state, t) {
+    const cur = state[t.id] || (state[t.id] = {});
+    if (Data.sorteoVale(t, cur.next)) return false;
+    const otros = (Data.SALAS_OFICIALES || []).filter(x => x.id !== t.id).map(x => { const s = state[x.id] || {}; return s.next?.div || s.div; });
+    cur.next = Data.sorteoOficial(t, [...otros, cur.div]);
+    return true;
+  }
   async officialVirtual(list) {
     const state = (await this.state.storage.get("official-rooms")) || {}, out = [];let dirty = false;
     for (const t of Data.SALAS_OFICIALES || []) {
-      const cur = state[t.id] || {}, open = cur.code && list.find(r => r.code === cur.code && r.status === "esperando");
+      const cur = state[t.id] || (state[t.id] = {}), open = cur.code && list.find(r => r.code === cur.code && r.status === "esperando");
       if (open) continue;
       if (cur.code) { delete cur.code; dirty = true; }
-      if (!cur.next) { cur.next = Data.fmtAzar(t); dirty = true; }
-      state[t.id] = cur;
+      if (this.officialNext(state, t)) dirty = true;
       if (!cur.next) continue;
-      const e = Data.catalog().find(x => x.key === t.div) || {}, bar = e.cat === "barrial";
-      out.push({ code: "of:" + t.id, oficial: 1, tpl: t.id, name: t.titulo, cat: bar ? "barrial" : "clasico", comp: bar ? e.title : e.name, region: bar ? e.region : "", fmt: cur.next, n: t.n, h: 0, free: t.n, vac: 0, status: "esperando", left: 0, phase: "pick", round: 0, total: 0, rd: 0, spec: 0 });
+      const e = Data.catalog().find(x => x.key === cur.next.div) || {}, bar = e.cat === "barrial";
+      out.push({ code: "of:" + t.id, oficial: 1, tpl: t.id, name: e.title || e.name, cat: bar ? "barrial" : "clasico", comp: bar ? e.title : e.name, region: bar ? e.region : "", fmt: cur.next.fmt, n: t.n, h: 0, free: t.n, vac: 0, status: "esperando", left: 0, phase: "pick", round: 0, total: 0, rd: 0, spec: 0 });
     }
     if (dirty) await this.state.storage.put("official-rooms", state);
     return out;
@@ -893,12 +900,12 @@ export class LobbyCoordinator {
       }
       const alphabet="0123456789abcdefghijklmnopqrstuvwxyz",bytes=new Uint8Array(5);
       do{crypto.getRandomValues(bytes);code="pub"+Array.from(bytes,value=>alphabet[value%alphabet.length]).join("");}while(codes.includes(code));
-      const fmt=cur.next||Data.fmtAzar(t);
-      const made=await this.roomFetch(code,"public","POST",{...body,op:"create",pid,room:code,div:t.div,fmt,n:t.n,title:t.titulo,oficial:t.id});
+      this.officialNext(state,t);const next=state[t.id].next,comp=next&&Data.catalog().find(x=>x.key===next.div);if(!comp)return json({error:"Esa sala ya no existe o se cerró"},404);
+      const made=await this.roomFetch(code,"public","POST",{...body,op:"create",pid,room:code,div:next.div,fmt:next.fmt,n:t.n,title:comp.title||comp.name,oficial:t.id});
       const res=await made.json();
       if(made.ok&&res.room===code){
         const latest=await this.roomCodes();if(!latest.includes(code))await this.state.storage.put("public-room-codes",[...latest,code]);
-        state[t.id]={code};await this.state.storage.put("official-rooms",state);
+        state[t.id]={code,div:next.div};await this.state.storage.put("official-rooms",state);
       }
       return json(res,made.status);
     }
@@ -1178,12 +1185,12 @@ export class RoomCoordinator {
     const spd = Math.max(0.5, Math.min(5, Number(room.spd) || 1)), now = Date.now();
     const elapsed = Math.max(0, Math.min(5000, now - (room.lastTickAt || now - 1000)));
     room.lastTickAt = now;
-    room.tickAcc = (room.tickAcc || 0) + elapsed * spd / 1000;
+    room.tk = Math.max(.05, Math.min(3, elapsed * spd / 1000));   // tiempo que representa este tick: el 2D y las esperas avanzan según el reloj real
+    room.tickAcc = Engine.CFG.auth2dServer ? 0 : (room.tickAcc || 0) + elapsed * spd / 1000;
     // Con el 2D en el servidor, un solo tick por alarma: repartir el trabajo para no pasar el límite de CPU por invocación (plan gratuito).
     const maxTicks = Engine.CFG.auth2dServer ? 1 : 8;
     const nTicks = Math.max(1, Math.min(maxTicks, Math.floor(room.tickAcc + 1e-6)));
     room.tickAcc = Math.max(0, room.tickAcc - nTicks);
-    if (Engine.CFG.auth2dServer) room.tickAcc = Math.min(1, room.tickAcc); // sin atrasos acumulados: el reloj sigue al ritmo de las alarmas
     for (let i = 0; i < nTicks; i++) Engine.tickRoom(code);
     await this.persist(code, true);
     for (const client of this.clients.values()) {

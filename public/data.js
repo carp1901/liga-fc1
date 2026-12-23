@@ -429,9 +429,13 @@ const CUP_META={sur:{desc:'El sur del conurbano: Avellaneda, Lanús, Quilmes, Lo
 // ---- Catálogo único de competiciones (Bloque 1). Lo usan salas privadas, partida aleatoria y salas públicas: una sola fuente de verdad.
 // Mata-mata: solo llaves completas (4, 8, 16 o 32), sin byes. Partida aleatoria: RANDOM_N (= MIN_HUMANOS) personas, solo competiciones con al menos esa cantidad de clubes y solo liga.
 const KO_SIZES=[2,4,8,16,32],LIGA_SIZES=[2,4,6,8,10,12,16,20],CUSTOM_KO_SIZES=[4,8,16,32,64],CUSTOM_LIGA_SIZES=[4,6,8,10,12,14,16,18,20,22,24,26,28,30],MIN_HUMANOS=8,MIN_EQUIPOS=8,RANDOM_N=MIN_HUMANOS;   // mínimos compartidos (cliente, servidor, Worker, motor, ranking): MIN_HUMANOS = personas reales (salas públicas, partida aleatoria, ranking online); MIN_EQUIPOS = equipos del torneo para sumar al ranking
-// Salas oficiales del sistema (se encienden con SALAS_OFICIALES="1" en el Worker). fmt 'azar': se sortea entre los formatos válidos para ese tamaño al abrir cada sala.
-const SALAS_OFICIALES=[{id:'bnac',titulo:'B Nacional',div:'ar2',n:8,fmt:'azar'},{id:'promo',titulo:'Promocional Amateur',div:'ar6',n:10,fmt:'azar'},{id:'capo',titulo:'Copa Capo del Sur',div:'cup:sur',n:12,fmt:'liga1'}];
-function fmtAzar(t,r){const e=catalog().find(x=>x.key==t.div);if(!e)return null;const ok=e.fmts.filter(f=>(e.sizes[f]||[]).includes(t.n));if(t.fmt!='azar')return ok.includes(t.fmt)?t.fmt:null;return ok.length?ok[Math.floor((r==null?Math.random():r)*ok.length)%ok.length]:null}
+// Salas oficiales del sistema (se encienden con SALAS_OFICIALES="1" en el Worker): una por tamaño. Cada vez que se abre una, se sortean torneo y formato entre
+// todo el catálogo. Nunca a dos ruedas: con 8 jugadores duraba unos 40 minutos (prueba del dueño, 23/12/2026).
+const SALAS_OFICIALES=[{id:'of8',n:8},{id:'of10',n:10},{id:'of12',n:12}];
+const oficialFmts=(e,n)=>e.fmts.filter(f=>f!='liga2'&&(e.sizes[f]||[]).includes(n));
+// evitar: torneos que ya se ven en otra sala oficial o que acaban de salir en esta
+function sorteoOficial(t,evitar,rnd){const R=rnd||Math.random,av=new Set(evitar||[]),el=a=>a[Math.floor(R()*a.length)%a.length],T=catalog().filter(e=>oficialFmts(e,t.n).length),L=T.filter(e=>!av.has(e.key)),e=el(L.length?L:T);return e?{div:e.key,fmt:el(oficialFmts(e,t.n))}:null}
+const sorteoVale=(t,x)=>{const e=x&&typeof x=='object'&&catalog().find(q=>q.key==x.div);return!!e&&oficialFmts(e,t.n).includes(x.fmt)};
 function catalog(){const out=[];
  DIVS.filter(d=>d.ok).forEach(d=>out.push({key:d.id,id:d.id,cat:'clasico',name:d.name,region:d.country,clubs:d.teams.length,fmts:['liga1','liga2','copa','mixto','grupos']}));
  CUPS.forEach(c=>{const m=CUP_META[c.id]||{};out.push({key:'cup:'+c.id,id:c.id,cat:'barrial',name:c.name,title:c.title,region:m.region||'',clubs:c.clubs.length,fmts:(m.fmts||['liga1','liga2']).slice()})});
@@ -488,6 +492,6 @@ const MAS10=new Set('acassuso agropecuario aldosivi allboys almagro almirantebro
 // Puntos (en la escala real) de los clubes que en 2027 cruzaron entre la Nacional, que tenía el +10, y las categorías que no: una carrera creada con ese ajuste
 // ya aplicado guarda a los que subieron con el +10 y a los que bajaron sin él, al revés que MAS10.
 const CRUZA10={arsenal:4,excursionistas:5,sanmartinformosa:7,cipolletti:6,acassuso:-5,nuevachicago:-5,sanmiguel:-6,guemes:-7};
-const API={MAS10,CRUZA10,normalizeRole,roleGroup,DTS,INTL,UY_ANUAL_PREV,UY_ASC_PREV,UY_PROM_PREV,VENUES,venueFor,ESTADIOS,ESTADIOS_USO,canchaDe,paisDe,sedes,sedesPara,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,fmtAzar,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
+const API={MAS10,CRUZA10,normalizeRole,roleGroup,DTS,INTL,UY_ANUAL_PREV,UY_ASC_PREV,UY_PROM_PREV,VENUES,venueFor,ESTADIOS,ESTADIOS_USO,canchaDe,paisDe,sedes,sedesPara,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,sorteoOficial,sorteoVale,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
 
 })();
