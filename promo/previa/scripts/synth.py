@@ -179,6 +179,19 @@ if V == 3:   # video 1 con el guion hablado: los golpes caen con cada tema (tiem
     add(hinchada_bed(d)*np.linspace(.35, 1, int(d*SR))**1.5, G, .32); add(riser(d), G, .5)
     i = int(Hh*SR); f = int(.03*SR); w = np.ones(N); w[i:] = 0; w[i-f:i] = np.linspace(1, 0, f); L *= w; R *= w
     add(latido(), Hh+.05, .6); add(riser(1.1), Q['vivi']-1.1, .35); golpe(Q['vivi']-.12, .42, .1); add(dron(E-Q['vivi']), Q['vivi'], .24)
+elif V == 4:   # video 2 con guion hablado (tiempos2.json)
+    import json; Q = json.load(open('tiempos2.json')); B, C, D, E1, F1, G, Hh, H2, E = [Q['cortes'][k] for k in ('b', 'c', 'd', 'e', 'f', 'g', 'h', 'h2', 'i')]
+    golpe(0, .9, .3); add(dron(B), 0, .22); murga(.5, B, .55, False); add(riser(1.), B-1., .35)
+    golpe(B, .85, .26); murga(B+.5, C, .7); [add(whoosh(.3), x-.15, .25) for x in np.linspace(Q['diario'], C, 5)[:-1]]
+    golpe(C, .8, .2); add(dron(D-C), C, .16); murga(C+.5, D, .5, False); [add(tick(), x, .5) or add(metal(), x, .16) for x in (C+(D-C)*k for k in (.32, .56, .76))]
+    golpe(D, .8, .24); murga(D+.5, E1, .76); add(whoosh(.35), Q['plantel']-.17, .3)
+    golpe(E1, .85, .26); murga(E1+.5, F1, .8); [add(whoosh(.3), Q[k]-.15, .3) or add(KB, Q[k], .6) for k in ('lib', 'sud', 'uru')]
+    add(impacto(), F1, .95); add(metal(), F1, .25); add(dron(G-F1, b=600), F1, .3); [add(latido(), F1+x, .75) for x in (.7, 1.5, 2.3)]
+    golpe(G, .7, .15); g_ = Q['gol']; add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .45); redoble(g_-1, g_-.05, .1, .55)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(H2-g_); add(hinchada_bed(H2-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.22), g_, .7)
+    murga(Hh, H2, .8); add(canto(H2-Hh)*np.minimum(1, t_(H2-Hh)/.4), Hh, .2)
+    i = int(H2*SR); q_ = int(.03*SR); w = np.ones(N); w[i:] = 0; w[i-q_:i] = np.linspace(1, 0, q_); L *= w; R *= w
+    add(dron(E-H2), H2, .26); add(latido(), H2+.05, .7); add(riser(.9), E-.9, .4)
 elif V == 1:   # suspenso: oscuridad, se enciende, crece, silencio, logo
     add(impacto(), 0, .7); add(dron(5), 0, .3)
     for x in (.9, 1.9, 2.9, 3.7): add(latido(), x, .75)
@@ -205,7 +218,7 @@ else:        # una temporada: arranca arriba y no afloja
     add(hinchada_bed(3.4, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.35), G, .75); add(canto(2.3)*np.minimum(1, t_(2.3)/.4), 32.8, .22)
     E = 35
 add(impacto(), E, 1); add(KB, E, 1); add(platillo(3.5), E, .5); add(stab(3.2), E, .42); add(dron(39.9-E), E, .18)
-M = Q['c8'][0] if V == 3 else E+1.55
+M = Q['c8'][0] if V == 3 else Q['z'][0]+.85 if V == 4 else E+1.55
 add(KB, M, .9); add(metal(), M, .3); add(impacto(), M, .6)
 if V == 1: add(latido(), 38.2, .5); add(latido(), 39, .35)
 x = np.stack([L, R], 1); fo = int(.5*SR); x[-fo:] *= np.linspace(1, 0, fo)[:, None]

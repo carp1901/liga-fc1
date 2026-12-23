@@ -1,0 +1,1 @@
+const pw = require('playwright'), o = pw.chromium.launch.bind(pw.chromium); pw.chromium.launch = async (...a) => { const b = await o(...a), n = b.newContext.bind(b); b.newContext = c => n({ ...c, viewport: { width: 412, height: 732 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }); return b; };

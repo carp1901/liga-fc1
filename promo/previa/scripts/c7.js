@@ -1,0 +1,12 @@
+// temporada de un club: node c7.js puerto club fechas [lg]
+const L = require('./lib.js'), fs = require('fs'); (async () => { const [, , port, club, N, lg] = process.argv, { p, fin } = await L.abrir(+port), D = 'cap2/' + club + '/'; fs.mkdirSync(D, { recursive: true }); const log = (...a) => console.log(club, ...a);
+ const foto = n => p.screenshot({ path: D + n + '.png' }), pg = async n => { await p.evaluate(n => goPg(n, true), n); await L.sleep(400); };
+ const err = await p.evaluate(async ([c, lg]) => { if (lg) { LG = lg; } ENG.CFG.fastWaits = true; SKE = 1; CUR = { slot: 1 }; CAR = ENG.realNew({ lg: lg || undefined, me: { club: c } }); if (CAR.error) return CAR.error; CAR.dtn = 'DT'; await cxSeason(); return null; }, [club, lg]); if (err) { log('ERR', err); await fin(); return; }
+ await p.waitForFunction(() => S && S.phase == 'pre'); await L.sleep(400);
+ const cerrar = () => p.evaluate(() => { try { if (DRW) drawClose(); } catch (e) {} const x = document.querySelector('#shx'); if (x) x.click(); $('#shm').hidden = true; for (const b of document.querySelectorAll('button')) if (b.offsetParent && b.textContent.trim() == 'Entendido') b.click(); }); await cerrar();
+ await pg(4); await p.click('#extras [data-ex="mer"]', { timeout: 3000 }).catch(() => log('sin mer')); await L.sleep(300); await foto('mercado');
+ for (let k = 1; k <= +N; k++) { await L.hasta(p, 'r=>r.round>=' + k + "&&r.phase=='lobby'"); await p.waitForSelector('#shm:not([hidden]) #shi img', { timeout: 2500 }).catch(() => {}); await L.sleep(150);
+  const s = await p.evaluate(async () => { const i = document.querySelector('#shi img'); if (!i) return null; const b = await (await fetch(i.src)).blob(); return new Promise(q => { const f = new FileReader(); f.onload = () => q(f.result); f.readAsDataURL(b); }); }); if (s) fs.writeFileSync(D + 'tapa' + k + '.png', Buffer.from(s.split(',')[1], 'base64'));
+  if (await p.evaluate(() => /TE APRETÓ|LA BARRA|banderazo/i.test([...document.querySelectorAll('*')].filter(e => e.offsetParent && getComputedStyle(e).position == 'fixed').map(e => e.textContent).join(' ')))) await foto('cartel' + k); await cerrar(); await L.sleep(80); }
+ for (const [i, n] of [[2, 'tabla'], [3, 'club'], [0, 'plantel']]) { await pg(i); await cerrar(); await L.sleep(250); await foto(n); }
+ log('LISTO', await p.evaluate(() => JSON.stringify([].concat(S.table).filter(x => x.id == CAR.me.club).map(x => [x.pts, x.g, x.e, x.p])))); await fin(); })().catch(e => { console.log(process.argv[3], String(e).slice(0, 300)); process.exit(1); });
