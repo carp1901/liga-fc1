@@ -1,11 +1,5 @@
 name: Validate 2D halftime orientation
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'public/sim2d.js'
-      - 'test-sim2d-orientation.js'
-      - '.github/workflows/test-sim2d-orientation.yml'
   pull_request:
     branches: [main]
     paths:
