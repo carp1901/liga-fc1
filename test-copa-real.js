@@ -13,7 +13,7 @@ clearInterval(E.rooms[room].timer);
 // quien no está en la copa: se simula
 const c2=E.realNew({me:{club:car.cq.low.length?(Object.keys(require('./public/data').TM).find(id=>!car.cp.teams.includes(id))):'boca'}});ok(c2.cp&&c2.cp.st=='done'&&c2.cp.champ&&c2.cp.res=='No clasificó','si no clasifica: la copa se simula y queda el campeón');
 // cierre de temporada: nuevos cupos y sorteo
-const mc=car.me.cat,Zm=car.zones[car.cats[mc].div],table=[];Zm.flat().forEach((id,k)=>table.push({id,pj:30,g:30-k,e:0,p:k,gf:50-k,ga:k,pts:90-k}));
+const mc=car.me.cat,table=[];car.cats[mc].teams.forEach((id,k)=>table.push({id,pj:30,g:30-k,e:0,p:k,gf:50-k,ga:k,pts:90-k}));
 const seg={};table.forEach(q=>seg[q.id]={pj:15,g:q.g/2|0,e:0,p:0,gf:q.gf/2|0,ga:q.ga/2|0,pts:q.pts/2|0});
 const r=E.careerClose(car,table,[seg]);ok(!r.error,'cierra '+(r.error||''));
 const n=r.car;ok(n.cq.prim.length==30&&n.cq.low.length==34&&new Set([...n.cq.prim,...n.cq.low]).size==64,'nuevos cupos sin repetidos');
