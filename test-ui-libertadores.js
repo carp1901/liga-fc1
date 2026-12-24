@@ -100,13 +100,13 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     const vuelta = await q.evaluate(() => { const b = document.querySelector('[data-lib=back]'); return b && b.closest('#cxend').textContent });
     ok(/Terminó: Fase de grupos · fecha 1 de 6/.test(vuelta || ''), 'al terminar la fecha 1 aparece «Volver a la liga»');
     await q.evaluate(() => { goPg(1, true); const b = document.querySelector('[data-lib=back]'); if (b) b.scrollIntoView({ block: 'center' }) }); await q.waitForTimeout(300); await foto(q, '8-carrera-vuelta');
-    const enCopa = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Volvé a la liga/.test(x.textContent)); return { xi: S.me.tac.xi.slice(), cf: ENG.ftGet(room, pid), dis: !!(b && b.disabled), txt: b && b.textContent.trim() } });
+    const enCopa = await q.evaluate(() => { const b = [...document.querySelectorAll('#hd button')].find(x => /Estoy listo|Volvé a la liga/.test(x.textContent)); return { xi: S.me.tac.xi.slice(), cf: ENG.ftGasto(room, pid), dis: !!(b && b.disabled), txt: b && b.textContent.trim() } });
     ok(enCopa.dis && /Volvé a la liga/.test(enCopa.txt || ''), 'en la sala de la copa, terminada la fecha, «Estoy listo» queda deshabilitado hasta volver a la liga');
     await q.click('[data-lib=back]');
     await q.waitForFunction(() => S && S.cfg && S.cfg.div !== 'cup:libertadores', null, { timeout: 15000 }).catch(() => {});
     const ftL = await q.evaluate(() => ENG.ftGet(room, pid)), sq = await q.evaluate(() => S.me.sq.length);
     const jug = [...Array(sq).keys()].filter(i => (enCopa.cf[i] || 0) > 0), nojug = [...Array(sq).keys()].filter(i => !jug.includes(i));
-    ok(jug.length >= 11 && jug.every(i => ftL[i] === 5) && nojug.every(i => !ftL[i]), 'cansancio entre semana: los ' + jug.length + ' que jugaron la copa vuelven a la liga con +5 y los demás sin cambios' + (jug.every(i => ftL[i] === 5) ? '' : ': ' + JSON.stringify({ xi: jug, cf: enCopa.cf, l: ftL })));
+    ok(jug.length >= 11 && jug.every(i => ftL[i] === Math.round(enCopa.cf[i] * .3)) && jug.filter(i => ftL[i] >= 6).length >= 5 && nojug.every(i => !ftL[i]), 'cansancio entre semana: los ' + jug.length + ' que jugaron la copa vuelven a la liga con el 30 % de lo que gastaron y los demás sin cambios' + (jug.every(i => ftL[i] === Math.round(enCopa.cf[i] * .3)) ? '' : ': ' + JSON.stringify({ xi: jug, cf: enCopa.cf, l: ftL })));
     const liga1 = await q.evaluate(() => ({ s: JSON.stringify({ r: S.round, t: S.table, c: S.cfg.div }), rd: CAR.lib.rd, snap: !!CAR.lib.snap, lin: CAR.lib.in, aviso: !!document.querySelector('[data-lib=go]') }));
     ok(liga1.s === liga0 && liga1.rd === 1 && liga1.snap && liga1.lin === 0, 'de vuelta en la liga: la tabla y la fecha quedan intactas y la copa guarda la fecha 1 jugada');
     ok(!liga1.aviso, 'la fecha 2 de la copa no se pide enseguida');
