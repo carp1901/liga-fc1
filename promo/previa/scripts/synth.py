@@ -192,6 +192,43 @@ elif V == 4:   # video 2 con guion hablado (tiempos2.json)
     murga(Hh, H2, .8); add(canto(H2-Hh)*np.minimum(1, t_(H2-Hh)/.4), Hh, .2)
     i = int(H2*SR); q_ = int(.03*SR); w = np.ones(N); w[i:] = 0; w[i-q_:i] = np.linspace(1, 0, q_); L *= w; R *= w
     add(dron(E-H2), H2, .26); add(latido(), H2+.05, .7); add(riser(.9), E-.9, .4)
+elif V == 5:   # video 2, versión con salas, mano a mano, historiales y perfil (tiempos3.json)
+    import json; Q = json.load(open('tiempos3.json')); c_ = Q['cortes']; B, C, D, E1, F1, S1, M1, X1, Y1, P1, G, Hh, H2, E = [c_[k] for k in ('b', 'c', 'd', 'e', 'f', 's', 'm', 'x', 'y', 'p', 'g', 'h', 'h2', 'i')]
+    golpe(0, .9, .3); add(dron(B), 0, .22); murga(.5, B, .55, False); add(riser(1.), B-1., .35)
+    golpe(B, .85, .26); murga(B+.5, C, .7); [add(whoosh(.3), x-.15, .25) for x in np.linspace(Q['diario'], C, 5)[:-1]]
+    golpe(C, .8, .2); add(dron(D-C), C, .16); murga(C+.5, D, .5, False); [add(tick(), x, .5) or add(metal(), x, .16) for x in (C+(D-C)*k for k in (.32, .56, .76))]
+    golpe(D, .8, .24); murga(D+.5, E1, .76); add(whoosh(.35), Q['plantel']-.17, .3)
+    golpe(E1, .85, .26); murga(E1+.5, F1, .8); [add(whoosh(.3), Q[k]-.15, .3) or add(KB, Q[k], .6) for k in ('lib', 'sud', 'uru')]
+    add(impacto(), F1, .95); add(metal(), F1, .25); add(dron(S1-F1, b=600), F1, .3); [add(latido(), F1+x, .75) for x in (.7, 1.5)]
+    golpe(S1, .85, .26); murga(S1+.5, M1, .78)
+    def gol(a, g_, z, corte=1):   # tensión, gol y tribuna hasta z
+        golpe(a, .7, .16); add(hinchada_bed(g_-a)*np.linspace(.35, 1, int((g_-a)*SR))**1.3, a, .32); add(riser(g_-a), a, .42); redoble(g_-.9, g_-.05, .1, .5)
+        add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    gol(M1, Q['golm'], X1+.3); golpe(X1, .8, .24); murga(X1+.5, Y1, .74); golpe(Y1, .7, .2); murga(Y1+.5, P1, .78)
+    golpe(P1, .85, .28); murga(P1+.5, G, .8); [add(whoosh(.3), Q[k]-.15, .3) or add(KB, Q[k], .6) for k in ('logros', 'ficha')]; add(metal(), Q['ficha'], .25)
+    gol(G, Q['gol'], H2); murga(Hh, H2, .8); add(canto(H2-Hh)*np.minimum(1, t_(H2-Hh)/.4), Hh, .2)
+    i = int(H2*SR); q_ = int(.03*SR); w = np.ones(N); w[i:] = 0; w[i-q_:i] = np.linspace(1, 0, q_); L *= w; R *= w
+    add(dron(E-H2), H2, .26); add(latido(), H2+.05, .7); add(riser(.9), E-.9, .4)
+elif V in (6, 7, 8, 9, 10):   # video 2 final: carrera, copas, online y perfil (tiempos4.json)
+    import json; Q = json.load(open({6: 'tiempos4.json', 7: 'tiempos5.json', 8: 'tiempos6.json', 9: 'tiempos7.json', 10: 'tiempos8.json'}[V])); c_ = Q['cortes']; wh = lambda *a: [add(whoosh(.3), x-.15, .3) or add(KB, x, .6) for x in a]
+    B, D, X1, Y1, F1, S1, C, AM, SA, LO, M1, P1, G, H2, E = [c_[k] for k in ('b', 'd', 'x', 'y', 'f', 's', 'c', 'am', 'sa', 'l', 'm', 'p', 'h', 'h2', 'i')]
+    golpe(0, .9, .3); add(dron(B), 0, .22); murga(.5, B, .55, False); add(riser(1.), B-1., .35)
+    golpe(B, .85, .26); murga(B+.5, D, .7); [add(whoosh(.3), x-.15, .25) for x in np.linspace(Q['diario'], D, 5)[:-1]]
+    golpe(D, .8, .24); murga(D+.5, X1, .74); wh(Q['plantel'])
+    golpe(X1, .8, .24); murga(X1+.5, Y1, .74); golpe(Y1, .7, .2); murga(Y1+.5, F1, .76)
+    add(impacto(), F1, .95); add(metal(), F1, .25); add(dron(S1-F1, b=600), F1, .3); [add(latido(), F1+x, .75) for x in (.7, 1.5)]
+    golpe(S1, .85, .26); murga(S1+.5, C, .76)
+    golpe(C, .8, .2); L_ = Q['lib']; add(dron(L_-C), C, .16); murga(C+.5, L_, .5, False); [add(tick(), x, .5) or add(metal(), x, .16) for x in (C+(L_-C)*k for k in (.32, .56, .76))]
+    golpe(L_, .85, .26); murga(L_+.5, AM, .8); wh(Q['sud'], Q['uru'])
+    golpe(AM, .8, .24); murga(AM+.5, SA, .72); add(tick(), Q['am2'], .5); add(metal(), Q['am2'], .2); SA < LO and (golpe(SA, .75, .22) or murga(SA+.5, LO, .78))
+    if 'ch' in c_: wh(c_['ch']); add(tick(), c_['ch']+.5, .5); add(tick(), c_['ch']+1, .5)
+    add(impacto(), LO, .8); add(dron(M1-LO, b=600), LO, .26); [add(latido(), LO+(M1-LO)*k, .75) for k in (.05, .35, .68)]; [add(tick(), LO+(M1-LO)*k, .5) for k in (1/3, 2/3)]; redoble(M1-.8, M1, .1, .45)
+    g_ = Q['golm']; z = P1+.3; golpe(M1, .75, .18); add(hinchada_bed(g_-M1)*np.linspace(.35, 1, int((g_-M1)*SR))**1.3, M1, .32); add(riser(g_-M1), M1, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(P1, .85, .28); murga(P1+.5, G, .8); wh(Q['logros'], *Q.get('extra', [])); 'ficha' in Q and (wh(Q['ficha']) or add(metal(), Q['ficha'], .25)); redoble(G-.6, G, .1, .45)
+    golpe(G, .95, .32); x = t_(H2-G); add(hinchada_bed(H2-G, 300, 4000)*np.minimum(1, x/.1)*np.exp(-x*.12), G, .5); murga(G+.5, H2, .8); add(canto(H2-G)*np.minimum(1, x/.4), G, .22)
+    i = int(H2*SR); q_ = int(.03*SR); w = np.ones(N); w[i:] = 0; w[i-q_:i] = np.linspace(1, 0, q_); L *= w; R *= w
+    add(dron(E-H2), H2, .26); add(latido(), H2+.05, .7); add(riser(.9), E-.9, .4)
 elif V == 1:   # suspenso: oscuridad, se enciende, crece, silencio, logo
     add(impacto(), 0, .7); add(dron(5), 0, .3)
     for x in (.9, 1.9, 2.9, 3.7): add(latido(), x, .75)
@@ -217,8 +254,8 @@ else:        # una temporada: arranca arriba y no afloja
     G = 32.5; add(impacto(), G, 1); add(KB, G, .9); add(platillo(3), G, .5); x = t_(3.4)
     add(hinchada_bed(3.4, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.35), G, .75); add(canto(2.3)*np.minimum(1, t_(2.3)/.4), 32.8, .22)
     E = 35
-add(impacto(), E, 1); add(KB, E, 1); add(platillo(3.5), E, .5); add(stab(3.2), E, .42); add(dron(39.9-E), E, .18)
-M = Q['c8'][0] if V == 3 else Q['z'][0]+.85 if V == 4 else E+1.55
+add(impacto(), E, 1); add(KB, E, 1); add(platillo(3.5), E, .5); add(stab(3.2), E, .42); add(dron(max(4., DUR-.1-E) if V >= 5 else 39.9-E), E, .18)
+M = Q['c8'][0] if V == 3 else Q['z'][0]+.85 if V in (4, 5, 6, 7, 8, 9, 10) else E+1.55
 add(KB, M, .9); add(metal(), M, .3); add(impacto(), M, .6)
 if V == 1: add(latido(), 38.2, .5); add(latido(), 39, .35)
 x = np.stack([L, R], 1); fo = int(.5*SR); x[-fo:] *= np.linspace(1, 0, fo)[:, None]

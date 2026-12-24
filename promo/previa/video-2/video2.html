@@ -6,7 +6,7 @@ canvas,.L{position:absolute;left:0;top:0;width:1080px;height:1920px}#pan{perspec
 .pn img{position:absolute;transform-origin:0 0;left:0;top:0}.lz{filter:brightness(1.7)}.full{border:0;border-radius:0;box-shadow:none}
 .tx{white-space:nowrap;position:absolute;left:0;width:1080px;text-align:center;font-family:'Barlow Condensed';font-weight:900;color:#fff;letter-spacing:1px;line-height:.92;text-shadow:0 6px 0 rgba(0,0,0,.4),0 0 44px rgba(0,0,0,.85)}
 .hl,.rd{display:inline-block;padding:6px 30px 2px;transform:rotate(-2deg);text-shadow:none;box-shadow:0 10px 0 rgba(0,0,0,.35)}.hl{background:#f3ead3;color:#12241a}.rd{background:#d7263d;color:#fff}
-</style><script src="tiempos2.js"></script></head><body><div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div class="L" id="pan"></div><canvas id="fx" width="1080" height="1920"></canvas><div class="L" id="dom"></div></div><script>
+</style><script src="tiempos8.js"></script></head><body><div id="st"><canvas id="cv" width="1080" height="1920"></canvas><div class="L" id="pan"></div><canvas id="fx" width="1080" height="1920"></canvas><div class="L" id="dom"></div></div><script>
 'use strict';const W=1080,H=1920,$=i=>document.getElementById(i),c=$('cv').getContext('2d'),f=$('fx').getContext('2d'),dom=$('dom'),pan=$('pan');
 const V=+new URLSearchParams(location.search).get('v')||1;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lin=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-Math.pow(1-x,3),io=x=>x*x*(3-2*x),aft=(t,a,d)=>t<a?0:1-lin(t,a,a+d);
@@ -27,21 +27,37 @@ const Q=window.TIEMPOS,D=Q.fin,A=Q.cortes,g=n=>`cap2/${n}.png`;
 const mid=(x,y,u=.5)=>x+(y-x)*u,TP=(c,n)=>g(c+'/tapa'+n);
 const NOV=[TP('ferro',3),TP('belgrano',5),TP('nuevachicago',5),TP('uy_penarol',3)];
 // [desde,hasta,imagen,recorte inicial,final,alto del panel]
+const C=n=>`cap6/${n}.png`;
 const SH=[
  ...['ferro/club','newells/club','nuevachicago/club'].map((x,i)=>[mid(A.b,Q.diario,i/3),mid(A.b,Q.diario,(i+1)/3),g(x),[618,0,1236],[618,14,1200],1080]),
- ...NOV.map((x,i)=>[mid(Q.diario,A.c,i/4),mid(Q.diario,A.c,(i+1)/4),x,[540,0,1080],[540,14,1050],1130]),
- ...[2,4,6,14].map((x,i)=>[mid(A.c,A.d,[0,.32,.56,.76][i]),mid(A.c,A.d,[.32,.56,.76,1][i]),g('sorteo/'+x),[618,30,1190],[618,45,1150],1010]),
- [A.d,mid(A.d,Q.plantel,.5),g('ferro/mercado'),[618,95,1200],[618,115,1160],1120],[mid(A.d,Q.plantel,.5),Q.plantel,g('newells/mercado'),[618,752,1200],[618,800,1180],1000],
- [Q.plantel,mid(Q.plantel,A.e),g('belgrano/plantel'),[618,390,1130],[618,400,1110],896],[mid(Q.plantel,A.e),A.e,g('nuevachicago/plantel'),[618,390,1130],[618,400,1110],896],
- [A.e,Q.lib,g('ferro/tabla'),[618,466,1200],[618,478,1170],1040],
- [Q.lib,Q.sud,g('lib/libertadores-3-grupo-a'),[618,840,1140],[618,862,1110],985],[Q.sud,Q.uru,g('lib/sudamericana-2-grupos'),[618,1220,1140],[618,1232,1110],660],
- [Q.uru,mid(Q.uru,A.f),g('uy_penarol/club'),[618,0,1236],[618,14,1200],1080],[mid(Q.uru,A.f),A.f,g('uy_penarol/tabla'),[618,570,1200],[618,590,1170],900],
- [A.f,A.g,'survey/club-4-barra.png',[540,390,1050],[540,410,1000],1110]];
-const TIT=[[A.b,Q.diario,'CON EL CLUB','<span class=hl>QUE QUIERAS</span>',.25],[Q.diario,A.c,'TE SIGUE','<span class=rd>EL DIARIO</span>',.2],[A.c,A.d,'EL','<span class=hl>SORTEO</span>',.2],[A.d,Q.plantel,'EL','<span class=rd>MERCADO</span>',.2],[Q.plantel,A.e,'ARMÁ TU','<span class=hl>PLANTEL</span>',.15],
- [A.e,Q.lib,'PELEÁ','<span class=rd>EL ASCENSO</span>',.15],[Q.lib,Q.sud,'JUGÁ LA','<span class=hl>LIBERTADORES</span>',.1],[Q.sud,Q.uru,'JUGÁ LA','<span class=rd>SUDAMERICANA</span>',.1],[Q.uru,A.f,'Y HASTA','<span class=hl>EN URUGUAY</span>',.2],[A.f,A.g,'LA HINCHADA','<span class=rd>NO PERDONA</span>',.3],[A.h,A.h2,'QUEDÁS EN','<span class=hl>LA HISTORIA</span>',.6]];
+ ...NOV.map((x,i)=>[mid(Q.diario,A.d,i/4),mid(Q.diario,A.d,(i+1)/4),x,[540,0,1080],[540,14,1050],1130]),
+ [A.d,mid(A.d,Q.plantel),g('ferro/mercado'),[618,95,1200],[618,115,1160],1120],[mid(A.d,Q.plantel),Q.plantel,g('newells/mercado'),[618,752,1200],[618,800,1180],1000],
+ [Q.plantel,mid(Q.plantel,A.x),g('belgrano/plantel'),[618,390,1130],[618,400,1110],896],
+ [mid(Q.plantel,A.x),A.x,g('nuevachicago/plantel'),[618,390,1130],[618,400,1110],896],
+ [A.x,A.y,'cap3/hist/h-estudiantes.png',[618,540,1200],[618,555,1170],1130],[A.y,A.f,'cap3/hist/ht.png',[618,985,1200],[618,995,1180],795],
+ [A.f,A.s,'survey/club-4-barra.png',[540,390,1050],[540,410,1000],1110],
+ [A.s,A.c,g('ferro/tabla'),[618,466,1200],[618,478,1170],1040],
+ ...[2,4].map((x,i)=>[mid(A.c,Q.lib,i/2),mid(A.c,Q.lib,(i+1)/2),g('sorteo/'+x),[618,30,1190],[618,45,1150],1010]),
+ [Q.lib,Q.sud,g('lib/libertadores-3-grupo-a'),[618,840,1140],[618,862,1110],985],[Q.sud,Q.fmt,g('lib/sudamericana-2-grupos'),[618,1220,1140],[618,1232,1110],660],[Q.fmt,Q.uru,g('sorteo/14'),[618,30,1190],[618,45,1150],1010],
+ [Q.uru,mid(Q.uru,A.am),g('uy_penarol/club'),[618,0,1236],[618,14,1200],1080],[mid(Q.uru,A.am),A.am,g('uy_penarol/tabla'),[618,570,1200],[618,590,1170],900],
+ [A.am,Q.am2,'cap4/am1.png',[618,775,1120],[618,785,1100],1060],[Q.am2,Q.sal,'cap4/am2.png',[618,775,1120],[618,785,1100],1060],
+ [Q.sal,mid(Q.sal,A.ch),C('salas'),[618,985,1120],[618,1000,1100],930],[mid(Q.sal,A.ch),A.ch,C('salas2'),[618,712,1120],[618,722,1100],980],
+ [A.sa,A.l,'cap3/sala/lobby.png',[618,20,1236],[618,30,1200],1180],
+ [A.ch,A.sa,'cap5/chat.png',[618,285,1210],[618,300,1180],1180],
+ ...['mm1-buscando','mm6-filo','mm8-listo'].map((x,i)=>[mid(A.l,A.m,i/3),mid(A.l,A.m,(i+1)/3),'cap5/'+x+'.png',[618,40,1160],[618,46,1140],i==2?850:1120]),
+ [A.p,Q.logros,'cap3/perfil/arriba.png',[618,280,1165],[618,284,1155],1165],[Q.logros,Q.rk,'cap3/perfil/clubes.png',[618,440,1130],[618,540,1110],1120],
+ [Q.rk,Q.rkt,C('hinchas'),[618,290,1130],[618,300,1110],1180],[Q.rkt,A.g,C('tecnicos'),[618,290,1130],[618,310,1110],1180]];
+const hl=x=>`<span class=hl>${x}</span>`,rd=x=>`<span class=rd>${x}</span>`;
+const TIT=[[A.b,Q.diario,'CON EL CLUB',hl('QUE QUIERAS'),.25],[Q.diario,A.d,'TE SIGUE',rd('EL DIARIO'),.2],[A.d,Q.plantel,'MERCADO',hl('DE PASES'),.2],[Q.plantel,A.x,'ARMÁ TU',rd('PLANTEL'),.15],
+ [A.x,A.y,'LOS',rd('HISTORIALES'),.2],[A.y,A.f,'LA TABLA',hl('HISTÓRICA'),.2],[A.f,A.s,'LA HINCHADA',rd('NO PERDONA'),.3],[A.s,A.c,'PELEÁ',hl('EL ASCENSO'),.15],
+ [A.c,Q.lib,'LA COPA',rd('ARGENTINA'),.15],[Q.lib,Q.sud,'LA COPA',hl('LIBERTADORES'),.1],[Q.sud,Q.fmt,'LA COPA',rd('SUDAMERICANA'),.1],[Q.fmt,Q.uru,'FORMATOS',hl('REALES'),.1],[Q.uru,A.am,'LA LIGA',rd('URUGUAYA'),.2],
+ [A.am,Q.sal,'SUMÁ A',hl('TUS AMIGOS'),.2],[Q.sal,A.ch,'SALAS',rd('OFICIALES'),.2],[A.ch,A.sa,'DESAFIÁ',hl('EN EL CHAT'),.2],[A.sa,A.l,'SALA DE',rd('A VARIOS'),.15],[A.l,A.p,'MANO',hl('A MANO'),.2],
+ [A.p,Q.logros,'TU',hl('PERFIL'),.2],[Q.logros,Q.rk,'TUS',rd('LOGROS'),.2],[Q.rk,Q.rkt,'RANKING DE',hl('HINCHAS'),.2],[Q.rkt,Q.mas,'RANKING DE',rd('TÉCNICOS'),.2],[Q.mas,A.g,'Y OTROS',hl('PRÓXIMAMENTE'),.2],
+ [A.h,A.h2,'PREPARATE',rd('PARA LO QUE VIENE'),.45]];
 const NOM=q('nombre'),f4=(d,n)=>`${d}/${String(n).padStart(4,'0')}.jpg`,GD='cap2/gol1',GF=168;
-const C2=t=>t>=A.g&&t<A.h?Math.max(0,GF+Math.round((t-Q.gol)*30)):null,CF=t=>t>=A.h&&t<A.h2?Math.min(164,Math.round((t-A.h)*30)):null;
-function need(t){const o=[NOM];if(t<A.b||(t>=A.h2&&t<A.i))o.push(...NOV);SH.forEach(x=>{if(t>=x[0]&&t<x[1])o.push(x[2])});const z=C2(t),y=CF(t);if(z!=null)o.push(f4(GD,z));if(y!=null)o.push(f4('cap2/fest',y));return o}
+const C2=t=>t>=A.g&&t<A.h?Math.max(0,GF+Math.round((t-Q.gol)*30)):null,CF=t=>t>=A.h&&t<A.h2?Math.min(164,45+Math.round((t-A.h)*30)):null;
+const VT=['074980','075033','075074','075147','075197','075271','075358','075423','075512','075589','075651','075696','075753','075819','075898','075991','076056','076123','076186','076257','076326','076397','076473','076549','076636','076704','076784','076853','076953','077003','077065','077121','077194','077264','077329','077396','077477','077560','077646','077721','077797','077864','077991','078083','078170','078242','078333','078402','078473','078539','078622','078694','078767','078833','078886','078969','079051','079131','079183','079240','079318','079391','079460','079537','079587','079668','079745','079817','079902','079968','080026','080124','080212','080285','080344','080415','080483','080582','080703','080770','080831','080933','081001','081064','081110','081165','081233','081314','081416','081468','081528','081608','081698','081796','081917','082023','082118','082223','082314','082398','082500','082641','082763','082926','083022','083115','083213','083313','083422','083522','083652','083721','083797','083880','083968','084046','084154','084287','084358','084450','084515','084582','084628','084698','084753','084814','084906','084980','085061','085151','085213','085267','085336','085397','085448','085502','085584','085671','085751','085833','085896','085952'],G0=126,CM=t=>{if(!(t>=A.m&&t<A.p))return null;const k=Math.max(0,Math.min(284,Math.round((t-A.m)*30)+G0));return`g73h/${String(k).padStart(4,'0')}.jpg`};
+function need(t){const o=[NOM];if(t<A.b||(t>=A.h2&&t<A.i))o.push(...NOV);SH.forEach(x=>{if(t>=x[0]&&t<x[1])o.push(x[2])});const z=C2(t),y=CF(t),vm=CM(t);if(vm)o.push(vm);if(z!=null)o.push(f4(GD,z));if(y!=null)o.push(f4('cap2/fest',y));return o}
 // apertura y portada: las tapas del diario caen sobre la oscuridad
 const PT=[[270,430,-9],[815,470,8],[255,1500,7],[820,1480,-8]];
 function tapas(t,z=1){c.fillStyle='#050a07';c.fillRect(0,0,W,H);smoke(t,'rgba(40,120,70,A)',9,.4,3);beams(t,.6);
@@ -50,16 +66,17 @@ function tapas(t,z=1){c.fillStyle='#050a07';c.fillRect(0,0,W,H);smoke(t,'rgba(40
  const G=c.createLinearGradient(0,600,0,1300);G.addColorStop(0,'rgba(0,4,2,0)');G.addColorStop(.25,'rgba(0,4,2,.8)');G.addColorStop(.75,'rgba(0,4,2,.8)');G.addColorStop(1,'rgba(0,4,2,0)');c.fillStyle=G;c.fillRect(0,600,W,700)}
 const nombre=(t,y,w,t0)=>{const L=IMG[NOM],e=eo(lin(t,t0,t0+.4)),K=(1.25-.25*e)*(1+.01*(t-t0)),ww=w*K,hh=ww*L.height/L.width;c.save();c.globalAlpha=Math.min(1,Math.max(0,(t-t0)*5));c.drawImage(L,W/2-ww/2,y-hh/2,ww,hh);c.restore()};
 function render(t){c.setTransform(1,0,0,1,0,0);f.setTransform(1,0,0,1,0,0);f.clearRect(0,0,W,H);c.fillStyle='#050a07';c.fillRect(0,0,W,H);let h='',p='';
- if(t>=A.b&&t<A.h2){const R=t>=A.f&&t<A.g;smoke(t,R?'rgba(160,30,30,A)':'rgba(40,120,70,A)',9,.36,3);beams(t,R?.25:.64)}
+ if(t>=A.b&&t<A.h2){const R=t>=A.f&&t<A.s;smoke(t,R?'rgba(160,30,30,A)':'rgba(40,120,70,A)',9,.36,3);beams(t,R?.25:.64)}
  for(const x of SH)if(t>=x[0]&&t<x[1]){const u=(t-x[0])/(x[1]-x[0]),prim=TIT.some(z=>z[0]==x[0]),e=eo(lin(t,x[0],x[0]+.28)),r=prim?1-e:0,d=SH.indexOf(x)%2?1:-1,sh=t>=A.f&&t<A.f+.5?Math.sin(t*90)*10*(1-lin(t,A.f,A.f+.5)):0;
   p+=P({x:60+sh,y:1130-x[5]/2,w:960,h:x[5]},x[2],mix(x[3],x[4],io(u)),{tf:`translateY(${r*130}px) rotateY(${d*(3-1.4*u)+d*r*16}deg) scale(${1-.07*r})`,a:prim?.35+.65*e:1})}
  if(t<A.b){tapas(t);const o=1-lin(t,A.b-.2,A.b-.03),K=1+.012*t;h+=T('ESTO RECIÉN',760,196,o,K)+T('<span class=rd>EMPIEZA</span>',960,250,o,K);f.fillStyle=`rgba(0,0,0,${1-o})`;f.fillRect(0,0,W,H)}
  let z=C2(t);if(z!=null){const zo=io(lin(t,A.g,Q.gol)),zb=eo(lin(t,Q.gol,Q.gol+.25)),ph=770+200*zo*(1-zb);p+=P({x:20,y:960-ph/2,w:1040,h:ph},f4(GD,z),[540-135*zo*(1-zb),15*zo*(1-zb),1080-300*zo*(1-zb)]);if(t>=Q.gol)papel(t,Math.round(60*lin(t,Q.gol,Q.gol+.5)),.85)}
+ {const vm=CM(t);if(vm){const e=eo(lin(t,A.m,A.m+.3)),u=lin(t,A.m,A.p);p+=P({x:20,y:690,w:1040,h:803},vm,[540,184,1040],{tf:`translateY(${(1-e)*130}px) scale(${.93+.07*e})`,a:.35+.65*e});if(t>=Q.golm)papel(t,Math.round(50*lin(t,Q.golm,Q.golm+.4)),.85)}}
  z=CF(t);if(z!=null){const u=lin(t,A.h,A.h2),e=eo(lin(t,A.h,A.h+.3));p+=P({x:30,y:700,w:1020,h:760},f4('cap2/fest',z),[618,672+22*u,900-60*u],{tf:`scale(${.93+.07*e})`,a:e});papel(t,60,.85)}
- for(const[a,b,l1,l2,d]of TIT)if(l1&&t>=a&&t<b){const X1=slam(t,a),X2=slam(t,a+d),o=1-lin(t,b-.1,b);h+=T(l1,150,150,X1[0]*o,X1[1]);h+=T(l2,300,l2.length>31?158:175,X2[0]*o,X2[1])}
- if(t>=A.h2&&t<A.i){tapas(t-A.h2,1.05);f.fillStyle='rgba(0,0,0,.45)';f.fillRect(0,0,W,H);const X1=slam(t,Q.g8[0]),o=1-lin(t,A.i-.15,A.i);h+=T('<span class=rd>PREPARATE</span>',850,215,X1[0]*o,X1[1])}
+ for(const[a,b,l1,l2,d]of TIT)if(l1&&t>=a&&t<b){const X1=slam(t,a),X2=slam(t,a+d),o=1-lin(t,b-.1,b);h+=T(l1,150,150,X1[0]*o,X1[1]);h+=T(l2,300,l2.length>36?124:l2.length>31?158:175,X2[0]*o,X2[1])}
+ if(t>=A.h2&&t<A.i){tapas(t-A.h2,1.05);f.fillStyle='rgba(0,0,0,.45)';f.fillRect(0,0,W,H);const X1=slam(t,Q.inv),o=1-lin(t,A.i-.15,A.i);h+=T('ESTÁS',740,190,X1[0]*o,X1[1])+T('<span class=rd>INVITADO</span>',935,235,X1[0]*o,X1[1])}
  if(t>=A.i){c.fillStyle='#0b1a12';c.fillRect(0,0,W,H);smoke(t,'rgba(40,120,70,A)',7,.35,9);beams(t,.45);papel(t,30,.4);nombre(t,700,940,A.i);const X1=slam(t,Q.z[0]+.85),X2=slam(t,Q.z[0]+1.5);
   h+=T('<span class=rd>MUY PRONTO</span>',1070,180,X1[0],X1[1])+T('ANDROID · iOS · COMPUTADORAS',1330,72,X2[0],1);h+=`<div class="tx" style="top:1640px;font-size:27px;font-weight:600;opacity:.65;text-shadow:none">Juego de fantasía no oficial. Los nombres y escudos pertenecen a sus dueños.</div>`;f.fillStyle=`rgba(0,0,0,${lin(t,D-.4,D)})`;f.fillRect(0,0,W,H)}
  vig(.5);if(pan.__h!==p){pan.innerHTML=p;pan.__h=p}dom.innerHTML=h}
-window.frame=async t=>{await document.fonts.ready;await Promise.all(need(t).map(load));render(t);await Promise.all([...pan.querySelectorAll('img')].map(i=>i.decode().catch(()=>0)))};
+window.TODO=()=>SH.map(x=>[x[0],x[1]]);window.frame=async t=>{await document.fonts.ready;await Promise.all(need(t).map(load));render(t);await Promise.all([...pan.querySelectorAll('img')].map(i=>i.decode().catch(()=>0)))};
 </script></body></html>
