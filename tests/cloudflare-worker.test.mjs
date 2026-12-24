@@ -70,9 +70,9 @@ function mockEnv() {
   return { env, storages, lobbyStorages, randomStorages };
 }
 
-const post = (url, body) => new Request(url, {
+const post = (url, body, headers) => new Request(url, {
   method: "POST",
-  headers: { "content-type": "application/json" },
+  headers: { "content-type": "application/json", ...headers },
   body: JSON.stringify(body)
 });
 
