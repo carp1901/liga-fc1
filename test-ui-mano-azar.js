@@ -19,7 +19,7 @@ async function recorrido(cual, browser, errs) {
     const bt = await A.evaluate(() => { const b = $('#brnd'); return { t: b.textContent.trim(), d: b.disabled, todo: $('#m15').textContent }; });
     ok(/Mano a mano/.test(bt.t) && !bt.d && !/Próximamente|Partida aleatoria/.test(bt.todo), 'en Unirse, el botón Mano a mano reemplaza a la partida aleatoria');
     await foto(A, '0-unirse');
-    await A.click('#brnd'); await fase(A, 'mmq'); await A.waitForFunction(() => /0:0[1-9]/.test($('#rnd .mmt').textContent));
+    await A.click('#brnd'); await fase(A, 'mmq'); await A.waitForFunction(() => /0:0[1-9]/.test($('#rnd .mmt')?.textContent));
     ok(await A.evaluate(() => /Buscando rival/.test($('#rnd').textContent)), 'busca rival con contador'); await foto(A, '1-buscando');
     await B.evaluate(() => goM('m15')); await B.click('#brnd'); await Promise.all([fase(A, 'mmc'), fase(B, 'mmc')]);
     ok(await A.evaluate(() => /Beto/.test($('#rnd .mmcab').textContent)), 'aparece el rival y se pasa a elegir club');
@@ -32,7 +32,7 @@ async function recorrido(cual, browser, errs) {
     ok(q.tot == 199 && /Nacional/.test(q.riv), 'están los 199 clubes y se ve el club del rival');
     ok(await A.evaluate(() => { const b = document.querySelector('#rnd .mmfav'); return !!b && b.dataset.mmc == 'racing'; }), 'el favorito va arriba, a un toque');
     await A.click('#rnd .mmfav'); await Promise.all([fase(A, 'mms'), fase(B, 'mms')]); await A.waitForTimeout(1500); await foto(A, '3-sorteo');
-    await A.waitForFunction(() => $('#rnd .mmrul').classList.contains('fin'), null, { timeout: 8000 });
+    await A.waitForFunction(() => $('#rnd .mmrul')?.classList.contains('fin'), null, { timeout: 8000 });
     const est = await Promise.all([A, B].map(p => p.evaluate(() => S.mm.vn.n))); ok(est[0] == est[1] && await A.evaluate(() => $('#rnd .mmr1').textContent == S.mm.vn.n), 'la ruleta frena en el estadio sorteado (' + est[0] + ')'); await foto(A, '4-estadio');
     await Promise.all([fase(A, 'mmf'), fase(B, 'mmf')]); await B.click('#rnd [data-mmf="ofensiva"]'); await B.click('#rnd [data-mma="1"]');
     await A.waitForFunction(() => S.mm.otro.e && S.mm.otro.a === 1 && document.querySelector('[data-mma="1"] em')); ok(await A.evaluate(() => !JSON.stringify(S).includes('"ofensiva"') && /ya eligió/.test($('#rnd').textContent) && /Tu rival/.test(document.querySelector('[data-mma="1"]').textContent)), 'del rival se ve el voto del alargue, no la filosofía'); 
