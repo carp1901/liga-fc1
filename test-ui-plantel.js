@@ -52,6 +52,8 @@ const prueba = async (browser, nombre, opts) => {
   await p.click('#tc .fmb[data-v="1"]'); await p.waitForTimeout(500);
   const t4 = await p.evaluate(() => ({ st: S.me.tac.st, mk: S.me.tac.mk, f: S.me.tac.f, on: document.querySelector('#tc .fmb.on').dataset.v, sgo: document.querySelector('#tc [data-k="st"].on').dataset.v, n: document.querySelectorAll('#tp .pp .pf').length, top: Math.min(...[...document.querySelectorAll('#tp .pp .pf')].map(b => parseFloat(b.style.top))) }));
   ok(t4.st === 2 && t4.mk === 1 && t4.f === 1 && t4.on === '1' && t4.sgo === '2' && t4.n === 11, nombre + ': Estilo, Marcaje y la formación (4-3-3) cambian con un toque y la cancha se reacomoda');
+  ok(await p.evaluate(() => { const f = [...document.querySelectorAll('#tp .pf .pfc')], a = f.filter(x => x.classList.contains('arq')), o = f.filter(x => !x.classList.contains('arq')), C = kitCols('lanus', dispKit('lanus'), KIT_STYLES.lanus || {});
+    return a.length === 1 && o.length === 10 && o.every(x => { const b = decodeURIComponent(getComputedStyle(x).backgroundImage); return /^url/.test(b) && b.includes(C[0]) && b.includes(kitFigSvg((KIT_STYLES.lanus || {}).s, C, 50, 50)) }); }), nombre + ': las fichas de la cancha llevan la camiseta del club (la misma del partido) y el arquero, su buzo');
   // línea defensiva desde la cancha
   const y0 = await p.evaluate(() => parseFloat(document.querySelector('#tp .ppln').style.top));
   await p.click('#tp .ppld [data-k="ld"][data-v="2"]'); await p.waitForTimeout(400);

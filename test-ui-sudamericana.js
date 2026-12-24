@@ -87,7 +87,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     ok(cal.em.includes('Sudam.') && cal.em.includes('C. Arg.') && !cal.em.includes('Copa'), 'cada día de copa dice cuál es: «Sudam.» o «C. Arg.»');
     await q.evaluate(() => { const c = document.querySelector('#club .calh'); if (c) c.scrollIntoView({ block: 'start' }) }); await foto(q, '8-carrera-calendario');
     // tabla anual de Primera con las clasificaciones
-    const an = await q.evaluate(() => { ZV = 'y'; cache['#tb'] = ''; render(); goPg(2, true); const t = document.querySelector('#tb'), z = [...t.querySelectorAll('tr[data-z]')].map(x => x.dataset.z).join('');
+    const an = await q.evaluate(() => { TV = 'y'; cache['#tb'] = ''; render(); goPg(2, true); const t = document.querySelector('#tb'), z = [...t.querySelectorAll('tr[data-z]')].map(x => x.dataset.z).join('');
       const leg = t.querySelector('.cqn'); if (leg) leg.scrollIntoView({ block: 'center' }); return { z, L: (z.match(/L/g) || []).length, S: (z.match(/S/g) || []).length, leg: [...t.querySelectorAll('.zleg span')].map(x => x.textContent.trim()), nota: leg && leg.textContent,
         col: [...t.querySelectorAll('tr[data-z=L],tr[data-z=S]')].map(x => getComputedStyle(x).getPropertyValue('--zc').trim()) } });
     ok(an.L === 6 && an.S === 6 && an.leg.includes('Copa Libertadores') && an.leg.includes('Copa Sudamericana') && /Provisorio/.test(an.nota || ''), 'tabla anual de Primera: 6 a la Libertadores y 6 a la Sudamericana, con su leyenda y la aclaración de que es provisorio (' + an.z + ')');
@@ -96,7 +96,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     // el campeón de la Libertadores está último: desciende, así que su lugar pasa al siguiente y se siguen viendo 6 y 6
     const ult = await q.evaluate(() => { const lib = CAR.lib, sud = CAR.sud, ver = () => { cache['#tb'] = ''; render(); return [...document.querySelectorAll('#tb tr[data-z]')].map(x => ({ id: x.dataset.k, z: x.dataset.z })) };
       const f = ver(), id = f[f.length - 1].id; CAR.lib = { ...lib, champ: id }; CAR.sud = { ...sud, champ: null }; const g = ver(); CAR.lib = lib; CAR.sud = sud; ver(); return { z: g.map(x => x.z).join(''), fila: (g.find(x => x.id === id) || {}).z } });
-    ok(ult.z === 'LLLLLLSSSSSSDD' && ult.fila === 'D', 'un campeón de copa en descenso no ocupa lugar: siguen siendo 6 y 6 (' + ult.z + ')');
+    ok(ult.z === 'LLLLLLSSSSSSD' && ult.fila === 'D', 'un campeón de copa en descenso no ocupa lugar: siguen siendo 6 y 6 (' + ult.z + ')');
     // carrera uruguaya: la Tabla Anual con 2 a la Libertadores y 3 a la Sudamericana
     const uy = await q.evaluate(async () => { CAR = ENG.realNew({ lg: 'uy', me: { club: 'uy_boston' } }); await cxSeason(); post({ a: 'pause', v: 1 }); UVV = 'y'; cache['#tb'] = ''; render(); goPg(2, true);
       const t = document.querySelector('#tb'), z = [...t.querySelectorAll('tr[data-z]')].map(x => x.dataset.z).join(''); t.querySelector('table').scrollIntoView({ block: 'start' }); return { z, nota: (t.querySelector('.cqn') || {}).textContent } });

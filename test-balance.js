@@ -7,48 +7,17 @@ const ENG=require('./public/engine');
 
 const clubs=DATA.DIVS.find(d=>d.id==='ar1').teams.map(t=>t.id);
 if(clubs.length!==30)throw new Error('Primera debe tener 30 clubes; encontrados: '+clubs.length);
-const zoneCounts=Object.fromEntries(clubs.map(id=>[id,{a:0,b:0}]));
 
 const seasons=Number(process.env.BALANCE_SEASONS||60);
 const tournaments=seasons*2;
 const stats=Object.fromEntries(clubs.map(id=>[id,{champ:0,top4:0,top8:0,pos:0}]));
-const CLASSICS={
- ar1:'boca-river,independiente-racing,sanlorenzo-huracan,estudiantes-gimnasia,rosario-newells,banfield-lanus,belgrano-talleres,argentinos-platense,tigre-velez,union-sarmiento,atletico-centralcba,madryn-defensa,barracas-riestra,godoycruz-instituto,gimnasiamza-rivadavia',
- ar2:'allboys-arsenal,ferro-defensoresbelgrano,aldosivi-santelmo,sanmartinsj-racingcba,chaco-rafaela,sanmartintuc-gimnasiajujuy,moron-almirantebrown,estudiantesba-almagro,losandes-temperley,mitre-sanmartinformosa,tristansuarez-quilmes,ciudadbolivar-agropecuario,colon-patronato,centralnorte-gimnasiatiro,estudiantesrc-maipu,excursionistas-midland,colegiales-cipolletti,atlanta-chacarita'
-};
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const CLP=Object.values(CLASSICS).flatMap(x=>x.split(',').map(p=>p.split('-')));
-const RGN=(()=>{const m={};DATA.CUPS.forEach(c=>c.clubs.forEach(id=>(m[id]=m[id]||[]).push(c.id)));return m})();
 const cmp=(a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||b.g-a.g;
-const rrRounds=ids=>{const a=[...ids],R=[];if(a.length%2)a.push(null);const n=a.length;for(let k=0;k<n-1;k++){const x=[];for(let i=0;i<n/2;i++)x.push(k%2?[a[n-1-i],a[i]]:[a[i],a[n-1-i]]);R.push(x);a.splice(1,0,a.pop())}return R};
-function clasicos(zA,zB){
- const fb=shuffle(zB),out=[],used=new Set(),sA=new Set(zA),sB=new Set(zB),real=new Map();
- CLP.forEach(([x,y])=>{if(sA.has(x)&&sB.has(y))real.set(x,y);else if(sA.has(y)&&sB.has(x))real.set(y,x)});
- shuffle(zA).forEach(a=>{const rv=real.get(a);if(rv&&!used.has(rv)){used.add(rv);out.push([a,rv]);return}
-  const j=fb.findIndex(b=>!used.has(b)&&!CLP.some(([x,y])=>x==b||y==b)&&(RGN[a]||[]).some(g=>(RGN[b]||[]).includes(g)));
-  if(j>=0){used.add(fb[j]);out.push([a,fb[j]])}else out.push([a,null])});
- const free=fb.filter(b=>!used.has(b));out.forEach(p=>{if(!p[1])p[1]=free.pop()});return out
-}
-// Copia el generador de fixture que usa el motor para Primera (primFx).
-function primFixtures(zA,zB,reverse){
- for(let tr=0;tr<60;tr++){
-  const RA=rrRounds(shuffle(zA)),RB=rrRounds(shuffle(zB)),cl=clasicos(zA,zB),key=new Set(cl.map(([a,b])=>a+'|'+b)),fx=[];
-  let ok=true;
-  for(let k=0;k<RA.length;k++){
-   const pa=RA[k].find(q=>!q[0]||!q[1]),pb=RB[k].find(q=>!q[0]||!q[1]),ta=pa[0]||pa[1],tb=pb[0]||pb[1];
-   if(key.has(ta+'|'+tb))ok=false;
-   fx.push([...RA[k].filter(q=>q!==pa),...RB[k].filter(q=>q!==pb),Math.random()<.5?[ta,tb]:[tb,ta]]);
-  }
-  if(!ok&&tr<59)continue;
-  fx.push(cl.map(([a,b])=>Math.random()<.5?[a,b]:[b,a]));
-  const result=reverse?fx.map(round=>round.map(([a,b])=>[b,a])):fx;
-  const appearances=Object.fromEntries(clubs.map(id=>[id,0]));
-  result.flat().forEach(([a,b])=>{appearances[a]++;appearances[b]++});
-  if(result.length!==16||result.flat().length!==240||clubs.some(id=>appearances[id]!==16))
-   throw new Error('Fixture de Primera inválido: debe tener 16 fechas y 16 partidos por club');
-  return result;
- }
- throw new Error('No se pudo generar el fixture de Primera');
+// El fixture es el del motor (primFx27): Apertura y Clausura de 15 fechas, tabla única.
+function primFixtures(){
+ const fx=ENG.primFx27(clubs),T=[fx.slice(0,15),fx.slice(15)];
+ T.forEach(t=>{const ap=Object.fromEntries(clubs.map(id=>[id,0]));t.flat().forEach(([a,b])=>{ap[a]++;ap[b]++});
+  if(t.length!==15||t.flat().length!==225||clubs.some(id=>ap[id]!==15))throw new Error('Fixture de Primera inválido: debe tener 15 fechas y 15 partidos por club')});
+ return T;
 }
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rates=Object.fromEntries(clubs.map(id=>[id,ENG.teamStrength(id,{mix:false})]));
@@ -73,11 +42,9 @@ function addStages(A,B){
 }
 const champions=[];
 for(let s=0;s<seasons;s++){
- const career=ENG.realNew({me:{club:'river'}}),zones=career.zones.ar1;
- if(!zones||zones.length!==2||zones.some(z=>z.length!==15))throw new Error('La Primera realista no tiene dos zonas de 15 clubes');
- zones[0].forEach(id=>zoneCounts[id].a++);zones[1].forEach(id=>zoneCounts[id].b++);
- const fxA=primFixtures(zones[0],zones[1],false),fxC=primFixtures(zones[0],zones[1],true);
- const A=playStage(fxA,zones),B=playStage(fxC,zones),annual=addStages(A,B);
+ const career=ENG.realNew({me:{club:'river'}}),zones=ENG.primZ(career);
+ if(zones.length!==1||zones[0].length!==30||career.zones.ar1)throw new Error('La Primera realista no tiene una tabla única de 30 clubes');
+ const [fxA,fxC]=primFixtures(),A=playStage(fxA,zones),B=playStage(fxC,zones),annual=addStages(A,B);
  for(const [name,stage,index] of [['Apertura',A,0],['Clausura',B,1]]){
   const seeds=ENG.poSeeds(zones,Object.values(annual),[A.map],index);
   if(!seeds||seeds.length!==16||new Set(seeds).size!==16)throw new Error('Clasificación inválida a playoffs de '+name);
@@ -138,9 +105,8 @@ const tactics=[
 ];
 const strengthRanking=clubs.map(id=>({id,attack:+rates[id].a.toFixed(2),midfield:+rates[id].m.toFixed(2),defense:+rates[id].d.toFixed(2),overall:+((rates[id].a+rates[id].m+rates[id].d)/3).toFixed(2)})).sort((a,b)=>b.overall-a.overall);
 const result={
- format:'Primera realista: Apertura y Clausura; fixture exacto del motor (16 fechas, 14 partidos intrazona y 2 interzonales por club), top 8 por zona y playoffs de 16. Liga, playoffs y muestra táctica simulados con simGame real; zonas sorteadas de nuevo en cada temporada.',
- seasons,tournaments,clubs:clubs.length,zoneAssignmentSamples:seasons,
- zoneDistribution:clubs.map(id=>({id,zoneA:zoneCounts[id].a,zoneB:zoneCounts[id].b})),
+ format:'Primera realista 2027: tabla única, Apertura y Clausura de 15 fechas (fixture del motor), los 16 primeros a playoffs. Liga, playoffs y muestra táctica simulados con simGame real.',
+ seasons,tournaments,clubs:clubs.length,
  normalizationK:DATA.NORMAL.K,uniqueChampions:[...new Set(champions)].length,
  effectiveStrengthRange:+(strengthRanking[0].overall-strengthRanking[strengthRanking.length-1].overall).toFixed(2),
  strongestEffective:strengthRanking.slice(0,5),weakestEffective:strengthRanking.slice(-5).reverse(),
