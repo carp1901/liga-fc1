@@ -1120,3 +1120,22 @@ Reporte del dueño, a x5:
 
 - **Por qué dos muestras:** el margen es de ±0,04 a ±0,06. La primera muestra de L2 parecía pareja por azar y la segunda la desmintió; por eso los valores elegidos se confirmaron con partidos nuevos. La `equilibrada` queda en 1,28-1,30: es la de quien no elige, algo por debajo de las otras tres y dentro del margen de casi todas.
 - **Test:** `test-filosofias-2d.js` fija las reglas (remate raso por el piso, menos quites y menos faltas de la lírica). Los puntos no se miden en los tests: harían falta unos 10 minutos.
+
+### 18.28 Plantel: cambios automáticos, energía, evolución y potencial
+- **Pedido del dueño (24/12/2026):** que «Cambios automáticos» sea inteligente, revisar si la media sube en la temporada, mostrar un potencial aproximado y revisar energía, tácticas y opciones de Plantel.
+- **Cambios automáticos (`autoSub`, `elegirCambio`, `VENT`):** antes, solo desde el minuto 60, hasta 3 y solo por nota menor a 5,7 o amarilla. Ahora hasta 5 en tres ventanas (56-60, 68-72 y 79-82): primero el de peor nota y el más cansado; después manda el resultado (perdiendo, delanteros; ganando, defensores). La IA usa las mismas reglas.
+- **Expulsión (`cubrirRoja`):** a los 2 minutos entra un suplente del puesto del expulsado y sale uno de más arriba; sin cambios, lo cubre el que mejor se adapta. El expulsado ocupa en `tac.xi` el lugar que quedó vacío. Con línea de 5 no hace falta; un volante se cubre si quedan menos de 3.
+- **Energía (`energia`, `gasto90`, `ftK`):** antes el titular fijo llegaba a 0 % cerca de la fecha 12 y el número no se usaba en ningún cálculo. Ahora gasta 28 puntos por partido (según resistencia para su nivel, edad, puesto y presión), recupera la mitad entre fechas y se estabiliza cerca de 78 %. Pesa alrededor de ±2 % en la fuerza y en la velocidad del 2D. El servidor también pasa desde qué minuto juega cada uno (online, los que entraban corrían cansados).
+- **Once de la IA:** los cambios de un partido le quedaban para siempre; ahora recupera su once y lo arma teniendo en cuenta el cansancio.
+- **Evolución (`player-development.js`, `evoSync`, `evoCierre`):** en Primera subían 2 de 36 juveniles por temporada. Ahora crece quien juega con buen nivel, y en el cierre cambian todos los clubes por edad. Se corrigió: edades sumadas dos veces, evolución de Uruguay perdida al cerrar, y copas y mercado con la media vieja.
+- **Nivel por categoría a 20 temporadas (16 mejores por club):** Primera 71,1 → 68,9; Nacional 60,8 → 60,2; B Metro 54,4 → 55,1; Primera C 45,3 → 50,1; Promocional 42,7 → 47,9; Uruguay 63,8 → 64,4. Los juveniles nacen según el nivel de su club (`juvR`, `juvPt`).
+- **Potencial (`rango`):** rango que se achica con la edad; desde los 30 (arqueros 33) o al llegar al techo, «posiblemente alcanzó su punto máximo».
+- **Media en Plantel:** sin mezclar divisiones se veía la media interna del motor (68,5 por un 75). Ahora se ve la real (`ro`), igual que en el mercado.
+- **Tácticas (4-4-2 media contra cada opción, 2.400 partidos por fila; ±0,03 puntos):** todas tienen efecto y van de 1,27 (presión baja, salida directa) a 1,41 (presión alta). Formaciones: de 1,17 (5-2-3) a 1,44 (4-1-4-1).
+- **Test:** `test-plantel-motor.js`.
+
+### 18.29 «La sala tuvo un error» al continuar una carrera
+- **Reporte del dueño (24/12/2026):** al empezar el partido de una carrera salió «El partido se detuvo por un error del servidor».
+- **Causa:** «Continuar» no cargaba los planteles propios de la carrera (`car.rosters`) y se usaban los originales del juego. Con pases, juveniles o planteles actualizados, `tac.xi` señalaba a jugadores que ya no estaban y `strength` fallaba en `startRound`. Venía de antes; la actualización de planteles de Uruguay del 23/12 lo hizo frecuente, porque esas carreras viejas ni siquiera guardaban su plantel.
+- **Arreglo:** `careerOpen` carga los planteles antes que la sala y los crea si la carrera no los tenía; `sanaXI` rearma un once que no coincide con el plantel, al cargar y antes de cada fecha. El cartel de error ahora muestra el detalle y, offline, avisa que la carrera quedó guardada.
+- **Test:** `test-continuar-carrera.js` (abre las carreras en otro proceso, como una página recién cargada).
