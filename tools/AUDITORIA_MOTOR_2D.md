@@ -1133,3 +1133,9 @@ Reporte del dueño, a x5:
 - **Media en Plantel:** sin mezclar divisiones se veía la media interna del motor (68,5 por un 75). Ahora se ve la real (`ro`), igual que en el mercado.
 - **Tácticas (4-4-2 media contra cada opción, 2.400 partidos por fila; ±0,03 puntos):** todas tienen efecto y van de 1,27 (presión baja, salida directa) a 1,41 (presión alta). Formaciones: de 1,17 (5-2-3) a 1,44 (4-1-4-1).
 - **Test:** `test-plantel-motor.js`.
+
+### 18.29 «La sala tuvo un error» al continuar una carrera
+- **Reporte del dueño (24/12/2026):** al empezar el partido de una carrera salió «El partido se detuvo por un error del servidor».
+- **Causa:** «Continuar» no cargaba los planteles propios de la carrera (`car.rosters`) y se usaban los originales del juego. Con pases, juveniles o planteles actualizados, `tac.xi` señalaba a jugadores que ya no estaban y `strength` fallaba en `startRound`. Venía de antes; la actualización de planteles de Uruguay del 23/12 lo hizo frecuente, porque esas carreras viejas ni siquiera guardaban su plantel.
+- **Arreglo:** `careerOpen` carga los planteles antes que la sala y los crea si la carrera no los tenía; `sanaXI` rearma un once que no coincide con el plantel, al cargar y antes de cada fecha. El cartel de error ahora muestra el detalle y, offline, avisa que la carrera quedó guardada.
+- **Test:** `test-continuar-carrera.js` (abre las carreras en otro proceso, como una página recién cargada).
