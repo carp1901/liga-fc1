@@ -17,7 +17,7 @@ const liberados = o.events.filter(e => e.club === 'grande' && e.released).map(e 
 assert.equal(liberados.length, 8, 'libera exactamente los 8 sobrantes');
 assert(!liberados.includes('J39'), 'libera a los de menor media, no a los mejores');
 assert.equal(o.rosters.chico.length, 30, 'menos de 20: se completa con juveniles hasta 30');
-assert(o.rosters.chico.filter(p => p.youth).every(p => p.age >= 17 && p.age <= 18 && p.r >= 42 && p.r <= 54), 'los juveniles de relleno son de 17-18 años y media modesta');
+assert(o.rosters.chico.filter(p => p.youth).every(p => p.age >= 17 && p.age <= 18 && p.r >= 30 && p.r <= 58 && p.r < 60 && p.pt > p.r), 'los juveniles de relleno son de 17-18 años, media modesta para su club y potencial por delante');
 assert.equal(o.rosters.medio.length, 25, 'entre 20 y 32: no se toca');
 assert.deepStrictEqual(REG.ajustarTamano({ grande, chico }, 2027), REG.ajustarTamano({ grande, chico }, 2027), 'determinista');
 const uids = o.rosters.chico.map(p => p.uid); assert.equal(new Set(uids).size, uids.length, 'sin UID duplicados');

@@ -63,6 +63,15 @@ const prueba = async (browser, nombre, opts) => {
   ok(await p.evaluate(() => [...document.querySelectorAll('#tp .pfc')].every(c => { const r = c.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(c.firstChild); const t = g.getBoundingClientRect(); return Math.abs((t.left + t.right - r.left - r.right) / 2) < 1.5 && Math.abs((t.top + t.bottom - r.top - r.bottom) / 2) < 1.5; })), nombre + ': los números quedan centrados en las camisetas');
   await p.click('#tp [data-info]'); await p.waitForTimeout(200);
   ok(await p.evaluate(() => /Tocá dos jugadores/.test(document.querySelector('#tp .info').textContent)), nombre + ': la ayuda queda detrás del botón «?»');
+  // potencial, energía y expulsado
+  const pt = await p.evaluate(async () => {
+    const sq = S.me.sq, ks = sq.map((x, i) => i).filter(i => sq[i].age != null).sort((a, b) => sq[a].age - sq[b].age), ver = i => { const v = document.getElementById('pcard'); if (v) v.remove(); openCard(i); const t = document.querySelector('#pcard .pot').textContent, r = document.querySelector('#pcard').textContent; document.getElementById('pcard').remove(); return [t, r]; };
+    const pibe = ver(ks[0])[0], grande = ver(ks[ks.length - 1])[0], real = DATA.squadMode(S.me.team, false)[ks[0]].r, card = ver(ks[0])[1];
+    const P = ENG.rooms[room].pl[pid]; P.ft = { [P.tac.xi[5]]: 40 }; post({ a: 'tac', p: { auto: 1 } }); await new Promise(r => setTimeout(r, 300)); render();
+    const en = document.querySelector('#tp .pf[data-s="' + P.tac.xi[5] + '"] .pfe').title, auto = document.querySelector('#tp [data-k=auto]').checked;
+    return { pibe, grande, igual: card.startsWith(String(real)), en, auto }; });
+  ok(/Potencial\d+-\d+/.test(pt.pibe) && /punto máximo/.test(pt.grande) && pt.igual, nombre + ': la carta muestra la media real, el potencial del pibe (' + pt.pibe.slice(0, 14) + ') y avisa el punto máximo del veterano');
+  ok(/60%/.test(pt.en) && pt.auto, nombre + ': la energía sale del motor (' + pt.en + ') y Cambios automáticos queda marcado');
   ok(!errs.length, nombre + ': sin errores de página' + (errs.length ? ' (' + errs[0] + ')' : ''));
   await ctx.close();
 };

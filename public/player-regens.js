@@ -17,10 +17,14 @@ function init(cats,getSquad){
  }));
  return rosters;
 }
+// Nivel de un club: la media de sus 16 mejores. Los juveniles nacen lejos del primer equipo y con un techo alrededor de ese nivel
+// (la mayoría un poco por debajo, algunos bastante por encima): así cada categoría conserva su nivel con los años.
+const nivelDe=sq=>{const q=(sq||[]).map(p=>Number(p.r)||50).sort((a,b)=>b-a).slice(0,16);return q.length?q.reduce((a,b)=>a+b,0)/q.length:50};
+const juvR=(L,seed)=>clamp(Math.round(L-19+hash(seed+'|ovr')%13),30,58),juvPt=(L,r,seed)=>{let h=hash(seed+'|pt');h=Math.imul(h^h>>>15,2246822507);h=((h^h>>>13)>>>0)/4294967296;return clamp(Math.round(L-3+17*Math.pow(h,1.8)),r+3,92)};
 function next(rosters,season){
  const out={},events=[];
  Object.keys(rosters||{}).forEach(id=>{
-  const old=rosters[id]||[],kept=[];
+  const old=rosters[id]||[],kept=[],L=nivelDe(old);
   old.forEach((p,i)=>{
    const age=(Number(p.age)||24)+1,limit=isKeeper(p.p)?40:38;
    if(age>=limit){events.push({club:id,retired:p.n,age,position:p.p,regen:null,parentIndex:i});return}
@@ -30,10 +34,10 @@ function next(rosters,season){
   events.filter(e=>e.club===id&&e.regen==null).forEach((e,j)=>{
    const parent=old[e.parentIndex],last=surname(e.retired),seed=id+'|'+season+'|'+e.retired+'|'+(parent.uid||e.parentIndex);
    const fn=pick(FIRST,seed).trim(),name=fn+' '+last;
-   const base=42+(hash(seed+'|ovr')%13),at={...(parent&&parent.at||{})};
+   const base=juvR(L,seed),at={...(parent&&parent.at||{})};
    Object.keys(at).forEach(k=>{if(typeof at[k]==='number')at[k]=clamp(Math.round(base+(at[k]-(Number(parent.r)||base))*.25),15,75)});
    if(!isKeeper(e.position))['ref','par','man','sal'].forEach(k=>{if(k in at)at[k]=15});
-   const regen={p:e.position,n:name,r:base,age:16+(hash(seed+'|age')%3),at,uid:id+'-regen-'+hash(seed),regen:true,regenOf:e.retired};
+   const regen={p:e.position,n:name,r:base,pt:juvPt(L,base,seed),age:16+(hash(seed+'|age')%3),at,uid:id+'-regen-'+hash(seed),regen:true,regenOf:e.retired};
    kept.push(regen);e.regen=name;delete e.parentIndex;
   });
   out[id]=kept;
@@ -58,11 +62,11 @@ function ajustarTamano(rosters,season){
    sq=sq.filter((_,i)=>!fuera.has(i));
   }
   if(sq.length<TAM.min){
-   let k=0;
+   let k=0;const L=nivelDe(sq);
    while(sq.length<TAM.obj){
     const cuenta=g=>sq.filter(p=>p.p===g).length,pos=Object.keys(REPARTO).sort((a,b)=>(REPARTO[b]-cuenta(b))-(REPARTO[a]-cuenta(a)))[0];
     const seed=id+'|'+season+'|juvenil|'+k++,n=pick(FIRST,seed).trim()+' '+pick(APELLIDOS,seed+'|ap');
-    const p={p:pos,n,r:42+(hash(seed+'|ovr')%13),age:17+(hash(seed+'|age')%2),uid:id+'-juvenil-'+hash(seed),regen:true,youth:true};
+    const r=juvR(L,seed),p={p:pos,n,r,pt:juvPt(L,r,seed),age:17+(hash(seed+'|age')%2),uid:id+'-juvenil-'+hash(seed),regen:true,youth:true};
     sq.push(p);events.push({club:id,youth:n,position:pos,season});
    }
   }
