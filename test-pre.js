@@ -2,7 +2,7 @@ const E=require('./public/engine.js');let ok=true;const T=(c,m)=>{console.log((c
 // Flujo actual: realNew no calcula la pretemporada de las otras divisiones (se difiere para no bloquear la interfaz);
 // la calcula el cierre de cada temporada para la siguiente. Se prueba la «pre» que deja el primer cierre.
 // Tabla simulada de mi categoría (sala ficticia), con el club propio primero para que siga en Primera.
-const cerrar=(car,club)=>{const me=car.cats[car.me.cat],Zm=car.zones[me.div],ids=[club,...Zm.flat().filter(x=>x!=club)],table=ids.map((id,k)=>({id,pj:30,g:30-k,e:0,p:k,gf:50-k,ga:k,pts:90-k}));
+const cerrar=(car,club)=>{const me=car.cats[car.me.cat],ids=[club,...me.teams.filter(x=>x!=club)],table=ids.map((id,k)=>({id,pj:30,g:30-k,e:0,p:k,gf:50-k,ga:k,pts:90-k}));
  const seg={};table.forEach(q=>seg[q.id]={pj:15,g:q.g/2|0,e:0,p:0,gf:q.gf/2|0,ga:q.ga/2|0,pts:q.pts/2|0});return E.careerClose(car,table,[seg])};
 const car0=E.realNew({me:{club:'boca'}});T(!car0.pre,'al elegir club no se calcula la pretemporada (se difiere al cierre)');
 const r0=cerrar(car0,'boca');T(!r0.error,'el primer cierre funciona sin pre (cálculo de respaldo) '+(r0.error||''));
