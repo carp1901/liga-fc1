@@ -560,23 +560,26 @@ const manoCfg=()=>({div:'all',fmt:'copa',n:2,mix:1,legs:1,seed:'rand',mm:1}),man
 const manoLibre=(r,now=Date.now())=>!!(r&&r.mm&&!r.closed&&r.phase=='mmq'&&r.order.length==1&&now<r.mm.until&&(()=>{const P=r.pl[r.order[0]];return!!P&&(!P.lost||now-P.lost<5000)})());
 function manoAdd(r,pid,b){r.pl[pid]={name:txt(b.name,16)||'Invitado',team:null,ready:false,tac:null,res:null,phil:null,lost:Date.now(),uid:b.uid};r.order.push(pid)}
 // op 'create' (abre una sala que espera rival) | 'join' (entra a la que espera). Devuelve {room} o {error}.
+// Invitación a un amigo: 'create' con inv:{uid,n} reserva la sala para esa cuenta (r.mm.inv) y espera CFG.mmInv; 'rechazo' (solo esa cuenta) la cierra. La vista lleva solo el nombre.
+CFG.mmInv=CFG.mmInv||180000;const manoInvOk=(r,b)=>!r.mm.inv||(b.uid!=null&&String(b.uid)==String(r.mm.inv.uid));
 function mano(b){const pid=txt(b.pid,40),code=txt(b.room,12).toLowerCase();if(!pid)return{error:'Falta id'};if(!/^[a-z0-9]{3,12}$/.test(code))return{error:'Código inválido'};let r=rooms[code];
  if(b.op=='create'){if(r)return{error:'Código de sala ocupado'};
-  r=rooms[code]={code,tid:newTid(),cfg:manoCfg(),pl:{},order:[],chat:[],phase:'mmq',round:0,t:0,min:0,table:{},ms:[],touched:Date.now(),offline:false,spd:CFG.onlineSpd,mm:{until:Date.now()+CFG.mmWait}};manoAdd(r,pid,b);
+  r=rooms[code]={code,tid:newTid(),cfg:manoCfg(),pl:{},order:[],chat:[],phase:'mmq',round:0,t:0,min:0,table:{},ms:[],touched:Date.now(),offline:false,spd:CFG.onlineSpd,mm:b.inv&&b.inv.uid!=null?{until:Date.now()+CFG.mmInv,inv:{uid:b.inv.uid,n:txt(b.inv.n,16)}}:{until:Date.now()+CFG.mmWait}};manoAdd(r,pid,b);
   if(!CFG.externalClock)r.timer=setInterval(()=>safeTick(r),CFG.tick);return{room:code}}
- if(!manoLibre(r))return{error:'Esa sala ya no espera rival'};const h=r.order[0];
+ if(b.op=='rechazo'){if(!r||!r.mm||!r.mm.inv||!manoInvOk(r,b))return{error:'Esa invitación no es tuya'};if(!r.closed&&r.phase=='mmq')closePub(r,'rechazo');return{ok:1}}
+ if(!manoLibre(r))return{error:'Esa sala ya no espera rival'};if(!manoInvOk(r,b))return{error:'Esa sala es para otra persona'};const h=r.order[0];
  if(h==pid||(b.uid!=null&&r.pl[h].uid!=null&&String(r.pl[h].uid)==String(b.uid)))return{error:'No podés jugar contra vos',propio:1,pid:h};
  manoAdd(r,pid,b);manoTo(r,'mmc',CFG.mmPick);push(r);return{room:code}}
 // Un solo proceso (server.js y pruebas): busca la sala que espera o abre una.
 function manoJoin(b){const pid=txt(b.pid,40);if(!pid)return{error:'Falta id'};
  for(const k in rooms){const r=rooms[k];if(r.mm&&r.pl[pid]&&!r.closed&&r.phase!='end'){if(!r.pl[pid].cb&&!r.pl[pid].lost)r.pl[pid].lost=Date.now();return{room:k}}}   // ya estabas en una: volvés a esa
  const er=abMsg(b.uid);if(er)return{error:er};
- for(const k in rooms)if(manoLibre(rooms[k])){const x=mano({...b,op:'join',room:k});if(x.room)return x}
+ for(const k in rooms)if(manoLibre(rooms[k])&&!rooms[k].mm.inv){const x=mano({...b,op:'join',room:k});if(x.room)return x}
  if(Object.keys(rooms).length>=60)return{error:'Servidor lleno'};let code;do code='mm'+rnd().toString(36).slice(2,10);while(rooms[code]||code.length<8);return mano({...b,op:'create',room:code})}
 const manoTomado=(r,pid,t)=>r.order.some(p=>p!==pid&&r.pl[p].team==t);
 function manoClub(r,pid,t){const P=r.pl[pid];P.team=t;P.tac=newTac(t)}
 function manoSorteo(r){const[a,b]=r.order.map(p=>r.pl[p].team),L=D.sedesPara(a,b),vn=L[Math.floor(rnd()*L.length)];delete r.ext;
- r.mm={until:0,vn,rl:shuf(L.filter(x=>x!==vn)).slice(0,12).map(x=>x.n),alg:{}};r.order.forEach(p=>{r.pl[p].phil=null;r.pl[p].ready=false});manoTo(r,'mms',CFG.mmDraw)}
+ r.mm={until:0,inv:r.mm.inv,vn,rl:shuf(L.filter(x=>x!==vn)).slice(0,12).map(x=>x.n),alg:{}};r.order.forEach(p=>{r.pl[p].phil=null;r.pl[p].ready=false});manoTo(r,'mms',CFG.mmDraw)}
 const manoListo=r=>r.order.every(p=>D.PHIL_OPTS.includes(r.pl[p].phil)&&r.mm.alg[p]!=null);
 function manoRevela(r){philFill(r);r.ext=r.order.every(p=>r.mm.alg[p]===1);r.mm.rev=1;r.mm.until=Date.now()+CFG.mmRev}
 function manoAct(r,pid,a,b){if(!r.mm)return'Esa acción es del mano a mano';const P=r.pl[pid],now=Date.now();
@@ -605,7 +608,7 @@ function manoTick(r){const now=Date.now();r.order.forEach(p=>{const P=r.pl[p];if
   else if(r.phase=='mmf'){if(!r.mm.rev)manoRevela(r);else maybeStart(r)}}
  push(r);return true}
 function manoView(r,pid){if(!r.mm)return undefined;const q=r.mm,o=r.order.find(p=>p!==pid),O=o&&r.pl[o],P=r.pl[pid]||{},A=q.alg||{};
- return{l:MMPH.includes(r.phase)?Math.max(0,q.until-Date.now()):0,vn:q.vn,rl:r.phase=='mms'?q.rl:undefined,riv:O?{n:O.name,t:O.team}:null,yo:{f:P.phil||null,a:A[pid]??null},otro:O?{f:q.rev?O.phil:null,e:!!O.phil,a:A[o]??null}:null,rev:q.rev?1:0,dif:q.dif?1:0,ext:r.ext}}
+ return{inv:q.inv?q.inv.n:undefined,l:MMPH.includes(r.phase)?Math.max(0,q.until-Date.now()):0,vn:q.vn,rl:r.phase=='mms'?q.rl:undefined,riv:O?{n:O.name,t:O.team}:null,yo:{f:P.phil||null,a:A[pid]??null},otro:O?{f:q.rev?O.phil:null,e:!!O.phil,a:A[o]??null}:null,rev:q.rev?1:0,dif:q.dif?1:0,ext:r.ext}}
 // ---- Salas públicas: salas online sin código que aparecen en un listado. Se crean, se entra mientras esperan jugadores y se pueden mirar.
 CFG.pubWait=CFG.pubWait||300;   // segundos (TIEMPO REAL, se mide con la hora del servidor) que espera jugadores una sala pública; si no se completa, se cierra
 const SPECTAC={f:0,xi:[0,1,2,3,4,5,6,7,8,9,10],cap:0,pk:-1,st:1,pr:1,wing:0,sal:0,mk:0,k1:'#999999',k2:'#ffffff',auto:0},SPECME={name:'Espectador',team:null,ready:true,phil:'equilibrada',spec:true,tac:SPECTAC};
@@ -1256,5 +1259,5 @@ tick=keepMix(tick);view=keepMix(view);act=keepMix(act);simGame=keepMix(simGame);
 // Fase 1 (P0-7): atributos con los que el motor juega un equipo en una sala (normalización, compresión y, en carrera realista,
 // la evolución de los jugadores). El 2D de la página los usa para no ver jugadores distintos de los que ve el motor.
 const squadOf=(code,team)=>{const r=rooms[String(code||'').toLowerCase()];return r&&TM[team]?sqOf(r,team):null};
-const API={uyClose,uySeed,uySeries,_wx:wx,newTac,FA_REG,dtInit,dtView,mkPrice,mkInteres,mkIA,mkRetacAll,mkPropuestas,mkResponder,mkGanas,mkBase,mkInit,mkWindow,mkAsk,mkBuy,mkOffers,mkSell,mkRetac,legsAt,cupOf,libQual,libGrupos,libInit,libSimAll,libSimT,intlGrupos,sudQual,sudInit,sudSimAll,sudTrasLib,grpThirds,copaPlayoff,SUDR,LIBR,copaFechas,ftGet,ftSet,preNum,hinchaUpd,hinchaIni,calDia,swapTeam:(c,p,t)=>swapTeam(c,p,t),hinchaOffers,dirOffers,awards,clasicosGanados,dirEnsure,dirObj,dirOk,careerMove,DIRK,titCode,titText,titRound,clasico:CL.clasico,nivel:CL.nivel,nombreClasico:CL.nombre,RIV:CL.RIV,compName,titleName,squadOf,preRate,hostAttach,hostDetach,saveRoom,loadRoom,tickRoom,removeRoom,mano,manoJoin,manoLibre,randomQueueCode:()=>qOpen,setRandomQueueCode:code=>{qOpen=code&&rooms[code]&&rooms[code].rand&&rooms[code].phase=='queue'?code:null},competitivoInfo,realSingleNew,realSingleClose,development:code=>{const r=rooms[code];return r&&r.dev?cl(r.dev):{}},copaBr:code=>{const r=rooms[code];return r&&r.br?koView(r):null},customPlayoffPreview,poSeeds,poBracket,poSim,poFromRoom,uy2Seeds,uyFromRoom,_uyEnd:uyEnd,copaLiga,copaInit,copaFast,copaResult,copaQual,copaDraw,copaSuelta,RZL,rzlOf,preTab,act,listen,rooms,CFG,rJoin,pubList,pubApi,snapshot,restore,careerNew,realNew,preparePre:car=>{if(car&&!car.pre)car.pre=preGen(car);return car&&car.pre},careerCfg,careerEscala,careerClose,careerTeamAdj,careerNextAdapt,careerTitle,vacInfo2,claim,reclaim,simSeason,isMetro,simGame,teamStrength,rankInfo};if(typeof module!=='undefined')module.exports=API;else window.ENG=API;
+const API={uyClose,uySeed,uySeries,_wx:wx,newTac,FA_REG,dtInit,dtView,mkPrice,mkInteres,mkIA,mkRetacAll,mkPropuestas,mkResponder,mkGanas,mkBase,mkInit,mkWindow,mkAsk,mkBuy,mkOffers,mkSell,mkRetac,legsAt,cupOf,libQual,libGrupos,libInit,libSimAll,libSimT,intlGrupos,sudQual,sudInit,sudSimAll,sudTrasLib,grpThirds,copaPlayoff,SUDR,LIBR,copaFechas,ftGet,ftSet,preNum,hinchaUpd,hinchaIni,calDia,swapTeam:(c,p,t)=>swapTeam(c,p,t),hinchaOffers,dirOffers,awards,clasicosGanados,dirEnsure,dirObj,dirOk,careerMove,DIRK,titCode,titText,titRound,clasico:CL.clasico,nivel:CL.nivel,nombreClasico:CL.nombre,RIV:CL.RIV,compName,titleName,squadOf,preRate,hostAttach,hostDetach,saveRoom,loadRoom,tickRoom,removeRoom,mano,abMsg,manoJoin,manoLibre,randomQueueCode:()=>qOpen,setRandomQueueCode:code=>{qOpen=code&&rooms[code]&&rooms[code].rand&&rooms[code].phase=='queue'?code:null},competitivoInfo,realSingleNew,realSingleClose,development:code=>{const r=rooms[code];return r&&r.dev?cl(r.dev):{}},copaBr:code=>{const r=rooms[code];return r&&r.br?koView(r):null},customPlayoffPreview,poSeeds,poBracket,poSim,poFromRoom,uy2Seeds,uyFromRoom,_uyEnd:uyEnd,copaLiga,copaInit,copaFast,copaResult,copaQual,copaDraw,copaSuelta,RZL,rzlOf,preTab,act,listen,rooms,CFG,rJoin,pubList,pubApi,snapshot,restore,careerNew,realNew,preparePre:car=>{if(car&&!car.pre)car.pre=preGen(car);return car&&car.pre},careerCfg,careerEscala,careerClose,careerTeamAdj,careerNextAdapt,careerTitle,vacInfo2,claim,reclaim,simSeason,isMetro,simGame,teamStrength,rankInfo};if(typeof module!=='undefined')module.exports=API;else window.ENG=API;
 })();

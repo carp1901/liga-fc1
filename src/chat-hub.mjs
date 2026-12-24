@@ -8,6 +8,12 @@ export class ChatHub {
     this.state = state;
     this.clients = new Set();
     this.vistos = new Map();
+    this.invitaciones = new Map();   // mano a mano entre amigos: quién invita -> { para, code, hasta }. Una por persona; la sala es la que decide quién entra.
+  }
+  recibidas(id) {
+    const now = Date.now(), out = [];
+    for (const [de, x] of this.invitaciones) { if (x.hasta <= now) this.invitaciones.delete(de); else if (x.para === Number(id)) out.push({ de, code: x.code, l: x.hasta - now }); }
+    return out;
   }
   async fetch(request) {
     const url = new URL(request.url);
@@ -44,9 +50,15 @@ export class ChatHub {
       const body = await request.json(), now = Date.now(), vigente = id => now - (this.vistos.get(Number(id)) || 0) < PRESENCIA_MS;
       for (const [id, visto] of this.vistos) if (now - visto >= PRESENCIA_MS) this.vistos.delete(id);
       this.vistos.set(Number(body.id), now);
-      return new Response(JSON.stringify({ enLinea: (Array.isArray(body.ids) ? body.ids : []).map(Number).filter(vigente) }), {
+      return new Response(JSON.stringify({ enLinea: (Array.isArray(body.ids) ? body.ids : []).map(Number).filter(vigente), inv: this.recibidas(body.id) }), {
         headers: { "content-type": "application/json" }
       });
+    }
+    if (request.method === "POST" && url.pathname === "/invitacion") {
+      const { op, de, para, code, ms } = await request.json();
+      if (op === "poner") this.invitaciones.set(Number(de), { para: Number(para), code: String(code), hasta: Date.now() + Number(ms) });
+      else if (op === "sacar") { for (const [k, x] of this.invitaciones) if (code ? x.code === code : k === Number(de)) this.invitaciones.delete(k); }
+      return new Response(JSON.stringify({ inv: op === "ver" ? this.recibidas(para) : [] }), { headers: { "content-type": "application/json" } });
     }
     return new Response("Not found", { status: 404 });
   }

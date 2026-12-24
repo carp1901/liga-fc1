@@ -70,9 +70,9 @@ function mockEnv() {
   return { env, storages, lobbyStorages, randomStorages };
 }
 
-const post = (url, body) => new Request(url, {
+const post = (url, body, headers) => new Request(url, {
   method: "POST",
-  headers: { "content-type": "application/json" },
+  headers: { "content-type": "application/json", ...headers },
   body: JSON.stringify(body)
 });
 
@@ -613,10 +613,10 @@ function mockSocialDatabase() {
   return { env, users, profiles, friendships, carreras };
 }
 
-async function createAccount(env, username) {
+async function createAccount(env, username, ip) {
   const response = await worker.fetch(post("https://game.test/api/auth/registro", {
     usuario: username, clave: "clave-segura-123"
-  }), env);
+  }, ip ? { "cf-connecting-ip": ip } : undefined), env);
   assert.equal(response.status, 200);
   return response.json();
 }
@@ -776,6 +776,58 @@ test("public technician profile is available without authentication", async () =
   assert.deepEqual(profile.historial, []);
 });
 
+
+test("mano a mano con un amigo: invitar, aceptar, rechazar, cancelar, cruzada y sin mezclarse con el rival al azar", async () => {
+  const limpiar = () => { for (const [code, room] of Object.entries(Engine.rooms)) if (room.mm) Engine.removeRoom(code); };
+  limpiar();
+  const social = mockSocialDatabase(), salas = mockEnv(), hub = new ChatHub({});
+  const env = { ...salas.env, ...social.env, ROOMS: salas.env.ROOMS, RANDOM: salas.env.RANDOM, LOBBY: salas.env.LOBBY, CHAT: { idFromName: n => n, get: () => hub } };
+  const ana = await createAccount(env, "InvitaA", "198.51.100.90"), beto = await createAccount(env, "InvitaB", "198.51.100.90"), ceci = await createAccount(env, "InvitaC", "198.51.100.90");
+  const pedir = async (ruta, token, body) => {
+    const r = await worker.fetch(new Request("https://game.test/api/" + ruta, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", ...(token ? { authorization: "Bearer " + token } : {}) }, body: body ? JSON.stringify(body) : undefined }), env);
+    return { status: r.status, ...(await r.json()) };
+  };
+  await pedir("amigos/solicitar", ana.token, { usuario: "InvitaB" });
+  const sol = (await pedir("amigos", beto.token)).recibidas[0];
+  await pedir("amigos/responder", beto.token, { id: sol.sol, accion: "aceptar" });
+  const idB = (await pedir("amigos", ana.token)).amigos[0].id, idA = sol.id;
+  const invita = () => pedir("mano/invitar", ana.token, { pid: "inv-a", name: "Ana", id: idB, uid: 999 });
+
+  assert.equal((await pedir("mano/invitar", null, { pid: "x", id: idB })).status, 401, "hace falta cuenta");
+  assert.match((await pedir("mano/invitar", ceci.token, { pid: "x", id: idB })).error, /tus amigos/);
+  const uno = await invita();
+  assert.match(uno.room, /^mm[a-z0-9]{8}$/);
+  assert.equal(Engine.rooms[uno.room].mm.inv.n, "InvitaB");
+  const recibe = await pedir("amigos", beto.token);
+  assert.deepEqual(recibe.invitaciones.map(x => [x.de, x.code]), [[Number(idA), uno.room]]);
+  assert.ok(recibe.invitaciones[0].l > 170000 && recibe.invitaciones[0].l <= 180000);
+  assert.deepEqual((await pedir("amigos", ana.token)).invitaciones, [], "quien invita no recibe su propia invitación");
+  assert.match((await pedir("mano/aceptar", ceci.token, { pid: "inv-c", code: uno.room })).error, /venció/, "con el código no alcanza");
+  assert.equal((await pedir("mano/rechazar", ceci.token, { code: uno.room })).status, 400);
+  const azar = await pedir("mano", beto.token, { pid: "inv-b2", name: "Beto" });
+  assert.notEqual(azar.room, uno.room, "el rival al azar no entra en una sala reservada");
+  assert.equal((await pedir("mano/aceptar", beto.token, { pid: "inv-b", name: "Beto", code: uno.room })).room, uno.room);
+  assert.equal(Engine.rooms[uno.room].phase, "mmc");
+  assert.deepEqual((await pedir("amigos", beto.token)).invitaciones, [], "aceptada, se borra el aviso");
+
+  const dos = await invita();
+  assert.equal((await pedir("mano/rechazar", beto.token, { code: dos.room })).ok, 1);
+  assert.equal(Engine.rooms[dos.room].closed, "rechazo");
+  assert.deepEqual((await pedir("amigos", beto.token)).invitaciones, []);
+
+  await invita(); const cuatro = await invita();
+  assert.deepEqual((await pedir("amigos", beto.token)).invitaciones.map(x => x.code), [cuatro.room], "una sola invitación por persona");
+  const cruzada = await pedir("mano/invitar", beto.token, { pid: "inv-b", name: "Beto", id: idA });
+  assert.equal(cruzada.room, cuatro.room, "si los dos se invitan, misma sala");
+
+  await invita();
+  await pedir("mano/cancelar", ana.token, {});
+  assert.deepEqual((await pedir("amigos", beto.token)).invitaciones, []);
+  await invita();
+  for (const x of hub.invitaciones.values()) x.hasta = Date.now() - 1;
+  assert.deepEqual((await pedir("amigos", beto.token)).invitaciones, [], "la vencida no se muestra");
+  limpiar();
+});
 
 let nextChatMockBase = 1000;
 function mockChatDatabase() {

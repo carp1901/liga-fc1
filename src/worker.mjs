@@ -184,6 +184,51 @@ async function publishChat(env, tipo, data) {
   }));
 }
 
+// Mano a mano entre amigos: la sala (mm…) queda reservada para la cuenta invitada y el aviso vive en la memoria de ChatHub, junto a la presencia.
+const MANO_CODE = /^mm[a-z0-9]{8}$/;
+const avisoMano = async (env, body) => (await env.CHAT.get(env.CHAT.idFromName("global")).fetch(new Request("https://chat.internal/invitacion", {
+  method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+}))).json();
+const salaMano = async (env, code, body) => (await env.ROOMS.get(env.ROOMS.idFromName(code)).fetch(new Request("https://room.internal/room/" + code + "/mano", {
+  method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
+}))).json();
+async function manoAmigo(env, user, ruta, body) {
+  const pid = String(body.pid || "").slice(0, 40), uid = Number(user.id), name = body.name;
+  if (ruta === "cancelar") { await avisoMano(env, { op: "sacar", de: uid }); return { ok: 1 }; }
+  if (ruta === "rechazar") {
+    const code = String(body.code || "");
+    if (!MANO_CODE.test(code)) return { error: "Esa invitación ya no está" };
+    const r = await salaMano(env, code, { op: "rechazo", pid: pid || "x", uid });
+    if (!r.error) await avisoMano(env, { op: "sacar", code });
+    return r;
+  }
+  if (!pid) return { error: "Falta id" };
+  if (env.LOBBY) {
+    const status = await (await env.LOBBY.get(env.LOBBY.idFromName("global")).fetch(new Request("https://lobby.internal/check", {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ uid })
+    }))).json();
+    if (status.blocked) return { error: status.error };
+  }
+  const entrar = async code => {
+    const r = await salaMano(env, code, { op: "join", pid, name, uid });
+    if (r.room) await avisoMano(env, { op: "sacar", code });
+    return r;
+  };
+  if (ruta === "aceptar") {
+    const code = String(body.code || ""), r = MANO_CODE.test(code) ? await entrar(code) : {};
+    return r.room ? r : { error: "La invitación venció o se canceló" };
+  }
+  const id = Number(body.id), amigo = (await Social.friends(env, uid)).amigos.find(x => Number(x.id) === id);
+  if (!amigo) return { error: "Solo podés invitar a tus amigos" };
+  // Si ese amigo ya me invitó, se juega en su sala.
+  for (const x of (await avisoMano(env, { op: "ver", para: uid })).inv) if (x.de === id) { const r = await entrar(x.code); if (r.room) return r; }
+  const code = "mm" + Array.from(crypto.getRandomValues(new Uint8Array(8)), n => "abcdefghijkmnpqrstuvwxyz23456789"[n % 32]).join("");
+  const r = await salaMano(env, code, { op: "create", pid, name, uid, inv: { uid: id, n: amigo.usuario } });
+  if (r.error) return { error: "No se pudo abrir la sala; probá de nuevo" };
+  await avisoMano(env, { op: "poner", de: uid, para: id, code, ms: Engine.CFG.mmInv });
+  return r;
+}
+
 // Anota que esta cuenta está en línea y marca cuáles de SUS amigos lo están. Si falla, la lista sale igual, sin ese dato.
 async function conPresencia(env, uid, lista) {
   if (!env.CHAT || !Array.isArray(lista.amigos)) return lista;
@@ -193,9 +238,10 @@ async function conPresencia(env, uid, lista) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ id: uid, ids: lista.amigos.map(amigo => amigo.id) })
     }));
-    const { enLinea } = await res.json();
+    const { enLinea, inv } = await res.json();
     if (!Array.isArray(enLinea)) return lista;
-    return { ...lista, amigos: lista.amigos.map(amigo => ({ ...amigo, enLinea: enLinea.includes(Number(amigo.id)) })) };
+    const invitaciones = (inv || []).filter(x => lista.amigos.some(amigo => Number(amigo.id) === x.de));
+    return { ...lista, invitaciones, amigos: lista.amigos.map(amigo => ({ ...amigo, enLinea: enLinea.includes(Number(amigo.id)) })) };
   } catch (error) {
     console.error("Presence failed:", error?.message || error);
     return lista;
@@ -685,6 +731,22 @@ async function routeRequest(request, env) {
         }
       }
       return json({ error: "Ruta no disponible" }, 404);
+    }
+
+    if (request.method === "POST" && /^\/api\/mano\/(invitar|aceptar|rechazar|cancelar)$/.test(url.pathname)) {
+      const body = await readJson(request.clone());
+      if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body)), ruta = url.pathname.slice(10);
+        if (!user) return json({ error: "Iniciá sesión para jugar con tus amigos" }, 401);
+        if (!allowAuthAttempt("mano-amigo:" + user.id, 200) || (ruta === "invitar" && !allowAuthAttempt("mano-invitar:" + user.id, 40))) return json({ error: "Demasiadas invitaciones; probá más tarde" }, 429);
+        if (!env.CHAT || !env.ROOMS) return json({ error: "Invitaciones no disponibles" }, 503);
+        const result = await manoAmigo(env, user, ruta, body);
+        return json(result, result.error ? 400 : 200);
+      } catch (error) {
+        console.error("Friend match failed:", error?.message || error);
+        return json({ error: "No se pudo completar la invitación" }, 503);
+      }
     }
 
     let roomId = "";
