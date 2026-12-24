@@ -844,9 +844,14 @@ function primDesc(AN,prom){const pm=AN.map(q=>{const h=(prom&&prom[q.id])||[],pt
 function prim27(x,AN,prom){const d=primDesc(AN,prom),champ=AN[0].id;x.an=AN;x.champ=champ;x.order=[...AN.map(q=>q.id).filter(id=>!d.desc.includes(id)),...d.desc];x.rep.desc=d.anual==d.ultimo?[[d.anual,'último de la tabla anual y del promedio'],[d.desc[0],'penúltimo de la tabla anual']]:[[d.anual,'último de la tabla anual'],[d.ultimo,'último del promedio']];return x}
 const pdl=(a,b,adj)=>{const m=simGame(a,b,{mix:false,teamAdj:adj});return[m.ga,m.gb]};
 // Partido único: local el primero; si empatan gana el primero (mejor ubicado) o, en cancha neutral, penales.
-const kt=(a,b,pen,adj)=>{const[x,y]=pdl(a,b,adj);return x!=y?(x>y?a:b):pen?(rnd()<.5?a:b):a};
+// KL: mientras se cierra una temporada, anota el resultado de cada cruce simulado para mostrarlo en el resumen (t: 'p' penales, 'v' ventaja deportiva).
+let KL=null;const klog=(a,b,w,x,y,t,iv)=>{if(KL)KL.push({a,b,w,g:[x,y],t:x!=y?undefined:t,iv});return w};
+const kt=(a,b,pen,adj)=>{const[x,y]=pdl(a,b,adj);return klog(a,b,x!=y?(x>y?a:b):pen?(rnd()<.5?a:b):a,x,y,pen?'p':'v')};
+// Agrega a cada cruce {a,b,w} del resumen su resultado, en el orden en que se jugaron.
+const klPut=(sum,L,ju)=>{const put=m=>{if(!m||m.g)return;const i=L.findIndex(x=>x.w==m.w&&((x.a==m.a&&x.b==m.b)||(x.a==m.b&&x.b==m.a)));if(i<0)return;const x=L.splice(i,1)[0];m.g=x.a==m.a?x.g:[x.g[1],x.g[0]];if(x.t)m.t=x.t;if(x.iv)m.iv=1},R=l=>(l||[]).forEach(q=>q.m.forEach(put));
+ sum.cats.forEach(c=>{const p=c.po;if(!p)return;(p.tor||[]).forEach(t=>{if(!ju.includes(t))R(t.rds)});put(p.final);R(p.red);put(p.last);put(p.promo)});[sum.uy&&sum.uy.def,sum.uy2].forEach(u=>u&&(u.rds||[]).forEach(put))};
 // Ida y vuelta: a = mejor ubicado (cierra de local); suma de goles y, si empatan, avanza a.
-const k2=(a,b,adj)=>{const[x1,y1]=pdl(b,a,adj),[x2,y2]=pdl(a,b,adj);return y1+x2>=x1+y2?a:b};
+const k2=(a,b,adj)=>{const[x1,y1]=pdl(b,a,adj),[x2,y2]=pdl(a,b,adj);return klog(a,b,y1+x2>=x1+y2?a:b,y1+x2,x1+y2,'v',1)};
 // Llave por siembra (con pases libres a los mejores sembrados si no es potencia de 2); devuelve {w, rds:[{n,m:[{a,b,w}]}]}.
 function zKO(seeds,two,adj){let al=seeds.slice();const rds=[],P=2**Math.ceil(Math.log2(al.length)),by=P-al.length;
  const rd=(ent,first)=>{const m=[];for(let i=0;i<ent.length/2;i++){const a=ent[i],b=ent[ent.length-1-i];m.push({a,b,w:two=='pen'?kt(a,b,1,adj):two?k2(a,b,adj):kt(a,b,undefined,adj)})}return m};
@@ -938,7 +943,7 @@ function primFrom(Z,table,seg,res,adj,prom){const S0=seg&&seg[0];if(!S0)return n
 function poSeeds(Z,table,seg,i){const S0=seg&&seg[0];if(!S0||!Z||Z.length>2)return null;const T={};table.forEach(q=>T[q.id]=q);const o=Z.map(zz=>zz.map(id=>i==0?tabSub(S0,null,id):tabSub(T,S0,id)).sort(cmpT).map(q=>q.id));if(o.length==1)return o[0].slice(0,16);return[...o[0].slice(0,8).map((id,j)=>({id,k:(j+1)*10})),...o[1].slice(0,8).map((id,j)=>({id,k:(j+1)*10+1}))].sort((x,y)=>x.k-y.k).map(x=>x.id)}
 function poBracket(sd){const pr=Array.from({length:8},(_,i)=>[sd[i],sd[15-i]]),ord=[0,6,2,4,1,7,3,5].map(i=>pr[i]),rk={};sd.forEach((id,i)=>rk[id]=i);return{teams:ord.flat(),rk}}
 function poSim(sd,name){const b=poBracket(sd);let al=b.teams.slice();const rds=[],nm=n=>n==2?'Final':n==4?'Semifinales':n==8?'Cuartos de final':'Octavos de final';while(al.length>1){const m=[],w=[];for(let i=0;i<al.length;i+=2){let x=al[i],y=al[i+1];if(b.rk[y]<b.rk[x])[x,y]=[y,x];const ww=kt(x,y,1);m.push({a:x,b:y,w:ww});w.push(ww)}rds.push({n:nm(al.length),m});al=w}return{n:name,champ:al[0],rds}}
-function poFromRoom(code,name){const r=rooms[code];if(!r||!r.br)return null;if(r.phase!='end')copaFast(code);const nm=n=>n==1?'Final':n==2?'Semifinales':n==4?'Cuartos de final':'Octavos de final';return{n:name,champ:r.champ,rds:r.br.map(rd=>({n:nm(rd.length),m:rd.map(t=>({a:t.a,b:t.b,w:t.w}))}))}}
+function poFromRoom(code,name){const r=rooms[code];if(!r||!r.br)return null;if(r.phase!='end')copaFast(code);const nm=n=>n==1?'Final':n==2?'Semifinales':n==4?'Cuartos de final':'Octavos de final';return{n:name,champ:r.champ,rds:r.br.map(rd=>({n:nm(rd.length),m:rd.map(t=>({a:t.a,b:t.b,w:t.w,g:t.l&&t.l.length?[t.g[0],t.g[1]]:t.fg?t.fg.g:undefined,t:t.pen?'p':t.fg?t.fg.t:undefined}))}))}}
 // Bloque 6: las demás divisiones se juegan por adelantado (resultados guardados en car.pre) para poder verlas durante la temporada; al cerrar se usan esas mismas tablas.
 // Las tablas de divisiones ajenas a la del jugador son de consulta: usar una simulación estadística ligera evita ejecutar 90 pasos completos por partido.
 // Fuerza de cada equipo para las divisiones simuladas. Se invalida cuando cambian los planteles (D.squadsRev): antes se
@@ -960,7 +965,7 @@ function primSim(Z,pre,adj,prom){const a=pre&&pre.a?pre.a.map((r,j)=>preTab(r,Z[
  const AN=Object.values(ann).sort(cmpT),r=primPO(a.map(t=>t.map(q=>q.id)),c.map(t=>t.map(q=>q.id)),AN.map(q=>q.id),undefined,adj);if(Z.length==1)return prim27(r,AN,prom);r.an=AN;return r}
 function fedGroup(ids,two,key,adj){return simTab(ids,'liga1',adj).map(q=>q.id)}
 // Primera C 2027: final por el 1.er ascenso a doble partido (penales si empatan); el que la pierde entra en las semifinales del reducido (2.º a 7.º de cada zona).
-function ar4b(zA,zB,adj){const key=zKey(zA,zB),a=zA[0],b=zB[0],[x1,y1]=pdl(b,a,adj),[x2,y2]=pdl(a,b,adj),ga=y1+x2,gb=x1+y2,f=ga>gb?a:gb>ga?b:rnd()<.5?a:b,L=f==a?b:a,ord=l=>l.sort((x,y)=>key(x)-key(y)),rds=[];let q=ord([...zA.slice(1,7),...zB.slice(1,7)]);
+function ar4b(zA,zB,adj){const key=zKey(zA,zB),a=zA[0],b=zB[0],[x1,y1]=pdl(b,a,adj),[x2,y2]=pdl(a,b,adj),ga=y1+x2,gb=x1+y2,f=ga>gb?a:gb>ga?b:rnd()<.5?a:b,L=klog(a,b,f,ga,gb,'p',1)==a?b:a,ord=l=>l.sort((x,y)=>key(x)-key(y)),rds=[];let q=ord([...zA.slice(1,7),...zB.slice(1,7)]);
  ['1.ª fase','2.ª fase'].forEach(n=>{const m=[];for(let i=0;i<q.length/2;i++){const x=q[i],y=q[q.length-1-i];m.push({a:x,b:y,w:k2(x,y,adj)})}rds.push({n,m});q=ord(m.map(x=>x.w))});
  const ko=zKO([L,...q],true,adj),n=zA.length-1,dA=zA[n],dB=zB[n],def=kt(dA,dB,1,adj),drop=def==dA?dB:dA;return{def,drop,order:zOrder(zA,zB,[f,ko.w],[]),rep:{final:{a,b,w:f},red:[...rds,...ko.rds],last:{a:dA,b:dB,w:def}}}}
 const ZF={
@@ -1150,7 +1155,8 @@ function dtClose(car,nc,o){dtInit(car);const y=car.season,adj=careerTeamAdj(car)
  nc.cats.forEach(c=>c.teams.forEach(id=>{if(dt[id]===undefined)dt[id]=null;if(id==nme||dt[id]||!dtl.length)return;const ok=dtl.filter(n=>!(echados.has(id)&&mov.some(m=>m[0]=='d'&&m[1]==n&&m[2]==id)));if(!ok.length)return;const n=ok[Math.floor(h01(y+'|c|'+id)*ok.length)];dtl.splice(dtl.indexOf(n),1);dt[id]=n;mov.push(['c',n,id])}));
  nc.dt=dt;nc.dtl=dtl;nc.dtr=dtr;nc.dtv=2;nc.dtm={y,l:mov}}
 function dtView(car){dtInit(car);return{dt:car.dt,dtr:dtFilas(car),dtm:car.dtm||null,dtl:car.dtl||[]}}
-function careerClose(car,table,segT,winner){
+function careerClose(car,table,segT,winner){const L=KL=[];try{const r=cierreTemp(car,table,segT,winner);if(r.summary)klPut(r.summary,L,(car.po&&car.po.res)||[]);   /* los playoffs jugados ya traen su resultado */ return r}finally{KL=null}}
+function cierreTemp(car,table,segT,winner){
  car={...car};   // copia superficial: el cierre completa datos (técnicos) sin tocar la carrera recibida
  if(!car||!Array.isArray(car.cats)||!car.cats.length||!CXKS.includes(car.cats.length))return{error:'Carrera inválida'};
  car={...car,cats:car.cats.map(c=>({...c,teams:c.teams.slice()})),zones:car.zones&&Object.fromEntries(Object.entries(car.zones).map(([k,z])=>[k,z.map(a=>a.slice())]))};   // copia de lo que el cierre reordena o completa: la carrera recibida no se toca
@@ -1274,7 +1280,7 @@ function copaPlayoff(o){const code=txt(o.room,12).toLowerCase();if(!l3Ok(o.l3,su
 
 // Resuelve de golpe lo que falta de una sala de copa (cuando el jugador ya quedó eliminado).
 function copaFast(code){const r=rooms[code];if(!r||r.cfg.fmt!='copa'||!r.br)return null;if(r.phase=='end')return r.champ;
- while(r.rd<r.br.length){const rd=r.br[r.rd];rd.forEach(t=>{if(t.w==null)t.w=kt(t.a,t.b,1,r.cfg.teamAdj)});const w=rd.map(t=>t.w);r.alive=w;r.rd++;r.leg=0;if(w.length==1){r.phase='end';r.champ=w[0];break}r.br[r.rd].forEach((t,j)=>{const x=w[2*j],y=w[2*j+1],rk=r.cfg.rk;if(rk&&rk[y]<rk[x]){t.a=y;t.b=x}else{t.a=x;t.b=y}})}return r.champ}
+ while(r.rd<r.br.length){const rd=r.br[r.rd];rd.forEach(t=>{if(t.w==null){const K=KL;KL=[];t.w=kt(t.a,t.b,1,r.cfg.teamAdj);if(!(t.l&&t.l.length))t.fg=KL[0];KL=K}});   /* fg: resultado del cruce resuelto solo */const w=rd.map(t=>t.w);r.alive=w;r.rd++;r.leg=0;if(w.length==1){r.phase='end';r.champ=w[0];break}r.br[r.rd].forEach((t,j)=>{const x=w[2*j],y=w[2*j+1],rk=r.cfg.rk;if(rk&&rk[y]<rk[x]){t.a=y;t.b=x}else{t.a=x;t.b=y}})}return r.champ}
 const copaResult=(code,t)=>{const r=rooms[code];return r?(r.champ==t?'Campeón':copaRes(r,t)):''};
 
 function realSingleNew(o){o=o||{};const base=realNew({lg:o.lg,me:o.me,spd:o.spd,zonas:o.zonas});if(base.error)return base;const div=o.div,ix=base.cats.findIndex(c=>c.div==div);if(ix<0)return{error:'La división elegida no está disponible'};if(base.me.cat!==ix)return{error:'El club no pertenece a esa división'};base.single=1;base.singleDiv=div;base.cp=undefined;base.cq=undefined;base.po=null;base.last=null;

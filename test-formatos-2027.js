@@ -83,6 +83,10 @@ console.log('Carrera guardada con el formato anterior');
 console.log('Torneo suelto');
 [['ar1','tigre'],['ar2','quilmes'],['ar4','alem']].forEach(([div,club])=>{const car=E.realSingleNew({div,me:{club},zonas:'azar'}),s=temporada(car),r=E.realSingleClose(car,s.table,s.segT);ok(!car.error&&!r.error&&r.summary.me.club==club,div+': se juega y se cierra '+(r.error||car.error||''))});
 
+console.log('Fases finales con resultado');
+['tigre','quilmes','alem'].forEach(club=>{const car=nueva({me:{club}}),x=temporada(car),r=E.careerClose(car,x.table,x.segT),M=r.summary.cats.flatMap(c=>{const p=c.po||{};return[...(p.tor||[]).flatMap(t=>t.rds.flatMap(q=>q.m)),...(p.red||[]).flatMap(q=>q.m),p.final,p.last,p.promo].filter(Boolean)});
+ ok(M.length>80&&M.every(m=>m.g&&(m.g[0]==m.g[1]?!!m.t:m.w==(m.g[0]>m.g[1]?m.a:m.b))),club+': los '+M.length+' cruces tienen resultado y coincide con quien pasó')});
+
 console.log('Configuraciones inválidas');
 {const c=E.careerCfg(nueva({me:{club:'quilmes'}})),r=(x,i)=>{const code='inv'+i;E.act({pid:'q'+i,a:'create',off:1,speed:1,room:code,name:'DT',cfg:{...c,...x}});const q=E.rooms[code];if(q){clearInterval(q.timer);delete E.rooms[code]}return q&&q.cfg};
  const a=r({izp:[[['quilmes','ferro']]]},1),b=r({iz:2,izp:undefined},2);ok(a&&a.iz==1&&!a.izp,'interzonales incompletos: se descartan');ok(b&&b.iz==1&&!b.izp,'sin lista: formato de siempre')}
