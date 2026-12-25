@@ -66,10 +66,10 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       route.fulfill({ contentType: 'application/json', body: JSON.stringify({ enabled: true, tipo, periodo: 'historico', temporada: 2026, rows: [{ usuario: tipo == 'offline' ? 'SoloOffline' : 'SoloOnline', puntos: 9, torneos: 1, campeonatos: 1, podios: 1, pos: 1 }] }) }); });
     await p3.goto(URL0); await p3.evaluate(() => { goM('m10'); rankingMode('tecnicos', false); });
     await p3.waitForFunction(() => /SoloOnline/.test(document.querySelector('#trlist').textContent));
-    ok(pedidos[0] === 'online' && /verificado/.test(await p3.locator('#trinfo').textContent()), 'por defecto muestra el ranking online (verificado)');
+    ok(pedidos[0] === 'online' && /Torneos online/.test(await p3.locator('#trinfo').textContent()), 'por defecto muestra el ranking online y sus reglas');
     await p3.locator('#trtipo [data-trt="offline"]').click();
     await p3.waitForFunction(() => /SoloOffline/.test(document.querySelector('#trlist').textContent));
-    ok(pedidos.includes('offline') && /informado/.test(await p3.locator('#trinfo').textContent()) && await p3.locator('#trtipo [data-trt="offline"]').evaluate(b => b.classList.contains('on')), 'el selector carga el ranking offline (informado)');
+    ok(pedidos.includes('offline') && /Las informa cada jugador y no se pueden verificar/.test(await p3.locator('#trinfo').textContent()) && await p3.locator('#trtipo [data-trt="offline"]').evaluate(b => b.classList.contains('on')), 'el selector carga el ranking offline y aclara que no se verifica');
 
     console.log('\n== SEG-05: títulos offline sin sesión quedan en cola');
     const cola = await p3.evaluate(async () => { AUTH = null; let err = null; try { await ENG.CFG.onTitle({ tid: 'colaprueba01', club: 'boca', mod: 'offline', comp: 'ar1', fmt: 'liga1', n: 8 }); } catch (e) { err = e; } return { sesion: !!(err && err.sesion), enCola: ptGet().some(x => x.tid === 'colaprueba01') }; });
