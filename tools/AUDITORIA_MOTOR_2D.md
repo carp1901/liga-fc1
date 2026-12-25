@@ -1139,3 +1139,17 @@ Reporte del dueño, a x5:
 - **Causa:** «Continuar» no cargaba los planteles propios de la carrera (`car.rosters`) y se usaban los originales del juego. Con pases, juveniles o planteles actualizados, `tac.xi` señalaba a jugadores que ya no estaban y `strength` fallaba en `startRound`. Venía de antes; la actualización de planteles de Uruguay del 23/12 lo hizo frecuente, porque esas carreras viejas ni siquiera guardaban su plantel.
 - **Arreglo:** `careerOpen` carga los planteles antes que la sala y los crea si la carrera no los tenía; `sanaXI` rearma un once que no coincide con el plantel, al cargar y antes de cada fecha. El cartel de error ahora muestra el detalle y, offline, avisa que la carrera quedó guardada.
 - **Test:** `test-continuar-carrera.js` (abre las carreras en otro proceso, como una página recién cargada).
+
+### 18.30 Movimiento por puesto, pelota y centros de pelota parada
+- **Pedido del dueño (24/12/2026):** movimiento inteligente por puesto y jugador, arqueros con cualidades propias, contras y regalos de la defensa, pelota sin errores y pelota parada lógica («los tiros libres lejanos casi nunca son gol y siempre despeja un defensor»). Goles: que suban un poco.
+- **Centros (córner y tiro libre lejano):**
+  - **Causa:** el resultado era un dado fijo (45 % despeje) y el remate atajado o desviado nunca se mostraba. Además, el contador de pelota trabada llegaba lleno desde el armado y el receptor la bajaba en pleno vuelo, a unos 170 px del arco.
+  - **Ahora (`spDuel`, `air0`, `gkClaim`):** el centro se define en la cancha con cabezazo real, peinada, despeje con segunda pelota o salida del arquero según `sal`. Suben los mejores cabeceadores (hasta dos centrales) y uno o dos rematadores esperan el rebote (`spBox`). El que defiende arma la línea al borde del área.
+  - **Distancia:** el rival que quedó junto a la pelota se corre a 9,15 m antes del saque. En 80 tiros libres quedaban 16 encima; ahora 1.
+- **Arquero:** juega adelantado con la pelota lejos, achica en el mano a mano y sale a cortar según `sal`. Estirado puede tocarla y no llegar (`slK`). El piso del alcance bajó de 16 a 11 px: online casi todos los arqueros quedaban en el mismo valor.
+- **Bloque:** repliegue ante la contra, línea coherente, carriles de contra sin quedar en offside y salida rápida ante un regalo (`S.gift`).
+- **Pelota:** comba según el pie y casi nula por el piso; tope de desplazamiento por paso en juego libre. Saltos por partido: 1,8 → 0,5; cambios de dueño a distancia: 1,8 → 0,04.
+- **Marca al hombre:** ganaba de más (también antes); el marcador persigue menos lejos (`mkF` 0,65).
+- **Árbitro en el córner:** si un jugador le tapa el paso, busca otro lugar.
+- **Goles por partido:** offline 1,85 → 2,03 (224 partidos); online 1,95 → 2,15 (`gkO` 9, `shOV` 1,65, `shOC` 0,1; 240 partidos). El margen es de ±0,1.
+- **Test:** `test-centros-2d.js`.
