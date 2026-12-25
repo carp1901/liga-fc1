@@ -22,7 +22,7 @@ function mergeTables(...tables){
 function currentSeasonTable(car){
  const i=car.me.cat,div=car.cats[i].div,teams=car.cats[i].teams,Z=car.zones&&car.zones[div],adj=ENG.careerTeamAdj(car);
  if(div==='ar1'){
-  const A=Z.map(z=>tableFor(z,'liga1',adj)),B=Z.map(z=>tableFor(z,'liga1',adj));
+  const G=Z||[teams.map(t=>t.id||t)],A=G.map(z=>tableFor(z,'liga1',adj)),B=G.map(z=>tableFor(z,'liga1',adj));   // desde 2027 Primera es tabla única: sin zonas
   const annual=mergeTables(...A,...B);
   const first=Object.fromEntries(A.flat().map(q=>[q.id,q]));
   return{table:annual,segT:[first]};
