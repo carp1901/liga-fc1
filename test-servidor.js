@@ -110,7 +110,7 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
   ok((await post('/api/titulo-offline', tit(32), { Authorization: 'Bearer mod' })).status === 200, 'otra cuenta no queda afectada');
 
   console.log('\n== Desafío del día: la carrera se guarda como desafío solo si coincide con el de hoy (o ayer)');
-  const X = require('./public/desafio'), hoy = X.hoyAR(), dd = X.desafioDe(hoy, D), cl = (D.CUPS.find(c => c.id === dd.comp) || {}).clubs || D.DIVS.find(d => d.id === dd.comp).teams.map(t => t.id);
+  const X = require('./public/desafio'), hoy = X.hoyAR(), dd = X.desafioDe(hoy, D), cl = (D.CUPS.find(c => c.id === dd.comp) || {}).clubs || (require('./public/historicos').T.find(t => t.id === dd.comp) || {}).clubes || D.DIVS.find(d => d.id === dd.comp).teams.map(t => t.id);
   const car = o => post('/api/auth/carrera', { tid: 'desafio' + Math.random().toString(36).slice(2, 10), comp: dd.comp, club: cl[0], fmt: dd.fmt, n: dd.n, mix: 1, pos: 1, resultado: 'Campeón', campeon: true, ...o }, { Authorization: 'Bearer owner' });
   ok((await car({ desafio: hoy })).status === 200 && careers.at(-1).origen === 'desafio:' + hoy, 'el desafío de hoy se guarda con origen desafio:' + hoy);
   await car({ desafio: X.sumar(hoy, -3) });
@@ -119,8 +119,12 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
   ok(careers.at(-1).origen === 'offline', 'otra cantidad de equipos se guarda como offline común');
   await car({ desafio: hoy, mix: 0 });
   ok(careers.at(-1).origen === 'offline', 'sin planteles parejos se guarda como offline común');
-  await car({});
-  ok(careers.at(-1).origen === 'offline', 'sin desafío: offline común');
+  if (!dd.hist) await car({});   // un campeonato histórico solo se registra como desafío
+  ok(dd.hist || careers.at(-1).origen === 'offline', 'sin desafío: offline común');
+  { const real = Date.now, n0 = careers.length, h = o => car({ comp: 'h09', club: 'velez', fmt: 'liga1', n: 10, desafio: '2027-01-03', ...o }); Date.now = () => Date.parse('2027-01-03T15:00:00Z');
+    try { const a = await h({}), b = await h({ mix: 0 }), c = await h({ comp: 'h73', club: 'huracan' }), x = careers.at(-1);
+      ok(a.status === 200 && b.status === 400 && c.status === 400 && careers.length === n0 + 1 && x.club === 'velez' && x.origen === 'desafio:2027-01-03', 'campeonato histórico: se registra solo si es el desafío de ese día, con el club de siempre'); }
+    finally { Date.now = real; } }
 
   { const g = (h) => new Promise(res => require('http').get({ host: '127.0.0.1', port: +process.env.PORT, path: '/api/auth/desafios', headers: h }, r => { let b = ''; r.on('data', d => b += d); r.on('end', () => res({ s: r.statusCode, b })); }));
     ok((await g({})).s === 401, '/api/auth/desafios sin sesión: 401');

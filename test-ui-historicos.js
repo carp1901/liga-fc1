@@ -50,11 +50,30 @@ async function otros(browser) {
   }
   ok(!errs.length, 'los otros tres torneos, sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
 }
+// desafío del día con un campeonato histórico (3/1/2027: Clausura 2009): baja los planteles, 10 clubes, y se informa con el club de siempre
+async function desafio(browser) {
+  const c = await browser.newContext(devices['Pixel 5']); await c.addInitScript(() => { localStorage.intro = '1'; const N = Date, d = N.parse('2027-01-03T15:00:00Z') - N.now(); window.Date = class extends N { constructor(...a) { a.length ? super(...a) : super(N.now() + d); } static now() { return N.now() + d; } }; });
+  const p = await c.newPage(), errs = [], env = []; p.on('pageerror', e => errs.push(String(e)));
+  await p.route('**/api/auth/carrera', r => { env.push(JSON.parse(r.request().postData())); r.fulfill({ contentType: 'application/json', body: '{"ok":1}' }); });
+  await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => goHome());
+  ok(/Clausura 2009.*10 clubes/.test(await p.textContent('#dsf')), 'desafío: la tarjeta ofrece el Clausura 2009 con 10 clubes');
+  await p.route('**/historicos/h09.json*', r => r.abort()); await p.click('#dsfgo'); await p.waitForFunction(() => /No se pudieron cargar los planteles/.test(document.body.innerText)); await p.unroute('**/historicos/h09.json*');
+  await p.reload(); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => goHome());
+  await p.click('#dsfgo'); await p.waitForSelector('#pk [data-p="h09_velez"]', { timeout: 15000 });
+  ok(await p.evaluate(() => document.querySelectorAll('#pk [data-p]').length === 20 && /Clausura 2009/.test($('#hd').textContent)), 'desafío: se elige entre los 20 clubes del torneo');
+  if (process.argv[2]) await p.screenshot({ path: process.argv[2] + '/historicos-desafio.png' });
+  await p.click('#pk [data-p="h09_velez"]'); await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
+  ok(await p.evaluate(() => { const r = ENG.rooms[room]; return r.order.length === 10 && S.total === 9 && S.cfg.mix === 1 && r.order.every(q => /^h09_/.test(r.pl[q].team)) && S.me.sq.some(x => x.n === 'Maximiliano Moralez'); }), 'desafío: 10 clubes, 9 fechas, planteles de 2009 parejos');
+  await p.evaluate(() => { AUTH = { tok: 'x', usuario: 'Prueba' }; const r = ENG.rooms[room]; ENG.CFG.onCareer([{ uid: null, tid: 'pruebahist1', club: 'h09_velez', clubNombre: 'Vélez', comp: 'h09', fmt: 'liga1', n: 10, mix: 1, pos: 1, resultado: 'Campeón', campeon: true, pj: 9 }, { tid: 'pruebahist2', club: 'h09_velez', comp: 'h09', fmt: 'liga1', n: 20, mix: 0 }]); return r.tid; });
+  await p.waitForTimeout(500);
+  ok(env.length === 1 && env[0].club === 'velez' && env[0].desafio === '2027-01-03', 'desafío: se informa una sola carrera, con el club de siempre; el modo historia no se informa');
+  ok(!errs.length, 'desafío histórico sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+}
 (async () => {
   const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((res, rej) => { srv.stdout.on('data', d => { if (/localhost/.test(d)) res(); }); setTimeout(() => rej(new Error('server no arrancó')), 20000); });
   const browser = await chromium.launch();
-  try { await Promise.all([recorrido(browser, 'celular', devices['Pixel 5'], 'h73', 'huracan', 'En 1973 Huracán salió campeón.'), recorrido(browser, 'escritorio', { viewport: { width: 1280, height: 800 } }, 'h80', 'argentinos', 'En 1980 Argentinos Jrs. salió 2.º.'), otros(browser)]); }
+  try { await Promise.all([recorrido(browser, 'celular', devices['Pixel 5'], 'h73', 'huracan', 'En 1973 Huracán salió campeón.'), recorrido(browser, 'escritorio', { viewport: { width: 1280, height: 800 } }, 'h80', 'argentinos', 'En 1980 Argentinos Jrs. salió 2.º.'), otros(browser), desafio(browser)]); }
   finally { await browser.close(); srv.kill(); }
   console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
