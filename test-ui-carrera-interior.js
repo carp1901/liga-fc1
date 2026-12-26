@@ -1,4 +1,4 @@
-// Carrera con el Argentino del Interior y el Regional Amateur en Chromium: selector por región, tabla y fixture por grupos, otras
+// Carrera con el Argentino del Interior y el Regional Amateur en Chromium: selector con el Regional en una sola categoría, tabla y fixture por grupos, otras
 // regiones, fase final jugada y resumen con las 8 llaves. node test-ui-carrera-interior.js [carpeta-capturas]
 'use strict';
 const { chromium } = require('playwright'), { spawn } = require('child_process'), path = require('path');
@@ -17,15 +17,34 @@ async function carrera(b, club, fin) {
 const termina = p => p.evaluate(() => { const r = ENG.rooms[room], me = S.me.team, Z = r.cfg.zones || [Object.keys(r.table)]; Z.forEach(z => z.forEach((id, i) => { r.table[id] = { pj: 2 * (z.length - 1), g: 0, e: 0, p: 0, gf: id == me ? 30 : 5, ga: 5, pts: id == me ? 99 : 12 - i }; })); r.round = r.total; r.phase = 'end'; r.ms = []; r.champ = me; post({ a: 'pause', v: 1 }); });
 const caja = p => p.evaluate(() => { const b = document.querySelector('#cxend'); return b && !b.hidden ? b.innerText : ''; });
 const juega = async (p, foto, n) => { await clic(p, '[data-uyx=go]'); await espera(p, () => S && S.cfg && S.cfg.fmt == 'copa'); };
+// elegir club: ocho categorías; el Regional es una sola, con sus ocho regiones adentro, y se abre una cosa por vez
+async function selector(b, nom, viewport) {
+  const ctx = await b.newContext({ viewport, ...(SHOTS ? { deviceScaleFactor: 2 } : {}) }), p = await ctx.newPage(), errs = [], di = (c, m) => ok(c, nom + ': ' + m); p.on('pageerror', e => errs.push(String(e)));
+  const foto = n => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sel-' + nom + '-' + n + '.png') }) : null;
+  await p.addInitScript(() => { localStorage.intro = '1'; }); await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => { PC.real = 1; PC.me = { club: null, cat: 0 }; cxPick('me'); });
+  const ver = () => p.evaluate(() => { const v = x => !!x.offsetParent, q = s => [...document.querySelectorAll('#cxpl ' + s)].filter(v), n = x => x.querySelector('b').innerText + ' ' + x.querySelector('small').innerText;
+    return { cat: q('.cgh').filter(x => !x.closest('.cgs')).map(n), sub: q('.cgs .cgh').map(n), club: q('.cbx').length, ab: q('.cgh[aria-expanded=true]').map(x => x.querySelector('b').innerText).join(), ancho: document.documentElement.scrollWidth <= innerWidth && q('.cgh,.cbx').every(x => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + .5; }) }; });
+  const REG = '#cxpl [data-cgg="cx|p7"]', toca = t => p.click(t), y = () => p.evaluate(s => document.querySelector(s).getBoundingClientRect().top, REG);
+  let x = await ver(); di(x.cat.length === 8 && !x.sub.length && !x.club && /^Argentino del Interior 64$/.test(x.cat[6]) && x.cat[7] === 'Regional Amateur 182', 'entra con ocho categorías cerradas y un solo Regional (' + x.cat.slice(6).join(', ') + ')'); await foto('1');
+  await toca('#cxpl [data-cgg="cx|0"]'); x = await ver(); di(x.club === 30 && x.ab === 'Primera División', 'Primera abre como siempre'); await p.locator(REG).scrollIntoViewIfNeeded(); const y0 = await y();
+  await toca(REG); x = await ver(); di(x.sub.length === 8 && !x.club && x.ab === 'Regional Amateur' && x.sub.reduce((a, t) => a + +t.match(/\d+$/)[0], 0) === 182 && x.sub[0].startsWith('Norte ') && x.ancho, 'el Regional muestra sus ocho regiones y cierra Primera'); if (nom === 'celular') di((await y()) >= 0 && Math.abs(await y() - y0) < 400, 'el menú tocado sigue a la vista'); await foto('2');
+  await toca('#cxpl [data-cgg="cx|11"]'); x = await ver(); const cuyo = +x.sub[4].match(/\d+$/)[0]; di(x.club === cuyo && x.ab === 'Regional Amateur,Cuyo' && x.ancho, 'una región muestra sus clubes (' + cuyo + ')'); await p.waitForTimeout(500); await foto('3');
+  await toca('#cxpl [data-cgg="cx|12"]'); x = await ver(); di(x.ab === 'Regional Amateur,Pampeana Norte' && x.club === +x.sub[5].match(/\d+$/)[0], 'otra región cierra la anterior y deja abierto el Regional');
+  await toca('#cxpl [data-cgg="cx|6"]'); x = await ver(); di(x.club === 64 && !x.sub.length && x.ab === 'Argentino del Interior', 'otra categoría cierra el Regional'); await toca('#cxpl [data-cgg="cx|6"]');
+  await p.fill('#cxpl [data-cgq]', 'estudiantes (sl)'); x = await ver(); di(x.club === 1 && x.cat.length === 1 && x.sub.length === 1 && x.sub[0].startsWith('Cuyo '), 'el buscador llega al club dentro de su región'); await foto('4');
+  await p.fill('#cxpl [data-cgq]', 'goudge'); x = await ver(); di(x.club === 1 && !x.sub.length && /Interior/.test(x.cat[0]), 'si no hay clubes suyos, el Regional no aparece'); await p.fill('#cxpl [data-cgq]', ''); x = await ver(); di(x.cat.length === 8 && !x.club && !x.sub.length, 'al borrar la búsqueda vuelve todo cerrado');
+  await p.evaluate(() => { PC.me = { club: 'ra_estudiantessl', cat: 0 }; cxPick('me'); }); x = await ver(); di(x.ab === 'Regional Amateur,Cuyo' && x.club === cuyo && await p.evaluate(() => [...document.querySelectorAll('#cxpl .cgh em')].map(e => e.innerText).join() === '1 elegido,1 elegido'), 'con un club del Regional ya elegido, entra abierto en su región');
+  await toca('#cxpl [data-id="ra_estudiantessl"]'); di(await espera(p, () => S && S.cfg && S.cfg.zone && S.me.team === 'ra_estudiantessl' && CAR.cats[CAR.me.cat].div === 'ar8', null, 30000), 'al tocar el club arranca la carrera en el Regional');
+  di(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : '')); await ctx.close();
+}
 (async () => {
   const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((res, rej) => { srv.stdout.on('data', d => { if (/localhost/.test(d)) res(); }); setTimeout(() => rej(new Error('server no arrancó')), 20000); });
   const b = await chromium.launch();
   try {
     await Promise.all([
+      selector(b, 'celular', { width: 393, height: 852 }), selector(b, 'escritorio', { width: 1280, height: 800 }),
       carrera(b, 'ra_surubi', async (p, foto) => {
-        const sel = await p.evaluate(() => { const S0 = PC; PC = { ...PC, real: 1, me: { club: null, cat: 0 } }; cxPick('me'); const h = [...document.querySelectorAll('#cxpl .cgh')].map(x => x.querySelector('b').innerText + ' ' + x.querySelector('small').innerText); PC = S0; return h; });
-        ok(sel.length === 15 && /Argentino del Interior 64/.test(sel[6]) && sel.slice(7).every(t => /^Regional · .+ \d+$/.test(t)) && sel.slice(7).reduce((a, t) => a + +t.match(/\d+$/)[0], 0) === 182, 'el selector suma el Interior y el Regional partido en ocho regiones');
         const t = await p.evaluate(() => ({ zn: S.cfg.zn, n: S.cfg.zones.length, tb: document.querySelector('#tb').innerText, lbl: S.cfg.lbl })); await foto('int-1-tabla');
         ok(t.n >= 3 && t.zn[0] === 'Grupo 1' && /Grupo \d/.test(t.tb) && !/undefined/.test(t.tb) && /Región Litoral Norte/.test(t.lbl), 'la tabla es la de mi grupo, con el nombre del grupo');
         const fx = await p.evaluate(() => fxtHTML(S, S.me).replace(/<[^>]+>/g, ' ')); ok(/Grupo 1/.test(fx) && /Grupo 2/.test(fx) && !/undefined/.test(fx), 'el fixture separa los partidos por grupo');
