@@ -65,6 +65,18 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
   const r3 = await raw('POST', '/act', [big.subarray(0, 5000), big.subarray(5000)]);
   ok(r3.status === 400 && r3.responses === 1, 'pedido de más de 8 KB: una sola respuesta 400');
 
+  console.log('\n== SEO: el dominio viejo de Render manda al actual y las páginas inexistentes dan 404');
+  const viejo = { Host: 'clash-futbol-2d-online.onrender.com' };
+  const v1 = await raw('GET', '/?sala=abc12', [], viejo);
+  ok(v1.status === 301 && /\r\nLocation: https:\/\/clash-futbol\.pages\.dev\/\?sala=abc12\r\n/i.test(v1.out), 'Render: 301 al dominio actual y conserva ?sala=');
+  const v2 = await raw('GET', '//otro.com/x', [], viejo);
+  ok(v2.status !== 301 || /\r\nLocation: https:\/\/clash-futbol\.pages\.dev\//i.test(v2.out), 'Render: el 301 nunca sale del dominio del juego');
+  ok((await raw('GET', '/health', [], viejo)).status === 200, 'Render: /health sigue respondiendo');
+  ok((await raw('GET', '/robots.txt', [])).status === 200 && (await raw('GET', '/no-existe', [])).status === 404, 'en otro dominio no se redirige; lo inexistente da 404');
+  const pub = f => require('fs').readFileSync(path.join(__dirname, 'public', f), 'utf8');
+  ok(/name="robots" content="noindex"/.test(pub('404.html')), 'existe public/404.html (sin él, Cloudflare Pages responde 200 con el juego en cualquier dirección)');
+  ok(!/onrender\.com/.test(pub('index.html') + pub('robots.txt') + pub('sitemap.xml')), 'index, robots y sitemap no mencionan Render');
+
   console.log('\n== SEG-01/02: propietario del chat por id');
   const perms = async tok => (await raw('GET', '/api/chat/permisos', [], { Authorization: 'Bearer ' + tok })).json;
   ok(JSON.stringify(await perms('owner')) === '{"owner":true,"moderador":true}', 'el id 1000 (CHAT_OWNER_ID) es propietario');

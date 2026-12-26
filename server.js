@@ -157,6 +157,8 @@ http.createServer((req,res)=>{try{const u=new URL(req.url,'http://x');
   return store.club(id).then(d=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({id,nombre:TM[id].name,...d}))},e=>{res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Base de datos no disponible'}))})}
  if(u.pathname=='/api/titulos'){return store.list(+u.searchParams.get('limit')||100).then(d=>{res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(d))},e=>{res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Base de datos no disponible'}))})}
  if(u.pathname=='/health'){res.writeHead(200);return res.end('ok '+Object.keys(rooms).length+' db='+store.status())}
+ // Dominio viejo (Render): las páginas van con 301 al dominio actual, para que Google pase la indexación y los enlaces ya compartidos sigan sirviendo. /api, /ev y /health no se redirigen.
+ if((req.method=='GET'||req.method=='HEAD')&&/\.onrender\.com(:\d+)?$/i.test(req.headers.host||'')){res.writeHead(301,{Location:'https://clash-futbol.pages.dev'+u.pathname+u.search,'Cache-Control':'public,max-age=3600'});return res.end()}
  let ruta;try{ruta=decodeURIComponent(u.pathname)}catch(_){res.writeHead(400);return res.end('400')}   // SRV-07: URI mal formada → 400, no 500
  let f=path.normalize(path.join(PUB,u.pathname=='/'?'index.html':ruta));
  if(!(f+path.sep).startsWith(PUB.replace(/[\\/]+$/,'')+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end('404')}
