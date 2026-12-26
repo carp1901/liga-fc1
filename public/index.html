@@ -574,7 +574,7 @@ main:has(#gm:not([hidden])){max-width:1000px}
 .pkoff{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 2px}.pkoff b{font:400 20px "Lilita One",sans-serif;color:#fff}
 .pkdsf{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:#ffffff12;border:1px solid var(--ac);color:var(--tiza);font:700 13px Barlow,sans-serif}.pkdsf svg{width:15px;height:15px;color:var(--ac)}
 .dsfc .dk{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;font-family:Barlow,sans-serif;font-weight:700;font-size:11px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
-.dsfc b{display:block;font:400 21px/1.15 "Lilita One",sans-serif;color:#fff;margin-top:2px}
+.dsfc b{display:block;font:400 21px/1.15 "Lilita One",sans-serif;color:#fff;margin-top:2px}.dsfc b.lg{font-size:clamp(14px,4vw,21px);line-height:1.15}
 .dsfc small{display:block;font:500 13px Barlow,sans-serif;color:var(--tiza2);margin-top:2px}
 .dsfc .dtb{display:inline-flex;align-items:center;min-height:44px;margin:0 0 -11px;padding:0 14px 0 0;border:0;background:none;color:var(--ac);font:700 13px Barlow,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .dsfc .dk svg{width:15px;height:15px;margin-right:-3px}.dsfc .drc{letter-spacing:0;text-transform:none;font:700 12px Barlow,sans-serif;color:var(--tiza);background:#ffffff14;border-radius:999px;padding:2px 9px}
@@ -2511,7 +2511,7 @@ const dsfDe=r=>{if(!window.DESAFIO||!r)return null;const h=DESAFIO.hoyAR();retur
 const dsfHoy=()=>window.DESAFIO?DESAFIO.desafioDe(DESAFIO.hoyAR(),DATA):null;
 const dsfFmt=d=>(d.fmt=='copa'?'Mata-mata':'Liga a 1 rueda')+' · '+d.n+' clubes';
 function dsfDraw(){const o=$('#dsf'),d=dsfHoy();if(!o)return;if(!d){o.hidden=true;return}const gan=dsfDone()[d.fecha],hecho=gan!=null,r=dsfRacha(),R=hecho?[gan,'Campeón']:dsfRes()[d.fecha];o.hidden=false;
- o.innerHTML=`<div class="dsfc${hecho?' ok':''}"><span class=dtx><span class=dk>${ico('calendario')} Desafío del día${r?`<span class=drc>Racha: ${r} ${r==1?'día':'días'}</span>`:''}</span><b>${esc(d.nombre)}</b>${R?`<span class=dre>${TM[R[0]]?cr(R[0],20):''}<span>Hoy: <b>${esc(R[1])}</b></span></span>`:`<small>${dsfFmt(d)}</small>`}<button type=button class=dtb id=dsftab>Ver tabla del día ›</button></span>${hecho?`<span class=dok>${ico('check')} Cumplido hoy</span>`:`<button type=button class=dpl id=dsfgo>${ico('play')} Jugar</button>`}</div>`;
+ o.innerHTML=`<div class="dsfc${hecho?' ok':''}"><span class=dtx><span class=dk>${ico('calendario')} Desafío del día${r?`<span class=drc>Racha: ${r} ${r==1?'día':'días'}</span>`:''}</span><b${d.nombre.length>20?' class=lg':''}>${esc(d.nombre)}</b>${R?`<span class=dre>${TM[R[0]]?cr(R[0],20):''}<span>Hoy: <b>${esc(R[1])}</b></span></span>`:`<small>${dsfFmt(d)}</small>`}<button type=button class=dtb id=dsftab>Ver tabla del día ›</button></span>${hecho?`<span class=dok>${ico('check')} Cumplido hoy</span>`:`<button type=button class=dpl id=dsfgo>${ico('play')} Jugar</button>`}</div>`;
  const b=$('#dsfgo');if(b)b.onclick=dsfPlay;$('#dsftab').onclick=dsfTablaOpen}
 // arranca el torneo del día contra la IA con planteles parejos (mix, como el online: gana la táctica); se elige el club y los rivales salen al azar
 let DSFAUTO='';
