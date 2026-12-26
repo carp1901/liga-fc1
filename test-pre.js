@@ -7,7 +7,7 @@ const cerrar=(car,club)=>{const me=car.cats[car.me.cat],ids=[club,...me.teams.fi
 const car0=E.realNew({me:{club:'boca'}});T(!car0.pre,'al elegir club no se calcula la pretemporada (se difiere al cierre)');
 const r0=cerrar(car0,'boca');T(!r0.error,'el primer cierre funciona sin pre (cálculo de respaldo) '+(r0.error||''));
 const car=r0.car,mc=car.me.cat;
-T(mc==0&&car.pre&&!car.pre[mc]&&Object.keys(car.pre).length==5,'el cierre deja pre para las 5 demás divisiones');
+T(mc==0&&car.pre&&!car.pre[mc]&&Object.keys(car.pre).length==7,'el cierre deja pre para las 7 demás divisiones');
 const i=1,c=car.cats[i],Z=car.zones[c.div];const fin=Z.map((z,j)=>E.preTab(car.pre[i].z[j],z).map(q=>q.id));
 T(Z.every((z,j)=>E.preTab(car.pre[i].z[j],z,5).reduce((s,q)=>s+q.pj,0)==z.length*5),'fecha 5: cada club jugó 5');
 T(fin.every((f,j)=>f.length==Z[j].length),'tabla final completa');

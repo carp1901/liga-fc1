@@ -1153,7 +1153,7 @@ function dirObj(car){const g=dirGrp(car),adj=careerTeamAdj(car),N=g.length,o=g.s
  const k=rk<=t?(dirAsc(car)?'asc':'tit'):rk<=N-t?'mit':dirDesc(car)?'sal':'ult';return{k,txt:DIRK[k],club:car.me.club,season:car.season,rk,n:N}}
 function dirEnsure(car){if(!car||car.single||!Array.isArray(car.cats)||!car.me)return null;car.dir=car.dir||{conf:50,strikes:0};const d=car.dir;
  if(!d.ofertas&&(!d.obj||d.obj.season!=car.season||d.obj.club!=car.me.club))d.obj=dirObj(car);return d}
-function dirOk(k,m,N){const top=m.champ||m.res=='sube',t3=Math.min(3,Math.ceil(N/3));return k=='tit'?top||m.pos<=t3:k=='asc'?top||m.pos<=t3:k=='mit'?top||m.pos<=Math.ceil(N/2):k=='sal'?m.res!='baja':m.pos<N}
+function dirOk(k,m,N){const top=m.champ||m.res=='sube',t3=N<6?2:3;return k=='tit'?top||m.pos<=t3:k=='asc'?top||m.pos<=t3:k=='mit'?top||m.pos<=Math.ceil(N/2):k=='sal'?m.res!='baja':m.pos<N}
 function dirOffers(car,club){const adj=careerTeamAdj(car),i=car.me.cat,mine=preNum(club,adj),pool=[];car.cats.forEach((c,j)=>{if(j==i||abajo(car,i,j))c.teams.forEach(id=>{if(id!=club)pool.push(id)})});
  const weak=shuf(pool.filter(id=>preNum(id,adj)<mine)),rest=pool.filter(id=>!weak.includes(id)).sort((a,b)=>preNum(a,adj)-preNum(b,adj));return[...weak,...rest].slice(0,3)}
 // Al cerrar: evalúa el objetivo de `car` (temporada que termina) y prepara el de `nc` (la siguiente).
@@ -1285,10 +1285,10 @@ function dtPuntos(k,q){return Math.round(k*(100*(q.pj?q.pts/(3*q.pj):0)+3*Math.m
 // Carreras con el puntaje anterior (rendimiento, títulos ×5, ascensos ×4): se pasan a la escala nueva con lo que guarda cada fila, tomando la mitad de los puntos en juego por temporada.
 function dtFilas(car){const R=car.dtr||{};if(car.dtv==2)return R;const k={},out={};car.cats.forEach((c,i)=>c.teams.forEach(id=>k[id]=dtCat(c,i)));
  for(const[n,v]of Object.entries(R)){const r=v.slice(),c=k[r[5]]||.5;r[2]=Math.round(c*(50*r[1]+3*Math.max(0,r[2]-5*r[3]-4*r[4])+40*r[3]+30*r[4]));r[6]=Math.round(c*(50+3*Math.max(0,Math.min(10,r[6]))));out[n]=r}return out}
-function dtClose(car,nc,o){dtInit(car);const y=car.season,adj=careerTeamAdj(car),dt={...car.dt},dtl=(car.dtl||[]).slice(),dtr={},mov=[],me=car.me.club,yo='yo:'+(String(car.dtn||'').trim().slice(0,24)||'Vos');
+function dtClose(car,nc,o){dtInit(car);const y=car.season,dt={...car.dt},dtl=(car.dtl||[]).slice(),dtr={},mov=[],me=car.me.club,yo='yo:'+(String(car.dtn||'').trim().slice(0,24)||'Vos');
  for(const[k,v]of Object.entries(dtFilas(car)))dtr[k]=v.slice();
  const pts={},tit={},asc={},np={},tp0={},rd0={};   // pts: rendimiento (decide los despidos); np: puntos del ranking
- o.st.forEach((ord,i)=>{const n=ord.length;if(n<2)return;const fz={};ord.forEach(id=>{try{fz[id]=preNum(id,adj)}catch(e){fz[id]=0}});
+ o.st.forEach((ord,i)=>{const n=ord.length;if(n<2)return;const fz=o.fz;
   const esp=ord.slice().sort((a,b)=>fz[b]-fz[a]||(a<b?-1:1));ord.forEach((id,real)=>{rd0[id]=pts[id]=Math.max(-10,Math.min(10,(esp.indexOf(id)-real)/(n-1)*20))});
   (o.up[i]||[]).forEach(id=>{if(i>0){pts[id]=(pts[id]||0)+4;asc[id]=1}});(o.down[i]||[]).forEach(id=>pts[id]=(pts[id]||0)-3)});
  (nc.tit||[]).forEach(([yy,,id,tp])=>{if(yy!=y||pts[id]==null)return;(tp0[id]=tp0[id]||{})[tp]=(tp0[id][tp]||0)+1;pts[id]+=tp=='intl'?8:tp=='copa'?3:5;tit[id]=(tit[id]||0)+1});
@@ -1333,6 +1333,7 @@ function cierreTemp(car,table,segT,winner){
  const teams=stay.map((t,i)=>[...t,...inc[i]]),to=teams.findIndex(t=>t.includes(club)),careerChamps=st.map((order,i)=>uyr&&i==0?uyr.info.def.champ:car.fmt=='mixto'?(i==mc?(winner||order[0]):zKO(order.slice(0,car.playoff||4),false,adj).w):zr[i]&&zr[i].champ||order[0]),pos=(zi>=0&&car.cats[mc].div!='ar1'?mine.filter(id=>zc[zi].includes(id)):mine).indexOf(club)+1,champ=careerChamps[mc]==club,res=CXLVL[to]<CXLVL[mc]?'sube':CXLVL[to]>CXLVL[mc]?'baja':'sigue';
  const nextAdapt=careerNextAdapt(car,teams);
  if(teams.some((t,i)=>t.length!=sz[i]))return{error:'Error interno: cantidad de equipos desbalanceada'};
+ const fz={},fzA=careerTeamAdj(car);st.flat().forEach(id=>{try{fz[id]=preNum(id,fzA)}catch(e){fz[id]=0}});   // con los planteles que jugaron: loadSquads, más abajo, ya carga los de la temporada siguiente
  const nc={...car,adapt:nextAdapt,season:car.season+1,cup:car.cup?(RCUP[car.season+1]||car.cup):undefined,cats:car.cats.map((c,i)=>({...c,teams:teams[i]})),me:{club,cat:to},last:null,po:undefined,uyd:undefined,uy2po:undefined,hist:[...(car.hist||[]),{y:car.season,cat:car.cats[mc].name,pos,champ,res,club}]};if(REG&&car.rosters){nc.dev={};const gen=REG.next(evoCierre(car),nc.season),tam=REG.ajustarTamano?REG.ajustarTamano(gen.rosters,nc.season):{rosters:gen.rosters,events:[]};nc.rosters=tam.rosters;if(car.mode=='real'&&car.lg!='uy'&&!car.single&&k==6){const x=catsInter(nc.cats);nc.cats=[...nc.cats,...x];nc.k=8;nc.fmts=[...(nc.fmts||[]),'liga2','liga2'];Object.assign(nc.rosters,REG.init(x,id=>squadMode(id,false)))}/* las carreras empezadas antes suman las dos categorías nuevas al cerrar la temporada */nc.regenLog=[...(car.regenLog||[]),...gen.events,...tam.events];loadSquads(nc.rosters)}
  if(car.zones){nc.kd=undefined;Object.assign(nc,zonas27(nc.cats));const an=Object.fromEntries((zr[0]&&zr[0].an||[]).map(q=>[q.id,[q.pts,q.pj]]));nc.prom=Object.fromEntries(teams[0].map(id=>[id,an[id]?[...((car.prom||{})[id]||[]).slice(-1),an[id]]:[]]))}   // promedios: la temporada que termina y la anterior
  nc.pre=preGen(nc);if(uyr){nc.uyh=uyr.nextH;nc.uyPrev=Object.keys(uyr.nextH);nc.uyAsc=uy2r?uy2r.order.slice(0,3):undefined;nc.cp=copaInit(nc)}   // uyPrev: Tabla Anual de Primera de la temporada que termina (orden de nextH), para los pases libres de la Copa siguiente
@@ -1342,7 +1343,7 @@ function cierreTemp(car,table,segT,winner){
   nc.cq=copaQual(teams[0],L);nc.cp=copaInit(nc)}
  {const oq={uyr,tor:zr[0]&&zr[0].rep&&zr[0].rep.tor,anual:st[0],prim:teams[0]},lq=libQual(car,oq);nc.lib=libInit(nc,libGrupos(nc,lq,car.lib&&car.lib.champ));nc.sud=sudInit(nc,intlGrupos(nc,'sudamericana',sudQual(car,oq,lq),car.sud&&car.sud.champ),nc.lib)}if(car.sud&&car.sud.y==car.season&&nc.hist.length){const h=nc.hist[nc.hist.length-1];h.sud={res:car.sud.res||null,champ:car.sud.champ||null}}if(car.lib&&car.lib.y==car.season&&nc.hist.length){const h=nc.hist[nc.hist.length-1];h.lib={res:car.lib.res||null,champ:car.lib.champ||null}}
  xtClose(car,nc,{table,mc,champs:careerChamps,zr,uyr});
- try{dtClose(car,nc,{st,up,down})}catch(e){}
+ try{dtClose(car,nc,{st,up,down,fz})}catch(e){}
  try{mkClose(car,nc)}catch(e){}
  try{resClose(car,nc)}catch(e){console.error('cantera:',e)}
    // mercado: ingreso de la temporada para cada club   // ranking de técnicos: si falla, la temporada se cierra igual
