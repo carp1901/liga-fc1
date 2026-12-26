@@ -3,9 +3,10 @@
 // la carrera informada coincida con el desafío de esa fecha antes de guardarla como 'desafio:AAAA-MM-DD'.
 // Reglas: copas regionales en mata-mata de 8 o 16 (o liga a 1 rueda si la copa no se juega en mata-mata); divisiones reales habilitadas en mata-mata de 16 o 32 o en liga a 1
 // rueda de 10 o 12. Siempre 8 equipos o más (MIN_EQUIPOS, para que cuente como carrera) y nunca la misma competición
-// dos días seguidos. La fecha es la de Argentina (UTC−3).
+// dos días seguidos. La fecha es la de Argentina (UTC−3). Los campeonatos del modo historia (historicos.js) van reducidos a 10 clubes, a 1 rueda.
 (function (root) {
   'use strict';
+  const HIST = () => typeof module !== 'undefined' && module.exports ? require('./historicos.js') : root.HISTORICOS, N_HIST = 10;
   const DIA = 86400000, BASE = Date.UTC(2026, 0, 1);
   const hoyAR = (ahora = Date.now()) => new Date(ahora - 3 * 3600000).toISOString().slice(0, 10);
   const valida = f => typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f) && !isNaN(Date.parse(f + 'T00:00:00Z'));
@@ -17,8 +18,9 @@
   // Ciclos con fecha de inicio: cambiar el grupo (p. ej. una copa que pasa a cumplir las reglas) no mueve los desafíos ya
   // anunciados. Cada ciclo nuevo arranca en su fecha y no repite la competición del último día del ciclo anterior.
   //  0: desde el inicio (Cuyo afuera: tenía un club sin ficha)  ·  1: desde el 13/12/2026, con la Copa de Cuyo (9 clubes)
-  const CICLOS = [{ desde: '2026-01-01', excluir: ['cuyo'] }, { desde: '2026-12-13', excluir: [] }];
-  function grupo(D, excluir) {
+  //  2: desde el 28/12/2026, con los campeonatos del modo historia
+  const CICLOS = [{ desde: '2026-01-01', excluir: ['cuyo'] }, { desde: '2026-12-13', excluir: [] }, { desde: '2026-12-28', excluir: [], hist: true }];
+  function grupo(D, excluir, hist) {
     const min = Number(D.MIN_EQUIPOS) || 8, L = [], fuera = excluir || [];
     // copas: solo si todos sus clubes tienen ficha (TM) y con los formatos que la copa ofrece en su pantalla (CUP_META.fmts)
     (D.CUPS || []).forEach(c => {
@@ -32,6 +34,7 @@
       [16, 32].forEach(n => { if (n >= min && n <= t) L.push({ comp: d.id, nombre: d.name, fmt: 'copa', n, copa: false }); });
       [10, 12].forEach(n => { if (n >= min && n <= t) L.push({ comp: d.id, nombre: d.name, fmt: 'liga1', n, copa: false }); });
     });
+    if (hist && HIST()) HIST().lista().forEach(t => { if (!fuera.includes(t.id) && t.ids.length >= N_HIST && N_HIST >= min) L.push({ comp: t.id, nombre: t.nombre, fmt: 'liga1', n: N_HIST, copa: true, hist: true }); });
     return L;
   }
   // orden fijo del ciclo: mezclado con semilla y corregido para que dos días seguidos (también al dar la vuelta) no repitan competición
@@ -39,7 +42,7 @@
   function ciclo(D, v) {
     const C = CACHE.get(D) || {}; CACHE.set(D, C);
     if (C[v]) return C[v];
-    const L = grupo(D, CICLOS[v].excluir), r = rnd(20261210 + v);
+    const L = grupo(D, CICLOS[v].excluir, CICLOS[v].hist), r = rnd(20261210 + v);
     for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
     for (let pasada = 0; pasada < 4; pasada++) for (let i = 0; i < L.length; i++) {
       const sig = (i + 1) % L.length;
@@ -75,6 +78,12 @@
     const d = desafioDe(fecha, D);
     return !!d && !!rec && String(rec.comp) === d.comp && String(rec.fmt) === d.fmt && Number(rec.n) === d.n && Number(rec.mix) === 1;
   }
+  // Datos para validar una carrera en el servidor. Un campeonato histórico solo vale como desafío del día; el cliente informa el club
+  // de hoy («river», no «h97_river»), así el historial y los rankings usan los clubes de siempre.
+  function datosPara(rec, D) {
+    const t = rec && HIST() && HIST().lista().find(x => x.id === String(rec.comp));
+    return t && coincide(rec, rec.desafio, D) ? { ...D, INTL: [...(D.INTL || []).filter(c => c.id !== t.id), { id: t.id, name: t.nombre, title: 'Torneo ' + t.nombre, clubs: t.clubes }] } : D;
+  }
   // racha: días seguidos cumplidos que terminan hoy o ayer (si hoy todavía no lo jugaste, la racha sigue viva)
   function racha(fechas, ahora = Date.now()) {
     const S = new Set((fechas || []).filter(valida)), hoy = hoyAR(ahora);
@@ -89,7 +98,7 @@
     L.forEach(f => { cur = prev && sumar(prev, 1) === f ? cur + 1 : 1; best = Math.max(best, cur); prev = f; });
     return best;
   }
-  const API = { hoyAR, desafioDe, coincide, racha, rachaMax, sumar, grupo, valida, CICLOS };
+  const API = { hoyAR, desafioDe, coincide, datosPara, racha, rachaMax, sumar, grupo, valida, CICLOS };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.DESAFIO = API;
 })(typeof window !== 'undefined' ? window : globalThis);

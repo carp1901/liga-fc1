@@ -93,6 +93,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.evaluate(async () => { const c = careerGet()[1]; await CSTORE.put(1, { ...c, nx: { o: 'boca', h: true } }); await CSTORE.put(0, { ...c, club: 'racing', clubName: 'Racing Club', at: 5 }); homeDraw(); });
     ok(await p.evaluate(() => $('#bcont .cnx small').textContent == 'Próximo · Local' && $('#bcont .cnx b').textContent == TM.boca.name && !$('#sl3').hidden && [...document.querySelectorAll('#sl3 [data-s3]')].map(b => b.dataset.s3 + b.lastElementChild.textContent).join() == '0Racing Club'), '«Continuar» muestra el próximo rival y al lado quedan las otras partidas');
     ok(await p.evaluate(() => { const r = $('#bchat').getBoundingClientRect(), m = $('#menu .bd').getBoundingClientRect(); return r.bottom <= m.bottom && $('#menu .bd').scrollWidth <= $('#menu .bd').clientWidth; }), 'todo el inicio entra en la primera pantalla');
+    // el alto no depende del desafío que toque: se prueba con el nombre más largo del catálogo
+    ok(await p.evaluate(() => { const f = DESAFIO.hoyAR(), d0 = DESAFIO.desafioDe; let L = null; for (let i = 0; i < 400; i++) { const d = d0(DESAFIO.sumar(f, i), DATA); if (d && (!L || d.nombre.length > L.nombre.length)) L = d } DESAFIO.desafioDe = () => ({ ...L, fecha: f }); dsfDraw(); const e = $('#bchat').getBoundingClientRect().bottom <= $('#menu .bd').getBoundingClientRect().bottom && $('#dsf').textContent.includes(L.nombre); DESAFIO.desafioDe = d0; dsfDraw(); return e; }), 'y también con el desafío de nombre más largo');
     await p.evaluate(() => CSTORE.put(0, null)); await p.click('#bof'); await p.click('#slots [data-sn="2"]');
     ok(await p.evaluate(() => !document.querySelector('#m18').hidden && /Ranura 3/.test($('#nsl').textContent)), 'tocar una ranura libre arranca una carrera nueva en esa ranura');
     await p.evaluate(() => goHome());
@@ -148,7 +150,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       goHome(); goM('m18'); goM('m26'); goM('m27'); goM('m26'); goM('m27');
       const back = () => { document.querySelector('#' + currentMenu() + ' .bk').click(); return currentMenu() };
       r.volver = [back(), back(), back()].join(','); return r });
-    ok(mn.clasico == 2 && mn.pers == 2 && mn.suelto == 2, 'Modo clásico, Personalizado y Torneo suelto con tarjetas y resumen');
+    ok(mn.clasico == 2 && mn.pers == 2 && mn.suelto == 3, 'Modo clásico, Personalizado y Torneo suelto con tarjetas y resumen');
     ok(mn.escudos, 'copa barrial: resumen y todos los escudos de sus clubes');
     ok(mn.volver == 'm26,m18,m0', 'volver no rebota entre pantallas: ' + mn.volver);
     // logros: cada uno de los del servidor tiene dibujo, la grilla muestra todos y tocar uno abre su ficha

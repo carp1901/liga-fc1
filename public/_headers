@@ -20,3 +20,7 @@
 # Música del menú: los archivos no cambian de contenido (si cambian, cambia el nombre).
 /musica/*
   Cache-Control: public, max-age=2592000
+
+# Planteles del modo historia: van con ?v=<hash del contenido>.
+/historicos/*
+  Cache-Control: public, max-age=31536000, immutable

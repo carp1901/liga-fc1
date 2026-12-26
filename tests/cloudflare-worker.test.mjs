@@ -4,6 +4,7 @@ import worker, { RoomCoordinator, ChatHub, LobbyCoordinator, RandomCoordinator }
 import { PRESENCIA_MS } from "../src/chat-hub.mjs";
 import Data from "../public/data.js";
 import Desafio from "../public/desafio.js";
+import Historicos from "../public/historicos.js";
 import Engine from "../public/engine.js";
 import { addCareers, addTitle, offlineTitleRecord, rankRows, pointsForCareer, rankingCoaches, rankingFans, MIN_EQUIPOS as CAREERS_MIN_EQUIPOS } from "../src/careers.mjs";
 import * as Chat from "../src/chat.mjs";
@@ -1201,7 +1202,7 @@ test("desafío del día: el Worker guarda origen desafio: solo si coincide con e
     throw new Error("SQL inesperado: " + sql);
   } };
   const hoy = Desafio.hoyAR(), d = Desafio.desafioDe(hoy, Data);
-  const clubs = (Data.CUPS.find(c => c.id === d.comp) || {}).clubs || Data.DIVS.find(x => x.id === d.comp).teams.map(t => t.id);
+  const clubs = (Data.CUPS.find(c => c.id === d.comp) || {}).clubs || (Historicos.T.find(t => t.id === d.comp) || {}).clubes || Data.DIVS.find(x => x.id === d.comp).teams.map(t => t.id);
   const enviar = async (o, i) => (await worker.fetch(post("https://game.test/api/auth/carrera", { tok: token, tid: "desafio00" + i, comp: d.comp, club: clubs[0], fmt: d.fmt, n: d.n, mix: 1, pos: 1, resultado: "Campeón", campeon: true, ...o }), env)).status;
   assert.equal(await enviar({ desafio: hoy }, 1), 200);
   assert.equal(inserts.at(-1)[5], "desafio:" + hoy);
@@ -1213,6 +1214,29 @@ test("desafío del día: el Worker guarda origen desafio: solo si coincide con e
   assert.equal(inserts.at(-1)[5], "offline", "sin planteles parejos: offline común");
   await enviar({ desafio: "2026-99-99" }, 4);
   assert.equal(inserts.at(-1)[5], "offline", "fecha basura: offline común");
+});
+
+test("desafío del día con un campeonato histórico: vale ese día, con el club de siempre, y no se acepta suelto", async () => {
+  const real = Date.now, inserts = [], fecha = "2027-01-03";
+  const env = { __DB_QUERY__: async (sql, params) => {
+    if (sql.startsWith("SELECT u.id, u.usuario FROM sesiones")) return { rows: [{ id: 8, usuario: "Historia" }], rowCount: 1 };
+    if (sql.startsWith("INSERT INTO carreras")) { inserts.push(params); return { rows: [], rowCount: 1 }; }
+    throw new Error("SQL inesperado: " + sql);
+  } };
+  const carrera = { tok: "historia-token-test", comp: "h09", club: "velez", fmt: "liga1", n: 10, mix: 1, pos: 1, resultado: "Campeón", campeon: true, desafio: fecha };
+  const enviar = async (o, i) => (await worker.fetch(post("https://game.test/api/auth/carrera", { ...carrera, tid: "historia0" + i, ...o }), env)).status;
+  try {
+    Date.now = () => Date.parse(fecha + "T15:00:00Z");
+    assert.equal(Desafio.desafioDe(fecha, Data).comp, "h09");
+    assert.equal(await enviar({}, 1), 200);
+    assert.deepEqual([inserts[0][2], inserts[0][3], inserts[0][5], inserts[0][6], inserts[0][7]], ["velez", Data.TM.velez.name, "desafio:" + fecha, "h09", "Torneo Clausura 2009"]);
+    assert.equal(await enviar({ mix: 0 }, 2), 400, "sin planteles parejos no es el desafío");
+    assert.equal(await enviar({ n: 20 }, 3), 400, "el torneo entero del modo historia no se registra");
+    assert.equal(await enviar({ club: "platense" }, 4), 400, "club que no jugó ese torneo");
+    assert.equal(await enviar({ comp: "h73", club: "huracan" }, 5), 400, "otro histórico que no es el de hoy");
+    assert.equal(inserts.length, 1);
+    assert.ok(!Data.INTL.some(c => c.id === "h09"), "los datos del servidor no cambian");
+  } finally { Date.now = real; }
 });
 
 test("desafíos de la cuenta: GET /api/auth/desafios para la racha entre dispositivos", async () => {
