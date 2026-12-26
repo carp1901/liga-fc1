@@ -1,7 +1,7 @@
 id,nombre,region,ciudad,provincia,color1,color2,plantel,escudo,nombre_completo
 ra_centralnortet,Central Norte (T),Norte,San Miguel de Tucumán,Tucumán,#c4b263,#111111,genérico,propio,Club Atlético Central Norte
 concepcionfc,Concepción FC,Norte,Concepción,Tucumán,,,ya en el juego,ya en el juego,Concepción Fútbol Club
-ra_atltrancas,Atl. Trancas,Norte,Trancas,Tucumán,#1f3a6b,#f2c230,genérico,genérico,Club Atlético Trancas
+ra_atltrancas,Atl. Trancas,Norte,Trancas,Tucumán,#0a0ab8,#f01020,genérico,propio,Club Atlético Trancas
 ra_sanantonior,San Antonio (R),Norte,Ranchillos,Tucumán,#e4181e,#ffffff,genérico,propio,Club Atlético San Antonio
 ra_atalderetes,At. Alderetes,Norte,Alderetes,Tucumán,#f2e205,#2e8b3d,genérico,propio,Club Ateneo Parroquial Alderetes
 ra_estexperimental,Est. Experimental,Norte,Las Talitas,Tucumán,#ffe600,#0b4a82,genérico,propio,Club Atlético Estación Experimental
@@ -13,7 +13,7 @@ ra_sppocitos,Sp. Pocitos,Norte,Salvador Mazza,Salta,#1f4da9,#ffffff,genérico,pr
 ra_loscachorros,Los Cachorros,Norte,Salta,Salta,#ed2024,#ffffff,genérico,propio,Club Los Cachorros
 ra_libertadmetan,Libertad (Metán),Norte,San José de Metán,Salta,#08c8f8,#ffffff,genérico,propio,Club Atlético Libertad
 ra_depelgalpon,Dep. El Galpón,Norte,El Galpón,Salta,#fe2322,#ffffff,genérico,propio,Club Deportivo El Galpón
-ra_atlvialidad,Atl. Vialidad,Norte,Rosario de la Frontera,Salta,#c62828,#111111,genérico,genérico,Club Atlético Vialidad
+ra_atlvialidad,Atl. Vialidad,Norte,Rosario de la Frontera,Salta,#20a8f8,#ffffff,genérico,propio,Club Atlético Vialidad
 ra_mitresalta,Mitre (Salta),Norte,Salta,Salta,#f80400,#f7cc00,genérico,propio,Club Atlético Mitre
 ra_ceferinofc,Ceferino FC,Norte,Salta,Salta,#1c2f6e,#ffffff,genérico,propio,Ceferino Fútbol Club
 ra_laflorida,La Florida,Norte,Cafayate,Salta,#1f3f9c,#ffffff,genérico,propio,Club Atlético La Florida
@@ -21,7 +21,7 @@ ra_redesdelapatria,Redes de la Patria,Norte,El Bordo,Salta,#e20606,#ffffff,gené
 ra_gimnasiaytiroy,Gimnasia y Tiro (Y),Norte,La Quiaca,Jujuy,#6a1fd0,#ffffff,genérico,propio,Club Gimnasia y Tiro de Yavi
 ra_losperales,Los Perales,Norte,San Salvador de Jujuy,Jujuy,#2e2662,#ffffff,genérico,propio,"Club Social, Cultural y Deportivo Los Perales"
 ra_lujanjujuy,Luján (Jujuy),Norte,San Salvador de Jujuy,Jujuy,#a51f1f,#ffffff,genérico,propio,Club Deportivo Luján
-ra_juventushumahuac,Juventus (Humahuaca),Norte,Humahuaca,Jujuy,#1f3a6b,#f2c230,genérico,genérico,Juventus Fútbol Club
+ra_juventushumahuac,Juventus (Humahuaca),Norte,Humahuaca,Jujuy,#14205a,#f0203a,genérico,propio,Juventus Fútbol Club
 ra_lamona44,La Mona 44,Norte,Perico,Jujuy,#5a65a1,#ffffff,genérico,propio,Asociación Atlética La Mona 44
 ra_talleresperico,Talleres (Perico),Norte,Perico,Jujuy,#0c399c,#ffffff,publicado,propio,Club Atlético Talleres
 zapla,Altos Hornos Zapla,Norte,Palpalá,Jujuy,,,ya en el juego,ya en el juego,Asociación Cultural y Deportiva Altos Hornos Zapla
@@ -78,7 +78,7 @@ ra_comunicacionesco,Comunicaciones (Con),Litoral Sur,Concordia,Entre Ríos,#f0e0
 ra_defpronunciamien,Def. Pronunciamiento,Litoral Sur,Pronunciamiento,Entre Ríos,#eb3331,#3d5ba5,genérico,propio,Club Defensores de Pronunciamiento
 ra_sanjorgeve,San Jorge (VE),Litoral Sur,Villa Elisa,Entre Ríos,#efc607,#0125a3,genérico,propio,Club Recreativo San Jorge
 ra_achirense,Achirense,Litoral Sur,Colonia Las Achiras,Entre Ríos,#49ac55,#ffffff,genérico,propio,Club Social y Deportivo Achirense
-ra_sauce,Sauce,Litoral Sur,Colón,Entre Ríos,#111111,#ffffff,genérico,genérico,Club Atlético Sauce
+ra_sauce,Sauce,Litoral Sur,Colón,Entre Ríos,#f80808,#ffffff,genérico,propio,Club Atlético Sauce
 ra_parquesur,Parque Sur,Litoral Sur,Concepción del Uruguay,Entre Ríos,#2d4493,#ffffff,genérico,propio,Club Parque Sur
 juventudunidag,Juventud Unida (G),Litoral Sur,Gualeguaychú,Entre Ríos,,,ya en el juego,ya en el juego,Club Deportivo Juventud Unida
 ra_villanuevamq,Villa Nueva (MQ),Centro,Monte Quemado,Santiago del Estero,#ffffff,#1f3f8c,genérico,propio,Club Atlético Villa Nueva
@@ -90,7 +90,7 @@ ra_unionlugones,Unión Lugones,Centro,Lugones,Santiago del Estero,#1c1f5a,#fffff
 ra_25demayotrh,25 de Mayo (TRH),Centro,Termas de Río Hondo,Santiago del Estero,#1f2fd6,#ffffff,genérico,propio,Club Atlético 25 de Mayo
 ra_centralargentino,Central Argentino,Centro,La Banda,Santiago del Estero,#04a5da,#ffffff,publicado,propio,Club Atlético Central Argentino
 ra_sanjorgesde,San Jorge (SdE),Centro,El Arenal,Santiago del Estero,#e80818,#ffffff,genérico,propio,Club Atlético San Jorge
-ra_talleresne,Talleres (NE),Centro,Nueva Esperanza,Santiago del Estero,#1c2a4c,#ffffff,genérico,propio,Talleres Fútbol Club
+ra_talleresne,Talleres (NE),Centro,Nueva Esperanza,Santiago del Estero,#0838a0,#ffffff,genérico,propio,Talleres Fútbol Club
 ra_losverdes,Los Verdes,Centro,El Mojón,Santiago del Estero,#1f3a6b,#f2c230,genérico,genérico,Club Deportivo Los Verdes
 ra_sanmartinojito,San Martín (Ojito),Centro,El Ojito,Santiago del Estero,#d8202c,#ffffff,genérico,propio,Club Atlético San Martín
 ra_fida,FIDA,Centro,El Arenal,Santiago del Estero,#fb1514,#09870d,genérico,propio,Escuela de Fútbol Infantil Diego Armando (FIDA)
@@ -103,11 +103,11 @@ ra_defdeesquiu,Def. de Esquiú,Centro,San José de Piedra Blanca,Catamarca,#fd13
 ra_sanmartinbanado,San Martín (Bañado),Centro,El Bañado,Catamarca,#0f9d3a,#ffffff,genérico,propio,Club Atlético San Martín
 ra_progresotinogast,Progreso (Tinogasta),Centro,Tinogasta,Catamarca,#1a2fd8,#f2c500,genérico,propio,Club Social y Deportivo Progreso
 ra_sanlorenzopoman,San Lorenzo (Pomán),Centro,Villa de Pomán,Catamarca,#c8202c,#1f2f7a,genérico,propio,Club Social y Cultural San Lorenzo de Pomán
-ra_sanluislp,San Luis (LP),Centro,La Puntilla,Catamarca,#c62828,#111111,genérico,genérico,Club Atlético San Luis
+ra_sanluislp,San Luis (LP),Centro,La Puntilla,Catamarca,#111111,#e81c2c,genérico,propio,Club Atlético San Luis
 ra_defdelaboca,Def. de la Boca,Centro,La Rioja,La Rioja,#f2c604,#0f0cef,genérico,propio,Club Atlético Defensores de La Boca
 ra_obrassanitarias,Obras Sanitarias,Centro,Mina Clavero,Córdoba,#e1dd02,#111111,genérico,propio,Club Atlético y Social Obras Sanitarias
 ra_juventudunidamc,Juventud Unida (MC),Centro,Mina Clavero,Córdoba,#148a3c,#ffffff,genérico,propio,Club Atlético Juventud Unida
-ra_sarmientovd,Sarmiento (VD),Centro,Villa Dolores,Córdoba,#4a90d9,#ffffff,genérico,genérico,Club Social y Deportivo Sarmiento
+ra_sarmientovd,Sarmiento (VD),Centro,Villa Dolores,Córdoba,#0838c0,#ffffff,genérico,propio,Club Social y Deportivo Sarmiento
 ra_canalense,Canalense,Centro,Canals,Córdoba,#0f8f4f,#ffffff,genérico,propio,Club Atlético Canalense
 ra_alumnivm,Alumni (VM),Centro,Villa María,Córdoba,#ff6565,#ffffff,genérico,propio,Club Atlético Alumni
 ra_silviopellico,Silvio Pellico,Centro,Silvio Pellico,Córdoba,#111111,#f2e200,genérico,propio,Club Atlético y Biblioteca Silvio Pellico
@@ -147,29 +147,29 @@ ra_polidgonnet,Polid. Gonnet,Bonaerense Pampeana Norte,Gonnet,Buenos Aires,#f0d0
 ra_sanlorenzovc,San Lorenzo (VC),Bonaerense Pampeana Norte,Gonnet,Buenos Aires,#ca1c2c,#00206d,genérico,propio,Club Atlético San Lorenzo de Villa Castells
 ra_setia,SETIA,Bonaerense Pampeana Norte,Ezeiza,Buenos Aires,#78b8e0,#ffffff,genérico,propio,SETIA FC
 estrelladelsur,Estrella d. Sur,Bonaerense Pampeana Norte,San Vicente,Buenos Aires,,,ya en el juego,ya en el juego,Club Estrella del Sur
-ra_unionyfuerzamag,Unión y Fuerza (Mag),Bonaerense Pampeana Norte,Magdalena,Buenos Aires,#4a90d9,#ffffff,genérico,genérico,Club Unión y Fuerza
+ra_unionyfuerzamag,Unión y Fuerza (Mag),Bonaerense Pampeana Norte,Magdalena,Buenos Aires,#111111,#f0e818,genérico,propio,Club Unión y Fuerza
 ra_11defebrero,11 de Febrero,Bonaerense Pampeana Norte,Zárate,Buenos Aires,#283898,#111111,genérico,propio,Centro de Formación y Aprendizaje 11 de Febrero
 ra_montegrandefc,Monte Grande FC,Bonaerense Pampeana Norte,Monte Grande,Buenos Aires,#dd7277,#ffffff,genérico,propio,Monte Grande Football Club
-ra_martinezmoreno,Martínez Moreno,Bonaerense Pampeana Norte,El Jagüel,Buenos Aires,#1b7a3d,#111111,genérico,genérico,Club Social Cultural y Deportivo Martinez Moreno
+ra_martinezmoreno,Martínez Moreno,Bonaerense Pampeana Norte,El Jagüel,Buenos Aires,#111111,#e82020,genérico,propio,Club Social Cultural y Deportivo Martinez Moreno
 ra_spbaradero,Sp. Baradero,Bonaerense Pampeana Norte,Baradero,Buenos Aires,#0f3aa0,#ffffff,genérico,propio,Club Sportivo Baradero
 ra_atlbaradero,Atl. Baradero,Bonaerense Pampeana Norte,Baradero,Buenos Aires,#111111,#ffffff,genérico,propio,Club Atlético Baradero
 ra_mitresanpedro,Mitre (San Pedro),Bonaerense Pampeana Norte,San Pedro,Buenos Aires,#fe2f2f,#ffffff,genérico,propio,Club Atlético Mitre
 ra_paranafcsp,Paraná FC (SP),Bonaerense Pampeana Norte,San Pedro,Buenos Aires,#fc3d21,#ffffff,genérico,propio,Paraná Fútbol Club
-ra_recreativocda,Recreativo (CdA),Bonaerense Pampeana Norte,Carmen de Areco,Buenos Aires,#1b7a3d,#ffffff,genérico,genérico,Club Recreativo Carmen de Areco
+ra_recreativocda,Recreativo (CdA),Bonaerense Pampeana Norte,Carmen de Areco,Buenos Aires,#10a868,#ffffff,genérico,propio,Club Recreativo Carmen de Areco
 ra_sportsmancda,Sportsman (CdA),Bonaerense Pampeana Norte,Carmen de Areco,Buenos Aires,#f5cb00,#111111,genérico,propio,Club Atlético Sportsman
 ra_elfronton,El Frontón,Bonaerense Pampeana Norte,San Andrés de Giles,Buenos Aires,#354389,#bd4736,genérico,propio,Club Social y Deportivo El Frontón
 ra_ascristianaji,As. Cristiana (JI),Bonaerense Pampeana Norte,José Ingenieros,Buenos Aires,#16315c,#4aa8e0,genérico,propio,Asociación Cristiana de Fútbol Argentino
 ra_companiageneral,Compañía General,Bonaerense Pampeana Norte,Salto,Buenos Aires,#075e07,#ffffff,genérico,propio,Club Compañía General
 ra_defensoresdesalt,Defensores de Salto,Bonaerense Pampeana Norte,Salto,Buenos Aires,#079350,#eeea24,genérico,propio,Club Defensores de Salto
 ra_9dejuliochac,9 de Julio (Chac.),Bonaerense Pampeana Norte,Chacabuco,Buenos Aires,#0d0d5e,#ffffff,genérico,propio,Club Atlético 9 de Julio
-ra_sanmartinchac,San Martín (Chac.),Bonaerense Pampeana Norte,Chacabuco,Buenos Aires,#c62828,#ffffff,genérico,genérico,Club San Martín
+ra_sanmartinchac,San Martín (Chac.),Bonaerense Pampeana Norte,Chacabuco,Buenos Aires,#188028,#ffffff,genérico,propio,Club San Martín
 ra_somisa,Somisa,Bonaerense Pampeana Norte,San Nicolás de los Arroyos,Buenos Aires,#1f5fa8,#ffffff,genérico,propio,Club Somisa
 ra_paranasn,Paraná (SN),Bonaerense Pampeana Norte,San Nicolás de los Arroyos,Buenos Aires,#1f98dc,#ffffff,publicado,propio,Club Atlético Paraná
 ra_juventudpergamin,Juventud (Pergamino),Bonaerense Pampeana Norte,Pergamino,Buenos Aires,#00c7f6,#ffffff,genérico,propio,Club Juventud
 ra_racingpergamino,Racing (Pergamino),Bonaerense Pampeana Norte,Pergamino,Buenos Aires,#fc4e37,#ffffff,genérico,propio,Club Racing
 ra_independenciasp,Independencia (SP),Bonaerense Pampeana Norte,San Pedro,Buenos Aires,#1c3f9c,#f2c500,genérico,propio,Club Atlético Independencia
 ra_regatassn,Regatas SN,Bonaerense Pampeana Norte,San Nicolás de los Arroyos,Buenos Aires,#dc7e1c,#23ab62,genérico,propio,Club de Regatas San Nicolás
-ra_deptricolor,Dep. Tricolor,Bonaerense Pampeana Norte,Wilde,Buenos Aires,#1f4fa3,#ffffff,genérico,genérico,Club Deportivo Tricolor
+ra_deptricolor,Dep. Tricolor,Bonaerense Pampeana Norte,Wilde,Buenos Aires,#186038,#d81810,genérico,propio,Club Deportivo Tricolor
 ra_rivadavialincoln,Rivadavia (Lincoln),Bonaerense Pampeana Norte,Lincoln,Buenos Aires,#d63f41,#ffffff,genérico,propio,Club Atlético Rivadavia
 mascherano,Acad. Mascherano,Bonaerense Pampeana Norte,Lincoln,Buenos Aires,,,ya en el juego,ya en el juego,Academia Javier Mascherano
 ra_socialascension,Social Ascensión,Bonaerense Pampeana Norte,Ascensión,Buenos Aires,#128a3c,#111111,genérico,propio,Club Social Ascensión
@@ -186,7 +186,7 @@ ra_ferrogp,Ferro (GP),Bonaerense Pampeana Sur,General Pico,La Pampa,#006417,#fff
 ra_allboystrenel,All Boys (Trenel),Bonaerense Pampeana Sur,Trenel,La Pampa,#f3aa05,#022c59,genérico,propio,Club Atlético All Boys
 ra_atlvillegas,Atl. Villegas,Bonaerense Pampeana Sur,General Villegas,Buenos Aires,#385b94,#ffffff,genérico,propio,Club Atlético Villegas
 ra_santarita,Santa Rita,Bonaerense Pampeana Sur,Piedritas,Buenos Aires,#1844a7,#ffffff,genérico,propio,Club Santa Rita
-ra_fctrenquelauquen,FC Trenque Lauquen,Bonaerense Pampeana Sur,Trenque Lauquen,Buenos Aires,#e06c1f,#111111,genérico,genérico,Fútbol Club Trenque Lauquen
+ra_fctrenquelauquen,FC Trenque Lauquen,Bonaerense Pampeana Sur,Trenque Lauquen,Buenos Aires,#262626,#b0c832,genérico,propio,Fútbol Club Trenque Lauquen
 huracaniw,Huracán (IW),Bonaerense Pampeana Sur,Ingeniero White,Buenos Aires,,,ya en el juego,ya en el juego,Club Atlético Huracán
 ra_sarmientopigue,Sarmiento (Pigüé),Bonaerense Pampeana Sur,Pigüé,Buenos Aires,#2a2fa8,#ffffff,genérico,propio,Club Sarmiento
 ra_ferrocarrilsud,Ferro Carril Sud,Bonaerense Pampeana Sur,Olavarría,Buenos Aires,#1dd1ff,#ffffff,genérico,propio,Ferro Carril Sud
@@ -194,7 +194,7 @@ ra_quilmesmdp,Quilmes (MdP),Bonaerense Pampeana Sur,Mar del Plata,Buenos Aires,#
 ra_depnorte,Dep. Norte,Bonaerense Pampeana Sur,Mar del Plata,Buenos Aires,#eac000,#111111,genérico,propio,Club Deportivo Norte
 ra_defvaleriadelmar,Def. Valeria del Mar,Bonaerense Pampeana Sur,Valeria del Mar,Buenos Aires,#2fd0e6,#1f3fbf,genérico,propio,Club Atlético Defensores de Valeria del Mar
 ra_independientesc,Independiente (SC),Bonaerense Pampeana Sur,San Cayetano,Buenos Aires,#12309a,#ffffff,genérico,propio,Club Atlético Independiente
-ra_ministerio,Ministerio,Bonaerense Pampeana Sur,Quequén,Buenos Aires,#7a1f2b,#ffffff,genérico,genérico,Club Atlético Ministerio
+ra_ministerio,Ministerio,Bonaerense Pampeana Sur,Quequén,Buenos Aires,#ffffff,#0a3a9c,genérico,propio,Club Atlético Ministerio
 ra_villadiazvelez,Villa Díaz Vélez,Bonaerense Pampeana Sur,Necochea,Buenos Aires,#e95709,#ffffff,genérico,propio,Club Atlético Villa Díaz Vélez
 ra_embajadores,Embajadores,Bonaerense Pampeana Sur,Olavarría,Buenos Aires,#263168,#a8bd4b,genérico,propio,Club Embajadores de Olavarría
 racingolavarria,Racing (O),Bonaerense Pampeana Sur,Olavarría,Buenos Aires,,,ya en el juego,ya en el juego,Racing Athletic Club
@@ -205,24 +205,24 @@ ra_elfortin,El Fortín,Bonaerense Pampeana Sur,Olavarría,Buenos Aires,#1f3f9b,#
 ra_argentinos25m,Argentinos (25 M),Bonaerense Pampeana Sur,25 de Mayo,Buenos Aires,#efc400,#111111,genérico,propio,Club Atlético Argentinos
 ra_sanmartinrg,San Martín (RG),Patagónica,Río Grande,Tierra del Fuego,#ffffff,#1868c8,genérico,propio,Club Deportivo y Cultural General San Martín
 ra_camionerosrg,Camioneros (RG),Patagónica,Río Grande,Tierra del Fuego,#2da753,#ffffff,genérico,propio,Club Social Cultural y Deportivo Camioneros
-ra_estrellaaustral,Estrella Austral,Patagónica,Río Grande,Tierra del Fuego,#1b7a3d,#ffffff,genérico,genérico,Club Deportivo Estrella Austral
+ra_estrellaaustral,Estrella Austral,Patagónica,Río Grande,Tierra del Fuego,#109848,#ffffff,genérico,propio,Club Deportivo Estrella Austral
 ra_augustolasserre,Augusto Lasserre,Patagónica,Ushuaia,Tierra del Fuego,#17d42a,#111111,genérico,propio,Asociación Civil Deportiva Augusto Lasserre
 ra_camionerosu,Camioneros (U),Patagónica,Ushuaia,Tierra del Fuego,#3ebe76,#ffffff,genérico,propio,Club Atlético Social y Deportivo Camioneros de Ushuaia
 ra_aatedyc,AATEDyC,Patagónica,Ushuaia,Tierra del Fuego,#1f2ec4,#ffffff,genérico,propio,Asociación Atlética Trabajadores de Entidades Deportivas y Civiles (AATEDyC)
-ra_santacruzfc,Santa Cruz FC,Patagónica,Río Turbio,Santa Cruz,#1f4fa3,#ffffff,genérico,genérico,Santa Cruz Fútbol Club
+ra_santacruzfc,Santa Cruz FC,Patagónica,Río Turbio,Santa Cruz,#111111,#ffffff,genérico,propio,Santa Cruz Fútbol Club
 ra_escorpion,Escorpión,Patagónica,Río Gallegos,Santa Cruz,#d52c2e,#111111,publicado,propio,Escorpión Fútbol Club
 ra_depesperanza,Dep. Esperanza,Patagónica,El Calafate,Santa Cruz,#d95d5c,#11b9dc,genérico,propio,Club Social y Deportivo Esperanza
 ra_bancruz,Bancruz,Patagónica,Río Gallegos,Santa Cruz,#2761a8,#ffffff,genérico,propio,Club Social y Deportivo Bancruz
 ra_boxingclub,Boxing Club,Patagónica,Río Gallegos,Santa Cruz,#0b6330,#ffffff,publicado,propio,Asociación Atlético Boxing Club
 ra_atlsanjulian,Atl. San Julián,Patagónica,Puerto San Julián,Santa Cruz,#092758,#ffffff,genérico,propio,Club Atlético San Julián
-ra_riomayo,Río Mayo,Patagónica,Río Mayo,Santa Cruz,#1b7a3d,#ffffff,genérico,genérico,Club Social y Deportivo Río Mayo
-ra_radatilly,Rada Tilly,Patagónica,Rada Tilly,Chubut,#e06c1f,#111111,genérico,genérico,Club Atlético Rada Tilly
+ra_riomayo,Río Mayo,Patagónica,Río Mayo,Santa Cruz,#1fa8e8,#ffffff,genérico,propio,Club Social y Deportivo Río Mayo
+ra_radatilly,Rada Tilly,Patagónica,Rada Tilly,Chubut,#fff020,#111111,genérico,propio,Club Atlético Rada Tilly
 ra_huracancr,Huracán (CR),Patagónica,Comodoro Rivadavia,Chubut,#fe5151,#ffffff,genérico,propio,Club Atlético Huracán
 ra_cai,CAI,Patagónica,Comodoro Rivadavia,Chubut,#2a7db0,#ffffff,genérico,propio,Comisión de Actividades Infantiles
 ra_newberycr,Newbery (CR),Patagónica,Comodoro Rivadavia,Chubut,#2f2fff,#ffffff,genérico,propio,Club Atlético Jorge Newbery
 ra_jjmoreno,J. J. Moreno,Patagónica,Puerto Madryn,Chubut,#443faf,#ffffff,genérico,propio,Club Social y Deportivo Juan José Moreno
 ra_empldecomercio,Empl. de Comercio,Patagónica,Trelew,Chubut,#2282b3,#ffffff,genérico,propio,Club Empleados de Comercio
-ra_deprocarawson,Dep. Roca (Rawson),Patagónica,Rawson,Chubut,#c62828,#ffffff,genérico,genérico,Club Social y Deportivo Roca
+ra_deprocarawson,Dep. Roca (Rawson),Patagónica,Rawson,Chubut,#ffffff,#0a3a9c,genérico,propio,Club Social y Deportivo Roca
 ra_coronelfontana,Coronel Fontana,Patagónica,Trevelin,Chubut,#e0381c,#111111,genérico,propio,Club Social y Deportivo Coronel Fontana
 ra_cruzdelsur,Cruz del Sur,Patagónica,San Carlos de Bariloche,Río Negro,#f2e724,#ffffff,genérico,propio,Asociación Civil Club Deportivo Cruz del Sur
 ra_estudiantesunido,Estudiantes Unidos,Patagónica,San Carlos de Bariloche,Río Negro,#e42b30,#ffffff,genérico,propio,Club Deportivo Estudiantes Unidos
@@ -231,14 +231,14 @@ ra_talleressao,Talleres (SAO),Patagónica,San Antonio Oeste,Río Negro,#e8de0c,#
 ra_villalonga,Villalonga,Patagónica,Villalonga,Buenos Aires,#3d4da0,#ffffff,genérico,propio,Club Social y Deportivo Villalonga
 ra_newberypat,Newbery (Pat.),Patagónica,Carmen de Patagones,Buenos Aires,#1381dd,#ffffff,genérico,propio,Club Social y Atlético Jorge Newbery
 ra_sportsmanchch,Sportsman (ChCh),Patagónica,Choele Choel,Río Negro,#fa3739,#ffffff,genérico,propio,Club Social y Deportivo Sportsman Club
-ra_chimpay,Chimpay,Patagónica,Chimpay,Río Negro,#1f3a6b,#f2c230,genérico,genérico,Club Atlético Chimpay
+ra_chimpay,Chimpay,Patagónica,Chimpay,Río Negro,#ffffff,#ff1010,genérico,propio,Club Atlético Chimpay
 ra_luisbeltran,Luis Beltrán,Patagónica,Luis Beltrán,Río Negro,#d8202c,#ffffff,genérico,propio,Club Social y Deportivo Luis Beltrán
-ra_darwin,Darwin,Patagónica,Darwin,Río Negro,#c62828,#111111,genérico,genérico,Club Atlético Social y Deportivo Darwin
+ra_darwin,Darwin,Patagónica,Darwin,Río Negro,#111111,#ffffff,genérico,propio,Club Atlético Social y Deportivo Darwin
 ra_independienterc,Independiente (RC),Patagónica,Río Colorado,Río Negro,#fa0002,#0c3b9e,genérico,propio,Club Deportivo Independiente
 ra_atlregina,Atl. Regina,Patagónica,Villa Regina,Río Negro,#414392,#ffffff,genérico,propio,Club Atlético Regina
 ra_laamistad,La Amistad,Patagónica,Cipolletti,Río Negro,#1773b3,#ffffff,publicado,propio,Club Deportivo La Amistad
 ra_alemprogresista,Alem Progresista,Patagónica,Allen,Río Negro,#4f1bab,#f71f25,genérico,propio,Club Unión Alem Progresista
-ra_deproca,Dep. Roca,Patagónica,General Roca,Río Negro,#fc6f1b,#ffffff,genérico,propio,Club Social y Deportivo General Roca
+ra_deproca,Dep. Roca,Patagónica,General Roca,Río Negro,#e85a28,#ffffff,genérico,propio,Club Social y Deportivo General Roca
 ra_sanpatricio,San Patricio,Patagónica,San Patricio del Chañar,Neuquén,#fb4a1f,#111111,genérico,propio,Club Atlético San Patricio
 ra_maronese,Maronese,Patagónica,Neuquén,Neuquén,#438ae4,#ffffff,genérico,propio,Club Atlético Maronese
 ra_independienten,Independiente (N),Patagónica,Neuquén,Neuquén,#e13d44,#ffffff,genérico,propio,Club Atlético Independiente
