@@ -495,9 +495,9 @@ function mockSocialDatabase() {
         const user = users.find(item => item.id === Number(params[0]));
         return { rows: user ? [{ usuario: user.usuario, creado: user.creado }] : [], rowCount: user ? 1 : 0 };
       }
-      if (sql.startsWith("SELECT club_favorito,descripcion FROM perfiles")) {
+      if (sql.startsWith("SELECT club_favorito,descripcion,banner FROM perfiles")) {
         const profile = profiles.get(Number(params[0]));
-        return { rows: profile ? [{ club_favorito: profile.club_favorito, descripcion: profile.descripcion }] : [], rowCount: profile ? 1 : 0 };
+        return { rows: profile ? [{ club_favorito: profile.club_favorito, descripcion: profile.descripcion, banner: profile.banner ?? null }] : [], rowCount: profile ? 1 : 0 };
       }
       if (sql.startsWith("INSERT INTO perfiles")) {
         const [uid, club] = params;
@@ -528,19 +528,25 @@ function mockSocialDatabase() {
         return { rows, rowCount: rows.length };
       }
       if (sql.startsWith("SELECT club,club_nombre,modalidad,competicion_nombre")) return { rows: [], rowCount: 0 };
+      if (sql.startsWith("UPDATE perfiles SET banner=")) {
+        const profile = profiles.get(Number(params[0]));
+        if (!profile) return { rows: [], rowCount: 0 };
+        profile.banner = params[1];
+        return { rows: [{ usuario_id: params[0] }], rowCount: 1 };
+      }
       if (sql.startsWith("UPDATE perfiles SET descripcion=")) {
         const profile = profiles.get(Number(params[0]));
         if (!profile) return { rows: [], rowCount: 0 };
         profile.descripcion = params[1];
         return { rows: [{ descripcion: params[1] }], rowCount: 1 };
       }
-      if (sql.startsWith("SELECT u.id,u.usuario,u.creado,p.club_favorito,p.descripcion")) {
+      if (sql.startsWith("SELECT u.id,u.usuario,u.creado,p.club_favorito,p.descripcion,p.banner")) {
         const user = users.find(item => item.usuario_lc === params[0]);
         if (!user) return { rows: [], rowCount: 0 };
         const profile = profiles.get(user.id);
         return { rows: [{
           id: user.id, usuario: user.usuario, creado: user.creado,
-          club_favorito: profile?.club_favorito || null, descripcion: profile?.descripcion || ""
+          club_favorito: profile?.club_favorito || null, descripcion: profile?.descripcion || "", banner: profile?.banner ?? null
         }], rowCount: 1 };
       }
       if (sql.startsWith("SELECT u.usuario,p.club_favorito,c.torneo_id")) return { rows: [], rowCount: 0 };
@@ -684,6 +690,36 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
 
   const pub = await (await worker.fetch(new Request("https://game.test/api/tecnico?usuario=FraseDT"), env)).json();
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
+});
+
+test("banner del perfil: se guarda, se lee en el propio y en el público, y no muestra logros sin ganar", async () => {
+  const { env, profiles } = mockSocialDatabase();
+  const account = await createAccount(env, "BannerDT");
+  const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
+  const send = (body, h = headers) => worker.fetch(new Request("https://game.test/api/auth/banner", { method: "POST", headers: h, body: JSON.stringify(body) }), env);
+  const mine = async () => (await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json());
+  const banner = { d: "sash", c: ["#0b2a6b", "#ffffff"], n: "dt", l: ["diez"] };
+
+  assert.equal((await send({ banner })).status, 400, "sin club favorito todavía no hay perfil");
+  await worker.fetch(new Request("https://game.test/api/auth/favorito", { method: "POST", headers, body: JSON.stringify({ club: "quilmes" }) }), env);
+  assert.equal((await mine()).banner, null, "de entrada es el del club");
+  assert.equal((await send({ banner }, { "content-type": "application/json" })).status, 401);
+  assert.equal((await send({})).status, 400);
+  assert.equal((await send({ banner: { ...banner, c: ["red", "blue"] } })).status, 400);
+  assert.equal(profiles.get(1).banner, undefined, "lo inválido no se guarda");
+
+  const saved = await send({ banner });
+  assert.equal(saved.status, 200);
+  assert.deepEqual(await saved.json(), { ok: 1 });
+  assert.deepEqual(JSON.parse(profiles.get(1).banner), banner);
+  const visto = { d: "sash", c: ["#0b2a6b", "#ffffff"], n: "dt", l: [] };
+  assert.deepEqual((await mine()).banner, visto, "un logro que no ganó no se muestra");
+  const pub = await (await worker.fetch(new Request("https://game.test/api/tecnico?usuario=BannerDT"), env)).json();
+  assert.deepEqual(pub.banner, visto);
+  assert.equal(pub.clubFavorito, "quilmes", "el club favorito no cambia");
+
+  assert.equal((await send({ banner: null })).status, 200);
+  assert.equal((await mine()).banner, null, "vuelve al del club");
 });
 
 test("logros: el perfil propio y el público traen los 34 logros calculadas desde todas las carreras", async () => {

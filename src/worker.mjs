@@ -412,6 +412,19 @@ async function routeRequest(request, env) {
         return json({ error: "No se pudo guardar la frase" }, 503);
       }
     }
+    if (request.method === "POST" && authPath === "/api/auth/banner") {
+      const body = await readJson(request.clone());
+      if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body));
+        if (!user) return json({ error: "Iniciá sesión para cambiar tu banner" }, 401);
+        const result = await Social.setBanner(env, user.id, body.banner);
+        return json(result, result.error ? 400 : 200);
+      } catch (error) {
+        console.error("Banner update failed:", error?.message || error);
+        return json({ error: "No se pudo guardar el banner" }, 503);
+      }
+    }
     if (url.pathname === "/api/amigos" || url.pathname.startsWith("/api/amigos/")) {
       const route = url.pathname.slice(12);
       const body = request.method === "POST" ? await readJson(request.clone()) : null;
