@@ -864,6 +864,24 @@ test("mano a mano con un amigo: invitar, aceptar, rechazar, cancelar, cruzada y 
   await invita();
   for (const x of hub.invitaciones.values()) x.hasta = Date.now() - 1;
   assert.deepEqual((await pedir("amigos", beto.token)).invitaciones, [], "la vencida no se muestra");
+
+  // Invitar a un amigo a la sala privada en la que estoy, con el nombre que le puso el anfitrión.
+  const accion = body => worker.fetch(new Request("https://game.test/act", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room: "salaami1", ...body }) }), env).then(r => r.json());
+  assert.equal((await accion({ a: "create", pid: "inv-a", name: "Ana", cfg: { div: "ar2", fmt: "liga1", n: 4 } })).ok, true);
+  assert.equal((await accion({ a: "rname", pid: "inv-a", v: "La Doce" })).ok, true);
+  const aSala = (token, body) => pedir("mano/sala", token, { pid: "inv-a", id: idB, code: "salaami1", ...body });
+  assert.equal((await aSala(null)).status, 401);
+  assert.match((await aSala(ana.token, { pid: "otro" })).error, /en la que estés/);
+  assert.match((await aSala(ceci.token)).error, /tus amigos/);
+  assert.equal((await aSala(ana.token)).ok, 1);
+  assert.deepEqual((await pedir("amigos", beto.token)).invitaciones.map(x => [x.de, x.code, x.sala]), [[Number(idA), "salaami1", "La Doce"]]);
+  const mm = await pedir("mano/invitar", beto.token, { pid: "inv-b", name: "Beto", id: idA });
+  assert.match(mm.room, /^mm/, "una invitación a sala no se confunde con un mano a mano");
+  assert.equal((await pedir("mano/sala-no", beto.token, { code: "salaami1" })).ok, 1);
+  assert.deepEqual((await pedir("amigos", beto.token)).invitaciones, []);
+  const info = await pedir("sala-info?code=salaami1");
+  assert.deepEqual([info.nom, info.dt], ["La Doce", "Ana"]);
+  Engine.removeRoom("salaami1");
   limpiar();
 });
 

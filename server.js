@@ -41,10 +41,10 @@ function body(req,cb){const parts=[];let size=0,done=false;const finish=v=>{if(d
  req.on('error',()=>finish(null))}
 // ---- Cuentas (opcionales). El token viaja en el encabezado Authorization (o en el cuerpo). El uid de un jugador lo pone SOLO el servidor a partir del token: lo que mande el navegador se descarta.
 const tokOf=(req,b)=>{const h=String(req.headers.authorization||'');return h.startsWith('Bearer ')?h.slice(7).trim():String((b&&b.tok)||'')};
-const INVIT=new Map(),invDe=id=>{const n=Date.now(),o=[];for(const[de,x]of INVIT){if(x.hasta<=n)INVIT.delete(de);else if(x.para==id)o.push({de,code:x.code,l:x.hasta-n})}return o};
+const INVIT=new Map(),invDe=id=>{const n=Date.now(),o=[];for(const[k,x]of INVIT){if(x.hasta<=n)INVIT.delete(k);else if(x.para==id)o.push({de:x.de,code:x.code,l:x.hasta-n,sala:x.sala})}return o};
 const withUser=(req,b,cb)=>{if(!b||typeof b!='object')return cb();delete b.uid;const t=tokOf(req,b);if(!t)return cb();store.userByToken(t).then(u=>{if(u)b.uid=u.id;cb()},()=>cb())};   // sin sesión válida = invitado
 // Chat general: lectura pública, escritura con cuenta y eventos en vivo por SSE.
-function salaInfo(code,pid){const r=E.rooms[code];if(!r||r.closed||r.offline)return{ok:false};const D=require('./public/data'),e=D.catalog().find(x=>x.key==r.cfg.div)||{};return{ok:true,code,h:r.order.filter(p=>!r.pl[p].bot).length,n:r.cfg.n,fase:r.phase,abierta:r.phase=='pick'&&r.order.length<r.cfg.n&&!r.pub,comp:e.cat=='barrial'?e.title:(e.name||E.titleName(r.cfg)),fmt:r.cfg.displayFmt||r.cfg.fmt,miembro:!!(pid&&r.pl[pid]&&!r.pl[pid].ai)}}
+function salaInfo(code,pid){const r=E.rooms[code];if(!r||r.closed||r.offline)return{ok:false};const D=require('./public/data'),e=D.catalog().find(x=>x.key==r.cfg.div)||{};return{ok:true,code,h:r.order.filter(p=>!r.pl[p].bot).length,n:r.cfg.n,fase:r.phase,abierta:r.phase=='pick'&&r.order.length<r.cfg.n&&!r.pub,comp:e.cat=='barrial'?e.title:(e.name||E.titleName(r.cfg)),fmt:r.cfg.displayFmt||r.cfg.fmt,nom:r.nom||'',dt:(r.pl[r.order[0]]||{}).name||'',miembro:!!(pid&&r.pl[pid]&&!r.pl[pid].ai)}}
 const CHAT_LAST_INV=new Map();
 const CHAT_CLIENTS=new Set(),CHAT_LAST_SEND=new Map(),CHAT_BAD=['poronga','pija','verga','concha','cogida','cogido','coger','putita','putito','puta','puto','mierda'];
 function chatFilter(raw){
@@ -65,17 +65,19 @@ http.createServer((req,res)=>{try{const u=new URL(req.url,'http://x');
   if(!rlOk('ip:'+ipOf(req),+process.env.TITLE_IP_MAX||30)||!rlOk('titu:'+us.id,30))return send(429,{error:'Demasiados títulos informados; probá más tarde'});
   return store.insert(rec).then(r=>r.status=='disabled'?send(503,{error:'Palmarés no disponible'}):send(200,{status:r.status}),e=>{console.error('offline:',e.message);send(503,{error:'Base de datos no disponible'})})}).catch(e=>{console.error('offline:',e.message);send(503,{error:'Base de datos no disponible'})})});
  // Mano a mano entre amigos (misma regla que el Worker): la sala queda reservada para la cuenta invitada; el aviso vive en memoria (INVIT).
- if(req.method=='POST'&&/^\/api\/mano\/(invitar|aceptar|rechazar|cancelar)$/.test(u.pathname))return body(req,async b=>{const ruta=u.pathname.slice(10),jn=(c,o)=>{res.writeHead(c,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o))};
+ if(req.method=='POST'&&/^\/api\/mano\/(invitar|aceptar|rechazar|cancelar|sala|sala-no)$/.test(u.pathname))return body(req,async b=>{const ruta=u.pathname.slice(10),jn=(c,o)=>{res.writeHead(c,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(o))};
   if(!b||typeof b!='object')return jn(400,{error:'Pedido inválido'});try{const us=await store.userByToken(tokOf(req,b));if(!us)return jn(401,{error:'Iniciá sesión para jugar con tus amigos'});
-   if(!rlOk('mam:'+us.id,200)||(ruta=='invitar'&&!rlOk('mai:'+us.id,40)))return jn(429,{error:'Demasiadas invitaciones; probá más tarde'});
+   if(!rlOk('mam:'+us.id,200)||((ruta=='invitar'||ruta=='sala')&&!rlOk('mai:'+us.id,40)))return jn(429,{error:'Demasiadas invitaciones; probá más tarde'});
    const uid=+us.id,code=String(b.code||''),base={pid:b.pid,name:b.name,uid,elo:await store.nivelMano(uid)},saca=c=>{for(const[k,x]of INVIT)if(x.code==c)INVIT.delete(k)},entrar=c=>{const r=E.mano({...base,op:'join',room:c});if(r.room)saca(c);return r},fin=r=>jn(r.error?400:200,r);
+   if(ruta=='sala-no'){for(const[k,x]of INVIT)if(x.code==code&&x.para==uid)INVIT.delete(k);return jn(200,{ok:1})}
+   if(ruta=='sala'){const i=salaInfo(code.toLowerCase(),String(b.pid||'')),id=+b.id;if(!b.pid||!i.miembro)return fin({error:'Solo podés invitar a una sala en la que estés'});if(!i.abierta)return fin({error:'La sala ya está llena o empezó'});if(!((await store.amigos(uid)).amigos||[]).some(x=>+x.id==id))return fin({error:'Solo podés invitar a tus amigos'});INVIT.set(uid+':'+id,{de:uid,para:id,code:code.toLowerCase(),hasta:Date.now()+3e5,sala:i.nom||code.toLowerCase()});return fin({ok:1})}
    if(ruta=='cancelar'){INVIT.delete(uid);return jn(200,{ok:1})}
    if(ruta=='rechazar'){const r=E.mano({...base,pid:b.pid||'x',op:'rechazo',room:code});if(!r.error)saca(code);return fin(r)}
    const bl=E.abMsg&&E.abMsg(uid);if(bl)return fin({error:bl});
    if(ruta=='aceptar'){const r=entrar(code);return fin(r.room?r:{error:'La invitación venció o se canceló'})}
    const id=+b.id,am=((await store.amigos(uid)).amigos||[]).find(x=>+x.id==id);if(!am)return fin({error:'Solo podés invitar a tus amigos'});
-   for(const x of invDe(uid))if(x.de==id){const r=entrar(x.code);if(r.room)return fin(r)}
-   let c;do c='mm'+(Math.random().toString(36)+'00000000').slice(2,10);while(E.rooms[c]);const r=E.mano({...base,op:'create',room:c,inv:{uid:id,n:am.usuario}});if(!r.error)INVIT.set(uid,{para:id,code:c,hasta:Date.now()+E.CFG.mmInv});return fin(r)
+   for(const x of invDe(uid))if(x.de==id&&!x.sala){const r=entrar(x.code);if(r.room)return fin(r)}
+   let c;do c='mm'+(Math.random().toString(36)+'00000000').slice(2,10);while(E.rooms[c]);const r=E.mano({...base,op:'create',room:c,inv:{uid:id,n:am.usuario}});if(!r.error)INVIT.set(uid,{de:uid,para:id,code:c,hasta:Date.now()+E.CFG.mmInv});return fin(r)
   }catch(e){console.error('mano amigo:',e&&e.message);jn(503,{error:'No se pudo completar la invitación'})}});
  if(req.method=='POST'&&(u.pathname=='/api/random'||u.pathname=='/api/mano'))return body(req,b=>{const send=(c,o)=>{res.writeHead(c,{'Content-Type':'application/json'});res.end(JSON.stringify(o))};
   if(!b)return send(400,{error:'Pedido inválido'});if(!rlOk('rnd:'+ipOf(req),400))return send(429,{error:'Demasiados intentos; probá más tarde'});withUser(req,b,()=>u.pathname=='/api/mano'?store.nivelMano(b.uid).then(elo=>send(200,E.manoJoin({...b,elo}))):send(200,E.rJoin(b)))});
@@ -161,5 +163,6 @@ http.createServer((req,res)=>{try{const u=new URL(req.url,'http://x');
  const entry=u.pathname=='/'||u.pathname=='/index.html';res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream','Cache-Control':entry?'no-store, no-cache, must-revalidate':'public,max-age=300'});fs.createReadStream(f).pipe(res)}catch(e){try{res.writeHead(500);res.end()}catch(_){}}}).listen(PORT,()=>console.log('Liga FC en http://localhost:'+PORT));
 function sweep(now){for(const c of CHAT_CLIENTS)try{c.write(':ping\n\n')}catch(e){CHAT_CLIENTS.delete(c)}for(const k in rooms){const r=rooms[k];r.order.forEach(p=>{const c=r.pl[p].res;if(c)try{c.write(':ping\n\n')}catch(e){}});Object.values(r.spec||{}).forEach(c=>{if(c.res)try{c.res.write(':ping\n\n')}catch(e){}});const nadie=!r.order.some(p=>r.pl[p].res);if(nadie&&(now-r.touched>36e5||r.broken||(r.phase=='pick'&&!r.offline&&now-r.touched>ROOM_IDLE_PICK_MS)||(r.phase=='end'&&now-r.touched>ROOM_IDLE_END_MS))){clearInterval(r.timer);delete rooms[k]}}}
 setInterval(()=>sweep(Date.now()),15000).unref();
+setInterval(()=>{for(const k in rooms){const r=rooms[k];[...r.order.map(p=>r.pl[p]),...Object.values(r.spec||{})].forEach(c=>{if(c&&c.res)try{c.res.write('event:ping\ndata:1\n\n')}catch(e){}})}},2000).unref();   // latido que la página puede ver: si falta, se reconecta sola (evWatch en index.html)
 module.exports={sweep};   // para test-servidor.js
 process.on('uncaughtException',e=>console.error('error no capturado:',e&&e.stack||e));   // SRV-06: los errores del reloj de cada sala se aíslan en engine.js (safeTick)process.on('unhandledRejection',e=>console.error('promesa rechazada',e&&e.message));
