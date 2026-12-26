@@ -261,7 +261,7 @@ const REG8=['Norte','Litoral Norte','Litoral Sur','Centro','Cuyo','Pampeana Nort
   'sarmientores laishi huracangoya ra_guaraniafranco ra_depmandiyu ra_lapicada ra_spcultural ra_liptonfc',
   'colonsj ra_benhur ra_puertosanmartin ra_atlparana ra_defpronunciamien ra_sanjustino ra_achirense ra_depjuventudesp',
   'villacubas pazjuniors ra_alumnivm ra_uniononcativo ra_centralargentino ra_defdelaboca ra_camioneroscba ra_americotesorieri',
-  'desamparados ra_estudiantessl ra_atlargentinomza ra_huracansr ra_unionvk ra_defbelgranojd ra_depmalargue ra_sanmartinmerlo',
+  'desamparados ra_goudge ra_atlargentinomza ra_huracansr ra_unionvk ra_defbelgranojd ra_depmalargue ra_sanmartinmerlo',
   'mascherano ra_paranasn ra_rivadavialincoln ra_somisa ra_spbaradero ra_atlbaradero ra_montegrandefc ra_defensoresdesalt',
   'racingolavarria santamarina ra_ferrogp ra_allboyssr ra_ferrocarrilsud ra_depnorte ra_quilmesmdp ra_estudianteso',
   'soldemayo alianzacc ra_escorpion ra_cai ra_newberycr ra_estudiantesunido ra_boxingclub ra_deproca'].map(l=>l.split(' ')),
