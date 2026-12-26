@@ -26,6 +26,14 @@ const mano = { jugados: 9, ganados: 6, perdidos: 3, ultimos: [], nivel: 1180, ra
       const fondo = q => p.evaluate(q => document.querySelector(q).style.background, q), desb = () => p.evaluate(() => { const b = document.querySelector('#bned .pcb'), s = b.querySelector('.be-s'), r = b.getBoundingClientRect(); return s.scrollWidth > s.clientWidth + 1 || b.scrollWidth > b.clientWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1; });
       await abrir(); const f0 = await fondo('#pffav .pban');
       ok(f0 === await p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = '<div ' + kitHero('quilmes') + '></div>'; return d.firstChild.style.background; }) && !await p.$('#pffav .pbi,#pffav .pbm'), nom + ' · sin tocar nada, el banner es el del club');
+      // la cruz: los dos brazos con el mismo grosor en el banner real de este tamaño y en una franja ancha
+      const cruz = await p.evaluate(() => { const r = document.querySelector('#pffav .pban').getBoundingClientRect(), d = document.createElement('div'); d.id = 'zcz'; d.style.cssText = 'position:fixed;left:0;top:0;z-index:99999'; const fz = kitBg('quilmes', { d: 'cross', c: ['#000000', '#ffffff'] }); [[Math.round(r.width), Math.round(r.height)], [340, 60]].forEach(([w, h]) => { const x = document.createElement('div'); x.style.width = w + 'px'; x.style.height = h + 'px'; x.style.background = fz; d.append(x); }); document.body.append(d); return [...d.children].map(x => [x.offsetWidth, x.offsetHeight]); });
+      for (const [i, [w, h]] of cruz.entries()) {
+        const png = (await p.locator('#zcz > div').nth(i).screenshot()).toString('base64');
+        const [v, z] = await p.evaluate(async ([png, w, h]) => { const m = new Image(); m.src = 'data:image/png;base64,' + png; await m.decode(); const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(m, 0, 0, w, h); const n = (...q) => { const d = x.getImageData(...q).data; let t = 0; for (let k = 0; k < d.length; k += 4) if (d[k] > 127) t++; return t; }; return [n(0, 2, w, 1), n(2, 0, 1, h)]; }, [png, w, h]);
+        ok(v > 5 && Math.abs(v - z) <= 2, nom + ' · la cruz tiene los dos brazos iguales en ' + w + '×' + h + ' (' + v + ' y ' + z + ')');
+      }
+      await p.evaluate(() => document.querySelector('#zcz').remove());
       await p.click('#bnedit'); await p.waitForSelector('#bned:not([hidden])');
       ok(!await desb() && await fondo('#be-p .pban') === f0 && await p.locator('#bned [data-bnd]:visible').count() === (await p.evaluate(() => document.querySelector('#bned .be-d').classList.contains('be-todo')) ? 28 : 8), nom + ' · el editor entra en pantalla y arranca igual al banner actual');
       ok(!await p.$('#be-p button') && await p.evaluate(() => document.querySelectorAll('#pfr').length) === 1, nom + ' · la vista previa no repite botones');

@@ -1183,7 +1183,7 @@ const cgDivOf=id=>DV.find(d=>d.teams.some(t=>t.id==id));
 const RCH={'Bonaerense Pampeana Norte':'Bs. As. Norte','Bonaerense Pampeana Sur':'Bs. As. Sur'},porRegion=ids=>{if(ids.length<40)return null;const u=new Set(ids),G=DATA.RREG.map(([t,l,Z])=>({t,c:RCH[t]||t,ids:l.filter(x=>u.has(x)).sort((a,b)=>TM[a].name.localeCompare(TM[b].name,'es'))}));return G.reduce((a,g)=>a+g.ids.length,0)==ids.length?G.filter(g=>g.ids.length):null};
 const cgGroups=(ids,alfa=true)=>{const reg=porRegion(ids);if(reg)return reg;const m=new Map(),ord=DV.map(d=>d.id);ids.forEach(id=>{if(!TM[id])return;const d=cgDivOf(id),k=d?d.id:'otros';if(!m.has(k))m.set(k,{t:d?d.name:'Otros clubes',c:d?(CG_SHORT[d.id]||d.name):'Otros',ids:[]});m.get(k).ids.push(id)});
  return[...m.entries()].sort((a,b)=>((ord.indexOf(a[0])+1)||99)-((ord.indexOf(b[0])+1)||99)).map(([,g])=>{if(alfa)g.ids.sort((a,b)=>TM[a].name.localeCompare(TM[b].name,'es'));return g})};
-function clubGrid(groups,o){groups=groups.filter(g=>g.ids.length);const k=o.key,f=CGF[k]||(CGF[k]={q:'',g:-1}),tot=groups.reduce((a,g)=>a+g.ids.length,0),many=groups.length>1,des=!!o.des||many&&tot>24,bar=o.bar!==undefined?o.bar:(many||tot>24);
+function clubGrid(groups,o){groups=groups.filter(g=>g.ids.length);const k=o.key,f=CGF[k]||(CGF[k]={q:'',g:-1}),tot=groups.reduce((a,g)=>a+g.ids.length,0),many=groups.length>1,des=!!o.des||many,bar=o.bar!==undefined?o.bar:(many||tot>24);
  if(!des||f.g>=groups.length)f.g=-1;
  // al entrar está todo cerrado; si ya hay un único club elegido, se abre su categoría
  if(des&&f.g<0&&!f.t&&o.sel){const e=groups.map((g,i)=>[g.ids.filter(o.sel).length,i]).filter(x=>x[0]);if(e.length==1&&e[0][0]==1)f.g=e[0][1]}
@@ -4140,7 +4140,7 @@ function kitSvg(id,sz,est){const k=TM[id]?dispKit(id):['#2b6b3f','#173d25'],c=es
 const kitLum=c=>{const h=hex6(c).slice(1),v=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
 // Los dibujos con punta o cruce llevan su versión apaisada (300 × 80, centrada en 150) para no quedar aplastados
 const KITW={v:[[1,16,0,84,0,150,40,216,0,284,0,150,80]],vinv:[[1,16,80,84,80,150,40,216,80,284,80,150,0]],v3:[[2,0,0,300,0,300,80,0,80],[1,8,0,150,80,292,0],[0,84,0,150,37,216,0]],
- chev:[[1,0,0,300,0,300,80,246,80,150,6,54,80,0,80],[1,76,80,84,80,150,29,216,80,224,80,150,23],[1,102,80,110,80,150,49,190,80,198,80,150,43]],cross:[[1,0,29,300,29,300,51,0,51],[1,139,0,161,0,161,80,139,80]],diamond:[[1,150,0,226,40,150,80,74,40]]};
+ chev:[[1,0,0,300,0,300,80,246,80,150,6,54,80,0,80],[1,76,80,84,80,150,29,216,80,224,80,150,23],[1,102,80,110,80,150,49,190,80,198,80,150,43]],diamond:[[1,150,0,226,40,150,80,74,40]]};
 // Banner con la camiseta del club: el dibujo aparece una sola vez, con la misma cantidad de franjas que la ficha. Bandas y mitades van con degradados; el resto estira el dibujo a lo ancho
 // bn: diseño y colores propios (banner del perfil)
 function kitBg(id,bn){const k=TM[id]?dispKit(id):['#2b6b3f','#173d25'],c=bn&&bn.d?{s:bn.d,c1:bn.c[0],c2:bn.c[1],c3:bn.c[2]||bn.c[1],c4:bn.c[3]||bn.c[1]}:KIT_STYLES[id]||{},C=kitCols(id,k,c),[a,b,t,u]=C,G=(g,...z)=>`linear-gradient(${g}deg,${z.join(',')})`,L=(g,n)=>`repeating-linear-gradient(${g}deg,${a} 0 ${100/n}%,${b} ${100/n}% ${200/n}%)`;
@@ -4148,6 +4148,8 @@ function kitBg(id,bn){const k=TM[id]?dispKit(id):['#2b6b3f','#173d25'],c=bn&&bn.
   case'vband':return G(90,a+' 0 40%',b+' 40% 60%',a+' 60%');case'lados':return G(90,b+' 0 16%',a+' 16% 84%',b+' 84%');case'hband':return G(180,a+' 0 34%',b+' 34% 66%',a+' 66%');case'hband2':return G(180,a+' 0 27%',b+' 27% 42%',a+' 42% 58%',t+' 58% 73%',a+' 73%');case'hombros':return G(180,b+' 0 30%',a+' 30%');
   case'sash':return G(135,a+' 0 42%',b+' 42% 58%',a+' 58%');case'sashi':return G(45,a+' 0 42%',b+' 42% 58%',a+' 58%');case'sash2':return G(135,a+' 0 38%',b+' 38% 46%',a+' 46% 54%',t+' 54% 62%',a+' 62%');case'sash3':return G(135,a+' 0 42%',t+' 42% 58%',b+' 58%');
   case'half':return G(90,a+' 50%',b+' 50%');case'hhalf':return G(180,a+' 50%',b+' 50%');case'diagHalf':return G(135,b+' 50%',a+' 50%');case'tricolor':return G(90,a+' 0 33.3%',b+' 33.3% 66.6%',t+' 66.6%');case'htri':return G(180,a+' 0 33.3%',b+' 33.3% 66.6%',t+' 66.6%');case'quadri':return G(90,a+' 0 25%',b+' 25% 50%',t+' 50% 75%',u+' 75%');
+  // cruz: escala según el lado corto y las líneas siguen hasta el borde, así los dos brazos miden lo mismo con cualquier forma de banner (estirando el dibujo, en el celular el vertical quedaba a la mitad)
+  case'cross':return`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50-2000V2100M-2000 50H2100" stroke="${esc(b)}" stroke-width="20"/></svg>`)}') 0 0/100% 100% no-repeat ${a}`;
   default:{const w=KITW[c.s],f=w?`<rect width="300" height="80" fill="${esc(a)}"/>`+w.map(([c,...p])=>`<polygon points="${p.join(' ')}" fill="${esc(C[c])}"/>`).join(''):kitFigSvg(c.s,C,50,50);
    return`url('data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(w?'300 80':'100 100')+'" preserveAspectRatio="none">'+f+'</svg>')}') 0 0/100% 100% no-repeat ${a}`}}}
 // cabecera de Club, de Extras y del perfil: la camiseta de fondo, apenas oscurecida y pareja (el dibujo se ve centrado); el texto lleva su propio halo oscuro
