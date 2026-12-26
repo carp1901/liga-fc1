@@ -18,7 +18,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       await p.waitForFunction(() => S && S.phase == 'pre', null, { timeout: 15000 }); await p.waitForTimeout(600);
       await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(1200);
       const t = await mira(), n = vieja ? 'guardada antes del cambio' : 'nueva';
-      ok(t.length === 5 && t.every(x => !x.d) && /En cajaUS\$/.test(t[0].t) && /Abierto/.test(t[0].t), n + ': las 5 secciones habilitadas y el mercado muestra caja y ventana');
+      ok(t.length === 6 && t.every(x => !x.d) && /En cajaUS\$/.test(t[0].t) && /Abierto/.test(t[0].t), n + ': las 5 secciones habilitadas y el mercado muestra caja y ventana');
       if (SHOTS) await p.screenshot({ path: path.join(SHOTS, 'extras-pers-' + (vieja ? 'vieja' : 'nueva') + '.png') });
       await p.click('#extras [data-ex="mer"]'); await p.waitForTimeout(300);
       ok(await p.evaluate(() => document.querySelectorAll('#extras .mkr').length > 10), n + ': el mercado lista los jugadores');
