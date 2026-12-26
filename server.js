@@ -23,9 +23,10 @@ function offlineRec(b,D=require('./public/data')){
  const tid=String(b.tid||''),comp=String(b.comp||''),club=String(b.club||''),fmt=String(b.fmt||''),n=Math.floor(+b.n);
  if(!/^[a-z0-9]{8,60}$/.test(tid))return'ID de torneo inválido';if(!['liga1','liga2','copa','mixto','grupos'].includes(fmt))return'Formato inválido';
  const cup=CUPS.find(c=>c.id==comp)||(D.INTL||[]).find(c=>c.id==comp),dv=cup?null:DIVS.find(d=>d.id==comp&&d.ok),all=comp=='all',custom=comp=='custom',pers=comp=='pers'||comp=='real'||custom,real=comp=='real',arg=comp=='copaarg';
- const clubs=cup?(cup.l3?[...cup.clubs,...((require('./public/data').INTL||[]).find(c=>c.id=='libertadores')||{clubs:[]}).clubs]:cup.clubs):dv?dv.teams.map(t=>t.id):all?DIVS.flatMap(d=>d.teams.map(t=>t.id)):arg?DIVS.filter(d=>/^ar\d+$/.test(d.id)).flatMap(d=>d.teams.map(t=>t.id)):pers?Object.keys(TM):null;   // REA-03: la Copa Argentina solo tiene clubes de divisiones argentinas
+ const libre=!!(cup&&cup.intl&&!cup.hist);   // Libertadores y Sudamericana sueltas: vale cualquier club, porque se puede entrar en lugar de otro o desde la fase previa
+ const clubs=libre?Object.keys(D.TM).filter(id=>!D.TM[id].hist):cup?cup.clubs:dv?dv.teams.map(t=>t.id):all?DIVS.flatMap(d=>d.teams.map(t=>t.id)):arg?DIVS.filter(d=>/^ar\d+$/.test(d.id)).flatMap(d=>d.teams.map(t=>t.id)):pers?Object.keys(TM):null;   // REA-03: la Copa Argentina solo tiene clubes de divisiones argentinas
  if(!clubs)return'Competición inválida';if(!clubs.includes(club)||!TM[club])return'El club no pertenece a esa competición';
- if(!(n>=4&&n<=clubs.length)||(cup&&cup.l3&&n>cup.clubs.length+8))return'Cantidad de equipos inválida';   // Sudamericana: 32 de los grupos + 8 terceros de la Libertadores
+ if(!(n>=4&&n<=clubs.length)||(libre&&n>cup.clubs.length+(cup.l3?8:0)))return'Cantidad de equipos inválida';   // Sudamericana: 32 de los grupos + 8 terceros de la Libertadores
 if(pers&&!((real||custom?n<=40:n<=20&&n%2==0)&&fmt!='copa'))return'Cantidad de equipos inválida';if(arg&&!(fmt=='copa'&&n==64))return'Cantidad de equipos inválida';
  return{tid,club,clubNombre:TM[club].name,dt:String(b.dt||'').replace(/[<>&"]/g,'').slice(0,16)||null,mod:'offline',comp:cup?cup.id:comp,compNombre:cup?cup.title:dv?dv.name:arg?'Copa Argentina':real?'Clásico realista':custom?(String(b.compNombre||'').trim()&&String(b.compNombre).trim()!='custom'?String(b.compNombre).replace(/[<>&"]/g,'').slice(0,60):'Carrera personalizada'):pers?'Clásico personalizado':'Todas las divisiones',fmt,n,competitivo:n>=MIN_EQUIPOS,at:Date.now(),ver:'offline-informado'};
 }

@@ -11,7 +11,7 @@
 //     línea en el club. Ambos casos quedan rotulados en rating_source.
 // Tope de 32 jugadores por club (los de mayor valor, con al menos 2 arqueros), igual que el resto del juego.
 //
-// Uso: node tools/plantel-libertadores.js [--copa libertadores|sudamericana] [--cache html.json] [--fecha AAAA-MM-DD] [--reporte archivo.md] [--clubes id1,id2]
+// Uso: node tools/plantel-libertadores.js [--copa libertadores|sudamericana|previas] [--cache html.json] [--fecha AAAA-MM-DD] [--reporte archivo.md] [--clubes id1,id2]
 'use strict';
 const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
 const { bajar, dormir, buscar, q, FUENTES } = require('./puestos-fuente.js');
@@ -32,7 +32,7 @@ const PUESTO = {
 const ROL = { POR: 'Arquero', DEF: 'Defensor', MED: 'Mediocampista', DEL: 'Delantero' };
 const COLS = ['club_id', 'nombre', 'posicion', 'rating', 'edad', 'dorsal', 'rol', 'fuente', 'consultado', 'pie', 'nat', 'fecha_nacimiento',
   'rol_especifico', 'rating_source', 'dorsal_source', 'fuente_edad', 'fuente_rol', 'nat_source', 'pie_source', 'valor_tm', 'segunda_fuente'];
-const COPA = arg('--copa') || 'libertadores', NOMBRE = { libertadores: 'Libertadores', sudamericana: 'Sudamericana' }[COPA] || COPA;
+const COPA = arg('--copa') || 'libertadores', NOMBRE = { libertadores: 'Libertadores', sudamericana: 'Sudamericana', previas: 'Libertadores y la Sudamericana (fases previas)' }[COPA] || COPA;
 const archivo = pais => 'planteles/' + COPA + '/' + pais.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() + '.csv';
 
 function espnLista(h) {

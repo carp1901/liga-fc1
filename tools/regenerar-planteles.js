@@ -33,6 +33,8 @@ const ETAPAS = [
   ...['bolivia', 'brasil', 'chile', 'colombia', 'ecuador', 'paraguay', 'peru', 'venezuela'].map(p => ({ csv: `planteles/libertadores/${p}.csv` })),
   // Copa Sudamericana 2026: los 23 extranjeros, mismo método (TM + ESPN/Wikipedia; tools/plantel-libertadores.js --copa sudamericana)
   ...['bolivia', 'brasil', 'chile', 'colombia', 'ecuador', 'paraguay', 'peru', 'venezuela'].map(p => ({ csv: `planteles/sudamericana/${p}.csv` })),
+  // Fases previas 2026 de las dos copas: los 23 extranjeros que no llegaron a los grupos, mismo método (--copa previas)
+  ...['bolivia', 'brasil', 'chile', 'colombia', 'ecuador', 'paraguay', 'peru', 'venezuela'].map(p => ({ csv: `planteles/previas/${p}.csv` })),
 ];
 
 // Todos los CSV que alimentan el juego, en orden de publicación (los usa también test-planteles-sync.js).
