@@ -52,7 +52,7 @@ async function otros(browser) {
 }
 // desafío del día con un campeonato histórico (3/1/2027: Clausura 2009): baja los planteles, 10 clubes, y se informa con el club de siempre
 async function desafio(browser) {
-  const c = await browser.newContext(devices['Pixel 5']); await c.addInitScript(() => { localStorage.intro = '1'; const N = Date, d = N.parse('2027-01-03T15:00:00Z') - N.now(); window.Date = class extends N { constructor(...a) { a.length ? super(...a) : super(N.now() + d); } static now() { return N.now() + d; } }; });
+  const c = await browser.newContext(devices['Pixel 5']); await c.addInitScript(() => { localStorage.intro = '1'; const N = Date, d = N.parse('2027-02-12T15:00:00Z') - N.now(); window.Date = class extends N { constructor(...a) { a.length ? super(...a) : super(N.now() + d); } static now() { return N.now() + d; } }; });
   const p = await c.newPage(), errs = [], env = []; p.on('pageerror', e => errs.push(String(e)));
   await p.route('**/api/auth/carrera', r => { env.push(JSON.parse(r.request().postData())); r.fulfill({ contentType: 'application/json', body: '{"ok":1}' }); });
   await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => goHome());
@@ -66,7 +66,7 @@ async function desafio(browser) {
   ok(await p.evaluate(() => { const r = ENG.rooms[room]; return r.order.length === 10 && S.total === 9 && S.cfg.mix === 1 && r.order.every(q => /^h09_/.test(r.pl[q].team)) && S.me.sq.some(x => x.n === 'Maximiliano Moralez'); }), 'desafío: 10 clubes, 9 fechas, planteles de 2009 parejos');
   await p.evaluate(() => { AUTH = { tok: 'x', usuario: 'Prueba' }; const r = ENG.rooms[room]; ENG.CFG.onCareer([{ uid: null, tid: 'pruebahist1', club: 'h09_velez', clubNombre: 'Vélez', comp: 'h09', fmt: 'liga1', n: 10, mix: 1, pos: 1, resultado: 'Campeón', campeon: true, pj: 9 }, { tid: 'pruebahist2', club: 'h09_velez', comp: 'h09', fmt: 'liga1', n: 20, mix: 0 }]); return r.tid; });
   await p.waitForTimeout(500);
-  ok(env.length === 1 && env[0].club === 'velez' && env[0].desafio === '2027-01-03', 'desafío: se informa una sola carrera, con el club de siempre; el modo historia no se informa');
+  ok(env.length === 1 && env[0].club === 'velez' && env[0].desafio === '2027-02-12', 'desafío: se informa una sola carrera, con el club de siempre; el modo historia no se informa');
   ok(!errs.length, 'desafío histórico sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
 }
 (async () => {

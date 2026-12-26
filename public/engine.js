@@ -916,7 +916,7 @@ function zKO(seeds,two,adj){let al=seeds.slice();const rds=[],P=2**Math.ceil(Mat
 const zKey=(zA,zB)=>t=>{const i=zA.indexOf(t);return i>=0?(i+1)*10:(zB.indexOf(t)+1)*10+1};
 const zOrder=(zA,zB,first,last)=>{const key=zKey(zA,zB),ex=new Set([...first,...last]);return[...first,...[...zA,...zB].filter(t=>!ex.has(t)).sort((x,y)=>key(x)-key(y)),...last]};
 // ---- Primera División: Apertura y Clausura (2 zonas de 15, 16 fechas cada uno); los 8 primeros de cada zona juegan playoffs (partido único, penales); campeón anual y descensos por la suma de puntos de los dos torneos.
-const RGN=(()=>{const m={};CUPS.forEach(c=>c.clubs.forEach(id=>{(m[id]=m[id]||[]).push(c.id)}));return m})();
+const RGN=(()=>{const m={};CUPS.forEach(c=>c.nac||c.clubs.forEach(id=>{(m[id]=m[id]||[]).push(c.id)}));return m})();   // los torneos nacionales (nac) no son una región
 const rrRounds=ids=>{const a=[...ids],R=[];if(a.length%2)a.push(null);const n=a.length;for(let k=0;k<n-1;k++){const x=[];for(let i=0;i<n/2;i++)x.push(k%2?[a[n-1-i],a[i]]:[a[i],a[n-1-i]]);R.push(x);a.splice(1,0,a.pop())}return R};
 // Clásico interzonal: cada club se empareja con uno de la otra zona de su misma región (copas regionales); el resto, al azar.
 function clasicos(zA,zB){const fb=shuf(zB),out=[],used=new Set(),sA=new Set(zA),sB=new Set(zB),real=new Map();CLP.forEach(([x,y])=>{if(sA.has(x)&&sB.has(y))real.set(x,y);else if(sA.has(y)&&sB.has(x))real.set(y,x)});

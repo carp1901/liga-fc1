@@ -36,7 +36,7 @@ console.log('\n== Ningún club perdido');
 const ID26 = 'boca river racing independiente sanlorenzo estudiantes velez talleres lanus rosario huracan belgrano argentinos defensa newells union tigre platense banfield gimnasia centralcba rivadavia instituto atletico barracas riestra sarmiento aldosivi gimnasiamza estudiantesrc'.split(' ');
 ok(ID26.every(id => D.TM[id] && S[id]), 'los 30 de Primera 2026 siguen en el juego con plantel');
 const conPlantel = Object.keys(D.TM).filter(id => !D.TM[id].intl && !/^uy_/.test(id));
-ok(conPlantel.length === 174 && conPlantel.every(id => (S[id] || []).length >= 18), 'los 170 clubes argentinos de 2026 más los 4 ascendidos (174) siguen en el juego, todos con plantel');
+ok(conPlantel.length === 184 && conPlantel.every(id => (S[id] || []).length >= 18), 'los 170 clubes argentinos de 2026 más los 4 ascendidos y los 10 del interior (184) siguen en el juego, todos con plantel');
 
 console.log('\n== Los 4 ascendidos del Regional Amateur');
 const nuevos = { huracaniw: 'Huracán (IW)', juventudunidag: 'Juventud Unida (G)', pacificoga: 'Pacífico (GA)', zapla: 'Altos Hornos Zapla' };

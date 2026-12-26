@@ -1217,7 +1217,7 @@ test("desafío del día: el Worker guarda origen desafio: solo si coincide con e
 });
 
 test("desafío del día con un campeonato histórico: vale ese día, con el club de siempre, y no se acepta suelto", async () => {
-  const real = Date.now, inserts = [], fecha = "2027-01-03";
+  const real = Date.now, inserts = [], fecha = "2027-02-12";
   const env = { __DB_QUERY__: async (sql, params) => {
     if (sql.startsWith("SELECT u.id, u.usuario FROM sesiones")) return { rows: [{ id: 8, usuario: "Historia" }], rowCount: 1 };
     if (sql.startsWith("INSERT INTO carreras")) { inserts.push(params); return { rows: [], rowCount: 1 }; }

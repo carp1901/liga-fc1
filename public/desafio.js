@@ -18,14 +18,16 @@
   // Ciclos con fecha de inicio: cambiar el grupo (p. ej. una copa que pasa a cumplir las reglas) no mueve los desafíos ya
   // anunciados. Cada ciclo nuevo arranca en su fecha y no repite la competición del último día del ciclo anterior.
   //  0: desde el inicio (Cuyo afuera: tenía un club sin ficha)  ·  1: desde el 13/12/2026, con la Copa de Cuyo (9 clubes)
-  //  2: desde el 28/12/2026, con los campeonatos del modo historia
-  const CICLOS = [{ desde: '2026-01-01', excluir: ['cuyo'] }, { desde: '2026-12-13', excluir: [] }, { desde: '2026-12-28', excluir: [], hist: true }];
-  function grupo(D, excluir, hist) {
+  //  2: desde el 28/12/2026, con los campeonatos del modo historia  ·  3: desde el 1/1/2027, con los clubes y torneos del interior
+  // antes: cantidad de clubes que tenían las copas en ese ciclo (0 = no existía)
+  const T26 = { cuyo: 9, litoral: 19, noa: 11, patagonia: 7, cordoba: 8, bonaerense: 25, regional: 0, interior: 0 };
+  const CICLOS = [{ desde: '2026-01-01', excluir: ['cuyo'], antes: T26 }, { desde: '2026-12-13', excluir: [], antes: T26 }, { desde: '2026-12-28', excluir: [], hist: true, antes: T26 }, { desde: '2027-01-01', excluir: [], hist: true }];
+  function grupo(D, excluir, hist, antes) {
     const min = Number(D.MIN_EQUIPOS) || 8, L = [], fuera = excluir || [];
     // copas: solo si todos sus clubes tienen ficha (TM) y con los formatos que la copa ofrece en su pantalla (CUP_META.fmts)
     (D.CUPS || []).forEach(c => {
       if (fuera.includes(c.id) || (D.TM && !c.clubs.every(id => D.TM[id]))) return;
-      const t = c.clubs.length, fm = (D.CUP_META && D.CUP_META[c.id] && D.CUP_META[c.id].fmts) || ['liga1', 'liga2', 'copa'];
+      const t = antes && c.id in antes ? antes[c.id] : c.clubs.length, fm = (D.CUP_META && D.CUP_META[c.id] && D.CUP_META[c.id].fmts) || ['liga1', 'liga2', 'copa'];
       if (fm.includes('copa')) [8, 16].forEach(n => { if (n >= min && n <= t) L.push({ comp: c.id, nombre: c.name, fmt: 'copa', n, copa: true }); });
       else if (fm.includes('liga1') && t >= min) L.push({ comp: c.id, nombre: c.name, fmt: 'liga1', n: Math.min(t, 10), copa: true });
     });
@@ -42,7 +44,7 @@
   function ciclo(D, v) {
     const C = CACHE.get(D) || {}; CACHE.set(D, C);
     if (C[v]) return C[v];
-    const L = grupo(D, CICLOS[v].excluir, CICLOS[v].hist), r = rnd(20261210 + v);
+    const L = grupo(D, CICLOS[v].excluir, CICLOS[v].hist, CICLOS[v].antes), r = rnd(20261210 + v);
     for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
     for (let pasada = 0; pasada < 4; pasada++) for (let i = 0; i < L.length; i++) {
       const sig = (i + 1) % L.length;
