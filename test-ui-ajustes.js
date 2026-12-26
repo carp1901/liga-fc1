@@ -148,7 +148,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       goHome(); goM('m18'); goM('m26'); goM('m27'); goM('m26'); goM('m27');
       const back = () => { document.querySelector('#' + currentMenu() + ' .bk').click(); return currentMenu() };
       r.volver = [back(), back(), back()].join(','); return r });
-    ok(mn.clasico == 2 && mn.pers == 2 && mn.suelto == 2, 'Modo clásico, Personalizado y Torneo suelto con tarjetas y resumen');
+    ok(mn.clasico == 2 && mn.pers == 2 && mn.suelto == 3, 'Modo clásico, Personalizado y Torneo suelto con tarjetas y resumen');
     ok(mn.escudos, 'copa barrial: resumen y todos los escudos de sus clubes');
     ok(mn.volver == 'm26,m18,m0', 'volver no rebota entre pantallas: ' + mn.volver);
     // logros: cada uno de los del servidor tiene dibujo, la grilla muestra todos y tocar uno abre su ficha
