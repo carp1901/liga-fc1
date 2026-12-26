@@ -1,0 +1,169 @@
+{
+ "competicion": "Fases previas de la Copa Libertadores y la Copa Sudamericana 2026",
+ "consultado": "2026-12-26",
+ "fuentes": "planteles/fuentes/previas-2026.md",
+ "extranjeros": {
+  "bo_strongest": {
+   "nombre": "The Strongest",
+   "pais": "Bolivia",
+   "tm": "/the-strongest-la-paz/startseite/verein/5570",
+   "espn": "2687",
+   "wiki": "Club The Strongest"
+  },
+  "ve_tachira": {
+   "nombre": "Deportivo Táchira",
+   "pais": "Venezuela",
+   "tm": "/deportivo-tachira/startseite/verein/13297",
+   "espn": "4818",
+   "wiki": "Deportivo Táchira Fútbol Club"
+  },
+  "ec_ucatolica": {
+   "nombre": "Universidad Católica (E)",
+   "pais": "Ecuador",
+   "tm": "/cd-universidad-catolica/startseite/verein/17584",
+   "espn": "9283",
+   "wiki": "Club Deportivo Universidad Católica (Ecuador)"
+  },
+  "py_2demayo": {
+   "nombre": "2 de Mayo",
+   "pais": "Paraguay",
+   "tm": "/club-sportivo-2-de-mayo/startseite/verein/17484",
+   "espn": "6097",
+   "wiki": "Club Sportivo 2 de Mayo",
+   "promiedos": "/team/2-de-mayo/begec"
+  },
+  "pe_alianzalima": {
+   "nombre": "Alianza Lima",
+   "pais": "Perú",
+   "tm": "/club-alianza-lima/startseite/verein/184",
+   "espn": "2680",
+   "wiki": "Club Alianza Lima"
+  },
+  "py_guarani": {
+   "nombre": "Guaraní",
+   "pais": "Paraguay",
+   "tm": "/club-guarani/startseite/verein/11855",
+   "espn": "7385",
+   "wiki": "Club Guaraní"
+  },
+  "bo_nacpotosi": {
+   "nombre": "Nacional Potosí",
+   "pais": "Bolivia",
+   "tm": "/ca-nacional-potosi/startseite/verein/23171",
+   "espn": "10311",
+   "wiki": "Club Atlético Nacional Potosí"
+  },
+  "cl_huachipato": {
+   "nombre": "Huachipato",
+   "pais": "Chile",
+   "tm": "/huachipato-fc/startseite/verein/6368",
+   "espn": "4134",
+   "wiki": "Club Deportivo Huachipato"
+  },
+  "br_bahia": {
+   "nombre": "Bahia",
+   "pais": "Brasil",
+   "tm": "/esporte-clube-bahia/startseite/verein/10010",
+   "espn": "9967",
+   "wiki": "Esporte Clube Bahia"
+  },
+  "bo_guabira": {
+   "nombre": "Guabirá",
+   "pais": "Bolivia",
+   "tm": "/club-deportivo-guabira/startseite/verein/17422",
+   "espn": "9497",
+   "wiki": "Club Deportivo Socio Cultural Guabirá"
+  },
+  "bo_sanantonio": {
+   "nombre": "San Antonio Bulo Bulo",
+   "pais": "Bolivia",
+   "tm": "/san-antonio-bulo/startseite/verein/92979",
+   "espn": "22137",
+   "wiki": "Club Deportivo San Antonio Bulo Bulo"
+  },
+  "cl_udechile": {
+   "nombre": "Universidad de Chile",
+   "pais": "Chile",
+   "tm": "/club-universidad-de-chile/startseite/verein/1037",
+   "espn": "4139",
+   "wiki": "Club Universidad de Chile"
+  },
+  "cl_cobresal": {
+   "nombre": "Cobresal",
+   "pais": "Chile",
+   "tm": "/cd-cobresal/startseite/verein/17482",
+   "espn": "4133",
+   "wiki": "Club de Deportes Cobresal"
+  },
+  "co_atlnacional": {
+   "nombre": "Atlético Nacional",
+   "pais": "Colombia",
+   "tm": "/atletico-nacional/startseite/verein/8172",
+   "espn": "5264",
+   "wiki": "Atlético Nacional"
+  },
+  "co_bucaramanga": {
+   "nombre": "Atlético Bucaramanga",
+   "pais": "Colombia",
+   "tm": "/atletico-bucaramanga/startseite/verein/6495",
+   "espn": "6137",
+   "wiki": "Atlético Bucaramanga"
+  },
+  "ec_libertad": {
+   "nombre": "Libertad (E)",
+   "pais": "Ecuador",
+   "tm": "/libertad-fc/startseite/verein/87068",
+   "espn": "21843",
+   "wiki": "Libertad Fútbol Club (Ecuador)"
+  },
+  "ec_orense": {
+   "nombre": "Orense",
+   "pais": "Ecuador",
+   "tm": "/orense-sc/startseite/verein/36020",
+   "espn": "20695",
+   "wiki": "Orense Sporting Club"
+  },
+  "py_nacional": {
+   "nombre": "Nacional (P)",
+   "pais": "Paraguay",
+   "tm": "/club-nacional-asuncion/startseite/verein/7098",
+   "espn": "5584",
+   "wiki": "Club Nacional (Paraguay)"
+  },
+  "py_trinidense": {
+   "nombre": "Sportivo Trinidense",
+   "pais": "Paraguay",
+   "tm": "/club-sportivo-trinidense/startseite/verein/17427",
+   "espn": "7466",
+   "wiki": "Club Sportivo Trinidense"
+  },
+  "pe_garcilaso": {
+   "nombre": "Deportivo Garcilaso",
+   "pais": "Perú",
+   "tm": "/deportivo-garcilaso/startseite/verein/76945",
+   "espn": "21819",
+   "wiki": "Club Deportivo Garcilaso"
+  },
+  "pe_melgar": {
+   "nombre": "Melgar",
+   "pais": "Perú",
+   "tm": "/fbc-melgar/startseite/verein/2734",
+   "espn": "7312",
+   "wiki": "Foot Ball Club Melgar"
+  },
+  "ve_monagas": {
+   "nombre": "Monagas",
+   "pais": "Venezuela",
+   "tm": "/monagas-sc/startseite/verein/14596",
+   "espn": "6041",
+   "wiki": "Monagas Sport Club"
+  },
+  "ve_metropolitanos": {
+   "nombre": "Metropolitanos",
+   "pais": "Venezuela",
+   "tm": "/metropolitanos-fc/startseite/verein/42918",
+   "espn": "13481",
+   "wiki": "Metropolitanos Fútbol Club"
+  }
+ }
+}

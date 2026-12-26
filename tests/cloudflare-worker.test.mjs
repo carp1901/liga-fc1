@@ -1126,12 +1126,15 @@ test("offline title validation keeps the existing club, format and participant c
   assert.equal(offlineTitleRecord({ tid: "torneo123456", comp: "ar1", club: validClub, fmt: "liga1", n: 3 }, Data), "Cantidad de equipos inválida");
 });
 
-test("Sudamericana: el registro offline acepta la llave de 40 (con los terceros de la Libertadores) y nada más", () => {
+test("Sudamericana: el registro offline acepta la llave de 40 (con los terceros de la Libertadores) y clubes de afuera", () => {
   assert.equal(typeof offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "racing", fmt: "grupos", n: 40 }, Data), "object");
   assert.equal(typeof offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "rosario", fmt: "grupos", n: 40 }, Data), "object");   // 3.º de la Libertadores que jugó el playoff
   assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "racing", fmt: "grupos", n: 41 }, Data), "Cantidad de equipos inválida");
   assert.equal(offlineTitleRecord({ tid: "lib123456789", comp: "libertadores", club: "rosario", fmt: "grupos", n: 40 }, Data), "Cantidad de equipos inválida");
-  assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "huracan", fmt: "grupos", n: 40 }, Data), "El club no pertenece a esa competición");
+  // Se puede jugar con cualquier club del juego en lugar de uno, o desde la fase previa.
+  for (const [comp, club, n] of [["sudamericana", "huracan", 40], ["libertadores", "huracan", 32], ["libertadores", "uy_racing", 32], ["libertadores", "br_bahia", 19]]) assert.equal(typeof offlineTitleRecord({ tid: "sud123456789", comp, club, fmt: "grupos", n }, Data), "object");
+  assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "no-existe", fmt: "grupos", n: 40 }, Data), "El club no pertenece a esa competición");
+  assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "regional", club: "huracan", fmt: "copa", n: 8 }, Data), "El club no pertenece a esa competición");
 });
 
 test("REA-03: la Copa Argentina solo acepta clubes de divisiones argentinas", () => {
