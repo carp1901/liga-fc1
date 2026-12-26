@@ -3,7 +3,7 @@
 const D = require('./public/data'), E = require('./public/engine');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
 const { REGQ, regClasif, regCruces, regRapida } = E._reg, G = D.RREG, R = D.CUPS.find(c => c.id === 'regional').clubs, I = D.CUPS.find(c => c.id === 'interior').clubs;
-ok(G.length === 8 && R.length === 234 && new Set(R).size === 234 && G.every(g => g[2].flat().join() === g[1].join() && g[2].every(z => z.length >= 2 && z.length <= 4)), 'ocho regiones, 234 clubes una sola vez, en zonas de 2 a 4');
+ok(G.length === 8 && R.length === 230 && new Set(R).size === 230 && G.every(g => g[2].flat().join() === g[1].join() && g[2].every(z => z.length >= 2 && z.length <= 4)), 'ocho regiones, 230 clubes una sola vez, en zonas de 2 a 4');
 ok(!I.some(id => R.includes(id)) && !R.includes('estrelladelsur') && R.includes('ra_estudiantessl') && R.includes('ra_9dejuliom'), 'nadie se repite con el Argentino del Interior; están Estudiantes (SL) y 9 de Julio (Morteros)');
 // clasificación y cruces con tablas al azar: siempre completos, sin repetidos y sin dos de la misma zona en el primer cruce
 { let mal = 0; const N = [16, 16, 16, 20, 12, 20, 12, 22], rnd = n => Math.floor(Math.random() * n);
@@ -42,7 +42,7 @@ G.forEach((g, i) => {
   ok(x.R.phase === 'end' && x.R.champ === club && T.w.length === 8 && T.w.every((id, k) => G[k][1].includes(id)) && T.asc.length === 4 && T.asc.includes(club), g[0] + ': ' + D.TM[club].name + ' gana la zona, la llave y la final; ascienden 4 (' + x.pj + ' partidos, ' + (Date.now() - t) + ' ms)');
   ok(x.nombres.join() === [...RND.slice(0, nr), FIN].slice(-x.nombres.length).join() && x.nombres.length >= nr, g[0] + ': rondas ' + x.nombres.join(' · '));
   ok(U.length === 4 && U.every(q => [[6, 7], [3, 0], [4, 5], [1, 2]].some(([a, b]) => G[a][1].includes(q.a) && G[b][1].includes(q.b))) && x.previa && x.previa.n, g[0] + ': cruces de la final fijos, en ' + (x.previa || {}).n);
-  ok(x.rec && x.rec.campeon && x.rec.fmt === 'grupos' && x.rec.comp === 'regional' && x.rec.n >= 4 && x.rec.n <= 234 && x.tit && x.tit.club === club, g[0] + ': queda registrado como título');
+  ok(x.rec && x.rec.campeon && x.rec.fmt === 'grupos' && x.rec.comp === 'regional' && x.rec.n >= 4 && x.rec.n <= 230 && x.tit && x.tit.club === club, g[0] + ': queda registrado como título');
 });
 const M = 'ra_atlchascomus';   // zona de cuatro
 { const x = jugar(M, false, 'zona'); ok(x.R.phase === 'end' && x.rec.resultado === 'Eliminado en la zona' && !x.rec.campeon && x.R.champ !== M && x.pj === 6, 'afuera en la zona: ' + x.rec.resultado); }

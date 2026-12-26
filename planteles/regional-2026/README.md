@@ -1,9 +1,10 @@
-# Torneo Regional Federal Amateur 2026: 234 clubes
+# Torneo Regional Federal Amateur 2026: 230 clubes
 
 `clubes.csv` tiene a los participantes por región y zona. Lista: https://es.wikipedia.org/wiki/Torneo_Regional_Federal_Amateur_2026 (consultado: 2026-12-26). `node tools/regional-a-data.js` lo pasa a `public/data.js`.
 
 - La edición tuvo 245 clubes. Por pedido del dueño, en el juego:
   - No está **Estrella del Sur**: juega la Primera C.
+  - No están los cuatro que ascendieron al Federal A 2027: Altos Hornos Zapla, Juventud Unida (Gualeguaychú), Pacífico (General Alvear) y Huracán (Ingeniero White). Siguen en la copa de su zona.
   - No están los 12 que juegan el Argentino del Interior 2027, para que ningún club se repita entre los dos torneos: Alianza (Cutral Có), Laishí, Mascherano, Villa Cubas, General Paz Juniors, Racing (Olavarría), Colón (San Justo), Concepción FC, Huracán (Goya), Desamparados, Escorpión y Paraná (San Nicolás).
   - Se suman **Estudiantes (San Luis)** (Cuyo, Zona 5) y **9 de Julio (Morteros)** (Centro, Zona 10), que jugaron la edición anterior.
 - `zona`: la de la edición. Coinciden la lista de arriba y el fixture https://www.ascensodelinterior.com.ar/noticias/36626/. Única excepción: sin Laishí, la Zona 1 del Litoral Norte quedaba con un solo club; Libertad (Clorinda) pasa a la de los otros formoseños y las demás se corren un número.
@@ -22,7 +23,6 @@ Todos están además en la copa barrial o regional de su zona (`data.js`, despu�
 ## Planteles
 | `plantel` | Clubes | Qué es |
 |---|---|---|
-| ya en el juego | 4 | Tenían ficha y plantel propio |
 | publicado | 9 | `planteles/borradores/regional-2026/completo.csv` |
 | genérico | 221 | Sin plantel publicado: 18 jugadores inventados por el juego (`genRA` en `data.js`), con inicial y apellido, sin edad. La pantalla lo aclara al pie de la lista de clubes |
 

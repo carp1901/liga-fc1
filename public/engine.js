@@ -1460,7 +1460,7 @@ function copaPrevia(o){const code=txt(o.room,12).toLowerCase(),c=intlCup(o.cup),
 // ---- Regional Amateur con su formato real (solo offline): tu zona a dos ruedas, la llave de tu región a ida y vuelta y la final por el ascenso a partido único.
 // Clasificados por región, en el orden de DATA.RREG: [cuántos pasan directo a la tercera ronda, de dónde salen, cuántos juegan la segunda, de dónde salen].
 // '24' = los segundos de las zonas de 4, del mejor al peor. Las zonas de dos clubes las gana uno solo ('12').
-const REGQ=[[0,'',16,'14 13 24 23'],[0,'',16,'14 13 24 23 34'],[0,'',16,'14 13 12 24 23 34'],[12,'14 13 24',8,'24 23'],[4,'14',8,'14 13 12 24 23 34'],[12,'14 13 12 24',8,'24 23'],[4,'14 13',8,'24 13 12 23'],[10,'14 24 13',12,'13 23']],
+const REGQ=[[0,'',16,'14 13 24 23'],[0,'',16,'14 13 24 23 34'],[0,'',16,'14 13 12 24 23 34 33'],[12,'14 13 24',8,'24 23'],[4,'14',8,'14 13 12 24 23 34'],[12,'14 13 12 24',8,'24 23'],[4,'14 13',8,'24 13 12 23'],[10,'14 24 13',12,'13 23']],
  REGF=[[6,7],[3,0],[4,5],[1,2]],REGR=['Segunda','Tercera','Cuarta','Quinta','Sexta'].map(x=>x+' ronda');   // cruces de la etapa final, por región
 // T: las zonas ya ordenadas. Devuelve [directos, segunda ronda]: [{id, z: zona}], del mejor al peor.
 function regClasif(i,T){const C={},us=new Set(),q=REGQ[i];T.forEach((z,k)=>z.forEach((x,p)=>{const c=(p+1)+''+z.length;(C[c]=C[c]||[]).push({...x,z:k})}));Object.values(C).forEach(l=>l.sort(cmpT));

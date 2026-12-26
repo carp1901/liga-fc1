@@ -23,7 +23,6 @@ ra_lujanjujuy,Luján (Jujuy),Norte,San Salvador de Jujuy,Jujuy,#a51f1f,#ffffff,g
 ra_juventushumahuac,Juventus (Humahuaca),Norte,Humahuaca,Jujuy,#1f3a6b,#f2c230,genérico,genérico,Juventus Fútbol Club,6
 ra_lamona44,La Mona 44,Norte,Perico,Jujuy,#5a65a1,#ffffff,genérico,propio,Asociación Atlética La Mona 44,7
 ra_talleresperico,Talleres (Perico),Norte,Perico,Jujuy,#0c399c,#ffffff,publicado,propio,Club Atlético Talleres,7
-zapla,Altos Hornos Zapla,Norte,Palpalá,Jujuy,,,ya en el juego,ya en el juego,Asociación Cultural y Deportiva Altos Hornos Zapla,7
 ra_deffrailepintado,Def. Fraile Pintado,Norte,Fraile Pintado,Jujuy,#f91616,#111111,genérico,propio,Club Defensores de Fraile Pintado,7
 ra_spalberdi,Sp. Alberdi,Norte,Libertador General San Martín,Jujuy,#252261,#ffffff,genérico,propio,Club Sportivo Alberdi,8
 ra_centralnortelgsm,Central Norte (LGSM),Norte,Libertador General San Martín,Jujuy,#4a90d9,#ffffff,genérico,genérico,Club Atlético Central Norte,8
@@ -76,7 +75,6 @@ ra_sanjorgeve,San Jorge (VE),Litoral Sur,Villa Elisa,Entre Ríos,#efc607,#0125a3
 ra_achirense,Achirense,Litoral Sur,Colonia Las Achiras,Entre Ríos,#49ac55,#ffffff,genérico,propio,Club Social y Deportivo Achirense,7
 ra_sauce,Sauce,Litoral Sur,Colón,Entre Ríos,#111111,#ffffff,genérico,genérico,Club Atlético Sauce,7
 ra_parquesur,Parque Sur,Litoral Sur,Concepción del Uruguay,Entre Ríos,#2d4493,#ffffff,genérico,propio,Club Parque Sur,7
-juventudunidag,Juventud Unida (G),Litoral Sur,Gualeguaychú,Entre Ríos,,,ya en el juego,ya en el juego,Club Deportivo Juventud Unida,7
 ra_villanuevamq,Villa Nueva (MQ),Centro,Monte Quemado,Santiago del Estero,#1f3a6b,#f2c230,genérico,genérico,Club Atlético Villa Nueva,1
 ra_juvunidatriangul,Juv. Unida Triángulo,Centro,Monte Quemado,Santiago del Estero,#c62828,#ffffff,genérico,genérico,Club Juventud Unida Triángulo,1
 ra_campogallo,Campo Gallo,Centro,Campo Gallo,Santiago del Estero,#c62828,#111111,genérico,genérico,Club Atlético Campo Gallo,1
@@ -116,7 +114,6 @@ ra_uniononcativo,Unión (Oncativo),Centro,Oncativo,Córdoba,#6f0a20,#ffffff,gen�
 ra_spquiroga,Sp. Quiroga,Cuyo,San Rafael,Mendoza,#2e2deb,#ffffff,genérico,propio,Sport Club Quiroga,1
 ra_huracansr,Huracán (SR),Cuyo,San Rafael,Mendoza,#e3be10,#133b96,genérico,propio,Club Huracán de San Rafael,1
 ra_goudge,Goudge,Cuyo,San Rafael,Mendoza,#1b7a3d,#111111,genérico,genérico,Club Social y Deportivo Goudge,1
-pacificoga,Pacífico (GA),Cuyo,General Alvear,Mendoza,,,ya en el juego,ya en el juego,Sport Club Pacífico,1
 ra_laconsulta,La Consulta,Cuyo,La Consulta,Mendoza,#c62828,#ffffff,genérico,genérico,Club Sportivo La Consulta,2
 ra_scsancarlos,SC San Carlos,Cuyo,Villa San Carlos,Mendoza,#f54348,#ffffff,genérico,propio,Sport Club San Carlos,2
 ra_vialidadnacional,Vialidad Nacional,Cuyo,Malargüe,Mendoza,#43afc4,#ffffff,genérico,propio,Club Social y Deportivo Vialidad Nacional,2
@@ -179,7 +176,6 @@ ra_allboystrenel,All Boys (Trenel),Bonaerense Pampeana Sur,Trenel,La Pampa,#f3aa
 ra_atlvillegas,Atl. Villegas,Bonaerense Pampeana Sur,General Villegas,Buenos Aires,#385b94,#ffffff,genérico,propio,Club Atlético Villegas,2
 ra_santarita,Santa Rita,Bonaerense Pampeana Sur,Piedritas,Buenos Aires,#1844a7,#ffffff,genérico,propio,Club Santa Rita,2
 ra_fctrenquelauquen,FC Trenque Lauquen,Bonaerense Pampeana Sur,Trenque Lauquen,Buenos Aires,#e06c1f,#111111,genérico,genérico,Fútbol Club Trenque Lauquen,2
-huracaniw,Huracán (IW),Bonaerense Pampeana Sur,Ingeniero White,Buenos Aires,,,ya en el juego,ya en el juego,Club Atlético Huracán,3
 ra_sarmientopigue,Sarmiento (Pigüé),Bonaerense Pampeana Sur,Pigüé,Buenos Aires,#111111,#ffffff,genérico,genérico,Club Sarmiento,3
 ra_ferrocarrilsud,Ferro Carril Sud,Bonaerense Pampeana Sur,Olavarría,Buenos Aires,#1dd1ff,#ffffff,genérico,propio,Ferro Carril Sud,3
 ra_quilmesmdp,Quilmes (MdP),Bonaerense Pampeana Sur,Mar del Plata,Buenos Aires,#c8102e,#ffffff,genérico,propio,Club Atlético Quilmes,4
