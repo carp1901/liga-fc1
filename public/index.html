@@ -1179,7 +1179,7 @@ const cgDivOf=id=>DV.find(d=>d.teams.some(t=>t.id==id));
 const RCH={'Bonaerense Pampeana Norte':'Bs. As. Norte','Bonaerense Pampeana Sur':'Bs. As. Sur'},porRegion=ids=>{if(ids.length<40)return null;const u=new Set(ids),G=DATA.RREG.map(([t,l])=>({t,c:RCH[t]||t,ids:l.filter(x=>u.has(x)).sort((a,b)=>TM[a].name.localeCompare(TM[b].name,'es'))}));return G.reduce((a,g)=>a+g.ids.length,0)==ids.length?G.filter(g=>g.ids.length):null};
 const cgGroups=(ids,alfa=true)=>{const reg=porRegion(ids);if(reg)return reg;const m=new Map(),ord=DV.map(d=>d.id);ids.forEach(id=>{if(!TM[id])return;const d=cgDivOf(id),k=d?d.id:'otros';if(!m.has(k))m.set(k,{t:d?d.name:'Otros clubes',c:d?(CG_SHORT[d.id]||d.name):'Otros',ids:[]});m.get(k).ids.push(id)});
  return[...m.entries()].sort((a,b)=>((ord.indexOf(a[0])+1)||99)-((ord.indexOf(b[0])+1)||99)).map(([,g])=>{if(alfa)g.ids.sort((a,b)=>TM[a].name.localeCompare(TM[b].name,'es'));return g})};
-function clubGrid(groups,o){groups=groups.filter(g=>g.ids.length);const k=o.key,f=CGF[k]||(CGF[k]={q:'',g:-1}),tot=groups.reduce((a,g)=>a+g.ids.length,0),many=groups.length>1,des=many&&tot>18,bar=o.bar!==undefined?o.bar:(many||tot>24);
+function clubGrid(groups,o){groups=groups.filter(g=>g.ids.length);const k=o.key,f=CGF[k]||(CGF[k]={q:'',g:-1}),tot=groups.reduce((a,g)=>a+g.ids.length,0),many=groups.length>1,des=many&&tot>24,bar=o.bar!==undefined?o.bar:(many||tot>24);
  if(!many||f.g>=groups.length)f.g=-1;
  // al entrar está todo cerrado; si ya hay un único club elegido, se abre su categoría
  if(des&&f.g<0&&!f.t&&o.sel){const e=groups.map((g,i)=>[g.ids.filter(o.sel).length,i]).filter(x=>x[0]);if(e.length==1&&e[0][0]==1)f.g=e[0][1]}
