@@ -41,11 +41,18 @@ const prueba = async (browser, nombre, opts) => {
   // tocar dos veces el mismo abre la carta: capitán y pelota parada
   const j = await p.evaluate(() => S.me.tac.xi.find(i => i != S.me.tac.cap && i != S.me.tac.pk));
   await p.click('#tp .pf[data-s="' + j + '"]'); await p.waitForTimeout(200); await p.click('#tp .pf[data-s="' + j + '"]'); await p.waitForTimeout(300);
-  const card = await p.evaluate(() => ({ ok: !!document.getElementById('pcard'), t3: document.querySelectorAll('#pcard .pct3 span').length, b: document.querySelectorAll('#pcard .pccb button').length }));
+  const card = await p.evaluate(() => ({ ok: !!document.getElementById('jcard'), t3: document.querySelectorAll('#jcard .pct3 span').length, b: document.querySelectorAll('#jcard .pccb button').length }));
   await foto(p, nombre + '-3');
-  await p.click('#pcard .pccb [data-k="cap"]'); await p.waitForTimeout(200); await p.click('#pcard .pccb [data-k="pk"]'); await p.waitForTimeout(400);
-  const t3 = await p.evaluate(() => ({ cap: S.me.tac.cap, pk: S.me.tac.pk, on: document.querySelectorAll('#pcard .pccb button.on').length }));
+  await p.click('#jcard .pccb [data-k="cap"]'); await p.waitForTimeout(200); await p.click('#jcard .pccb [data-k="pk"]'); await p.waitForTimeout(400);
+  const t3 = await p.evaluate(() => ({ cap: S.me.tac.cap, pk: S.me.tac.pk, on: document.querySelectorAll('#jcard .pccb button.on').length }));
   ok(card.ok && card.t3 === 3 && card.b === 2 && t3.cap === j && t3.pk === j && t3.on === 2, nombre + ': tocar dos veces abre la carta con sus 3 mejores atributos; Capitán y Pelota parada se eligen ahí');
+  // atributos por categoría: cada uno una sola vez, en el orden del puesto, sin desbordes
+  const cat = await p.evaluate(() => { const out = {}, ver = q => { openCard(S.me.sq.findIndex(x => x.p == q)); const c = document.querySelector('#jcard .jc'), r = c.getBoundingClientRect(), s = c.querySelector('.jcs'), a = [...c.querySelectorAll('.jca span')];
+      out[q] = { h: [...c.querySelectorAll('.jcc h4')].map(e => e.firstChild.textContent).join(), n: a.length, u: new Set(a.map(e => e.textContent)).size, cab: a.every(e => e.scrollWidth <= e.clientWidth), des: s.scrollWidth > s.clientWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1 }; };
+    ['POR', 'DEF', 'MED', 'DEL'].forEach(ver); const solo = document.querySelectorAll('#jcard').length; return { out, solo }; });
+  const co = cat.out; ok(co.POR.h === 'Arquero,Juego,Físico,Defensa,Ataque' && co.DEF.h === 'Defensa,Físico,Juego,Ataque' && co.MED.h.startsWith('Juego') && co.DEL.h.startsWith('Ataque') && co.POR.n === 20 && [co.DEF, co.MED, co.DEL].every(x => x.n === 15) && Object.values(co).every(x => x.n === x.u && x.cab && !x.des) && cat.solo === 1, nombre + ': la carta separa los atributos por categoría según el puesto ' + JSON.stringify(co));
+  await foto(p, nombre + '-carta-del'); await p.evaluate(() => openCard(S.me.sq.findIndex(x => x.p == 'POR'))); await foto(p, nombre + '-carta-por'); await p.evaluate(() => openCard(S.me.sq.findIndex(x => x.p == 'DEF'))); await foto(p, nombre + '-carta-def');
+  await p.keyboard.press('Escape'); ok(!await p.$('#jcard'), nombre + ': Escape cierra la carta'); await p.evaluate(j => openCard(j), j);
   await p.click('#pcx'); await p.waitForTimeout(200);
   // táctica con botones
   await p.click('#tc [data-k="st"][data-v="2"]'); await p.waitForTimeout(300); await p.click('#tc [data-k="mk"][data-v="1"]'); await p.waitForTimeout(300);
@@ -67,7 +74,7 @@ const prueba = async (browser, nombre, opts) => {
   ok(await p.evaluate(() => /Tocá dos jugadores/.test(document.querySelector('#tp .info').textContent)), nombre + ': la ayuda queda detrás del botón «?»');
   // potencial, energía y expulsado
   const pt = await p.evaluate(async () => {
-    const sq = S.me.sq, ks = sq.map((x, i) => i).filter(i => sq[i].age != null).sort((a, b) => sq[a].age - sq[b].age), ver = i => { const v = document.getElementById('pcard'); if (v) v.remove(); openCard(i); const t = document.querySelector('#pcard .pot').textContent, r = document.querySelector('#pcard').textContent; document.getElementById('pcard').remove(); return [t, r]; };
+    const sq = S.me.sq, ks = sq.map((x, i) => i).filter(i => sq[i].age != null).sort((a, b) => sq[a].age - sq[b].age), ver = i => { const v = document.getElementById('jcard'); if (v) v.remove(); openCard(i); const t = document.querySelector('#jcard .pot').textContent, r = document.querySelector('#jcard').textContent; document.getElementById('jcard').remove(); return [t, r]; };
     const pibe = ver(ks[0])[0], grande = ver(ks[ks.length - 1])[0], real = DATA.squadMode(S.me.team, false)[ks[0]].r, card = ver(ks[0])[1];
     const P = ENG.rooms[room].pl[pid]; P.ft = { [P.tac.xi[5]]: 40 }; post({ a: 'tac', p: { auto: 1 } }); await new Promise(r => setTimeout(r, 300)); render();
     const en = document.querySelector('#tp .pf[data-s="' + P.tac.xi[5] + '"] .pfe').title, auto = document.querySelector('#tp [data-k=auto]').checked;

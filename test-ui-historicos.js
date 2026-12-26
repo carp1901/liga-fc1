@@ -23,7 +23,7 @@ async function recorrido(browser, nom, op, id, club, real) {
   ok(g.n === await p.evaluate(i => HST.de(i).ids.length, id) && /Campeón/.test(g.t) && g.an, nom + ': están todos los clubes, con su puesto real y sin desbordar');
   await p.click(`[data-hc="${id}_${club}"]`); await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
   ok(await p.evaluate(([i, c]) => S.me.team === i + '_' + c && S.me.sq.length >= 16 && !S.cfg.mix && CRS[S.me.team] === 'ok' && CIM[S.me.team].src.endsWith('/crests/' + c + '.png'), [id, club]), nom + ': arranca con su plantel y el escudo del club');
-  await p.evaluate(() => openCard(1)); ok(await p.evaluate(() => { const t = $('#pcard').textContent; $('#pcard').remove(); return !/sin confirmar|Sin asignar|Potencial/i.test(t) }), nom + ': la ficha no muestra datos que no constan'); 
+  await p.evaluate(() => openCard(1)); ok(await p.evaluate(() => { const t = $('#jcard').textContent; $('#jcard').remove(); return !/sin confirmar|Sin asignar|Potencial/i.test(t) }), nom + ': la ficha no muestra datos que no constan'); 
   const hasta = hastaDe(p); await hasta("r=>r.phase=='lobby'&&r.round==2"); await p.waitForFunction(() => { const c = careerGet()[0]; return c && /^2\//.test(c.txt) && SAVEDAT >= c.at }, null, { timeout: 15000 });   // guardado de verdad, sin depender de la velocidad de la máquina
   const tabla = await p.evaluate(() => JSON.stringify(ENG.rooms[room].table));
   await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.waitForTimeout(400);
