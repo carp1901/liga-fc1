@@ -7,7 +7,7 @@ const ENG=require('./public/engine');
 
 const car=ENG.realNew({me:{club:'river'}});
 assert.equal(car.mode,'real');
-assert.equal(car.cats.length,6);
+assert.equal(car.cats.length,8);
 const original=car.cats.map(c=>c.teams.slice());
 const up=original[1][0],down=original[0][0];
 const moved=original.map(x=>x.slice());
