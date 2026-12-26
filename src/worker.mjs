@@ -478,7 +478,7 @@ async function routeRequest(request, env) {
         if (!allowAuthAttempt("career:" + user.id, 120)) return json({ error: "Demasiados registros; probá más tarde" }, 429);
         // This public-facing endpoint only accepts offline careers, as in the legacy server.
         // Online career records are generated and persisted by the authoritative Durable Object engine.
-        const record = Careers.offlineTitleRecord(body, Data);
+        const record = Careers.offlineTitleRecord(body, Desafio.datosPara(body, Data));   // un campeonato histórico entra solo si es el desafío del día
         if (typeof record === "string") return json({ error: record }, 400);
         const pos = body.pos == null ? null : Math.floor(Number(body.pos));
         if (pos != null && !(pos >= 1 && pos <= record.n)) return json({ error: "Posición inválida" }, 400);

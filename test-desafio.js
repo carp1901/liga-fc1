@@ -1,8 +1,8 @@
 // Desafío del día (public/desafio.js): config válida, determinista, sin repetir competición en días seguidos, corte AR. node test-desafio.js
 'use strict';
-const X = require('./public/desafio'), D = require('./public/data');
+const X = require('./public/desafio'), D = require('./public/data'), H = require('./public/historicos');
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
-const MIN = D.MIN_EQUIPOS || 8, club = id => { const c = D.CUPS.find(x => x.id === id); if (c) return c.clubs.length; const d = D.DIVS.find(x => x.id === id && x.ok); return d ? d.teams.length : 0; };
+const MIN = D.MIN_EQUIPOS || 8, club = id => { const c = D.CUPS.find(x => x.id === id) || H.T.find(t => t.id === id); if (c) return (c.clubs || c.clubes).length; const d = D.DIVS.find(x => x.id === id && x.ok); return d ? d.teams.length : 0; };
 
 ok(D.CUPS.every(c => c.clubs.every(id => D.TM[id])), 'todos los clubes de las copas barriales tienen ficha (Cuyo sin Estudiantes de San Luis)');
 const muestra = [['2026-12-10', 'ar6', 'liga1', 10], ['2026-12-11', 'ar2', 'liga1', 10], ['2026-12-12', 'cordoba', 'liga1', 8]];
@@ -14,6 +14,11 @@ ok(L.length >= 20 && L.some(x => x.comp === 'cuyo'), 'grupo con ' + L.length + '
 ok(!L.some(x => x.comp === 'patagonia'), 'Patagonia (7 clubes) queda afuera');
 ok(L.filter(x => x.copa).every(x => { const c = D.CUPS.find(y => y.id === x.comp); return c.clubs.every(id => D.TM[id]) && (D.CUP_META[c.id].fmts || []).includes(x.fmt); }), 'copas: todos sus clubes con ficha y solo formatos que la copa ofrece');
 ok(L.filter(x => !x.copa).every(x => { const d = D.DIVS.find(y => y.id === x.comp); return d.ok && d.teams.every(t => D.TM[t.id]); }), 'divisiones: habilitadas y con todos sus clubes');
+{ const dias = Array.from({ length: 120 }, (_, i) => X.desafioDe(X.sumar('2026-12-28', i), D)), h = dias.filter(d => d.hist);
+  ok(H.lista().every(t => h.some(d => d.comp === t.id)) && h.every(d => d.n === 10 && d.fmt === 'liga1'), 'los ' + H.lista().length + ' campeonatos históricos rotan desde el 28/12, con 10 clubes a 1 rueda');
+  ok(!X.grupo(D).some(x => x.hist) && ['2026-12-26', '2026-12-27'].map(f => X.desafioDe(f, D).comp).join() === 'uy1,ar1', 'el de hoy y el de mañana no cambian');
+  const f = '2027-01-03', now = Date.now; Date.now = () => Date.parse(f + 'T15:00:00Z'); const r = { comp: 'h09', fmt: 'liga1', n: 10, mix: 1, desafio: f }, Z = X.datosPara(r, D), o = [X.datosPara({ ...r, mix: 0 }, D), X.datosPara({ ...r, comp: 'h73' }, D), X.datosPara({ ...r, desafio: '2027-01-01' }, D), X.datosPara(null, D)]; Date.now = now;
+  ok(Z !== D && Z.INTL.find(c => c.id === 'h09').clubs.includes('velez') && !D.INTL.some(c => c.id === 'h09') && o.every(x => x === D), 'el servidor acepta el histórico solo como desafío del día'); }
 let malos = [], repes = 0, comps = new Set();
 for (let i = 0; i < 730; i++) {
   const f = X.sumar('2026-11-01', i), d = X.desafioDe(f, D), e = X.desafioDe(X.sumar(f, 1), D);
