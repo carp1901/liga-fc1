@@ -24,6 +24,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
       CAR = car; await cxSeason(); post({ a: 'pause', v: 1 }); render();
     });
     await p.waitForTimeout(400);
+    await p.evaluate(() => { if (DRW) drawClose(); });   // según el puesto que salió al azar, Racing puede jugar una copa y se abre el sorteo: se cierra, como haría el DT
     const nav = await p.evaluate(() => ({ t: [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()), cur: PGN.cur, x: [...document.querySelectorAll('#pgs>.pg')].map(s => s.dataset.p) }));
     ok(nav.t.join('|') === 'Club|Plantel|Partido|Competición|Extras' && nav.x.join('') === '30124' && nav.cur === 1, 'menú: ' + nav.t.join(' · ') + ', y arranca en Partido');
     await foto(p, '0-menu');
