@@ -22,9 +22,14 @@ No jugaron la edición 2026: están en su copa regional y no en estos 245. Van e
 
 ## Escudos y colores
 - `escudo` = propio: sale de la ficha del club en Soloascenso, y los dos colores salen del escudo.
+- También propio, sumados el 26/12/2026 y verificados por club y ciudad (76 siguen sin escudo confirmado):
+  - Base de Datos del Fútbol Argentino (bdfa.com.ar): 25 de Mayo (TRH), Alianza Futbolística, At. Alderetes, Def. Valeria del Mar, El Fortín, Independiente (SC) y San Martín (Bañado).
+  - Transfermarkt: As. Cristiana (JI), Canalense, Ciclón Racing, La Fraternidad, Palmira, SOMRA, Sp. Baradero y Sp. Suardi.
+  - Wikimedia Commons: Argentino (MJ), Belgrano (Paraná), Est. Experimental y Quilmes (MdP).
+  - Descartados por resolución (unos 40 píxeles): Presidente Roca y Coronel Fontana.
 - `escudo` = genérico: no se encontró. El juego dibuja uno y los colores son inventados.
 
-## Argentino del Interior y Regional en el modo carrera (27/12/2026)
+## Argentino del Interior y Regional en el modo carrera (26/12/2026)
 
 Los 64 participantes por región están en `INT27` (`public/data.js`) y las reglas en `public/engine.js` (`catsInter`, `zonInter`, `zonReg`, `interClose`).
 
