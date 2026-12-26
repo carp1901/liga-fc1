@@ -10,7 +10,7 @@ const T=[
 {id:'h06',anio:2006,nombre:'Apertura 2006',fmt:'liga1',desc:'El Estudiantes de Verón y Simeone, campeón en un desempate.',clubes:'estudiantes boca river independiente arsenal lanus velez rosario sanlorenzo racing gimnasiajujuy belgrano gimnasia nuevachicago banfield argentinos colon godoycruz newells quilmes'},
 {id:'h09',anio:2009,nombre:'Clausura 2009',fmt:'liga1',desc:'Vélez y el Huracán de Pastore, hasta la última fecha.',clubes:'velez huracan lanus colon racing estudiantes gimnasia river godoycruz rosario sanlorenzo banfield tigre boca newells independiente sanmartintuc arsenal gimnasiajujuy argentinos'}
 ];
-const V=/*V*/{"h73":"64d54b6034c3","h80":"84785bde656e"}/*V*/;   // versión (hash) de cada archivo de planteles: la escribe tools/historico.js. Sin versión, el torneo no se ofrece.
+const V=/*V*/{"h73":"64d54b6034c3","h80":"84785bde656e","h97":"f9edd08b13d9","h06":"7da8f721e71a","h09":"670125013d2a"}/*V*/;   // versión (hash) de cada archivo de planteles: la escribe tools/historico.js. Sin versión, el torneo no se ofrece.
 const GRUPO={POR:'POR',LD:'DEF',DFC:'DEF',LI:'DEF',MCD:'MED',MC:'MED',MO:'MED',MD:'MED',MI:'MED',ED:'DEL',EI:'DEL',DC:'DEL'};
 T.forEach(t=>{t.clubes=t.clubes.split(' ');t.ids=t.clubes.map(c=>t.id+'_'+c)});
 const lista=()=>T.filter(t=>V[t.id]),de=x=>T.find(t=>t.id==String(x||'').replace(/^cup:/,'').split('_')[0])||null;

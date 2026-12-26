@@ -34,17 +34,26 @@ async function recorrido(browser, nom, op, id, club, real) {
   ok(libre === await p.evaluate(() => S.total), nom + ': una fecha libre por jornada (cantidad impar de clubes)');
   await hasta("r=>r.phase=='end'"); await p.waitForFunction(() => S && S.phase === 'end', null, { timeout: 15000 }); await p.waitForTimeout(700);
   const f = await p.evaluate(() => ({ t: titLine(S), pj: S.table.map(q => (q.w || 0) + (q.d || 0) + (q.l || 0)), txt: document.body.innerText, ch: (() => { const v = { ...S, champ: S.me.team }; const i = champInfo(v); return [i.title, i.season, !!i.dsf] })(), pend: [localStorage.pendTit || '', localStorage.pendCar || ''].join('') }));
-  ok(/Terminaste \d+\.º/.test(f.t) && f.t.includes(real) && f.txt.includes(real), nom + ': al final muestra tu puesto al lado del real');
+  ok(/Terminaste [1-9]\d*\.º/.test(f.t) && f.t.includes(real) && f.txt.includes(real), nom + ': al final muestra tu puesto al lado del real');
   ok(/^Campeón del Torneo Metropolitano 19\d\d$/.test(f.ch[0]) && f.ch[1] === +('19' + id.slice(1)) && !f.ch[2], nom + ': el festejo y la carta llevan el torneo y el año');
   ok(!posts.length && !/h\d\d_/.test(f.pend), nom + ': nada se envía ni queda pendiente para rankings o perfil');
   ok(!errs.length, nom + ': sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
   await ctx.close();
 }
+// los demás torneos: abren, arrancan con su plantel y arman 19 fechas sin libre
+async function otros(browser) {
+  const p = await (await browser.newContext(devices['Pixel 5'])).newPage(), errs = []; p.on('pageerror', e => errs.push(String(e))); await p.addInitScript(() => { localStorage.intro = '1'; });
+  for (const [id, club, fig] of [['h97', 'river', 'Enzo Francescoli'], ['h06', 'estudiantes', 'Juan Sebastián Verón'], ['h09', 'velez', 'Maximiliano Moralez']]) {
+    await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => { goHome(); goM('m27') }); await p.click('#bhist'); await p.click(`[data-hs="${id}"]`); await p.waitForSelector('#m43:not([hidden])'); await p.click(`[data-hc="${id}_${club}"]`); await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
+    ok(await p.evaluate(f => S.me.sq.some(x => x.n === f) && S.total === 19 && ENG.rooms[room].order.length === 20 && !ENG.rooms[room].fx.flat(2).includes(null), fig), id + ': arranca con ' + fig + ', 20 clubes y 19 fechas');
+  }
+  ok(!errs.length, 'los otros tres torneos, sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
+}
 (async () => {
   const srv = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: String(PORT), DATABASE_URL: '' }, stdio: ['ignore', 'pipe', 'pipe'] });
   await new Promise((res, rej) => { srv.stdout.on('data', d => { if (/localhost/.test(d)) res(); }); setTimeout(() => rej(new Error('server no arrancó')), 20000); });
   const browser = await chromium.launch();
-  try { await Promise.all([recorrido(browser, 'celular', devices['Pixel 5'], 'h73', 'huracan', 'En 1973 Huracán salió campeón.'), recorrido(browser, 'escritorio', { viewport: { width: 1280, height: 800 } }, 'h80', 'argentinos', 'En 1980 Argentinos Jrs. salió 2.º.')]); }
+  try { await Promise.all([recorrido(browser, 'celular', devices['Pixel 5'], 'h73', 'huracan', 'En 1973 Huracán salió campeón.'), recorrido(browser, 'escritorio', { viewport: { width: 1280, height: 800 } }, 'h80', 'argentinos', 'En 1980 Argentinos Jrs. salió 2.º.'), otros(browser)]); }
   finally { await browser.close(); srv.kill(); }
   console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

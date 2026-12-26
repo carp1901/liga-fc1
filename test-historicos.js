@@ -7,7 +7,7 @@ E.CFG.offline = true; E.CFG.externalClock = true; E.CFG.fastWaits = true;
 const L = H.lista(), antes = { tm: Object.keys(D.TM).length, cups: JSON.stringify(D.CUPS), river: JSON.stringify(D.rawSquad ? D.rawSquad('river') : D.squad('river')), riv: JSON.stringify(CL.RIV.river) };
 let al = 1; try { execFileSync(process.execPath, ['tools/historico.js', '--check'], { cwd: __dirname, stdio: 'pipe' }); } catch (e) { al = 0; }
 ok(al, 'los archivos generados están al día con los CSV');
-ok(L.length >= 2 && L.some(t => t.id === 'h73') && L.some(t => t.id === 'h80'), 'torneos disponibles: ' + L.map(t => t.nombre).join(', '));
+ok(L.length === 5, 'torneos disponibles: ' + L.map(t => t.nombre).join(', '));
 H.alta(D, CL); H.alta(D, CL);
 ok(D.INTL.filter(c => c.hist).length === L.length && JSON.stringify(D.CUPS) === antes.cups, 'alta una sola vez y sin tocar las copas regionales');
 const CANT = { h73: [17, 34], h80: [19, 38], h97: [20, 19], h06: [20, 19], h09: [20, 19] };
