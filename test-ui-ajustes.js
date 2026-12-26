@@ -146,24 +146,24 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       goM('m26'); r.pers = document.querySelectorAll('#m26 .rowc').length;
       goM('m27'); r.suelto = document.querySelectorAll('#m27 .rowc').length;
       buildCups(); goM('m3'); const c = DATA.CUPS.find(x => x.id == 'sur'), card = document.querySelector('#m3 [data-cup=sur]');
-      r.escudos = card && card.querySelectorAll('.cuc > *').length == c.clubs.filter(id => TM[id]).length && /conurbano/.test(card.textContent);
+      r.escudos = card && card.querySelectorAll('.cuc .cw').length == c.clubs.filter(id => TM[id] && !TM[id].sinEsc).length && c.clubs.some(id => TM[id].sinEsc) == /y más/.test(card.textContent) && /conurbano/.test(card.textContent);
       goHome(); goM('m18'); goM('m26'); goM('m27'); goM('m26'); goM('m27');
       const back = () => { document.querySelector('#' + currentMenu() + ' .bk').click(); return currentMenu() };
       r.volver = [back(), back(), back()].join(','); return r });
     ok(mn.clasico == 2 && mn.pers == 2 && mn.suelto == 3, 'Modo clásico, Personalizado y Torneo suelto con tarjetas y resumen');
-    ok(mn.escudos, 'copa barrial: resumen y todos los escudos de sus clubes');
+    ok(mn.escudos, 'copa barrial: resumen y los escudos de sus clubes (los que no tienen escudo propio van en «y más»)');
     ok(mn.volver == 'm26,m18,m0', 'volver no rebota entre pantallas: ' + mn.volver);
     // logros: cada uno de los del servidor tiene dibujo, la grilla muestra todos y tocar uno abre su ficha
     const LGS = require('./shared/logros').calcular([{ club: 'boca', modalidad: 'clasico', competicion: 'ar1', formato: 'copa', participantes: 16, campeon: true }], { tier: () => 0 });
     const lg = await p.evaluate(L => { goM('m20'); const o = document.querySelector('#pfb'); o.innerHTML = lgGrid(L, 'own'); const sin = L.filter(x => !LG_ART[x.icono]).map(x => x.id);
       o.querySelector('[data-lg="own:copero"]').click(); const f = document.querySelector('#lgsheet'); const r = { n: o.querySelectorAll('.lgc').length, ok: o.querySelectorAll('.lgc.ok').length, sin, ficha: !!f && !f.hidden && /Copero/.test(f.textContent) }; f.hidden = true; return r }, LGS);
     ok(lg.n == LGS.length && lg.ok == 2 && !lg.sin.length && lg.ficha, 'logros: ' + lg.n + ' en la grilla, ' + lg.ok + ' desbloqueados, todos con dibujo' + (lg.sin.length ? ' (faltan: ' + lg.sin + ')' : '') + ', la ficha abre');
-    // Etapa 2 · elegidor de la carrera (m25): chips y buscador filtran sin redibujar
+    // Etapa 2 · elegidor de la carrera (m25): categorías desplegables (arrancan cerradas, se abre una por vez) y buscador que abre lo que encuentra
     const cx = await p.evaluate(() => { goHome(); cxTeamsOpen(); cxPick('me'); const r = {}, vis = () => [...document.querySelectorAll('#cxpl .cbx')].filter(b => b.offsetParent).length;
-      r.todos = vis(); document.querySelector('[data-cgg="cx|0"]').click(); r.primera = vis(); r.div0 = CXD[0].teams.length;
+      r.todos = document.querySelectorAll('#cxpl .cbx').length; r.ini = vis(); document.querySelector('[data-cgg="cx|1"]').click(); r.seg = vis(); document.querySelector('[data-cgg="cx|0"]').click(); r.primera = vis(); r.div0 = CXD[0].teams.length; r.div1 = CXD[1].teams.length;
       const i = document.querySelector('[data-cgq=cx]'); i.value = 'river'; i.dispatchEvent(new Event('input', { bubbles: true })); r.river = vis();
-      i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); document.querySelector('[data-cgg="cx|-1"]').click(); return r });
-    ok(cx.todos > 100 && cx.primera == cx.div0 && cx.river >= 1 && cx.river <= 2, 'elegir club (carrera): chips por categoría y buscador filtran (' + cx.todos + ' → ' + cx.primera + ' → ' + cx.river + ')');
+      i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); r.vuelve = vis(); document.querySelector('[data-cgg="cx|0"]').click(); r.fin = vis(); return r });
+    ok(cx.todos > 100 && cx.ini == 0 && cx.seg == cx.div1 && cx.primera == cx.div0 && cx.river >= 1 && cx.river <= 2 && cx.vuelve == cx.div0 && cx.fin == 0, 'elegir club (carrera): categorías desplegables y buscador (' + cx.todos + ' → ' + cx.primera + ' → ' + cx.river + ')');
     // Etapa 2 · rankings con API simulada: podio, filas en tarjetas y fila fija de «tu club»
     const J = o => ({ contentType: 'application/json', body: JSON.stringify(o) }), RC = Object.keys(await p.evaluate(() => TM)).slice(0, 14);
     await p.route('**/api/ranking?*', r => r.fulfill(J({ enabled: true, total: 40, rows: RC.map((c, i) => ({ pos: i + 1, club: c, nombre: 'Club ' + i, titulos: 14 - i, ultimo: '2026-11-01' })) })));
@@ -185,7 +185,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     // acento del juego: el engranaje de la partida también cambia la paleta
     await p.evaluate(() => goHome()); await p.evaluate(async () => { await offline(); });
     await p.waitForFunction(() => S && S.phase === 'pick', null, { timeout: 15000 });
-    await p.waitForSelector('#pk .cgr', { timeout: 10000 });
+    await p.waitForSelector('#pk .cgh', { timeout: 10000 }); await p.evaluate(() => document.querySelector('#pk .cgh').click()); await p.waitForSelector('#pk .cgr:not([hidden])', { timeout: 10000 });
     // Etapa 2 · elección de club en la partida: 3 por fila en el celular y tocar un club lo elige
     ok(await p.evaluate(() => getComputedStyle(document.querySelector('#pk .cgr')).gridTemplateColumns.split(' ').length == 3), 'elegir club en la partida: 3 recuadros por fila en el celular');
     ok(await p.evaluate(() => { const t = document.querySelector('#pk .cbx'), a = t.getBoundingClientRect(), c = t.querySelector('.cw').getBoundingClientRect(), n = t.querySelector('.cbn').getBoundingClientRect(); return Math.abs((c.top - a.top) - (a.bottom - n.bottom)) <= 3; }), 'recuadros de club: escudo y nombre centrados en alto');

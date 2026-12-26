@@ -27,8 +27,8 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'libertador
     ok(/Copa Libertadores 2026/.test(m4.tit) && m4.fmt && m4.cnp && /final a partido único/.test(m4.info || ''), 'formato fijo: sin selector de formato ni cantidad, con el aviso del formato');
     ok(m4.grupos === 32 && /Grupo A/.test(m4.h) && /Grupo H/.test(m4.h), 'los 32 clubes agrupados del Grupo A al H');
     await foto(p, '2-grupos');
-    await p.evaluate(() => { const b = document.querySelector('#cg [data-tm="br_flamengo"]'); b.scrollIntoView({ block: 'center' }) }); await foto(p, '3-grupo-a');
-    await p.click('#cg [data-tm="rosario"]');
+    await p.evaluate(s => { const c = document.querySelector(s).closest('.cgr'); if (c && c.hidden) c.parentElement.querySelector('.cgh').click(); }, '#cg [data-tm="br_flamengo"]'); await p.evaluate(() => { const b = document.querySelector('#cg [data-tm="br_flamengo"]'); b.scrollIntoView({ block: 'center' }) }); await foto(p, '3-grupo-a');
+    await p.evaluate(s => { const c = document.querySelector(s).closest('.cgr'); if (c && c.hidden) c.parentElement.querySelector('.cgh').click(); }, '#cg [data-tm="rosario"]'); await p.click('#cg [data-tm="rosario"]');
     await p.waitForFunction(() => typeof S !== 'undefined' && S && S.cfg && S.cfg.div === 'cup:libertadores' && ['pre', 'lobby', 'play', 'live'].includes(S.phase), null, { timeout: 15000 });
     const v = await p.evaluate(() => ({ fmt: S.cfg.fmt, legs: S.cfg.legs, fu: S.cfg.fu, n: S.cfg.n, me: S.me && S.me.team }));
     ok(v.fmt === 'grupos' && v.legs === 2 && v.fu === 1 && v.n === 32 && v.me === 'rosario', 'arranca con Rosario Central, grupos de 32, ida y vuelta y final única');

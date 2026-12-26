@@ -14,6 +14,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       const ctx = await browser.newContext(opt), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e)));
       const foto = n => SHOTS ? p.screenshot({ path: path.join(SHOTS, tam + '-' + n + '.png') }) : null;
       const est = () => p.evaluate(() => ({ t: $('#ct4').textContent, q: $('#cgt').textContent, f: $('#cfi').textContent, clubes: [...document.querySelectorAll('#cg [data-tm]')].map(b => b.dataset.tm), txt: $('#cg').textContent, on: (document.querySelector('#cixf .on') || {}).textContent, vis: !$('#cix').hidden, sel: !$('#cixf').hidden, ancho: document.documentElement.scrollWidth <= innerWidth + 1 }));
+      // la lista larga viene con las categorías cerradas: abre la del club antes de tocarlo
+      const elige = async sel => { await p.evaluate(q => { const c = document.querySelector(q).closest('.cgr'); if (c && c.hidden) c.parentElement.querySelector('.cgh').click(); }, sel); await p.click(sel); };
       const avanza = cond => p.evaluate(async cond => {
         ENG.CFG.fastWaits = true; post({ a: 'pause', v: 0 }); const R = ENG.rooms[room], me = R.order.find(q => !R.pl[q].bot), T = R.pl[me].team, f = new Function('R', 'return ' + cond);
         for (let t = 0; t < 3e6 && !f(R) && R.phase !== 'end'; t++) {
@@ -33,12 +35,12 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       await p.click('#cixo'); e = await est();
       ok(/Elegí tu equipo/.test(e.q) && !e.sel && e.clubes.includes('huracan') && !e.clubes.includes('argentinos') && e.clubes.includes('br_flamengo') && !e.clubes.some(id => /hist|^h\d/.test(id)), 'jugar con otro equipo: clubes del juego que no están en la previa');
       await foto('2-tu-equipo');
-      await p.click('#cg [data-tm=huracan]'); e = await est();
+      await elige('#cg [data-tm=huracan]'); e = await est();
       ok(/A quién reemplaza/.test(e.q) && e.clubes.length === 19, 'después se elige a quién reemplaza');
       await foto('3-reemplaza');
       await p.evaluate(() => document.querySelector('#m4 .bk').click()); e = await est(); ok(/Elegí tu equipo/.test(e.q), '«volver» deshace un paso');
       await p.evaluate(() => document.querySelector('#m4 .bk').click()); e = await est(); ok(/Elegí tu club/.test(e.q) && e.ancho, 'otro «volver» deja la pantalla como al principio, sin desbordes');
-      await p.click('#cixo'); await p.click('#cg [data-tm=huracan]'); await p.click('#cg [data-tm=br_botafogo]');
+      await p.click('#cixo'); await elige('#cg [data-tm=huracan]'); await elige('#cg [data-tm=br_botafogo]');
       await p.waitForFunction(() => typeof S !== 'undefined' && S && S.phase === 'pre', null, { timeout: 15000 });
       await p.evaluate(() => { post({ a: 'pause', v: 1 }); goPg(2, true); }); await p.waitForTimeout(700);
       const pg = () => p.evaluate(() => ({ me: S.me && S.me.team, rn: S.rn, tb: document.querySelector('#tb').innerText, hd: document.querySelector('#hd').innerText, ancho: document.documentElement.scrollWidth <= innerWidth + 1 }));
@@ -59,7 +61,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
       await p.evaluate(() => { buildCups(); buildIntl(); openCup('sudamericana'); }); await p.click('#cixf [data-cix=p]'); e = await est();
       ok(e.clubes.length === 32 && /Bolivia/.test(e.txt) && /Venezuela/.test(e.txt) && !/Argentina|Brasil/.test(e.txt) && /partido único/.test(e.f), 'Sudamericana: 32 clubes de 8 países, a partido único');
       await foto('6-sudamericana');
-      await p.click('#cixf [data-cix=g]'); await p.click('#cixo'); await p.click('#cg [data-tm=huracan]'); await p.click('#cg [data-tm=cl_palestino]');
+      await p.click('#cixf [data-cix=g]'); await p.click('#cixo'); await elige('#cg [data-tm=huracan]'); await elige('#cg [data-tm=cl_palestino]');
       await p.waitForFunction(() => typeof S !== 'undefined' && S && S.phase === 'pre', null, { timeout: 15000 });
       const s = await p.evaluate(() => { post({ a: 'pause', v: 1 }); return { me: S.me.team, gr: S.grp, real: DATA.INTL.find(c => c.id === 'sudamericana').grupos, l3: S.cfg.l3 }; });
       ok(s.me === 'huracan' && s.real.every((z, i) => z.every((id, j) => s.gr[i].includes(id === 'cl_palestino' ? 'huracan' : id))) && s.l3.length === 8, 'Huracán por Palestino: el resto de los grupos no cambia');

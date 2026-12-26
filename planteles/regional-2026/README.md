@@ -39,4 +39,18 @@ No jugaron la edición 2026; están por pedido del dueño. Van en `completo.csv`
 
 ## Escudos y colores
 - `escudo` = propio: sale de la ficha del club en Soloascenso, y los dos colores salen del escudo.
+- También propio, sumados el 26/12/2026 y verificados por club y ciudad (76 siguen sin escudo confirmado):
+  - Base de Datos del Fútbol Argentino (bdfa.com.ar): 25 de Mayo (TRH), Alianza Futbolística, At. Alderetes, Def. Valeria del Mar, El Fortín, Independiente (SC) y San Martín (Bañado).
+  - Transfermarkt: As. Cristiana (JI), Canalense, Ciclón Racing, La Fraternidad, Palmira, SOMRA, Sp. Baradero y Sp. Suardi.
+  - Wikimedia Commons: Argentino (MJ), Belgrano (Paraná), Est. Experimental y Quilmes (MdP).
+  - Descartados por resolución (unos 40 píxeles): Presidente Roca y Coronel Fontana.
 - `escudo` = genérico: no se encontró. El juego dibuja uno y los colores son inventados.
+
+## Argentino del Interior y Regional en el modo carrera (26/12/2026)
+
+Los 64 participantes por región están en `INT27` (`public/data.js`) y las reglas en `public/engine.js` (`catsInter`, `zonInter`, `zonReg`, `interClose`).
+
+- **Anunciado para 2027:** 64 clubes en 8 regiones de 8, todos contra todos y playoffs, ascensos al Federal A y 16 descensos al Regional ([Wikipedia](https://es.wikipedia.org/wiki/Torneo_Argentino_del_Interior), [Ascenso del Interior](https://www.ascensodelinterior.com.ar/noticias/36991/torneo-argentino-del-interior-2027:-listado-de-equipos-participantes-hasta-el-momento)).
+- **Con lugar asegurado (16):** los 12 ascendidos del Regional 2026 y los 4 descendidos del Federal A.
+- **Adaptación del juego:** los otros 48. Primero, los que pidieron su plaza según la prensa; donde faltaban, los que más lejos llegaron en el Regional 2026. No había lista oficial al armarlo.
+- **También adaptación:** la fase final (los dos primeros de cada región a octavos, los cuatro que ganan cuartos suben), los 4 descensos del Federal A (los 2 últimos de cada grupo de la Reválida) y el tamaño de los grupos del Regional (4 o 5 clubes de la misma región, 8 o 16 clasificados, llave a ida y vuelta y ascenso de los dos finalistas).

@@ -112,7 +112,7 @@ console.log('\n== Pases entre clubes de la IA');
   const tam = Object.values(cA.rosters).map(r => r.length), cajas = Object.values(cA.mk.caja);
   // Mínimo 20 (E5); un club que arranca con menos (Pacífico (GA), 19 reales en 2027) no baja de lo que tenía: la regla se aplica al cierre.
   ok(Object.entries(cA.rosters).every(([id, r]) => r.length >= Math.min(20, tam0[id])) && Math.max(...tam) <= 32 && cajas.every(c => c >= 0), 'planteles entre ' + Math.min(...tam) + ' y ' + Math.max(...tam) + ', ninguno por debajo de 20 (o de lo que tenía) y ninguna caja en negativo');
-  const lv = id => cA.cats.findIndex(c => c.teams.includes(id)); const LV = [0, 1, 2, 2, 3, 4];
+  const lv = id => cA.cats.findIndex(c => c.teams.includes(id)); const LV = [0, 1, 2, 2, 3, 4, 3, 4];
   ok(L.every(x => Math.abs(LV[lv(x[3])] - LV[lv(x[4])]) <= 1 && x[6] && x[2]), 'cada pase es entre divisiones vecinas y queda anotado con el puesto');
   const cB = JSON.parse(copia); E.mkIA(cB, 'pre'); E.loadSquads && E.loadSquads(cA.rosters);
   ok(JSON.stringify(cB.mk.log) === JSON.stringify(cA.mk.log), 'mismos pases con la misma carrera (deterministas)');

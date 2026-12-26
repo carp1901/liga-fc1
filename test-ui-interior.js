@@ -20,10 +20,10 @@ async function recorrido(browser, nom, op, id, club, n, fmt, titulo) {
   if (reg) {
     const ped = () => p.evaluate(() => performance.getEntriesByType('resource').filter(e => /crests\/ra_/.test(e.name)).length);
     await p.waitForTimeout(600); const n0 = await ped(); ok(n0 < 110, nom + ': los escudos se piden al verlos (' + n0 + ' de 135)');
-    await p.click('#cg [data-cgg="cup|7"]'); await p.waitForTimeout(900); await foto('3b-patagonia');
+    await p.click('#cg [data-cgg="cup|7"]'); await p.evaluate(() => document.querySelector('#cg [data-tm="ra_boxingclub"]').scrollIntoView({ block: 'center' })); await p.waitForTimeout(900); await foto('3b-patagonia');
     ok(await p.evaluate(() => { const v = [...document.querySelectorAll('#cg [data-tm]')].filter(b => b.offsetParent); return v.length === 39 && CRS.ra_boxingclub === 'ok' && !!v.find(b => b.dataset.tm === 'ra_boxingclub').querySelector('img') && performance.getEntriesByType('resource').every(e => !/crests\/ra_radatilly/.test(e.name)); }), nom + ': el filtro por región muestra los 39 de la Patagonia; sin escudo no se pide nada');
   }
-  await p.click(`#cg [data-tm="${club}"]`); if (reg) { await p.waitForSelector('#m5:not([hidden])'); await p.click('#rvf2'); await foto('3c-rivales'); await p.click('#rvc2'); }
+  await p.evaluate(s => { const c = document.querySelector(s).closest('.cgr'); if (c && c.hidden) c.parentElement.querySelector('.cgh').click(); }, `#cg [data-tm="${club}"]`); await p.click(`#cg [data-tm="${club}"]`); if (reg) { await p.waitForSelector('#m5:not([hidden])'); await p.click('#rvf2'); await foto('3c-rivales'); await p.click('#rvc2'); }
   await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
   ok(await p.evaluate(([c, n, f]) => S.me.team === c && S.me.sq.length >= 16 && S.cfg.fmt === f && ENG.rooms[room].order.length === n && CRS[c] === 'ok', [club, eq, fmt]), nom + ': arranca con su plantel y su escudo');
   await foto('4-previa'); const hasta = hastaDe(p); await hasta("r=>r.phase=='lobby'&&r.round>=1"); await p.waitForFunction(() => { const c = careerGet()[0]; return c && SAVEDAT >= c.at && ENG.rooms[room].round >= 1 }, null, { timeout: 15000 }); await foto('5-tabla');

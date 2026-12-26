@@ -20,6 +20,8 @@ car.dtn = 'Profe Test';
 const v0 = E.dtView(JSON.parse(JSON.stringify(car)));
 ok(v0.dt.aldosivi === D.DTS.aldosivi && v0.dt.racing === null && Object.keys(v0.dtr).length === 0, 'al empezar: DT reales en cada club, tu club sin DT de la IA y el ranking vacío');
 ok(!car.dt, 'una carrera nueva no guarda DT hasta el primer cierre (las viejas tampoco: arrancan ahí)');
+// Fuerza con los planteles que juegan la temporada: después del cierre ya están cargados los de la siguiente.
+const lista = E.careerCfg(car).teams.slice(), fz = Object.fromEntries(lista.map(id => [id, E.preNum(id, E.careerTeamAdj(car))]));
 const c1 = cerrar(car);
 const yo = c1.dtr['yo:Profe Test'];
 ok(yo && yo[0] === 'Profe Test' && yo[1] === 1 && yo[5] === 'racing' && yo[8] === 1, 'vos aparecés en el ranking con tu nombre de DT: ' + JSON.stringify(yo));
@@ -33,7 +35,6 @@ ok(c1.dt.racing === null, 'tu club sigue sin DT de la IA');
 ok(c1.dtm.l.filter(m => m[0] === 'd').every(m => c1.dt[m[2]] !== m[1]), 'un club no vuelve a contratar al DT que acaba de echar');
 
 console.log('\n== Puntaje (caso armado)');
-const lista = E.careerCfg(car).teams.slice(), fz = Object.fromEntries(lista.map(id => [id, E.teamStrength(id, { teamAdj: E.careerTeamAdj(car) })]));
 const esp = lista.slice().sort((a, b) => fz[b] - fz[a] || (a < b ? -1 : 1)), id = lista.find(x => x !== 'racing' && D.DTS[x] && !c1.tit.some(t => t[0] === 2027 && t[2] === x)), n = lista.length;
 const r = Object.values(c1.dtr).find(q => q[0] === D.DTS[id]);
 const rend = Math.max(0, Math.min(10, (esp.indexOf(id) - lista.indexOf(id)) / (n - 1) * 20)), h = c1.ht.ar1.t[id];

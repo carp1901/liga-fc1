@@ -75,7 +75,8 @@ ok(E.realNew({ me: { club: 'muniz' } }).error, 'Muñiz no se puede elegir para u
 console.log('\n== Carreras guardadas antes del cambio (tamaños de 2026)');
 { // B Metro 22, Federal A 37 y Promocional 17, con los clubes que hoy están archivados: tienen que seguir cerrando temporadas.
   let car = E.realNew({ me: { club: 'quilmes' } }); const cat = d => car.cats.find(c => c.div === d), hoy = { ...car.rosters };
-  cat('ar5').teams.push('santamarina'); cat('ar6').teams.push('muniz'); car.zones.ar5[0].push('santamarina'); car.zones.ar6[1].push('muniz'); const b = cat('ar3').teams, fuera = b.pop(); delete hoy[fuera];
+  cat('ar5').teams.push('santamarina'); cat('ar6').teams.push('muniz'); car.zones.ar5[0].push('santamarina'); car.zones.ar6[1].push('muniz'); // se guardó con seis categorías: el Interior y el Regional se suman al cerrar la primera temporada (181 y no 182: Santamarina ya está en el Federal A)
+  car.cats.splice(6).forEach(c => c.teams.forEach(id => delete hoy[id])); car.k = 6; car.fmts = car.fmts.slice(0, 6); for (const k of ['ar7', 'ar8']) delete car.zones[k]; delete car.zn; delete car.zg; const b = cat('ar3').teams, fuera = b.pop(); delete hoy[fuera];
   for (const id of ['santamarina', 'muniz']) hoy[id] = D.squadMode(id, false).map((p, i) => ({ ...p, uid: id + '-' + i })); car.rosters = hoy; car.season = 2026;
   const tam = car.cats.map(c => c.teams.length).join(); let bien = tam === '30,36,22,37,28,17', det = '';
   for (let y = 0; y < 2 && bien; y++) {
@@ -84,7 +85,7 @@ console.log('\n== Carreras guardadas antes del cambio (tamaños de 2026)');
     ids.splice(ids.indexOf(ids.filter(id => zona.includes(id))[10]) + 1, 0, yo);
     const r = E.careerClose(car, ids.map((id, i) => ({ id, pj: 0, gf: 100 - i, ga: i, pts: 1000 - i * 10, g: 50 - i, e: 0, p: 0 })));
     if (r.error) { bien = false; det = r.error; break } car = r.car;
-    bien = car.cats.map(c => c.teams.length).join() === tam && Object.entries(car.zones).every(([d, Z]) => Z.flat().length === cat(d).teams.length); det = Object.entries(car.zones).map(([d, Z]) => d + ' ' + Z.map(z => z.length).join('/')).join(', '); }
+    bien = car.cats.map(c => c.teams.length).join() === tam + ',64,181' && Object.entries(car.zones).every(([d, Z]) => Z.flat().length === cat(d).teams.length); det = Object.entries(car.zones).map(([d, Z]) => d + ' ' + Z.map(z => z.length).join('/')).join(', '); }
   ok(bien, '2 cierres sin perder clubes: ' + det);
   const L = E.rzlOf('ar3', 22).find(z => z.k === 'D'), N = E.rzlOf('ar3', 23).find(z => z.k === 'D');
   ok(L.a === 21 && L.b === 22 && N.a === 22 && N.b === 23, 'la leyenda de descenso de la B Metro marca siempre los 2 últimos'); }

@@ -26,7 +26,7 @@ async function recorrido(cual, browser, errs) {
     // buscador intacto mientras corre el reloj y aunque el rival elija
     await A.click('#rnd [data-cgq]'); await A.keyboard.type('boc'); const t1 = await A.evaluate(() => +$('#rnd .mmt').textContent);
     await foto(A, '2-club');
-    await B.click('#rnd [data-mmc="uy_nacional"]'); await A.waitForFunction(() => S.mm.riv.t == 'uy_nacional'); await A.waitForTimeout(1200);
+    await B.evaluate(s => { const c = document.querySelector(s).closest('.cgr'); if (c && c.hidden) c.parentElement.querySelector('.cgh').click(); }, '#rnd [data-mmc="uy_nacional"]'); await B.click('#rnd [data-mmc="uy_nacional"]'); await A.waitForFunction(() => S.mm.riv.t == 'uy_nacional'); await A.waitForTimeout(1200);
     const q = await A.evaluate(() => { const i = $('#rnd [data-cgq]'); return { v: i.value, f: document.activeElement === i, n: +$('#rnd .mmt').textContent, vis: [...document.querySelectorAll('#rnd .cbx')].filter(b => !b.hidden && b.offsetParent).length, riv: $('#rnd .mmcab').textContent, tot: document.querySelectorAll('#rnd .cbx').length }; });
     ok(q.v == 'boc' && q.f && q.n < t1 && q.vis >= 1 && q.vis < 6, 'el buscador no pierde el texto ni el foco mientras corre el tiempo (' + t1 + ' → ' + q.n + ' s)');
     ok(q.tot == 199 && /Nacional/.test(q.riv), 'están los 199 clubes y se ve el club del rival');
