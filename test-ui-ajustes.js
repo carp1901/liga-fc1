@@ -205,7 +205,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.waitForSelector('#pk [data-rvr]', { timeout: 10000 }); await p.click('#pk [data-rvr]');
     await p.waitForFunction(() => S && S.phase !== 'pick' && S.nf && document.querySelector('#tb .tbl'), null, { timeout: 20000 });
     const tb2 = await p.evaluate(() => { const ths = [...document.querySelectorAll('#tb .tbl th')].map(x => x.textContent), h = document.createElement('div'); h.innerHTML = nfHtml(S, S.me); const f = h.querySelector('.vx:not(.vxd)');
-      return { dg: ths.includes('DG') && ths.indexOf('DG') == ths.indexOf('Pts') - 1 && ths[ths.length - 1] == 'Últ. 5', zona: !!document.querySelector('#tb .tbl tr[data-z]'), nf: !!f && f.children[1].classList.contains('cw') && f.children[2].textContent == 'VS' && !!f.querySelector('.nm.l small') } });
+      return { dg: ths.includes('DG') && ths.indexOf('DG') == ths.indexOf('Pts') - 1 && ths[ths.length - 1] == 'Últ. 5', zona: !!document.querySelector('#tb .tbl tr[data-z]'), nf: !!f && f.children[1].classList.contains('cw') && (f.children[2].textContent == 'VS' || f.children[2].matches('.vxc') && f.children[2].firstElementChild.textContent == 'VS') /* en los clásicos, la etiqueta va debajo del VS */ && !!f.querySelector('.nm.l small') } });
     ok(tb2.dg && tb2.zona, 'tabla de la partida: columna DG antes de Pts y filas de zona con color');
     ok(tb2.nf, 'Próximos partidos: escudo pegado al VS y el DT debajo del nombre');
     ok(!errs.length, 'sin errores de JavaScript' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));

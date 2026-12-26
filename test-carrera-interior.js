@@ -11,6 +11,7 @@ const NAC = { ar3: 1, ar4: 1, ar6: 1 };
 { const car = nueva('zapla'), I = car.cats[6].teams, R = car.cats[7].teams, cup = id => D.CUPS.find(c => c.id === id).clubs;
   ok(car.k === 8 && car.cats.map(c => c.teams.length).join() === T8.join() && new Set(todos(car)).size === todos(car).length, 'ocho categorías, 415 clubes sin repetir');
   ok([...cup('regional'), ...cup('interior'), 'ra_estudiantessl', 'ra_9dejuliom'].every(id => todos(car).includes(id)), 'ningún club del interior queda suelto');
+  ok(['ra_estudiantessl', 'ra_9dejuliom'].every(id => R.includes(id) && !I.includes(id)) && I.includes('ra_goudge'), 'Estudiantes (SL) y 9 de Julio (Morteros) juegan el Regional');
   ok(cup('interior').every(id => I.includes(id)) && D.INT27.every(l => l.length === 8) && D.INT27.flat().join() === I.join() && I.every(id => D.TM[id]), 'los 16 con lugar asegurado juegan el Argentino del Interior y hay 8 por región');
   ok([...I, ...R].every(id => D.REGDE[id] >= 0 && E.FA_REG[id]) && car.cats[3].teams.every(id => D.REGDE[id] >= 0) && car.cats[1].teams.filter(id => !E.isMetro(id)).every(id => D.REGDE[id] >= 0), 'todo club que puede jugarlos tiene región, y zona del Federal A si asciende');
   ok(!E.isMetro('ra_setia') && E.isMetro('estrelladelsur'), 'los del Regional dependen del Consejo Federal; Estrella del Sur sigue en la vía metropolitana');

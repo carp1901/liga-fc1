@@ -1149,6 +1149,7 @@ test("Sudamericana: el registro offline acepta la llave de 40 (con los terceros 
   assert.equal(typeof offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "rosario", fmt: "grupos", n: 40 }, Data), "object");   // 3.º de la Libertadores que jugó el playoff
   assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "racing", fmt: "grupos", n: 41 }, Data), "Cantidad de equipos inválida");
   assert.equal(offlineTitleRecord({ tid: "lib123456789", comp: "libertadores", club: "rosario", fmt: "grupos", n: 40 }, Data), "Cantidad de equipos inválida");
+  assert.equal(offlineTitleRecord({ tid: "reg123456789", comp: "regional", club: "ra_boxingclub", fmt: "grupos", n: 39 }, Data).compNombre, "Torneo Regional Amateur 2026");
   // Se puede jugar con cualquier club del juego en lugar de uno, o desde la fase previa.
   for (const [comp, club, n] of [["sudamericana", "huracan", 40], ["libertadores", "huracan", 32], ["libertadores", "uy_racing", 32], ["libertadores", "br_bahia", 19]]) assert.equal(typeof offlineTitleRecord({ tid: "sud123456789", comp, club, fmt: "grupos", n }, Data), "object");
   assert.equal(offlineTitleRecord({ tid: "sud123456789", comp: "sudamericana", club: "no-existe", fmt: "grupos", n: 40 }, Data), "El club no pertenece a esa competición");

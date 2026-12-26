@@ -20,7 +20,7 @@
 
   const esLiga = c => c.formato === 'liga1' || c.formato === 'liga2';
   // Puesto final. En ligas y mixtos es el de la tabla; en mata-mata, el mejor puesto de la ronda en que quedó afuera (semifinal = 3.º, cuartos = 5.º, octavos = 9.º).
-  const RONDAS = [['campe', 1], ['finalista', 2], ['semifinal', 3], ['cuartos', 5], ['octavos', 9], ['dieciseisavos', 17], ['32avos', 33]];
+  const RONDAS = [['campe', 1], ['finalista', 2], ['perdió la final de su región', 3], ['semifinales de su región', 5], ['cuartos de final de su región', 9], ['octavos de final de su región', 17], ['semifinal', 3], ['cuartos', 5], ['octavos', 9], ['dieciseisavos', 17], ['32avos', 33]];
   function puesto(c) {
     if (c.campeon === true) return 1;
     const n = num(c.participantes), pos = Math.floor(num(c.posicion)), t = String(c.resultado || '').toLowerCase();
