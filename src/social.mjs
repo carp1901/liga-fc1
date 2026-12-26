@@ -1,11 +1,11 @@
 import { dbQuery } from "./db.mjs";
-import { eligibleCareerSql, rankingCoaches } from "./careers.mjs";
+import { eligibleCareerSql, rankingCoaches, nivelMano } from "./careers.mjs";
 import Ranking from "../shared/ranking.js";
 import Logros from "../shared/logros.js";
 import Data from "../public/data.js";
 
 const USER_RE = /^[A-Za-z0-9_.-]{3,16}$/;
-const TIER = Logros.tierDesde(Data);
+const LG = Logros.opciones(Data);
 const NO_MM = Logros.MANO_SQL();   // los mano a mano (online de 2) van aparte: no cuentan como torneo
 // Récord de mano a mano de una cuenta: jugados, ganados, perdidos y los últimos 5.
 async function manoAManoDe(env, uid) {
@@ -15,12 +15,12 @@ async function manoAManoDe(env, uid) {
     dbQuery(env, `SELECT c.club,c.club_nombre,c.competicion_nombre,c.campeon,c.gf,c.gc,c.finalizado,c.rival_id,c.rival_club,r.usuario AS rival FROM carreras c LEFT JOIN usuarios r ON r.id=c.rival_id WHERE ${W} ORDER BY c.finalizado DESC, c.id DESC LIMIT 200`, [uid])
   ]);
   const jugados = Number(t.rows[0]?.jugados || 0), ganados = Number(t.rows[0]?.ganados || 0);
-  return { jugados, ganados, perdidos: jugados - ganados, ultimos: u.rows.slice(0, 5).map(({ rival_id, ...x }) => ({ ...x, borrada: rival_id != null && !x.rival })), ...Logros.resumenMano(u.rows) };
+  return { jugados, ganados, perdidos: jugados - ganados, ultimos: u.rows.slice(0, 5).map(({ rival_id, ...x }) => ({ ...x, borrada: rival_id != null && !x.rival })), nivel: jugados ? await nivelMano(env, uid) : null, ...Logros.resumenMano(u.rows) };
 }
 // Logros: se calculan con TODAS las carreras de la cuenta (ver shared/logros.js).
 async function logrosDe(env, uid, favorito) {
   const result = await dbQuery(env, `SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`, [uid]);
-  return Logros.calcular(result.rows, { favorito, tier: TIER });
+  return Logros.calcular(result.rows, { favorito, ...LG });
 }
 const AMG_MAX = 100;
 const AMG_PEND = 30;
@@ -73,7 +73,8 @@ export async function profile(env, uid) {
     mejor: bestResult.rows[0] || null,
     historial: historyResult.rows,
     manoAMano,
-    logros: Logros.calcular(logrosRows.rows, { favorito: profile?.club_favorito || null, tier: TIER })
+    dt: Ranking.dtDe(logrosRows.rows, Data.MIN_EQUIPOS),   // puntos y nivel de DT, online y offline
+    logros: Logros.calcular(logrosRows.rows, { favorito: profile?.club_favorito || null, ...LG })
   };
 }
 

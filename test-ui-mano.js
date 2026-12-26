@@ -53,9 +53,9 @@ const foto = (p, n, el) => SHOTS ? (el ? p.locator(el).screenshot({ path: path.j
     // ranking de mano a mano (respuesta armada)
     ok(await A.evaluate(() => /Ganó: /.test(document.querySelector('#hd').textContent) && !/Campeón: /.test(document.querySelector('#hd').textContent)), 'la cabecera dice «Ganó», no «Campeón»');
     const C = await nueva('Caro');
-    await C.route('**/api/ranking-mano', r => r.fulfill({ json: { enabled: true, minimo: 5, rows: [['ana', 'racing', 12, 10], ['beto', 'independiente', 9, 6], ['caro', 'lanus', 8, 5], ['dani', 'tigre', 6, 3], ['eli', 'banfield', 5, 2]].map(([usuario, club, pj, g], i) => ({ usuario, club, pj, g, p: pj - g, pct: Math.round(g / pj * 1000) / 10, pos: i + 1 })) } }));
+    await C.route('**/api/ranking-mano*', r => r.fulfill({ json: { enabled: true, minimo: 5, rows: [['ana', 'racing', 12, 10], ['beto', 'independiente', 9, 6], ['caro', 'lanus', 8, 5], ['dani', 'tigre', 6, 3], ['eli', 'banfield', 5, 2]].map(([usuario, club, pj, g], i) => ({ usuario, club, pj, g, p: pj - g, pct: Math.round(g / pj * 1000) / 10, elo: 1200 - i * 60, rango: ['Figura', 'Titular', 'Titular', 'Amateur', 'Amateur'][i], pos: i + 1 })) } }));
     await C.evaluate(() => { goM('m10'); rankingMode('mano', false); });
-    await C.waitForFunction(() => /Los que más ganaron/.test(document.querySelector('#mmlist').textContent), null, { timeout: 10000 });
+    await C.waitForFunction(() => /Mejor nivel/.test(document.querySelector('#mmlist').textContent), null, { timeout: 10000 });
     const rk = await C.evaluate(() => ({ txt: document.querySelector('#mmlist').textContent, on: document.querySelector('#rankmano').classList.contains('on'), fit: document.querySelector('#rankmano').getBoundingClientRect().right <= innerWidth + 1 }));
     ok(rk.on && rk.fit && /ana/.test(rk.txt) && /ganados/.test(rk.txt) && /eli/.test(rk.txt), 'Rankings › Mano a mano: lista con ganados y porcentaje; la pestaña entra en pantalla' + (rk.on && rk.fit && /ganados/.test(rk.txt) ? '' : ' :: ' + JSON.stringify(rk).slice(0, 300)));
     await foto(C, '3-ranking');

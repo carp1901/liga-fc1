@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import DTP from "../public/dt.js";
 import worker, { RoomCoordinator, ChatHub, LobbyCoordinator, RandomCoordinator } from "../src/worker.mjs";
 import { PRESENCIA_MS } from "../src/chat-hub.mjs";
 import Data from "../public/data.js";
 import Desafio from "../public/desafio.js";
 import Historicos from "../public/historicos.js";
 import Engine from "../public/engine.js";
-import { addCareers, addTitle, offlineTitleRecord, rankRows, pointsForCareer, rankingCoaches, rankingFans, MIN_EQUIPOS as CAREERS_MIN_EQUIPOS } from "../src/careers.mjs";
+import { addCareers, addTitle, offlineTitleRecord, rankRows, rankingCoaches, rankingFans, MIN_EQUIPOS as CAREERS_MIN_EQUIPOS } from "../src/careers.mjs";
 import * as Chat from "../src/chat.mjs";
 import { server2dEnabled, applyServer2d } from "../src/worker.mjs";
 import { readFileSync, readdirSync } from "node:fs";
@@ -685,7 +686,7 @@ test("profile totals and the coach's phrase (descripcion)", async () => {
   assert.equal(pub.descripcion, "El que no hace, ve", "la frase se ve en el perfil público");
 });
 
-test("logros: el perfil propio y el público traen los 33 logros calculadas desde todas las carreras", async () => {
+test("logros: el perfil propio y el público traen los 34 logros calculadas desde todas las carreras", async () => {
   const { env, carreras } = mockSocialDatabase();
   const account = await createAccount(env, "Medallas");
   const headers = { authorization: "Bearer " + account.token, "content-type": "application/json" };
@@ -694,10 +695,10 @@ test("logros: el perfil propio y el público traen los 33 logros calculadas desd
   carreras.set(1, [fila({ filosofia: "lirica" }), fila({ campeon: false, posicion: 4, resultado: "4.º", p: 5, pts: 30 })]);
 
   const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
-  assert.equal(own.logros.length, 33);
+  assert.equal(own.logros.length, 34);
   const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
-  for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "puntaje", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
-  for (const id of ["copero", "rustica", "ofensiva", "bicampeon", "dinastia", "verificado", "maraton"]) assert.ok(!ok.has(id), "bloqueado: " + id);
+  for (const id of ["primera", "lirica", "liguero", "corazon", "invicto", "muralla", "aplanadora", "paliza"]) assert.ok(ok.has(id), "desbloqueado: " + id);
+  for (const id of ["copero", "rustica", "ofensiva", "dinastia", "verificado", "regional", "diez"]) assert.ok(!ok.has(id), "bloqueado: " + id);
   assert.deepEqual(own.logros.find(l => l.id === "fiel"), { ...own.logros.find(l => l.id === "fiel"), prog: 2, meta: 10, ok: false });
 
   const pub = await (await worker.fetch(new Request("https://game.test/api/tecnico?usuario=Medallas"), env)).json();
@@ -1129,9 +1130,7 @@ test("club title inserts are idempotent", async () => {
   assert.match(sqlSeen, /ON CONFLICT\(torneo_id\) DO NOTHING/);
 });
 
-test("technician ranking keeps the established points and eight-player eligibility", async () => {
-  assert.equal(pointsForCareer({ participantes: 8, formato: "liga1", posicion: 1 }), 8);
-  assert.equal(pointsForCareer({ participantes: 8, formato: "copa", resultado: "Campeón" }), 8);
+test("technician ranking keeps the eight-player eligibility", async () => {
   let query = "";
   const env = { __DB_QUERY__: async (sql) => { query = sql; return { rows: [], rowCount: 0 }; } };
   const result = await rankingCoaches(env, "historico");
@@ -1175,7 +1174,7 @@ test("authenticated career endpoint accepts only validated offline career record
   const club = Data.DIVS.find(div => div.id === "ar1").teams[0].id;
   const response = await worker.fetch(post("https://game.test/api/auth/carrera", {
     tok: token, tid: "career001", comp: "ar1", club, fmt: "liga1", n: 8,
-    pos: 1, resultado: "Campeón", campeon: true, origen: "clasico", mod: "clasico", pj: 7, clw: 3
+    pos: 1, resultado: "Campeón", campeon: true, origen: "clasico", mod: "clasico", pj: 7, clw: 3, dts: 48.3, dtn: 7, dtm: 9.4, dte: .61
   }), env);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: 1 });
@@ -1184,10 +1183,11 @@ test("authenticated career endpoint accepts only validated offline career record
   assert.equal(inserts[0].params[4], "offline");
   assert.equal(inserts[0].params[5], "offline");
   assert.equal(inserts[0].params[23], null, "una carrera offline no guarda filosofía");
-  assert.match(inserts[0].sql, /finalizado,filosofia,clasicos_ganados,rival_id,rival_club\)/);
+  assert.match(inserts[0].sql, /finalizado,filosofia,clasicos_ganados,rival_id,rival_club,nota_suma,nota_pj,nota_max,esperado\)/);
   assert.equal(inserts[0].params[24], 3, "guarda los clásicos ganados");
   assert.equal(inserts[0].params[25], null, "una carrera offline no guarda rival");
   assert.equal(inserts[0].params[26], null);
+  assert.deepEqual(inserts[0].params.slice(27), [48.3, 7, 9.4, .61], "guarda la suma de notas, los partidos, la mejor y lo esperado del club");
 });
 
 
@@ -1421,7 +1421,7 @@ test("mano a mano al azar: junta de a dos, cada partido en su propia sala de ROO
   assert.equal(storages.get(a.room).data.get("game-room").phase, "mmq");
   const wait = storages.get(a.room).alarm - Date.now();
   assert.ok(wait > 8000 && wait <= 10000, "mientras espera, una alarma cada 10 s (" + wait + ")");
-  assert.deepEqual(randomStorages.get("global").data.get("mano-open"), [a.room]);
+  assert.deepEqual(randomStorages.get("global").data.get("mano-open").map(x => x.c), [a.room]);
   assert.equal((await askMano(env, "mm-a")).room, a.room, "volver a pedir devuelve la misma sala");
   const b = await askMano(env, "mm-b");
   assert.equal(b.room, a.room);
@@ -1460,6 +1460,27 @@ test("mano a mano al azar: el uid del pedido no se cree, la misma cuenta no se e
   clearMano();
 });
 
+test("mano a mano: empareja por nivel, afloja con la espera y cierra la sala del que se muda", async () => {
+  clearMano();
+  const { env, randomStorages, storages } = mockEnv(), dia = i => new Date(Date.UTC(2026, 10, 1 + i)).toISOString();
+  // 81 le gana 12 veces a 82: niveles bien separados. 83 es nuevo (1000).
+  const filas = Array.from({ length: 12 }, (_, i) => ({ torneo_id: "e" + i, usuario_id: 81, rival_id: 82, campeon: true, finalizado: dia(i), usuario: "u81", club: null })).concat([{ torneo_id: "z", usuario_id: 82, rival_id: 99, campeon: false, finalizado: dia(20), usuario: "u82", club: null }]);
+  env.__DB_QUERY__ = async sql => /participantes=2/.test(sql) ? { rows: filas, rowCount: filas.length } : { rows: [], rowCount: 0 };
+  const pide = async (pid, uid, extra) => (await env.RANDOM.get("global").fetch(new Request("https://random.internal/mano", { method: "POST", headers: { "content-type": "application/json", "x-clash-auth-user-id": String(uid) }, body: JSON.stringify({ pid, name: pid, ...extra }) }))).json();
+  const espera = () => randomStorages.get("global").data.get("mano-open");
+  const alto = await pide("el-1", 81), bajo = await pide("el-2", 82);
+  assert.notEqual(alto.room, bajo.room, "muy distintos: cada uno espera en su sala");
+  assert.ok(espera()[0].lv - espera()[1].lv > 200, "la espera guarda el nivel de cada uno");
+  assert.equal((await pide("el-2", 82, { sala: bajo.room })).room, bajo.room, "si pregunta enseguida, sigue en la suya");
+  espera().forEach(x => { x.t -= 31000; });
+  assert.equal((await pide("el-2", 82, { sala: bajo.room })).room, alto.room, "a los 30 segundos vale cualquiera");
+  assert.equal(storages.get(alto.room).data.get("game-room").phase, "mmc");
+  assert.equal(Engine.rooms[bajo.room]?.closed ?? "cambio", "cambio", "la sala que dejó queda cerrada");
+  assert.deepEqual(espera(), []);
+  assert.equal((await pide("el-1", 81, { sala: alto.room })).room, alto.room, "quien ya consiguió rival no sale a buscar otro");
+  clearMano();
+});
+
 test("mano a mano al azar: la sala vencida o abandonada se descarta y se abre otra", async () => {
   clearMano();
   const { env, storages, randomStorages } = mockEnv();
@@ -1467,7 +1488,7 @@ test("mano a mano al azar: la sala vencida o abandonada se descarta y se abre ot
   Engine.rooms[a.room].mm.until = Date.now() - 1;
   const b = await askMano(env, "mm-v2");
   assert.notEqual(b.room, a.room);
-  assert.deepEqual(randomStorages.get("global").data.get("mano-open"), [b.room]);
+  assert.deepEqual(randomStorages.get("global").data.get("mano-open").map(x => x.c), [b.room]);
   await env.ROOMS.get(a.room).instance.alarm();
   assert.equal(storages.get(a.room).data.get("game-room").closed, "sinrival");
   Engine.rooms[b.room].pl["mm-v2"].lost = Date.now() - 6000;
@@ -1573,13 +1594,13 @@ test("random matchmaking keeps legacy request throttling", async () => {
   clearRandomEngineState();
   const { env } = mockEnv();
   let last;
-  for (let i = 0; i < 121; i++) {
+  for (let i = 0; i < 401; i++) {
     last = await worker.fetch(new Request("https://game.test/api/random", {
       method: "POST",
       headers: { "content-type": "application/json", "cf-connecting-ip": "198.51.100.77" },
       body: JSON.stringify({ pid: "rate-limited-player", name: "Jugador" })
     }), env);
-    if (i < 120) assert.equal(last.status, 200);
+    if (i < 400) assert.equal(last.status, 200);
   }
   assert.equal(last.status, 429);
   assert.match((await last.json()).error, /Demasiados intentos/);
@@ -2189,7 +2210,8 @@ test("SEG-04: /api/ranking-tecnicos separa online (verificado) de offline (infor
   assert.deepEqual(on.rows.map(r => r.usuario), ["Online1"]);
   assert.equal(off.tipo, "offline");
   assert.deepEqual(off.rows.map(r => r.usuario), ["Offline1"]);
-  assert.equal(off.rows[0].puntos, 20);
+  assert.equal(off.rows[0].puntos, DTP.puntos(careers[1]).total);
+  assert.ok(off.rows[0].nivel > 1000 && off.rows[0].nombreNivel);
 });
 
 test("SEG-05: los títulos offline exigen sesión y tienen tope por cuenta", async () => {
@@ -2431,10 +2453,9 @@ test("mano a mano: va aparte y no suma títulos ni logros de campeón (tampoco l
   const own = await (await worker.fetch(new Request("https://game.test/api/auth/perfil", { headers }), env)).json();
   const ok = new Set(own.logros.filter(l => l.ok).map(l => l.id));
   assert.ok(ok.has("manoamano"), "ganar un mano a mano desbloquea «Mano a mano»");
-  for (const id of ["primera", "rustica", "todoterreno", "corazon", "bicampeon"]) assert.ok(!ok.has(id), "un mano a mano no da: " + id);
+  for (const id of ["primera", "rustica", "corazon"]) assert.ok(!ok.has(id), "un mano a mano no da: " + id);
   assert.deepEqual({ j: own.manoAMano.jugados, g: own.manoAMano.ganados, p: own.manoAMano.perdidos }, { j: 2, g: 1, p: 1 });
   assert.equal(own.manoAMano.ultimos.length, 2);
-  assert.equal(own.logros.find(l => l.id === "maraton").prog, 2, "los partidos de los mano a mano cuentan para Maratón");
 
   // Un torneo online de 4 ganado con filosofía rústica sí da título y «Rústico».
   carreras.set(1, [fila(), fila({ participantes: 4, resultado: "Campeón", pj: 2 })]);
@@ -2488,13 +2509,18 @@ test("mano a mano: el rival se guarda, el perfil trae racha y récord por rival,
     { uid: 3, tid: "mmB", club: "racing", mod: "clasico", n: 8, campeon: true, rivalUid: 9, rivalClub: "independiente" },
     { uid: 3, tid: "mmC", club: "racing", mod: "clasico", n: 2, campeon: false, rivalUid: 3, rivalClub: "x';--" }
   ]);
-  assert.deepEqual(ins.map(x => x.p.slice(25)), [[9, "independiente"], [null, null], [null, null]], "solo mano a mano, cuenta distinta y club válido");
-  let q = 0;
-  const filas = [["ana", "racing", 6, 5], ["beto", "lanus", 7, 5], ["caro", null, 4, 4], ["dani", "tigre", 5, 1]].map(([usuario, club, pj, g]) => ({ usuario, club, pj, g }));
-  const env = { __DB_QUERY__: async sql => { q++; assert.match(sql, /participantes=2/); assert.match(sql, /HAVING count\(\*\)>=5/); assert.match(sql, /rival_id IS NOT NULL/); assert.match(sql, /n<=3/); assert.match(sql, /America\/Argentina\/Buenos_Aires/); return { rows: filas, rowCount: filas.length }; } };
+  assert.deepEqual(ins.map(x => x.p.slice(25, 27)), [[9, "independiente"], [null, null], [null, null]], "solo mano a mano, cuenta distinta y club válido");
+  let q = 0, k = 0;
+  const N = ["ana", "beto", "caro", "dani"], juego = (g, p, dia) => ({ torneo_id: "p" + k++, usuario_id: g + 1, rival_id: p + 1, campeon: true, finalizado: "2026-12-" + dia + "T15:00:00Z", usuario: N[g], club: "racing" });
+  const filas = []; for (const dia of ["10", "11", "12", "13", "14"]) filas.push(juego(0, 1, dia), juego(1, 3, dia)); filas.push(juego(2, 3, "15"), juego(3, 2, "16"));
+  const env = { __DB_QUERY__: async sql => { q++; assert.match(sql, /participantes=2/); assert.match(sql, /rival_id IS NOT NULL/); return { rows: filas, rowCount: filas.length }; } };
   const r = await worker.fetch(new Request("https://game.test/api/ranking-mano"), env), d = await r.json();
   assert.equal(r.status, 200);
-  assert.deepEqual(d.rows.map(x => [x.pos, x.usuario, x.pct]), [[1, "ana", 83.3], [2, "beto", 71.4], [3, "dani", 20]], "ordena por ganados y porcentaje; menos de 5 no entra");
+  assert.deepEqual(d.rows.map(x => [x.pos, x.usuario, x.pj]), [[1, "ana", 5], [2, "beto", 10], [3, "dani", 7]], "ordena por nivel; menos de 5 partidos no entra");
+  assert.ok(d.rows[0].elo > 1000 && d.rows[2].elo < 1000 && d.rows[0].rango, "con nivel y rango");
+  assert.ok(!/usuario_id|rival_id/.test(JSON.stringify(d)), "sin ids de cuenta");
+  const yo = (await (await worker.fetch(new Request("https://game.test/api/ranking-mano?usuario=Caro"), env)).json()).yo;
+  assert.equal(yo.pj, 2, "su fila viene aunque no llegue al mínimo");
   await worker.fetch(new Request("https://game.test/api/ranking-mano"), env);
   assert.equal(q, 1, "usa el caché corto del ranking");
 });
