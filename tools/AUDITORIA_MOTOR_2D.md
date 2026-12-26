@@ -1171,7 +1171,17 @@ Medido con `tools/auditoria-movimiento.js` (partidos completos; `AUD_2D='{"peril
 
 - **Pedido del dueño (26/12/2026):** que los dos modos se vean igual, sin velocidades ni físicas distintas.
 - **Qué había distinto:** con el reloj corto online (75 pasos por minuto) el remate salía más fuerte y preciso, el arquero llegaba menos, la pelota parada se armaba 1,8 veces más rápido y las llegadas se buscaban más seguido.
-- **Ahora:** `spmO` 120, `deadV` 1, `srvAtkCd` 20 y ningún retoque de remate ni de arquero por modo. Queda una sola diferencia: el reloj online no se frena en las pelotas paradas.
-- **Efecto:** goles online de ~1,95 a ~2,1. El partido a x1 pasa de ~102 a ~174 s de juego. El costo por segundo del servidor no cambia (66 pasos por segundo).
+- **Ahora:** `spmO` 120, `deadV` 1, `srvAtkCd` 20 y ningún retoque de remate ni de arquero por modo.
+- **Reloj (`clkC`):** online va al 40% en córners, tiros libres y penales, y no se detiene mientras se decide; en laterales y saques de arco corre normal.
+- **Efecto:** goles online de ~1,95 a 2,37 ±0,08 (360 partidos). El partido a x1 pasa de ~102 a ~190 s de juego. El costo por segundo del servidor no cambia (66 pasos por segundo).
 - **Saltos:** en el saque de arco los rivales salen del área caminando, el offside se cobra donde está la pelota y en la barrera ya nadie queda trabado.
 - **Prueba:** `test-paridad-2d.js` compara los ajustes de los dos modos y 6000 pasos con el mismo sorteo.
+
+### 18.33 Final de los tiempos, carteles y conexión de la sala
+
+- **Última jugada (`pitazo`, `engine.js`):** con el tiempo cumplido no se pita con una pelota parada, un remate, una repetición o un ataque en marcha. Se pita cuando la pelota sale al lateral o al arco, cambia de dueño lejos del área o vuelve a campo propio. Topes: 20 s de juego abierto, 75 s en total.
+- **Carteles:** ENTRETIEMPO y FINAL salen cuando los equipos se metieron al vestuario. La caminata va siempre al mismo ritmo, sin importar la velocidad.
+- **Entretiempo:** 10 s fijos desde el servidor (unos 7 s de cartel). Final: 8 s y equipo de la fecha 3 s.
+- **Gol, relato y silbato online:** el aviso del servidor llega ~1 s antes que la imagen; ahora se muestran cuando la jugada se ve.
+- **Sala congelada:** si la conexión quedaba abierta pero muda (celular que durmió la pestaña), la pantalla no se actualizaba hasta refrescar. El servidor manda un latido visible (`event: ping`) y la página se reconecta sola a los 8 s, o al volver a la pestaña.
+- **Pruebas:** `test-final-partido-2d.js` y `test-ui-final-online.js`.

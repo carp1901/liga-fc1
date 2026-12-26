@@ -1256,7 +1256,7 @@ export class RoomCoordinator {
     for (let i = 0; i < nTicks; i++) Engine.tickRoom(code);
     await this.persist(code, true);
     for (const client of this.clients.values()) {
-      try { client.controller.enqueue(new TextEncoder().encode(":ping\n\n")); }
+      try { client.controller.enqueue(new TextEncoder().encode("event:ping\ndata:1\n\n")); }
       catch { /* A canceled stream is removed by its cancel handler. */ }
     }
   }
@@ -1496,7 +1496,7 @@ export class RandomCoordinator {
     }
     await this.persistAll(true);
     for (const client of this.clients.values()) {
-      try { client.controller.enqueue(new TextEncoder().encode(":ping\n\n")); } catch {}
+      try { client.controller.enqueue(new TextEncoder().encode("event:ping\ndata:1\n\n")); } catch {}
     }
   }
 }
