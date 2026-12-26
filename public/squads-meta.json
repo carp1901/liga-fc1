@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-26T05:15:44.000Z",
+  "updatedAt": "2026-12-26T05:28:18.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "2853 medias con fuente individual + 4680 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "2853 medias con fuente individual + 4707 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 32,
     "boca": 32,
@@ -150,6 +150,8 @@
     "ra_centralargentino": 21,
     "ra_benhur": 17,
     "ra_guaraniafranco": 21,
+    "ra_estudiantessl": 16,
+    "ra_9dejuliom": 11,
     "ra_escorpion": 14,
     "ra_paranasn": 14,
     "juventudunida": 30,
@@ -7173,6 +7175,64 @@
       ],
       "natSource": []
     },
+    "ra_estudiantessl": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/fundacion-amigos-mendoza-estudiantes-de-san-luis/45348",
+        "https://www.soloascenso.com.ar/sintesis/estudiantes-de-san-luis-fundacion-amigos-mendoza/45342"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/marcos-abrahin/22426",
+        "https://www.soloascenso.com.ar/perfil/ivan-paz/18058",
+        "https://www.soloascenso.com.ar/perfil/matias-ruiz-sosa/9144",
+        "https://www.soloascenso.com.ar/perfil/bautista-astudillo/28171",
+        "https://www.soloascenso.com.ar/perfil/vicente-valenzuela/30008",
+        "https://www.soloascenso.com.ar/perfil/juan-amieva/8516",
+        "https://www.soloascenso.com.ar/perfil/joel-collado/27483",
+        "https://www.soloascenso.com.ar/perfil/uriel-rueda/29991",
+        "https://www.soloascenso.com.ar/perfil/joaquin-bustamante/29777",
+        "https://www.soloascenso.com.ar/perfil/juan-ignacio-puliafito/30009",
+        "https://www.soloascenso.com.ar/perfil/alex-gonzalez/31405",
+        "https://www.soloascenso.com.ar/perfil/diego-medina/897",
+        "https://www.soloascenso.com.ar/perfil/franco-cabrera/21570",
+        "https://www.soloascenso.com.ar/perfil/marcelo-gonzalez/32690",
+        "https://www.soloascenso.com.ar/perfil/francisco-bustamante/29916",
+        "https://www.soloascenso.com.ar/perfil/alex-cordoba/25622"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/fundacion-amigos-mendoza-estudiantes-de-san-luis/45348",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/marcos-abrahin/22426",
+        "https://www.soloascenso.com.ar/perfil/ivan-paz/18058",
+        "https://www.soloascenso.com.ar/perfil/matias-ruiz-sosa/9144",
+        "https://www.soloascenso.com.ar/perfil/bautista-astudillo/28171",
+        "https://www.soloascenso.com.ar/perfil/vicente-valenzuela/30008",
+        "https://www.soloascenso.com.ar/perfil/juan-amieva/8516",
+        "https://www.soloascenso.com.ar/perfil/joel-collado/27483",
+        "https://www.soloascenso.com.ar/perfil/uriel-rueda/29991",
+        "https://www.soloascenso.com.ar/perfil/joaquin-bustamante/29777",
+        "https://www.soloascenso.com.ar/perfil/juan-ignacio-puliafito/30009",
+        "https://www.soloascenso.com.ar/perfil/alex-gonzalez/31405",
+        "https://www.soloascenso.com.ar/perfil/diego-medina/897",
+        "https://www.soloascenso.com.ar/perfil/franco-cabrera/21570",
+        "https://www.soloascenso.com.ar/perfil/marcelo-gonzalez/32690",
+        "https://www.soloascenso.com.ar/perfil/francisco-bustamante/29916",
+        "https://www.soloascenso.com.ar/perfil/alex-cordoba/25622"
+      ],
+      "natSource": []
+    },
+    "ra_9dejuliom": {
+      "source": "https://www.ascensodelinterior.com.ar/noticias/35707/9-de-julio-(morteros)-1---0-gral.-paz-juniors-(cba)/",
+      "consulted": "2026-12-26",
+      "ageSource": [],
+      "numberSource": "Estimación propia: número libre, sin dorsal en la fuente",
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": "https://www.ascensodelinterior.com.ar/noticias/35707/9-de-julio-(morteros)-1---0-gral.-paz-juniors-(cba)/",
+      "natSource": []
+    },
     "ra_escorpion": {
       "source": [
         "https://www.diariocronica.com.ar/deportes/2026/11/29/180780-cai-eliminado-por-escorpion-en-rio-gallegos/",
@@ -10889,9 +10949,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 6984,
+    "assigned": 7011,
     "missing": 549,
-    "total": 7533,
+    "total": 7560,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -11623,6 +11683,16 @@
         "assigned": 21,
         "missing": 0
       },
+      "ra_estudiantessl": {
+        "total": 16,
+        "assigned": 16,
+        "missing": 0
+      },
+      "ra_9dejuliom": {
+        "total": 11,
+        "assigned": 11,
+        "missing": 0
+      },
       "ra_escorpion": {
         "total": 14,
         "assigned": 14,
@@ -12257,10 +12327,10 @@
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 5905,
-    "missing": 1628,
-    "birthDates": 4742,
-    "total": 7533,
+    "assigned": 5921,
+    "missing": 1639,
+    "birthDates": 4758,
+    "total": 7560,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -12992,6 +13062,16 @@
         "assigned": 21,
         "missing": 0
       },
+      "ra_estudiantessl": {
+        "total": 16,
+        "assigned": 16,
+        "missing": 0
+      },
+      "ra_9dejuliom": {
+        "total": 11,
+        "assigned": 0,
+        "missing": 11
+      },
       "ra_escorpion": {
         "total": 14,
         "assigned": 0,
@@ -13626,8 +13706,8 @@
   },
   "nationalityCoverage": {
     "assigned": 6600,
-    "missing": 933,
-    "total": 7533,
+    "missing": 960,
+    "total": 7560,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -14211,6 +14291,14 @@
       },
       "ra_guaraniafranco": {
         "total": 21,
+        "assigned": 0
+      },
+      "ra_estudiantessl": {
+        "total": 16,
+        "assigned": 0
+      },
+      "ra_9dejuliom": {
+        "total": 11,
         "assigned": 0
       },
       "ra_escorpion": {
@@ -14720,9 +14808,9 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 6450,
+    "assigned": 6477,
     "missing": 1083,
-    "total": 7533,
+    "total": 7560,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -15308,6 +15396,14 @@
         "total": 21,
         "specific": 21
       },
+      "ra_estudiantessl": {
+        "total": 16,
+        "specific": 16
+      },
+      "ra_9dejuliom": {
+        "total": 11,
+        "specific": 11
+      },
       "ra_escorpion": {
         "total": 14,
         "specific": 14
@@ -15816,8 +15912,8 @@
   },
   "ratingCoverage": {
     "rated": 2853,
-    "estimated": 4680,
-    "total": 7533,
+    "estimated": 4707,
+    "total": 7560,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -16696,6 +16792,18 @@
         "estimated": 21,
         "provisional": 0
       },
+      "ra_estudiantessl": {
+        "total": 16,
+        "verified": 0,
+        "estimated": 16,
+        "provisional": 0
+      },
+      "ra_9dejuliom": {
+        "total": 11,
+        "verified": 0,
+        "estimated": 11,
+        "provisional": 0
+      },
       "ra_escorpion": {
         "total": 14,
         "verified": 0,
@@ -17458,22 +17566,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1060,
-    "derivedPlayers": 6473,
+    "derivedPlayers": 6500,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
-    "clubs": 272,
-    "players": 7533,
+    "clubs": 274,
+    "players": 7560,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
-    "playersMissingAge": 1628,
+    "playersMissingAge": 1639,
     "playersMissingDorsal": 549,
     "verifiedRatings": 2853,
-    "estimatedRatings": 4680,
+    "estimatedRatings": 4707,
     "provisionalRatings": 0,
-    "playersMissingNationality": 933,
+    "playersMissingNationality": 960,
     "playersMissingFoot": 0,
     "playersMissingSpecificRole": 1083,
-    "playersWithoutManualAttributes": 6473
+    "playersWithoutManualAttributes": 6500
   }
 }
