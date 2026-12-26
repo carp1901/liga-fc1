@@ -79,6 +79,13 @@ function armar(cache, prom, fecha, primera = {}) {
       filas.push([id, p.nombre, rol, p.edad, p.pie, p.nat, p.valor || '', m || '', usaTM ? c.url : pr.url, usaTM && enProm.has(n) ? 'Promiedos' : '', fecha]);
     }
   }
+  // Tope de 30, el de la cantera: se sacan los más grandes de la línea más poblada (así no quedan afuera siempre los delanteros, que van al final).
+  const IDEAL = { POR: 3, DEF: 7, MED: 7, DEL: 5 };
+  for (const id in js) while (js[id].length > 30) {
+    const n = k => js[id].filter(p => LINEA(p[1]) === k).length, k = Object.keys(IDEAL).sort((a, b) => n(b) / IDEAL[b] - n(a) / IDEAL[a])[0];
+    const x = js[id].filter(p => LINEA(p[1]) === k).sort((a, b) => b[2] - a[2])[0];
+    js[id].splice(js[id].indexOf(x), 1); filas.splice(filas.findIndex(f => f[0] === id && f[1] === x[0]), 1); res.real--; res.tope = (res.tope || 0) + 1;
+  }
   return { filas, js, res, sinPuesto };
 }
 function aplicar() {
