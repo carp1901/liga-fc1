@@ -21,7 +21,7 @@ function otrosEquipos(html, idPropio) {
   }
   return [...out.values()];
 }
-const esReserva = e => / (II|Reserva)$/i.test(e.n);
+const esReserva = e => / (II|Reserva|B)$/.test(e.n);   // «B» es como Transfermarkt nombra a la reserva de los clubes uruguayos
 
 async function main() {
   const cacheF = arg('--cache'), cache = fs.existsSync(cacheF) ? JSON.parse(fs.readFileSync(cacheF, 'utf8')) : {};

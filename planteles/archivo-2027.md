@@ -1,6 +1,6 @@
 # Clubes sin categoría en 2027
 
-Siguen en el juego (`RX` en `public/data.js`: ocultos, con plantel) y no están en ninguna división de la temporada 2027. Sus CSV y planteles se conservan sin cambios.
+Siguen en el juego (`RX` en `public/data.js`: ocultos, con plantel) y no están en ninguna división de la temporada 2027. Los cuatro que bajaron del Federal A juegan el «Torneo Argentino del Interior 2027» de los torneos regionales, junto con los diez clubes de `borradores/interior-2027`. Sus CSV y planteles se conservan sin cambios.
 
 | Club | id | Última categoría (2026) | Motivo |
 |---|---|---|---|
