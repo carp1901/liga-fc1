@@ -1,6 +1,7 @@
 // Modo historia en Chromium (celular y escritorio): entrar, elegir club, jugar, fecha libre, cerrar y reanudar, terminar,
 // planteles que se bajan solo al abrir el torneo, sin conexión con aviso y reintento, y nada sumado a rankings ni al perfil. node test-ui-historicos.js
 'use strict';
+const F09 = (() => { const X = require('./public/desafio'), D = require('./public/data'); return Array.from({ length: 400 }, (_, i) => X.sumar('2027-01-01', i)).find(d => X.desafioDe(d, D).comp === 'h09'); })();   // un día en que el desafío es el Clausura 2009
 const { chromium, devices } = require('playwright'), { spawn } = require('child_process');
 const PORT = 45000 + Math.floor(Math.random() * 900), URL0 = 'http://127.0.0.1:' + PORT + '/';
 let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); if (!c) fails++; };
@@ -52,7 +53,7 @@ async function otros(browser) {
 }
 // desafío del día con un campeonato histórico (3/1/2027: Clausura 2009): baja los planteles, 10 clubes, y se informa con el club de siempre
 async function desafio(browser) {
-  const c = await browser.newContext(devices['Pixel 5']); await c.addInitScript(() => { localStorage.intro = '1'; const N = Date, d = N.parse('2027-02-12T15:00:00Z') - N.now(); window.Date = class extends N { constructor(...a) { a.length ? super(...a) : super(N.now() + d); } static now() { return N.now() + d; } }; });
+  const c = await browser.newContext(devices['Pixel 5']); await c.addInitScript(f09 => { localStorage.intro = '1'; const N = Date, d = N.parse(f09 + 'T15:00:00Z') - N.now(); window.Date = class extends N { constructor(...a) { a.length ? super(...a) : super(N.now() + d); } static now() { return N.now() + d; } }; }, F09);
   const p = await c.newPage(), errs = [], env = []; p.on('pageerror', e => errs.push(String(e)));
   await p.route('**/api/auth/carrera', r => { env.push(JSON.parse(r.request().postData())); r.fulfill({ contentType: 'application/json', body: '{"ok":1}' }); });
   await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => goHome());
@@ -66,7 +67,7 @@ async function desafio(browser) {
   ok(await p.evaluate(() => { const r = ENG.rooms[room]; return r.order.length === 10 && S.total === 9 && S.cfg.mix === 1 && r.order.every(q => /^h09_/.test(r.pl[q].team)) && S.me.sq.some(x => x.n === 'Maximiliano Moralez'); }), 'desafío: 10 clubes, 9 fechas, planteles de 2009 parejos');
   await p.evaluate(() => { AUTH = { tok: 'x', usuario: 'Prueba' }; const r = ENG.rooms[room]; ENG.CFG.onCareer([{ uid: null, tid: 'pruebahist1', club: 'h09_velez', clubNombre: 'Vélez', comp: 'h09', fmt: 'liga1', n: 10, mix: 1, pos: 1, resultado: 'Campeón', campeon: true, pj: 9 }, { tid: 'pruebahist2', club: 'h09_velez', comp: 'h09', fmt: 'liga1', n: 20, mix: 0 }]); return r.tid; });
   await p.waitForTimeout(500);
-  ok(env.length === 1 && env[0].club === 'velez' && env[0].desafio === '2027-02-12', 'desafío: se informa una sola carrera, con el club de siempre; el modo historia no se informa');
+  ok(env.length === 1 && env[0].club === 'velez' && env[0].desafio === F09, 'desafío: se informa una sola carrera, con el club de siempre; el modo historia no se informa');
   ok(!errs.length, 'desafío histórico sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
 }
 (async () => {

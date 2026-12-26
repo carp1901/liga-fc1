@@ -121,9 +121,9 @@ const post = (url, obj, headers) => raw('POST', url, [Buffer.from(JSON.stringify
   ok(careers.at(-1).origen === 'offline', 'sin planteles parejos se guarda como offline común');
   if (!dd.hist) await car({});   // un campeonato histórico solo se registra como desafío
   ok(dd.hist || careers.at(-1).origen === 'offline', 'sin desafío: offline común');
-  { const real = Date.now, n0 = careers.length, h = o => car({ comp: 'h09', club: 'velez', fmt: 'liga1', n: 10, desafio: '2027-02-12', ...o }); Date.now = () => Date.parse('2027-02-12T15:00:00Z');
+  { const F09 = (() => { const X = require('./public/desafio'), D = require('./public/data'); return Array.from({ length: 400 }, (_, i) => X.sumar('2027-01-01', i)).find(d => X.desafioDe(d, D).comp === 'h09'); })(), real = Date.now, n0 = careers.length, h = o => car({ comp: 'h09', club: 'velez', fmt: 'liga1', n: 10, desafio: F09, ...o }); Date.now = () => Date.parse(F09 + 'T15:00:00Z');
     try { const a = await h({}), b = await h({ mix: 0 }), c = await h({ comp: 'h73', club: 'huracan' }), x = careers.at(-1);
-      ok(a.status === 200 && b.status === 400 && c.status === 400 && careers.length === n0 + 1 && x.club === 'velez' && x.origen === 'desafio:2027-02-12', 'campeonato histórico: se registra solo si es el desafío de ese día, con el club de siempre'); }
+      ok(a.status === 200 && b.status === 400 && c.status === 400 && careers.length === n0 + 1 && x.club === 'velez' && x.origen === 'desafio:' + F09, 'campeonato histórico: se registra solo si es el desafío de ese día, con el club de siempre'); }
     finally { Date.now = real; } }
 
   { const g = (h) => new Promise(res => require('http').get({ host: '127.0.0.1', port: +process.env.PORT, path: '/api/auth/desafios', headers: h }, r => { let b = ''; r.on('data', d => b += d); r.on('end', () => res({ s: r.statusCode, b })); }));

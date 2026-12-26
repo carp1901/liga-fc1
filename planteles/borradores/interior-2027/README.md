@@ -3,9 +3,9 @@
 Diez finalistas del Torneo Regional Federal Amateur 2026 que no ascendieron. Están en los torneos regionales del juego, en «Torneo Regional Amateur 2026» y en «Torneo Argentino del Interior 2027». No tienen categoría en la carrera.
 
 ## Torneos
-- **Regional Amateur 2026** (8): los que jugaron las cuatro finales del 20/12/2026. Ascendieron Zapla, Huracán (IW), Juventud Unida (G) y Pacífico (GA).
-- **Argentino del Interior 2027** (14): los cuatro descendidos del Federal A (Santamarina, Sarmiento (R), Sol de Mayo, Tucumán Central) y estos diez. El torneo real todavía no tiene la lista completa ni el reglamento: se habla de 64 equipos. Plazas: https://www.ascensodelinterior.com.ar/noticias/36991/
-- **Faltan** Atlético Paraná (San Nicolás) y Escorpión (Río Gallegos), con plaza confirmada: solo se encontró un arquero de cada uno.
+- **Regional Amateur 2026** (245): todos los participantes, en `planteles/regional-2026/`. Ascendieron Zapla, Huracán (IW), Juventud Unida (G) y Pacífico (GA).
+- **Argentino del Interior 2027** (16): los cuatro descendidos del Federal A (Santamarina, Sarmiento (R), Sol de Mayo, Tucumán Central), estos diez, Paraná (SN) y Escorpión. El torneo real todavía no tiene la lista completa ni el reglamento: se habla de 64 equipos. Plazas: https://www.ascensodelinterior.com.ar/noticias/36991/
+- **Paraná (San Nicolás) y Escorpión (Río Gallegos)**: 14 jugadores publicados cada uno y un solo arquero. El juego los completa con dos genéricos (`planteles/regional-2026/README.md`).
 
 ## Criterio de plantel
 - Solo entran jugadores con evidencia de 2026: planilla o crónica de un partido, o lista de la temporada. La dirección está en `fuente` y `fuente_participacion`.

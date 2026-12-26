@@ -23,6 +23,7 @@ const ETAPAS = [
   ...[1, 2, 3, 4].map(n => ({ csv: `planteles/borradores/federal-a-2026-tanda-${n}/completo.csv` })),
   { csv: 'planteles/borradores/federal-a-2027-ascensos/completo.csv' },   // Federal A 2027: los 4 ascendidos del Regional Amateur 2026 (Soloascenso)
   { csv: 'planteles/borradores/interior-2027/completo.csv' },   // Los otros 10 finalistas del Regional Amateur 2026: torneos regionales y Argentino del Interior 2027
+  { csv: 'planteles/borradores/regional-2026/completo.csv' },   // Regional Amateur 2026: nueve clubes más con plantel publicado; el resto usa uno genérico (data.js)
   ...[1, 2, 3, 4].map(n => ({ csv: `planteles/borradores/primera-c-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-primera-c.json' : null })),
   ...[1, 2].map(n => ({ csv: `planteles/borradores/promocional-amateur-2026/tanda${n}-inicial.csv`, snapshot: n === 1 ? 'antes-promocional.json' : null })),
   { csv: 'planteles/borradores/uruguay-primera-2026/completo.csv', extra: ['--require-uy1-complete'] },   // Uruguay: Primera 2026 (medias estimadas e identificadas)

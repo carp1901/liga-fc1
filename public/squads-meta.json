@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-26T04:23:43.000Z",
+  "updatedAt": "2026-12-26T05:15:44.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "2853 medias con fuente individual + 4516 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "2853 medias con fuente individual + 4680 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 32,
     "boca": 32,
@@ -143,6 +143,15 @@
     "concepcionfc": 18,
     "huracangoya": 20,
     "desamparados": 18,
+    "ra_talleresperico": 17,
+    "ra_boxingclub": 19,
+    "ra_laamistad": 22,
+    "ra_ferrogp": 19,
+    "ra_centralargentino": 21,
+    "ra_benhur": 17,
+    "ra_guaraniafranco": 21,
+    "ra_escorpion": 14,
+    "ra_paranasn": 14,
     "juventudunida": 30,
     "estrelladelsur": 30,
     "argentinorosario": 30,
@@ -6771,6 +6780,434 @@
       ],
       "natSource": []
     },
+    "ra_talleresperico": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/talleres-de-perico-jujuy-tucuman-central/43859",
+        "https://www.soloascenso.com.ar/sintesis/tucuman-central-talleres-de-perico-jujuy/43858"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/pablo-fernandez/20111",
+        "https://www.soloascenso.com.ar/perfil/emanuel-jimenez/32540",
+        "https://www.soloascenso.com.ar/perfil/mariano-arroyo/9273",
+        "https://www.soloascenso.com.ar/perfil/rafael-rios/17278",
+        "https://www.soloascenso.com.ar/perfil/lucas-tarcaya/32539",
+        "https://www.soloascenso.com.ar/perfil/rodrigo-morales/6710",
+        "https://www.soloascenso.com.ar/perfil/matias-ruiz/23257",
+        "https://www.soloascenso.com.ar/perfil/nicolas-herrera/29860",
+        "https://www.soloascenso.com.ar/perfil/diego-magno/481",
+        "https://www.soloascenso.com.ar/perfil/fabian-rivero/9382",
+        "https://www.soloascenso.com.ar/perfil/victor-rojas/14456",
+        "https://www.soloascenso.com.ar/perfil/joaquin-cardozo/32538",
+        "https://www.soloascenso.com.ar/perfil/maki-salces/8939",
+        "https://www.soloascenso.com.ar/perfil/julian-ramirez/20258",
+        "https://www.soloascenso.com.ar/perfil/hernan-brylko/9537",
+        "https://www.soloascenso.com.ar/perfil/omar-castano/9480",
+        "https://www.soloascenso.com.ar/perfil/cristian-farias/28810"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/talleres-de-perico-jujuy-tucuman-central/43859",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/pablo-fernandez/20111",
+        "https://www.soloascenso.com.ar/perfil/emanuel-jimenez/32540",
+        "https://www.soloascenso.com.ar/perfil/mariano-arroyo/9273",
+        "https://www.soloascenso.com.ar/perfil/rafael-rios/17278",
+        "https://www.soloascenso.com.ar/perfil/lucas-tarcaya/32539",
+        "https://www.soloascenso.com.ar/perfil/rodrigo-morales/6710",
+        "https://www.soloascenso.com.ar/perfil/matias-ruiz/23257",
+        "https://www.soloascenso.com.ar/perfil/nicolas-herrera/29860",
+        "https://www.soloascenso.com.ar/perfil/diego-magno/481",
+        "https://www.soloascenso.com.ar/perfil/fabian-rivero/9382",
+        "https://www.soloascenso.com.ar/perfil/victor-rojas/14456",
+        "https://www.soloascenso.com.ar/perfil/joaquin-cardozo/32538",
+        "https://www.soloascenso.com.ar/perfil/maki-salces/8939",
+        "https://www.soloascenso.com.ar/perfil/julian-ramirez/20258",
+        "https://www.soloascenso.com.ar/perfil/hernan-brylko/9537",
+        "https://www.soloascenso.com.ar/perfil/omar-castano/9480",
+        "https://www.soloascenso.com.ar/perfil/cristian-farias/28810"
+      ],
+      "natSource": []
+    },
+    "ra_boxingclub": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/boxing-club-rio-gallegos-la-amistad-cipolletti/45339",
+        "https://www.soloascenso.com.ar/sintesis/la-amistad-cipolletti-boxing-club-rio-gallegos/45345"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/uriel-rojas/32704",
+        "https://www.soloascenso.com.ar/perfil/ivan-mendez/25294",
+        "https://www.soloascenso.com.ar/perfil/julio-lezcano/14517",
+        "https://www.soloascenso.com.ar/perfil/pablo-zalazar/22734",
+        "https://www.soloascenso.com.ar/perfil/arian-castillo/32701",
+        "https://www.soloascenso.com.ar/perfil/ignacio-montes/13879",
+        "https://www.soloascenso.com.ar/perfil/facundo-erramuspe/23610",
+        "https://www.soloascenso.com.ar/perfil/jeremias-gallardo/32708",
+        "https://www.soloascenso.com.ar/perfil/marcelo-rodriguez/32702",
+        "https://www.soloascenso.com.ar/perfil/enzo-sandes/18892",
+        "https://www.soloascenso.com.ar/perfil/emiliano-nieto/32815",
+        "https://www.soloascenso.com.ar/perfil/ain-ormeno/32816",
+        "https://www.soloascenso.com.ar/perfil/tobias-agero/32813",
+        "https://www.soloascenso.com.ar/perfil/fabrizzio-borquez/32709",
+        "https://www.soloascenso.com.ar/perfil/juan-pablo-daldosso/32817",
+        "https://www.soloascenso.com.ar/perfil/agustin-gallardo/23152",
+        "https://www.soloascenso.com.ar/perfil/gianluca-gironi/32812",
+        "https://www.soloascenso.com.ar/perfil/agustin-gomez/27905",
+        "https://www.soloascenso.com.ar/perfil/rodrigo-cancino/32810"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/boxing-club-rio-gallegos-la-amistad-cipolletti/45339",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/uriel-rojas/32704",
+        "https://www.soloascenso.com.ar/perfil/ivan-mendez/25294",
+        "https://www.soloascenso.com.ar/perfil/julio-lezcano/14517",
+        "https://www.soloascenso.com.ar/perfil/pablo-zalazar/22734",
+        "https://www.soloascenso.com.ar/perfil/arian-castillo/32701",
+        "https://www.soloascenso.com.ar/perfil/ignacio-montes/13879",
+        "https://www.soloascenso.com.ar/perfil/facundo-erramuspe/23610",
+        "https://www.soloascenso.com.ar/perfil/jeremias-gallardo/32708",
+        "https://www.soloascenso.com.ar/perfil/marcelo-rodriguez/32702",
+        "https://www.soloascenso.com.ar/perfil/enzo-sandes/18892",
+        "https://www.soloascenso.com.ar/perfil/emiliano-nieto/32815",
+        "https://www.soloascenso.com.ar/perfil/ain-ormeno/32816",
+        "https://www.soloascenso.com.ar/perfil/tobias-agero/32813",
+        "https://www.soloascenso.com.ar/perfil/fabrizzio-borquez/32709",
+        "https://www.soloascenso.com.ar/perfil/juan-pablo-daldosso/32817",
+        "https://www.soloascenso.com.ar/perfil/agustin-gallardo/23152",
+        "https://www.soloascenso.com.ar/perfil/gianluca-gironi/32812",
+        "https://www.soloascenso.com.ar/perfil/agustin-gomez/27905",
+        "https://www.soloascenso.com.ar/perfil/rodrigo-cancino/32810"
+      ],
+      "natSource": []
+    },
+    "ra_laamistad": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/fundacion-amigos-mendoza-la-amistad-cipolletti/45382",
+        "https://www.soloascenso.com.ar/sintesis/boxing-club-rio-gallegos-la-amistad-cipolletti/45339",
+        "https://www.soloascenso.com.ar/sintesis/la-amistad-cipolletti-boxing-club-rio-gallegos/45345"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/dario-lara/30846",
+        "https://www.soloascenso.com.ar/perfil/ezequiel-alonso/26214",
+        "https://www.soloascenso.com.ar/perfil/nicolas-figueroa/32692",
+        "https://www.soloascenso.com.ar/perfil/juan-celaya/6877",
+        "https://www.soloascenso.com.ar/perfil/ariel-gonzalez/29815",
+        "https://www.soloascenso.com.ar/perfil/antonio-santa-cruz/30853",
+        "https://www.soloascenso.com.ar/perfil/lucas-mellado/5126",
+        "https://www.soloascenso.com.ar/perfil/kevin-guajardo/8093",
+        "https://www.soloascenso.com.ar/perfil/mauro-garcia/27783",
+        "https://www.soloascenso.com.ar/perfil/diego-martinez-paez/32693",
+        "https://www.soloascenso.com.ar/perfil/santiago-gomez/11265",
+        "https://www.soloascenso.com.ar/perfil/franco-dobler/22650",
+        "https://www.soloascenso.com.ar/perfil/matias-suarez/32691",
+        "https://www.soloascenso.com.ar/perfil/nehuen-garcia/28294",
+        "https://www.soloascenso.com.ar/perfil/santiago-garces/30855",
+        "https://www.soloascenso.com.ar/perfil/nicolas-dominguez/26215",
+        "https://www.soloascenso.com.ar/perfil/yoel-juarez/23030",
+        "https://www.soloascenso.com.ar/perfil/nelson-rodriguez/32694",
+        "https://www.soloascenso.com.ar/perfil/damian-jara/5112",
+        "https://www.soloascenso.com.ar/perfil/facundo-morales/32696",
+        "https://www.soloascenso.com.ar/perfil/valentin-salinas/30854",
+        "https://www.soloascenso.com.ar/perfil/jorge-sanhueza/20277"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/fundacion-amigos-mendoza-la-amistad-cipolletti/45382",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/dario-lara/30846",
+        "https://www.soloascenso.com.ar/perfil/ezequiel-alonso/26214",
+        "https://www.soloascenso.com.ar/perfil/nicolas-figueroa/32692",
+        "https://www.soloascenso.com.ar/perfil/juan-celaya/6877",
+        "https://www.soloascenso.com.ar/perfil/ariel-gonzalez/29815",
+        "https://www.soloascenso.com.ar/perfil/antonio-santa-cruz/30853",
+        "https://www.soloascenso.com.ar/perfil/lucas-mellado/5126",
+        "https://www.soloascenso.com.ar/perfil/kevin-guajardo/8093",
+        "https://www.soloascenso.com.ar/perfil/mauro-garcia/27783",
+        "https://www.soloascenso.com.ar/perfil/diego-martinez-paez/32693",
+        "https://www.soloascenso.com.ar/perfil/santiago-gomez/11265",
+        "https://www.soloascenso.com.ar/perfil/franco-dobler/22650",
+        "https://www.soloascenso.com.ar/perfil/matias-suarez/32691",
+        "https://www.soloascenso.com.ar/perfil/nehuen-garcia/28294",
+        "https://www.soloascenso.com.ar/perfil/santiago-garces/30855",
+        "https://www.soloascenso.com.ar/perfil/nicolas-dominguez/26215",
+        "https://www.soloascenso.com.ar/perfil/yoel-juarez/23030",
+        "https://www.soloascenso.com.ar/perfil/nelson-rodriguez/32694",
+        "https://www.soloascenso.com.ar/perfil/damian-jara/5112",
+        "https://www.soloascenso.com.ar/perfil/facundo-morales/32696",
+        "https://www.soloascenso.com.ar/perfil/valentin-salinas/30854",
+        "https://www.soloascenso.com.ar/perfil/jorge-sanhueza/20277"
+      ],
+      "natSource": []
+    },
+    "ra_ferrogp": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/atletico-escobar-ferro-carril-oeste-gral-pico/45383",
+        "https://www.soloascenso.com.ar/sintesis/ferro-carril-oeste-gral-pico-racing-olavarria/45346",
+        "https://www.soloascenso.com.ar/sintesis/racing-olavarria-ferro-carril-oeste-gral-pico/45340"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/joaquin-sequeira/27806",
+        "https://www.soloascenso.com.ar/perfil/heber-pedernera/10926",
+        "https://www.soloascenso.com.ar/perfil/agustin-vera/27359",
+        "https://www.soloascenso.com.ar/perfil/gaston-martinez/5664",
+        "https://www.soloascenso.com.ar/perfil/santiago-bustos/23113",
+        "https://www.soloascenso.com.ar/perfil/fernando-pascual/16001",
+        "https://www.soloascenso.com.ar/perfil/yael-ferreyra/18450",
+        "https://www.soloascenso.com.ar/perfil/axel-musarella/23853",
+        "https://www.soloascenso.com.ar/perfil/nicolas-trecco/8981",
+        "https://www.soloascenso.com.ar/perfil/albaro-nicolas-orueta/28614",
+        "https://www.soloascenso.com.ar/perfil/alvaro-klusener/5812",
+        "https://www.soloascenso.com.ar/perfil/tiago-mazzola/32589",
+        "https://www.soloascenso.com.ar/perfil/marco-perez/18366",
+        "https://www.soloascenso.com.ar/perfil/marcos-quiroz/10936",
+        "https://www.soloascenso.com.ar/perfil/lautaro-sanchez/31975",
+        "https://www.soloascenso.com.ar/perfil/pablo-soda/8151",
+        "https://www.soloascenso.com.ar/perfil/axel-bertaina/22882",
+        "https://www.soloascenso.com.ar/perfil/gabriel-argello/28995",
+        "https://www.soloascenso.com.ar/perfil/jano-minor/30025"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/atletico-escobar-ferro-carril-oeste-gral-pico/45383",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/joaquin-sequeira/27806",
+        "https://www.soloascenso.com.ar/perfil/heber-pedernera/10926",
+        "https://www.soloascenso.com.ar/perfil/agustin-vera/27359",
+        "https://www.soloascenso.com.ar/perfil/gaston-martinez/5664",
+        "https://www.soloascenso.com.ar/perfil/santiago-bustos/23113",
+        "https://www.soloascenso.com.ar/perfil/fernando-pascual/16001",
+        "https://www.soloascenso.com.ar/perfil/yael-ferreyra/18450",
+        "https://www.soloascenso.com.ar/perfil/axel-musarella/23853",
+        "https://www.soloascenso.com.ar/perfil/nicolas-trecco/8981",
+        "https://www.soloascenso.com.ar/perfil/albaro-nicolas-orueta/28614",
+        "https://www.soloascenso.com.ar/perfil/alvaro-klusener/5812",
+        "https://www.soloascenso.com.ar/perfil/tiago-mazzola/32589",
+        "https://www.soloascenso.com.ar/perfil/marco-perez/18366",
+        "https://www.soloascenso.com.ar/perfil/marcos-quiroz/10936",
+        "https://www.soloascenso.com.ar/perfil/lautaro-sanchez/31975",
+        "https://www.soloascenso.com.ar/perfil/pablo-soda/8151",
+        "https://www.soloascenso.com.ar/perfil/axel-bertaina/22882",
+        "https://www.soloascenso.com.ar/perfil/gabriel-argello/28995",
+        "https://www.soloascenso.com.ar/perfil/jano-minor/30025"
+      ],
+      "natSource": []
+    },
+    "ra_centralargentino": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/central-argentino-la-banda-general-paz-juniors-cordoba/45349",
+        "https://www.soloascenso.com.ar/sintesis/general-paz-juniors-cordoba-central-argentino-la-banda/45343"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/enzo-salvatierra/24630",
+        "https://www.soloascenso.com.ar/perfil/lucas-santillan/30121",
+        "https://www.soloascenso.com.ar/perfil/angel-cura/29262",
+        "https://www.soloascenso.com.ar/perfil/franco-cordero/29276",
+        "https://www.soloascenso.com.ar/perfil/mauricio-ruiz/25403",
+        "https://www.soloascenso.com.ar/perfil/rodrigo-ledesma/31895",
+        "https://www.soloascenso.com.ar/perfil/yoel-perez/24375",
+        "https://www.soloascenso.com.ar/perfil/jose-carrizo/22203",
+        "https://www.soloascenso.com.ar/perfil/mariano-mansilla/16895",
+        "https://www.soloascenso.com.ar/perfil/juan-cruz-tapia/28272",
+        "https://www.soloascenso.com.ar/perfil/alejandro-diaz/29908",
+        "https://www.soloascenso.com.ar/perfil/luis-salto/14592",
+        "https://www.soloascenso.com.ar/perfil/martin-romero/17176",
+        "https://www.soloascenso.com.ar/perfil/bruno-padilla/29140",
+        "https://www.soloascenso.com.ar/perfil/facundo-gonzalez/31327",
+        "https://www.soloascenso.com.ar/perfil/jairo-caceres/18980",
+        "https://www.soloascenso.com.ar/perfil/matias-rojas/13901",
+        "https://www.soloascenso.com.ar/perfil/emmanuel-salvatierra/14264",
+        "https://www.soloascenso.com.ar/perfil/jose-luis-gomez/15848",
+        "https://www.soloascenso.com.ar/perfil/hugo-cortez/32729",
+        "https://www.soloascenso.com.ar/perfil/jesus-denett/32730"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/central-argentino-la-banda-general-paz-juniors-cordoba/45349",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/enzo-salvatierra/24630",
+        "https://www.soloascenso.com.ar/perfil/lucas-santillan/30121",
+        "https://www.soloascenso.com.ar/perfil/angel-cura/29262",
+        "https://www.soloascenso.com.ar/perfil/franco-cordero/29276",
+        "https://www.soloascenso.com.ar/perfil/mauricio-ruiz/25403",
+        "https://www.soloascenso.com.ar/perfil/rodrigo-ledesma/31895",
+        "https://www.soloascenso.com.ar/perfil/yoel-perez/24375",
+        "https://www.soloascenso.com.ar/perfil/jose-carrizo/22203",
+        "https://www.soloascenso.com.ar/perfil/mariano-mansilla/16895",
+        "https://www.soloascenso.com.ar/perfil/juan-cruz-tapia/28272",
+        "https://www.soloascenso.com.ar/perfil/alejandro-diaz/29908",
+        "https://www.soloascenso.com.ar/perfil/luis-salto/14592",
+        "https://www.soloascenso.com.ar/perfil/martin-romero/17176",
+        "https://www.soloascenso.com.ar/perfil/bruno-padilla/29140",
+        "https://www.soloascenso.com.ar/perfil/facundo-gonzalez/31327",
+        "https://www.soloascenso.com.ar/perfil/jairo-caceres/18980",
+        "https://www.soloascenso.com.ar/perfil/matias-rojas/13901",
+        "https://www.soloascenso.com.ar/perfil/emmanuel-salvatierra/14264",
+        "https://www.soloascenso.com.ar/perfil/jose-luis-gomez/15848",
+        "https://www.soloascenso.com.ar/perfil/hugo-cortez/32729",
+        "https://www.soloascenso.com.ar/perfil/jesus-denett/32730"
+      ],
+      "natSource": []
+    },
+    "ra_benhur": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/ben-hur-de-rafaela-juventud-unida-gualeguaychu/45350",
+        "https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-ben-hur-de-rafaela/45344"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/facundo-jofre/29765",
+        "https://www.soloascenso.com.ar/perfil/elias-medeiro/28978",
+        "https://www.soloascenso.com.ar/perfil/ramiro-contrera/17620",
+        "https://www.soloascenso.com.ar/perfil/franco-villalba/32657",
+        "https://www.soloascenso.com.ar/perfil/leandro-sola/23205",
+        "https://www.soloascenso.com.ar/perfil/diego-lopez/14572",
+        "https://www.soloascenso.com.ar/perfil/kevin-velazquez/31179",
+        "https://www.soloascenso.com.ar/perfil/hernan-gonzalez/1848",
+        "https://www.soloascenso.com.ar/perfil/mauricio-ricarte/32658",
+        "https://www.soloascenso.com.ar/perfil/tomas-gottero/32659",
+        "https://www.soloascenso.com.ar/perfil/jose-alberto/17612",
+        "https://www.soloascenso.com.ar/perfil/lautaro-fleita/32656",
+        "https://www.soloascenso.com.ar/perfil/juan-ignacio-bessone/28860",
+        "https://www.soloascenso.com.ar/perfil/enzo-fernandez/21397",
+        "https://www.soloascenso.com.ar/perfil/matias-aguirre/22335",
+        "https://www.soloascenso.com.ar/perfil/juan-bono/29543",
+        "https://www.soloascenso.com.ar/perfil/bautista-bessone/32349"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/ben-hur-de-rafaela-juventud-unida-gualeguaychu/45350",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/facundo-jofre/29765",
+        "https://www.soloascenso.com.ar/perfil/elias-medeiro/28978",
+        "https://www.soloascenso.com.ar/perfil/ramiro-contrera/17620",
+        "https://www.soloascenso.com.ar/perfil/franco-villalba/32657",
+        "https://www.soloascenso.com.ar/perfil/leandro-sola/23205",
+        "https://www.soloascenso.com.ar/perfil/diego-lopez/14572",
+        "https://www.soloascenso.com.ar/perfil/kevin-velazquez/31179",
+        "https://www.soloascenso.com.ar/perfil/hernan-gonzalez/1848",
+        "https://www.soloascenso.com.ar/perfil/mauricio-ricarte/32658",
+        "https://www.soloascenso.com.ar/perfil/tomas-gottero/32659",
+        "https://www.soloascenso.com.ar/perfil/jose-alberto/17612",
+        "https://www.soloascenso.com.ar/perfil/lautaro-fleita/32656",
+        "https://www.soloascenso.com.ar/perfil/juan-ignacio-bessone/28860",
+        "https://www.soloascenso.com.ar/perfil/enzo-fernandez/21397",
+        "https://www.soloascenso.com.ar/perfil/matias-aguirre/22335",
+        "https://www.soloascenso.com.ar/perfil/juan-bono/29543",
+        "https://www.soloascenso.com.ar/perfil/bautista-bessone/32349"
+      ],
+      "natSource": []
+    },
+    "ra_guaraniafranco": {
+      "source": [
+        "https://www.soloascenso.com.ar/sintesis/defensores-de-vilelas-chaco-guarani-a-franco-posadas/45352",
+        "https://www.soloascenso.com.ar/sintesis/guarani-a-franco-posadas-defensores-de-vilelas-chaco/45351"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [
+        "https://www.soloascenso.com.ar/perfil/eduardo-flores/20106",
+        "https://www.soloascenso.com.ar/perfil/agustin-vallejos/24305",
+        "https://www.soloascenso.com.ar/perfil/martin-romero/32640",
+        "https://www.soloascenso.com.ar/perfil/lucas-noguera/32636",
+        "https://www.soloascenso.com.ar/perfil/lautaro-soto/17276",
+        "https://www.soloascenso.com.ar/perfil/maximo-dutto/32809",
+        "https://www.soloascenso.com.ar/perfil/leonardo-galeano/32641",
+        "https://www.soloascenso.com.ar/perfil/marcelo-davalos/32642",
+        "https://www.soloascenso.com.ar/perfil/enzo-cejas/18918",
+        "https://www.soloascenso.com.ar/perfil/joaquin-machado/27233",
+        "https://www.soloascenso.com.ar/perfil/ivan-marquez/32643",
+        "https://www.soloascenso.com.ar/perfil/diego-vallejos/32644",
+        "https://www.soloascenso.com.ar/perfil/matias-adamy-aranda/32646",
+        "https://www.soloascenso.com.ar/perfil/mauro-gomez/9188",
+        "https://www.soloascenso.com.ar/perfil/santiago-duarte/27750",
+        "https://www.soloascenso.com.ar/perfil/lucas-velazquez/17871",
+        "https://www.soloascenso.com.ar/perfil/emanuel-baez/32748",
+        "https://www.soloascenso.com.ar/perfil/denis-benitez/32637",
+        "https://www.soloascenso.com.ar/perfil/franco-pintos/23738",
+        "https://www.soloascenso.com.ar/perfil/agustin-baez/32402",
+        "https://www.soloascenso.com.ar/perfil/juan-pablo-toledo/26918"
+      ],
+      "numberSource": [
+        "https://www.soloascenso.com.ar/sintesis/defensores-de-vilelas-chaco-guarani-a-franco-posadas/45352",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.soloascenso.com.ar/perfil/eduardo-flores/20106",
+        "https://www.soloascenso.com.ar/perfil/agustin-vallejos/24305",
+        "https://www.soloascenso.com.ar/perfil/martin-romero/32640",
+        "https://www.soloascenso.com.ar/perfil/lucas-noguera/32636",
+        "https://www.soloascenso.com.ar/perfil/lautaro-soto/17276",
+        "https://www.soloascenso.com.ar/perfil/maximo-dutto/32809",
+        "https://www.soloascenso.com.ar/perfil/leonardo-galeano/32641",
+        "https://www.soloascenso.com.ar/perfil/marcelo-davalos/32642",
+        "https://www.soloascenso.com.ar/perfil/enzo-cejas/18918",
+        "https://www.soloascenso.com.ar/perfil/joaquin-machado/27233",
+        "https://www.soloascenso.com.ar/perfil/ivan-marquez/32643",
+        "https://www.soloascenso.com.ar/perfil/diego-vallejos/32644",
+        "https://www.soloascenso.com.ar/perfil/matias-adamy-aranda/32646",
+        "https://www.soloascenso.com.ar/perfil/mauro-gomez/9188",
+        "https://www.soloascenso.com.ar/perfil/santiago-duarte/27750",
+        "https://www.soloascenso.com.ar/perfil/lucas-velazquez/17871",
+        "https://www.soloascenso.com.ar/perfil/emanuel-baez/32748",
+        "https://www.soloascenso.com.ar/perfil/denis-benitez/32637",
+        "https://www.soloascenso.com.ar/perfil/franco-pintos/23738",
+        "https://www.soloascenso.com.ar/perfil/agustin-baez/32402",
+        "https://www.soloascenso.com.ar/perfil/juan-pablo-toledo/26918"
+      ],
+      "natSource": []
+    },
+    "ra_escorpion": {
+      "source": [
+        "https://www.diariocronica.com.ar/deportes/2026/11/29/180780-cai-eliminado-por-escorpion-en-rio-gallegos/",
+        "https://laopinionaustral.com.ar/argentina/alianza-fue-contundente-en-rio-gallegos-goleo-3-0-a-escorpion-y-quedo-a-un-paso-de-conquistar-la-patagonia-740720.html"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [],
+      "numberSource": [
+        "https://www.diariocronica.com.ar/deportes/2026/11/29/180780-cai-eliminado-por-escorpion-en-rio-gallegos/",
+        "Estimación propia: número libre, sin dorsal en la fuente"
+      ],
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.diariocronica.com.ar/deportes/2026/11/29/180780-cai-eliminado-por-escorpion-en-rio-gallegos/",
+        "https://laopinionaustral.com.ar/argentina/alianza-fue-contundente-en-rio-gallegos-goleo-3-0-a-escorpion-y-quedo-a-un-paso-de-conquistar-la-patagonia-740720.html"
+      ],
+      "natSource": []
+    },
+    "ra_paranasn": {
+      "source": [
+        "https://www.diariodemocracia.com/mas-deportivo/futbol/349339-academia-mascherano-va-por-el-titulo-de-la-region/",
+        "https://www.ascensodelinterior.com.ar/noticias/37107/paran-(san-nicols)-1---1-academia-mascherano-(lincoln)",
+        "https://laopinionline.ar/articulo/san-nicolas-parana-dio-el-golpe-en-san-pedro-elimino-a-mitre-y-avanzo-a-los-cuartos-de-final"
+      ],
+      "consulted": "2026-12-26",
+      "ageSource": [],
+      "numberSource": "Estimación propia: número libre, sin dorsal en la fuente",
+      "ratingSource": "Estimación propia (Regional Amateur 2026): titular 47, suplente 44, otra presencia 43, sin presencias confirmadas 42",
+      "roleSource": [
+        "https://www.diariodemocracia.com/mas-deportivo/futbol/349339-academia-mascherano-va-por-el-titulo-de-la-region/",
+        "https://www.ascensodelinterior.com.ar/noticias/37107/paran-(san-nicols)-1---1-academia-mascherano-(lincoln)",
+        "https://laopinionline.ar/articulo/san-nicolas-parana-dio-el-golpe-en-san-pedro-elimino-a-mitre-y-avanzo-a-los-cuartos-de-final"
+      ],
+      "natSource": []
+    },
     "juventudunida": {
       "source": "https://www.soloascenso.com.ar/club/juventud-unida/284",
       "consulted": "2026-11-12",
@@ -10452,9 +10889,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 6820,
+    "assigned": 6984,
     "missing": 549,
-    "total": 7369,
+    "total": 7533,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -11151,6 +11588,51 @@
         "assigned": 18,
         "missing": 0
       },
+      "ra_talleresperico": {
+        "total": 17,
+        "assigned": 17,
+        "missing": 0
+      },
+      "ra_boxingclub": {
+        "total": 19,
+        "assigned": 19,
+        "missing": 0
+      },
+      "ra_laamistad": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "ra_ferrogp": {
+        "total": 19,
+        "assigned": 19,
+        "missing": 0
+      },
+      "ra_centralargentino": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "ra_benhur": {
+        "total": 17,
+        "assigned": 17,
+        "missing": 0
+      },
+      "ra_guaraniafranco": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "ra_escorpion": {
+        "total": 14,
+        "assigned": 14,
+        "missing": 0
+      },
+      "ra_paranasn": {
+        "total": 14,
+        "assigned": 14,
+        "missing": 0
+      },
       "juventudunida": {
         "total": 30,
         "assigned": 30,
@@ -11775,10 +12257,10 @@
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 5769,
-    "missing": 1600,
-    "birthDates": 4606,
-    "total": 7369,
+    "assigned": 5905,
+    "missing": 1628,
+    "birthDates": 4742,
+    "total": 7533,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -12475,6 +12957,51 @@
         "assigned": 13,
         "missing": 5
       },
+      "ra_talleresperico": {
+        "total": 17,
+        "assigned": 17,
+        "missing": 0
+      },
+      "ra_boxingclub": {
+        "total": 19,
+        "assigned": 19,
+        "missing": 0
+      },
+      "ra_laamistad": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "ra_ferrogp": {
+        "total": 19,
+        "assigned": 19,
+        "missing": 0
+      },
+      "ra_centralargentino": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "ra_benhur": {
+        "total": 17,
+        "assigned": 17,
+        "missing": 0
+      },
+      "ra_guaraniafranco": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "ra_escorpion": {
+        "total": 14,
+        "assigned": 0,
+        "missing": 14
+      },
+      "ra_paranasn": {
+        "total": 14,
+        "assigned": 0,
+        "missing": 14
+      },
       "juventudunida": {
         "total": 30,
         "assigned": 0,
@@ -13099,8 +13626,8 @@
   },
   "nationalityCoverage": {
     "assigned": 6600,
-    "missing": 769,
-    "total": 7369,
+    "missing": 933,
+    "total": 7533,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -13656,6 +14183,42 @@
       },
       "desamparados": {
         "total": 18,
+        "assigned": 0
+      },
+      "ra_talleresperico": {
+        "total": 17,
+        "assigned": 0
+      },
+      "ra_boxingclub": {
+        "total": 19,
+        "assigned": 0
+      },
+      "ra_laamistad": {
+        "total": 22,
+        "assigned": 0
+      },
+      "ra_ferrogp": {
+        "total": 19,
+        "assigned": 0
+      },
+      "ra_centralargentino": {
+        "total": 21,
+        "assigned": 0
+      },
+      "ra_benhur": {
+        "total": 17,
+        "assigned": 0
+      },
+      "ra_guaraniafranco": {
+        "total": 21,
+        "assigned": 0
+      },
+      "ra_escorpion": {
+        "total": 14,
+        "assigned": 0
+      },
+      "ra_paranasn": {
+        "total": 14,
         "assigned": 0
       },
       "juventudunida": {
@@ -14157,9 +14720,9 @@
     }
   },
   "specificRoleCoverage": {
-    "assigned": 6286,
+    "assigned": 6450,
     "missing": 1083,
-    "total": 7369,
+    "total": 7533,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -14717,6 +15280,42 @@
         "total": 18,
         "specific": 18
       },
+      "ra_talleresperico": {
+        "total": 17,
+        "specific": 17
+      },
+      "ra_boxingclub": {
+        "total": 19,
+        "specific": 19
+      },
+      "ra_laamistad": {
+        "total": 22,
+        "specific": 22
+      },
+      "ra_ferrogp": {
+        "total": 19,
+        "specific": 19
+      },
+      "ra_centralargentino": {
+        "total": 21,
+        "specific": 21
+      },
+      "ra_benhur": {
+        "total": 17,
+        "specific": 17
+      },
+      "ra_guaraniafranco": {
+        "total": 21,
+        "specific": 21
+      },
+      "ra_escorpion": {
+        "total": 14,
+        "specific": 14
+      },
+      "ra_paranasn": {
+        "total": 14,
+        "specific": 14
+      },
       "juventudunida": {
         "total": 30,
         "specific": 12
@@ -15217,8 +15816,8 @@
   },
   "ratingCoverage": {
     "rated": 2853,
-    "estimated": 4516,
-    "total": 7369,
+    "estimated": 4680,
+    "total": 7533,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -16055,6 +16654,60 @@
         "estimated": 18,
         "provisional": 0
       },
+      "ra_talleresperico": {
+        "total": 17,
+        "verified": 0,
+        "estimated": 17,
+        "provisional": 0
+      },
+      "ra_boxingclub": {
+        "total": 19,
+        "verified": 0,
+        "estimated": 19,
+        "provisional": 0
+      },
+      "ra_laamistad": {
+        "total": 22,
+        "verified": 0,
+        "estimated": 22,
+        "provisional": 0
+      },
+      "ra_ferrogp": {
+        "total": 19,
+        "verified": 0,
+        "estimated": 19,
+        "provisional": 0
+      },
+      "ra_centralargentino": {
+        "total": 21,
+        "verified": 0,
+        "estimated": 21,
+        "provisional": 0
+      },
+      "ra_benhur": {
+        "total": 17,
+        "verified": 0,
+        "estimated": 17,
+        "provisional": 0
+      },
+      "ra_guaraniafranco": {
+        "total": 21,
+        "verified": 0,
+        "estimated": 21,
+        "provisional": 0
+      },
+      "ra_escorpion": {
+        "total": 14,
+        "verified": 0,
+        "estimated": 14,
+        "provisional": 0
+      },
+      "ra_paranasn": {
+        "total": 14,
+        "verified": 0,
+        "estimated": 14,
+        "provisional": 0
+      },
       "juventudunida": {
         "total": 30,
         "verified": 0,
@@ -16805,22 +17458,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1060,
-    "derivedPlayers": 6309,
+    "derivedPlayers": 6473,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
-    "clubs": 263,
-    "players": 7369,
+    "clubs": 272,
+    "players": 7533,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
-    "playersMissingAge": 1600,
+    "playersMissingAge": 1628,
     "playersMissingDorsal": 549,
     "verifiedRatings": 2853,
-    "estimatedRatings": 4516,
+    "estimatedRatings": 4680,
     "provisionalRatings": 0,
-    "playersMissingNationality": 769,
+    "playersMissingNationality": 933,
     "playersMissingFoot": 0,
     "playersMissingSpecificRole": 1083,
-    "playersWithoutManualAttributes": 6309
+    "playersWithoutManualAttributes": 6473
   }
 }

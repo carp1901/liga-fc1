@@ -19,7 +19,7 @@ ok(L.filter(x => !x.copa).every(x => { const d = D.DIVS.find(y => y.id === x.com
 { const dias = Array.from({ length: 120 }, (_, i) => X.desafioDe(X.sumar('2026-12-28', i), D)), h = dias.filter(d => d.hist);
   ok(H.lista().every(t => h.some(d => d.comp === t.id)) && h.every(d => d.n === 10 && d.fmt === 'liga1'), 'los ' + H.lista().length + ' campeonatos históricos rotan desde el 28/12, con 10 clubes a 1 rueda');
   ok(!X.grupo(D).some(x => x.hist) && ['2026-12-26', '2026-12-27'].map(f => X.desafioDe(f, D).comp).join() === 'uy1,ar1', 'el de hoy y el de mañana no cambian');
-  const f = '2027-02-12', now = Date.now; Date.now = () => Date.parse(f + 'T15:00:00Z'); const r = { comp: 'h09', fmt: 'liga1', n: 10, mix: 1, desafio: f }, Z = X.datosPara(r, D), o = [X.datosPara({ ...r, mix: 0 }, D), X.datosPara({ ...r, comp: 'h73' }, D), X.datosPara({ ...r, desafio: '2027-01-01' }, D), X.datosPara(null, D)]; Date.now = now;
+  const f = Array.from({ length: 400 }, (_, i) => X.sumar('2027-01-01', i)).find(d => X.desafioDe(d, D).comp === 'h09'), now = Date.now; Date.now = () => Date.parse(f + 'T15:00:00Z'); const r = { comp: 'h09', fmt: 'liga1', n: 10, mix: 1, desafio: f }, Z = X.datosPara(r, D), o = [X.datosPara({ ...r, mix: 0 }, D), X.datosPara({ ...r, comp: 'h73' }, D), X.datosPara({ ...r, desafio: '2027-01-01' }, D), X.datosPara(null, D)]; Date.now = now;
   ok(Z !== D && Z.INTL.find(c => c.id === 'h09').clubs.includes('velez') && !D.INTL.some(c => c.id === 'h09') && o.every(x => x === D), 'el servidor acepta el histórico solo como desafío del día'); }
 let malos = [], repes = 0, comps = new Set();
 for (let i = 0; i < 730; i++) {

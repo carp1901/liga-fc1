@@ -5264,6 +5264,38 @@
    "con": [
     "Prensa local"
    ]
+  },
+  "ra_escorpion": {
+   "club": "Escorpión",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://www.diariocronica.com.ar/deportes/2026/11/29/180780-cai-eliminado-por-escorpion-en-rio-gallegos/",
+    "nombre": "Carlos Padín"
+   },
+   "estado": "una",
+   "dt": "Carlos Padín",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "ra_paranasn": {
+   "club": "Paraná (SN)",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://www.diariodemocracia.com/mas-deportivo/futbol/349339-academia-mascherano-va-por-el-titulo-de-la-region/",
+    "nombre": "Fernando Stagnari"
+   },
+   "estado": "una",
+   "dt": "Fernando Stagnari",
+   "con": [
+    "Prensa local"
+   ]
   }
  }
 }
