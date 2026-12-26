@@ -1,8 +1,8 @@
 {
   "season": 2026,
-  "updatedAt": "2026-12-26T05:28:18.000Z",
+  "updatedAt": "2026-12-26T07:16:44.000Z",
   "source": "Planteles recopilados y verificados manualmente",
-  "ratings": "2853 medias con fuente individual + 4707 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
+  "ratings": "3438 medias con fuente individual + 4731 estimaciones propias identificadas + 0 provisionales sin fuente. Las estimaciones no se presentan como OVR oficial; los atributos no observados se derivan por puesto, rol específico y media.",
   "counts": {
     "sanlorenzo": 32,
     "boca": 32,
@@ -277,7 +277,30 @@
     "pe_cienciano": 27,
     "ve_puertocabello": 27,
     "ve_caracas": 23,
-    "ve_carabobo": 30
+    "ve_carabobo": 30,
+    "bo_strongest": 26,
+    "bo_nacpotosi": 28,
+    "bo_guabira": 28,
+    "bo_sanantonio": 30,
+    "br_bahia": 27,
+    "cl_huachipato": 24,
+    "cl_udechile": 22,
+    "cl_cobresal": 26,
+    "co_atlnacional": 26,
+    "co_bucaramanga": 22,
+    "ec_ucatolica": 21,
+    "ec_libertad": 22,
+    "ec_orense": 18,
+    "py_2demayo": 32,
+    "py_guarani": 31,
+    "py_nacional": 25,
+    "py_trinidense": 28,
+    "pe_alianzalima": 29,
+    "pe_garcilaso": 24,
+    "pe_melgar": 30,
+    "ve_tachira": 30,
+    "ve_monagas": 29,
+    "ve_metropolitanos": 31
   },
   "sources": {
     "sanlorenzo": {
@@ -10942,6 +10965,275 @@
       ],
       "roleSource": "https://www.transfermarkt.com.ar/carabobo-fc/kader/verein/14682/saison_id/2025/plus/1",
       "natSource": "https://www.transfermarkt.com.ar/carabobo-fc/kader/verein/14682/saison_id/2025/plus/1"
+    },
+    "bo_strongest": {
+      "source": "https://www.transfermarkt.com.ar/the-strongest-la-paz/kader/verein/5570/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/the-strongest-la-paz/kader/verein/5570/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/the-strongest-la-paz/kader/verein/5570/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/the-strongest-la-paz/kader/verein/5570/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/the-strongest-la-paz/kader/verein/5570/saison_id/2025/plus/1"
+    },
+    "bo_nacpotosi": {
+      "source": "https://www.transfermarkt.com.ar/ca-nacional-potosi/kader/verein/23171/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/ca-nacional-potosi/kader/verein/23171/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/ca-nacional-potosi/kader/verein/23171/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/ca-nacional-potosi/kader/verein/23171/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/ca-nacional-potosi/kader/verein/23171/saison_id/2025/plus/1"
+    },
+    "bo_guabira": {
+      "source": "https://www.transfermarkt.com.ar/club-deportivo-guabira/kader/verein/17422/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/club-deportivo-guabira/kader/verein/17422/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/club-deportivo-guabira/kader/verein/17422/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/club-deportivo-guabira/kader/verein/17422/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/club-deportivo-guabira/kader/verein/17422/saison_id/2025/plus/1"
+    },
+    "bo_sanantonio": {
+      "source": "https://www.transfermarkt.com.ar/san-antonio-bulo/kader/verein/92979/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/san-antonio-bulo/kader/verein/92979/saison_id/2025/plus/1",
+      "numberSource": [
+        "https://www.transfermarkt.com.ar/san-antonio-bulo/kader/verein/92979/saison_id/2025/plus/1",
+        "https://espndeportes.espn.com/futbol/equipo/plantel/_/id/22137"
+      ],
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea DEL en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/san-antonio-bulo/kader/verein/92979/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/san-antonio-bulo/kader/verein/92979/saison_id/2025/plus/1"
+    },
+    "br_bahia": {
+      "source": "https://www.transfermarkt.com.ar/esporte-clube-bahia/kader/verein/10010/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/esporte-clube-bahia/kader/verein/10010/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/esporte-clube-bahia/kader/verein/10010/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea DEF en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/esporte-clube-bahia/kader/verein/10010/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/esporte-clube-bahia/kader/verein/10010/saison_id/2025/plus/1"
+    },
+    "cl_huachipato": {
+      "source": "https://www.transfermarkt.com.ar/huachipato-fc/kader/verein/6368/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/huachipato-fc/kader/verein/6368/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/huachipato-fc/kader/verein/6368/saison_id/2025/plus/1",
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/huachipato-fc/kader/verein/6368/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/huachipato-fc/kader/verein/6368/saison_id/2025/plus/1"
+    },
+    "cl_udechile": {
+      "source": "https://www.transfermarkt.com.ar/club-universidad-de-chile/kader/verein/1037/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/club-universidad-de-chile/kader/verein/1037/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/club-universidad-de-chile/kader/verein/1037/saison_id/2025/plus/1",
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/club-universidad-de-chile/kader/verein/1037/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/club-universidad-de-chile/kader/verein/1037/saison_id/2025/plus/1"
+    },
+    "cl_cobresal": {
+      "source": "https://www.transfermarkt.com.ar/cd-cobresal/kader/verein/17482/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/cd-cobresal/kader/verein/17482/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/cd-cobresal/kader/verein/17482/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea DEF en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/cd-cobresal/kader/verein/17482/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/cd-cobresal/kader/verein/17482/saison_id/2025/plus/1"
+    },
+    "co_atlnacional": {
+      "source": "https://www.transfermarkt.com.ar/atletico-nacional/kader/verein/8172/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/atletico-nacional/kader/verein/8172/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/atletico-nacional/kader/verein/8172/saison_id/2025/plus/1",
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/atletico-nacional/kader/verein/8172/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/atletico-nacional/kader/verein/8172/saison_id/2025/plus/1"
+    },
+    "co_bucaramanga": {
+      "source": "https://www.transfermarkt.com.ar/atletico-bucaramanga/kader/verein/6495/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/atletico-bucaramanga/kader/verein/6495/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/atletico-bucaramanga/kader/verein/6495/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/atletico-bucaramanga/kader/verein/6495/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/atletico-bucaramanga/kader/verein/6495/saison_id/2025/plus/1"
+    },
+    "ec_ucatolica": {
+      "source": "https://www.transfermarkt.com.ar/cd-universidad-catolica/kader/verein/17584/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/cd-universidad-catolica/kader/verein/17584/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/cd-universidad-catolica/kader/verein/17584/saison_id/2025/plus/1",
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/cd-universidad-catolica/kader/verein/17584/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/cd-universidad-catolica/kader/verein/17584/saison_id/2025/plus/1"
+    },
+    "ec_libertad": {
+      "source": "https://www.transfermarkt.com.ar/libertad-fc/kader/verein/87068/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/libertad-fc/kader/verein/87068/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/libertad-fc/kader/verein/87068/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/libertad-fc/kader/verein/87068/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/libertad-fc/kader/verein/87068/saison_id/2025/plus/1"
+    },
+    "ec_orense": {
+      "source": "https://www.transfermarkt.com.ar/orense-sc/kader/verein/36020/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/orense-sc/kader/verein/36020/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/orense-sc/kader/verein/36020/saison_id/2025/plus/1",
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/orense-sc/kader/verein/36020/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/orense-sc/kader/verein/36020/saison_id/2025/plus/1"
+    },
+    "py_2demayo": {
+      "source": "https://www.transfermarkt.com.ar/club-sportivo-2-de-mayo/kader/verein/17484/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/club-sportivo-2-de-mayo/kader/verein/17484/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/club-sportivo-2-de-mayo/kader/verein/17484/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/club-sportivo-2-de-mayo/kader/verein/17484/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/club-sportivo-2-de-mayo/kader/verein/17484/saison_id/2025/plus/1"
+    },
+    "py_guarani": {
+      "source": "https://www.transfermarkt.com.ar/club-guarani/kader/verein/11855/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/club-guarani/kader/verein/11855/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/club-guarani/kader/verein/11855/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/club-guarani/kader/verein/11855/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/club-guarani/kader/verein/11855/saison_id/2025/plus/1"
+    },
+    "py_nacional": {
+      "source": "https://www.transfermarkt.com.ar/club-nacional-asuncion/kader/verein/7098/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/club-nacional-asuncion/kader/verein/7098/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/club-nacional-asuncion/kader/verein/7098/saison_id/2025/plus/1",
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/club-nacional-asuncion/kader/verein/7098/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/club-nacional-asuncion/kader/verein/7098/saison_id/2025/plus/1"
+    },
+    "py_trinidense": {
+      "source": "https://www.transfermarkt.com.ar/club-sportivo-trinidense/kader/verein/17427/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/club-sportivo-trinidense/kader/verein/17427/saison_id/2025/plus/1",
+      "numberSource": [
+        "https://www.transfermarkt.com.ar/club-sportivo-trinidense/kader/verein/17427/saison_id/2025/plus/1",
+        "https://es.wikipedia.org/w/index.php?action=raw&title=Club_Sportivo_Trinidense"
+      ],
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/club-sportivo-trinidense/kader/verein/17427/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/club-sportivo-trinidense/kader/verein/17427/saison_id/2025/plus/1"
+    },
+    "pe_alianzalima": {
+      "source": "https://www.transfermarkt.com.ar/club-alianza-lima/kader/verein/184/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/club-alianza-lima/kader/verein/184/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/club-alianza-lima/kader/verein/184/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/club-alianza-lima/kader/verein/184/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/club-alianza-lima/kader/verein/184/saison_id/2025/plus/1"
+    },
+    "pe_garcilaso": {
+      "source": "https://www.transfermarkt.com.ar/deportivo-garcilaso/kader/verein/76945/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/deportivo-garcilaso/kader/verein/76945/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/deportivo-garcilaso/kader/verein/76945/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea DEL en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/deportivo-garcilaso/kader/verein/76945/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/deportivo-garcilaso/kader/verein/76945/saison_id/2025/plus/1"
+    },
+    "pe_melgar": {
+      "source": "https://www.transfermarkt.com.ar/fbc-melgar/kader/verein/2734/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/fbc-melgar/kader/verein/2734/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/fbc-melgar/kader/verein/2734/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea POR en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea DEF en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)",
+        "Estimación propia: mediana de la línea DEL en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/fbc-melgar/kader/verein/2734/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/fbc-melgar/kader/verein/2734/saison_id/2025/plus/1"
+    },
+    "ve_tachira": {
+      "source": "https://www.transfermarkt.com.ar/deportivo-tachira/kader/verein/13297/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/deportivo-tachira/kader/verein/13297/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/deportivo-tachira/kader/verein/13297/saison_id/2025/plus/1",
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea MED en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/deportivo-tachira/kader/verein/13297/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/deportivo-tachira/kader/verein/13297/saison_id/2025/plus/1"
+    },
+    "ve_monagas": {
+      "source": "https://www.transfermarkt.com.ar/monagas-sc/kader/verein/14596/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/monagas-sc/kader/verein/14596/saison_id/2025/plus/1",
+      "numberSource": "https://www.transfermarkt.com.ar/monagas-sc/kader/verein/14596/saison_id/2025/plus/1",
+      "ratingSource": "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+      "roleSource": "https://www.transfermarkt.com.ar/monagas-sc/kader/verein/14596/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/monagas-sc/kader/verein/14596/saison_id/2025/plus/1"
+    },
+    "ve_metropolitanos": {
+      "source": "https://www.transfermarkt.com.ar/metropolitanos-fc/kader/verein/42918/saison_id/2025/plus/1",
+      "consulted": "2026-12-26",
+      "ageSource": "https://www.transfermarkt.com.ar/metropolitanos-fc/kader/verein/42918/saison_id/2025/plus/1",
+      "numberSource": [
+        "https://www.transfermarkt.com.ar/metropolitanos-fc/kader/verein/42918/saison_id/2025/plus/1",
+        "https://espndeportes.espn.com/futbol/equipo/plantel/_/id/13481"
+      ],
+      "ratingSource": [
+        "Estimada por valor de mercado (TM): media = a + b·log10(valor €) + c·(edad−26) + d·(edad−26)², calibrada el 2026-12-15 con Primera 2026 (planteles/fuentes/media-por-valor.json)",
+        "Estimación propia: mediana de la línea DEL en el club (TM no publica su valor de mercado)"
+      ],
+      "roleSource": "https://www.transfermarkt.com.ar/metropolitanos-fc/kader/verein/42918/saison_id/2025/plus/1",
+      "natSource": "https://www.transfermarkt.com.ar/metropolitanos-fc/kader/verein/42918/saison_id/2025/plus/1"
     }
   },
   "completePrimera": true,
@@ -10949,9 +11241,9 @@
   "dataQualityComplete": false,
   "ageReferenceDate": "2026-11-06",
   "numberCoverage": {
-    "assigned": 7011,
-    "missing": 549,
-    "total": 7560,
+    "assigned": 7617,
+    "missing": 552,
+    "total": 8169,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -12322,15 +12614,130 @@
         "total": 30,
         "assigned": 29,
         "missing": 1
+      },
+      "bo_strongest": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "bo_nacpotosi": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "bo_guabira": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "bo_sanantonio": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "br_bahia": {
+        "total": 27,
+        "assigned": 27,
+        "missing": 0
+      },
+      "cl_huachipato": {
+        "total": 24,
+        "assigned": 24,
+        "missing": 0
+      },
+      "cl_udechile": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "cl_cobresal": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "co_atlnacional": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "co_bucaramanga": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "ec_ucatolica": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "ec_libertad": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "ec_orense": {
+        "total": 18,
+        "assigned": 18,
+        "missing": 0
+      },
+      "py_2demayo": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "py_guarani": {
+        "total": 31,
+        "assigned": 31,
+        "missing": 0
+      },
+      "py_nacional": {
+        "total": 25,
+        "assigned": 25,
+        "missing": 0
+      },
+      "py_trinidense": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "pe_alianzalima": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "pe_garcilaso": {
+        "total": 24,
+        "assigned": 24,
+        "missing": 0
+      },
+      "pe_melgar": {
+        "total": 30,
+        "assigned": 29,
+        "missing": 1
+      },
+      "ve_tachira": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "ve_monagas": {
+        "total": 29,
+        "assigned": 27,
+        "missing": 2
+      },
+      "ve_metropolitanos": {
+        "total": 31,
+        "assigned": 31,
+        "missing": 0
       }
     }
   },
   "dorsalsComplete": false,
   "ageCoverage": {
-    "assigned": 5921,
+    "assigned": 6530,
     "missing": 1639,
-    "birthDates": 4758,
-    "total": 7560,
+    "birthDates": 5367,
+    "total": 8169,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -13701,13 +14108,128 @@
         "total": 30,
         "assigned": 30,
         "missing": 0
+      },
+      "bo_strongest": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "bo_nacpotosi": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "bo_guabira": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "bo_sanantonio": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "br_bahia": {
+        "total": 27,
+        "assigned": 27,
+        "missing": 0
+      },
+      "cl_huachipato": {
+        "total": 24,
+        "assigned": 24,
+        "missing": 0
+      },
+      "cl_udechile": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "cl_cobresal": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "co_atlnacional": {
+        "total": 26,
+        "assigned": 26,
+        "missing": 0
+      },
+      "co_bucaramanga": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "ec_ucatolica": {
+        "total": 21,
+        "assigned": 21,
+        "missing": 0
+      },
+      "ec_libertad": {
+        "total": 22,
+        "assigned": 22,
+        "missing": 0
+      },
+      "ec_orense": {
+        "total": 18,
+        "assigned": 18,
+        "missing": 0
+      },
+      "py_2demayo": {
+        "total": 32,
+        "assigned": 32,
+        "missing": 0
+      },
+      "py_guarani": {
+        "total": 31,
+        "assigned": 31,
+        "missing": 0
+      },
+      "py_nacional": {
+        "total": 25,
+        "assigned": 25,
+        "missing": 0
+      },
+      "py_trinidense": {
+        "total": 28,
+        "assigned": 28,
+        "missing": 0
+      },
+      "pe_alianzalima": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "pe_garcilaso": {
+        "total": 24,
+        "assigned": 24,
+        "missing": 0
+      },
+      "pe_melgar": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "ve_tachira": {
+        "total": 30,
+        "assigned": 30,
+        "missing": 0
+      },
+      "ve_monagas": {
+        "total": 29,
+        "assigned": 29,
+        "missing": 0
+      },
+      "ve_metropolitanos": {
+        "total": 31,
+        "assigned": 31,
+        "missing": 0
       }
     }
   },
   "nationalityCoverage": {
-    "assigned": 6600,
+    "assigned": 7209,
     "missing": 960,
-    "total": 7560,
+    "total": 8169,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -14804,13 +15326,105 @@
       "ve_carabobo": {
         "total": 30,
         "assigned": 30
+      },
+      "bo_strongest": {
+        "total": 26,
+        "assigned": 26
+      },
+      "bo_nacpotosi": {
+        "total": 28,
+        "assigned": 28
+      },
+      "bo_guabira": {
+        "total": 28,
+        "assigned": 28
+      },
+      "bo_sanantonio": {
+        "total": 30,
+        "assigned": 30
+      },
+      "br_bahia": {
+        "total": 27,
+        "assigned": 27
+      },
+      "cl_huachipato": {
+        "total": 24,
+        "assigned": 24
+      },
+      "cl_udechile": {
+        "total": 22,
+        "assigned": 22
+      },
+      "cl_cobresal": {
+        "total": 26,
+        "assigned": 26
+      },
+      "co_atlnacional": {
+        "total": 26,
+        "assigned": 26
+      },
+      "co_bucaramanga": {
+        "total": 22,
+        "assigned": 22
+      },
+      "ec_ucatolica": {
+        "total": 21,
+        "assigned": 21
+      },
+      "ec_libertad": {
+        "total": 22,
+        "assigned": 22
+      },
+      "ec_orense": {
+        "total": 18,
+        "assigned": 18
+      },
+      "py_2demayo": {
+        "total": 32,
+        "assigned": 32
+      },
+      "py_guarani": {
+        "total": 31,
+        "assigned": 31
+      },
+      "py_nacional": {
+        "total": 25,
+        "assigned": 25
+      },
+      "py_trinidense": {
+        "total": 28,
+        "assigned": 28
+      },
+      "pe_alianzalima": {
+        "total": 29,
+        "assigned": 29
+      },
+      "pe_garcilaso": {
+        "total": 24,
+        "assigned": 24
+      },
+      "pe_melgar": {
+        "total": 30,
+        "assigned": 30
+      },
+      "ve_tachira": {
+        "total": 30,
+        "assigned": 30
+      },
+      "ve_monagas": {
+        "total": 29,
+        "assigned": 29
+      },
+      "ve_metropolitanos": {
+        "total": 31,
+        "assigned": 31
       }
     }
   },
   "specificRoleCoverage": {
-    "assigned": 6477,
-    "missing": 1083,
-    "total": 7560,
+    "assigned": 7078,
+    "missing": 1091,
+    "total": 8169,
     "byClub": {
       "sanlorenzo": {
         "total": 32,
@@ -15907,13 +16521,105 @@
       "ve_carabobo": {
         "total": 30,
         "specific": 30
+      },
+      "bo_strongest": {
+        "total": 26,
+        "specific": 25
+      },
+      "bo_nacpotosi": {
+        "total": 28,
+        "specific": 28
+      },
+      "bo_guabira": {
+        "total": 28,
+        "specific": 25
+      },
+      "bo_sanantonio": {
+        "total": 30,
+        "specific": 28
+      },
+      "br_bahia": {
+        "total": 27,
+        "specific": 27
+      },
+      "cl_huachipato": {
+        "total": 24,
+        "specific": 24
+      },
+      "cl_udechile": {
+        "total": 22,
+        "specific": 22
+      },
+      "cl_cobresal": {
+        "total": 26,
+        "specific": 26
+      },
+      "co_atlnacional": {
+        "total": 26,
+        "specific": 26
+      },
+      "co_bucaramanga": {
+        "total": 22,
+        "specific": 22
+      },
+      "ec_ucatolica": {
+        "total": 21,
+        "specific": 21
+      },
+      "ec_libertad": {
+        "total": 22,
+        "specific": 22
+      },
+      "ec_orense": {
+        "total": 18,
+        "specific": 17
+      },
+      "py_2demayo": {
+        "total": 32,
+        "specific": 32
+      },
+      "py_guarani": {
+        "total": 31,
+        "specific": 31
+      },
+      "py_nacional": {
+        "total": 25,
+        "specific": 25
+      },
+      "py_trinidense": {
+        "total": 28,
+        "specific": 28
+      },
+      "pe_alianzalima": {
+        "total": 29,
+        "specific": 29
+      },
+      "pe_garcilaso": {
+        "total": 24,
+        "specific": 24
+      },
+      "pe_melgar": {
+        "total": 30,
+        "specific": 30
+      },
+      "ve_tachira": {
+        "total": 30,
+        "specific": 30
+      },
+      "ve_monagas": {
+        "total": 29,
+        "specific": 29
+      },
+      "ve_metropolitanos": {
+        "total": 31,
+        "specific": 30
       }
     }
   },
   "ratingCoverage": {
-    "rated": 2853,
-    "estimated": 4707,
-    "total": 7560,
+    "rated": 3438,
+    "estimated": 4731,
+    "total": 8169,
     "provisional": 0,
     "byClub": {
       "sanlorenzo": {
@@ -17559,6 +18265,144 @@
         "verified": 28,
         "estimated": 2,
         "provisional": 0
+      },
+      "bo_strongest": {
+        "total": 26,
+        "verified": 25,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "bo_nacpotosi": {
+        "total": 28,
+        "verified": 27,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "bo_guabira": {
+        "total": 28,
+        "verified": 27,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "bo_sanantonio": {
+        "total": 30,
+        "verified": 28,
+        "estimated": 2,
+        "provisional": 0
+      },
+      "br_bahia": {
+        "total": 27,
+        "verified": 24,
+        "estimated": 3,
+        "provisional": 0
+      },
+      "cl_huachipato": {
+        "total": 24,
+        "verified": 24,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "cl_udechile": {
+        "total": 22,
+        "verified": 22,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "cl_cobresal": {
+        "total": 26,
+        "verified": 24,
+        "estimated": 2,
+        "provisional": 0
+      },
+      "co_atlnacional": {
+        "total": 26,
+        "verified": 26,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "co_bucaramanga": {
+        "total": 22,
+        "verified": 21,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "ec_ucatolica": {
+        "total": 21,
+        "verified": 21,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "ec_libertad": {
+        "total": 22,
+        "verified": 21,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "ec_orense": {
+        "total": 18,
+        "verified": 18,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "py_2demayo": {
+        "total": 32,
+        "verified": 31,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "py_guarani": {
+        "total": 31,
+        "verified": 30,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "py_nacional": {
+        "total": 25,
+        "verified": 25,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "py_trinidense": {
+        "total": 28,
+        "verified": 28,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "pe_alianzalima": {
+        "total": 29,
+        "verified": 28,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "pe_garcilaso": {
+        "total": 24,
+        "verified": 22,
+        "estimated": 2,
+        "provisional": 0
+      },
+      "pe_melgar": {
+        "total": 30,
+        "verified": 25,
+        "estimated": 5,
+        "provisional": 0
+      },
+      "ve_tachira": {
+        "total": 30,
+        "verified": 29,
+        "estimated": 1,
+        "provisional": 0
+      },
+      "ve_monagas": {
+        "total": 29,
+        "verified": 29,
+        "estimated": 0,
+        "provisional": 0
+      },
+      "ve_metropolitanos": {
+        "total": 31,
+        "verified": 30,
+        "estimated": 1,
+        "provisional": 0
       }
     },
     "source": "EA SPORTS FC 27/26 (EA, FCScoutDB, FIFAIndex/FIFACM), Sofascore, Statz.ai, Sportlumy y FotMob; estimaciones propias identificadas por separado.",
@@ -17566,22 +18410,22 @@
   },
   "attributeCoverage": {
     "manualPlayers": 1060,
-    "derivedPlayers": 6500,
+    "derivedPlayers": 7109,
     "method": "public/data.js deriva atributos por rol específico, posición y media."
   },
   "qualityAudit": {
-    "clubs": 274,
-    "players": 7560,
+    "clubs": 297,
+    "players": 8169,
     "duplicateNames": 0,
     "duplicateNumbers": 0,
     "playersMissingAge": 1639,
-    "playersMissingDorsal": 549,
-    "verifiedRatings": 2853,
-    "estimatedRatings": 4707,
+    "playersMissingDorsal": 552,
+    "verifiedRatings": 3438,
+    "estimatedRatings": 4731,
     "provisionalRatings": 0,
     "playersMissingNationality": 960,
     "playersMissingFoot": 0,
-    "playersMissingSpecificRole": 1083,
-    "playersWithoutManualAttributes": 6500
+    "playersMissingSpecificRole": 1091,
+    "playersWithoutManualAttributes": 7109
   }
 }

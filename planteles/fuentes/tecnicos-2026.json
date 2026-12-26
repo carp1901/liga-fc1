@@ -5296,6 +5296,400 @@
    "con": [
     "Prensa local"
    ]
+  },
+  "bo_strongest": {
+   "club": "The Strongest",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club The Strongest",
+    "url": "https://es.wikipedia.org/wiki/Club_The_Strongest",
+    "nombre": "Antônio Carlos Zago",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Antônio Carlos Zago",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "ve_tachira": {
+   "club": "Deportivo Táchira",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Deportivo Táchira Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Deportivo_T%C3%A1chira_F%C3%BAtbol_Club",
+    "nombre": "Álvaro Recoba",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Álvaro Recoba",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "ec_ucatolica": {
+   "club": "Universidad Católica (E)",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo Universidad Católica (Ecuador)",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Universidad_Cat%C3%B3lica_(Ecuador)",
+    "nombre": "Sergio Pellicer",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Sergio Pellicer",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "py_2demayo": {
+   "club": "2 de Mayo",
+   "division": "Extranjeros (fases previas)",
+   "pr": {
+    "nombre": "Eduardo Ledesma",
+    "url": "https://www.promiedos.com.ar/team/2-de-mayo/begec"
+   },
+   "wp": {
+    "titulo": "Club Sportivo 2 de Mayo",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_2_de_Mayo",
+    "nombre": "Aldo Bobadilla",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "difieren",
+   "dt": "Eduardo Ledesma",
+   "con": [
+    "Promiedos"
+   ]
+  },
+  "pe_alianzalima": {
+   "club": "Alianza Lima",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Alianza Lima",
+    "url": "https://es.wikipedia.org/wiki/Club_Alianza_Lima",
+    "nombre": "Pablo Guede",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Pablo Guede",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "py_guarani": {
+   "club": "Guaraní",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Guaraní",
+    "url": "https://es.wikipedia.org/wiki/Club_Guaran%C3%AD",
+    "nombre": "Francisco Arce",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Francisco Arce",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "bo_nacpotosi": {
+   "club": "Nacional Potosí",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Atlético Nacional Potosí",
+    "url": "https://es.wikipedia.org/wiki/Club_Atl%C3%A9tico_Nacional_Potos%C3%AD",
+    "nombre": "Dailer Gutiérrez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Dailer Gutiérrez",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "cl_huachipato": {
+   "club": "Huachipato",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo Huachipato",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Huachipato",
+    "nombre": "Jaime García",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Jaime García",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "br_bahia": {
+   "club": "Bahia",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Esporte Clube Bahia",
+    "url": "https://es.wikipedia.org/wiki/Esporte_Clube_Bahia",
+    "nombre": "Rogério Ceni",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Rogério Ceni",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "bo_guabira": {
+   "club": "Guabirá",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo Socio Cultural Guabirá",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Socio_Cultural_Guabir%C3%A1",
+    "nombre": "Leonardo Egüez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Leonardo Egüez",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "bo_sanantonio": {
+   "club": "San Antonio Bulo Bulo",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo San Antonio Bulo Bulo",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_San_Antonio_Bulo_Bulo",
+    "nombre": "Edivaldo Rojas",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Edivaldo Rojas",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "cl_udechile": {
+   "club": "Universidad de Chile",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Universidad de Chile",
+    "url": "https://es.wikipedia.org/wiki/Club_Universidad_de_Chile",
+    "nombre": "Fernando Gago",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Fernando Gago",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "cl_cobresal": {
+   "club": "Cobresal",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club de Deportes Cobresal",
+    "url": "https://es.wikipedia.org/wiki/Club_de_Deportes_Cobresal",
+    "nombre": "Ronald Fuentes",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Ronald Fuentes",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "co_atlnacional": {
+   "club": "Atlético Nacional",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Atlético Nacional",
+    "url": "https://es.wikipedia.org/wiki/Atl%C3%A9tico_Nacional",
+    "nombre": "Lucas González",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Lucas González",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "co_bucaramanga": {
+   "club": "Atlético Bucaramanga",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Atlético Bucaramanga",
+    "url": "https://es.wikipedia.org/wiki/Atl%C3%A9tico_Bucaramanga",
+    "nombre": "Pablo Peirano",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Pablo Peirano",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "ec_libertad": {
+   "club": "Libertad (E)",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Libertad Fútbol Club (Ecuador)",
+    "url": "https://es.wikipedia.org/wiki/Libertad_F%C3%BAtbol_Club_(Ecuador)",
+    "nombre": "Fabián Coito",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Fabián Coito",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "ec_orense": {
+   "club": "Orense",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Orense Sporting Club",
+    "url": "https://es.wikipedia.org/wiki/Orense_Sporting_Club",
+    "nombre": "Juan Pablo Buch",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Juan Pablo Buch",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "py_nacional": {
+   "club": "Nacional (P)",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Nacional (Paraguay)",
+    "url": "https://es.wikipedia.org/wiki/Club_Nacional_(Paraguay)",
+    "nombre": "Víctor Bernay",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Víctor Bernay",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "py_trinidense": {
+   "club": "Sportivo Trinidense",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Sportivo Trinidense",
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Trinidense",
+    "nombre": "José Arrúa",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "José Arrúa",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "pe_garcilaso": {
+   "club": "Deportivo Garcilaso",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Club Deportivo Garcilaso",
+    "url": "https://es.wikipedia.org/wiki/Club_Deportivo_Garcilaso",
+    "nombre": "Sebastián Domínguez",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Sebastián Domínguez",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "pe_melgar": {
+   "club": "Melgar",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Foot Ball Club Melgar",
+    "url": "https://es.wikipedia.org/wiki/Foot_Ball_Club_Melgar",
+    "nombre": "Miguel Rondelli",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Miguel Rondelli",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "ve_monagas": {
+   "club": "Monagas",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Monagas Sport Club",
+    "url": "https://es.wikipedia.org/wiki/Monagas_Sport_Club",
+    "nombre": "Giovanny Romero",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Giovanny Romero",
+   "con": [
+    "Wikipedia"
+   ]
+  },
+  "ve_metropolitanos": {
+   "club": "Metropolitanos",
+   "division": "Extranjeros (fases previas)",
+   "pr": null,
+   "wp": {
+    "titulo": "Metropolitanos Fútbol Club",
+    "url": "https://es.wikipedia.org/wiki/Metropolitanos_F%C3%BAtbol_Club",
+    "nombre": "Francesco Stifano",
+    "vacante": false
+   },
+   "tm": null,
+   "estado": "una",
+   "dt": "Francesco Stifano",
+   "con": [
+    "Wikipedia"
+   ]
   }
  }
 }

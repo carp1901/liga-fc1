@@ -124,8 +124,10 @@ function clubes() {
   const D = require(path.join(ROOT, 'public/data.js')), div = {}, orden = [];
   for (const d of D.DIVS) for (const t of d.teams) if (!div[t.id]) { div[t.id] = d.name; orden.push(t.id); }
   const copas = { libertadores: leer('planteles/fuentes/libertadores-2026.json'), sudamericana: leer('planteles/fuentes/sudamericana-2026.json') };
-  const ext = { ...copas.sudamericana.extranjeros, ...copas.libertadores.extranjeros };
+  const previas = leer('planteles/fuentes/previas-2026.json').extranjeros;
+  const ext = { ...previas, ...copas.sudamericana.extranjeros, ...copas.libertadores.extranjeros };
   for (const [cid, c] of Object.entries(copas)) for (const g of Object.values(c.grupos)) for (const id of g) if (!div[id]) { div[id] = 'Extranjeros (' + (cid == 'libertadores' ? 'Libertadores' : 'Sudamericana') + ')'; orden.push(id); }
+  for (const id of Object.keys(previas)) if (!div[id]) { div[id] = 'Extranjeros (fases previas)'; orden.push(id); }
   for (const id of Object.keys(D.TM)) if (!div[id]) { div[id] = 'Uruguay (otros clubes del juego)'; orden.push(id); }
   return { D, div, orden, ext };
 }
