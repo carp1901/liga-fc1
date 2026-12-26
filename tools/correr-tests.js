@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..');
 const RAPIDOS = ['test-plantel-motor', 'test-interior', 'test-continuar-carrera', 'test-centros-2d', 'test-saques-2d', 'test-mano-azar', 'test-mano-invitar', 'test-alargue', 'test-lineas-puestos', 'test-escala-medias',
   'test-sustituciones', 'test-auto-xi', 'test-sim2d-orientation', 'test-minimos', 'test-random', 'test-abandonos', 'test-lobby',
   'test-rivalidades', 'test-libertadores', 'test-libertadores-carrera', 'test-sudamericana', 'test-sudamericana-carrera', 'test-extras', 'test-extras-personalizada', 'test-tecnicos', 'test-mercado', 'test-cantera', 'test-linea', 'test-ascensos-2027', 'test-directiva','test-hinchada','test-mano','test-guardado-sala', 'test-player-development', 'test-player-regens', 'test-career', 'test-career-development', 'test-career-regens', 'test-sim', 'test-2d-nan', 'test-minuto-gol-2d', 'test-espera-decision', 'test-libre-2d', 'test-arquero-2d', 'test-movimiento-2d', 'test-pelota-parada-libre-2d', 'test-marcador-2d',
-  'test-servidor', 'test-versiones', 'test-cache-fuerza', 'test-ranking', 'test-logros', 'test-desafio', 'test-importador',
+  'test-servidor', 'test-versiones', 'test-cache-fuerza', 'test-ranking', 'test-dt', 'test-banner', 'test-logros', 'test-desafio', 'test-importador',
   'test-plantel-calibration', 'test-squads', 'test-planteles-sync', 'test-bmetro-draft', 'test-bmetro-runtime',
   'test-federal-a-draft', 'test-federal-a-tanda2', 'test-federal-a-tanda3', 'test-federal-a-tanda4', 'test-federal-a-runtime',
   'test-primera-c-draft', 'test-promocional-amateur-draft',
