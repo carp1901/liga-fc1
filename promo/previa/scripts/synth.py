@@ -229,6 +229,90 @@ elif V in (6, 7, 8, 9, 10):   # video 2 final: carrera, copas, online y perfil (
     golpe(G, .95, .32); x = t_(H2-G); add(hinchada_bed(H2-G, 300, 4000)*np.minimum(1, x/.1)*np.exp(-x*.12), G, .5); murga(G+.5, H2, .8); add(canto(H2-G)*np.minimum(1, x/.4), G, .22)
     i = int(H2*SR); q_ = int(.03*SR); w = np.ones(N); w[i:] = 0; w[i-q_:i] = np.linspace(1, 0, q_); L *= w; R *= w
     add(dron(E-H2), H2, .26); add(latido(), H2+.05, .7); add(riser(.9), E-.9, .4)
+elif V == 14:   # la liga ideal de 20 equipos (tiempos14.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos14.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(c_['i'], .85, .26); add(tick(), c_['i']-.42, .6); add(tick(), c_['m']-.42, .6); golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = c_['n']+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); h_, u_, v_, w_ = [c_[k] for k in 'huvw']; murga(c_['n']+.5, h_, .76); redoble(h_-.5, h_, .1, .4)
+    golpe(c_['n'], .7, .2); [add(tick(), q_, .6) or add(KB, q_, .5) for q_ in Q['nn']]; golpe(h_, .8, .24); murga(h_+.5, u_, .6, False); d_ = (u_-c_['m'])/5; [add(whoosh(.35), c_['m']+i*d_-.17, .3) or add(K, c_['m']+i*d_, .6) for i in range(0, 5)]
+    golpe(u_, .8, .22); add(dron(v_-u_), u_, .2); add(tick(), u_+.95, .6); add(KB, u_+.97, .5); golpe(v_, .75, .2); add(riser(w_-v_), v_, .42); redoble(w_-.9, w_-.05, .1, .5)
+    add(impacto(), w_, 1); add(KB, w_, .9); add(platillo(3), w_, .5); x = t_(E-w_); add(hinchada_bed(E-w_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (E-w_-x)/.3), w_, .7); murga(w_+.4, E, .5)
+elif V == 11:   # la liga ideal de 20 equipos (tiempos9.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos9.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = c_['n']+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); murga(TT+.5, E, .76); redoble(E-.6, E, .1, .45)
+elif V == 12:   # la liga ideal de 20 equipos (tiempos12.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos12.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = c_['n']+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); h_, u_, v_, w_ = [c_[k] for k in 'huvw']; murga(c_['n']+.5, h_, .76); redoble(h_-.5, h_, .1, .4)
+    golpe(h_, .8, .24); murga(h_+.5, u_, .6, False); d_ = (u_-h_)/5; [add(whoosh(.35), h_+i*d_-.17, .3) or add(K, h_+i*d_, .6) for i in range(1, 5)]
+    golpe(u_, .8, .22); add(dron(v_-u_), u_, .2); add(tick(), u_+.95, .6); add(KB, u_+.97, .5); golpe(v_, .75, .2); add(riser(w_-v_), v_, .42); redoble(w_-.9, w_-.05, .1, .5)
+    add(impacto(), w_, 1); add(KB, w_, .9); add(platillo(3), w_, .5); x = t_(E-w_); add(hinchada_bed(E-w_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (E-w_-x)/.3), w_, .7); murga(w_+.4, E, .5)
+elif V == 11:   # la liga ideal de 20 equipos (tiempos9.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos9.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = c_['n']+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); murga(TT+.5, E, .76); redoble(E-.6, E, .1, .45)
+elif V == 13:   # la liga ideal de 20 equipos (tiempos13.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos13.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(c_['i'], .85, .26); add(tick(), c_['i']-.42, .6); add(tick(), c_['m']-.42, .6); golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = TT+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); h_, u_, v_, w_ = [c_[k] for k in 'huvw']; murga(TT+.5, h_, .76); redoble(h_-.5, h_, .1, .4)
+    golpe(c_['n'], .7, .2); [add(tick(), q_, .6) or add(KB, q_, .5) for q_ in Q['nn']]; golpe(h_, .8, .24); murga(h_+.5, u_, .6, False); d_ = (u_-c_['m'])/5; [add(whoosh(.35), c_['m']+i*d_-.17, .3) or add(K, c_['m']+i*d_, .6) for i in range(0, 5)]
+    golpe(u_, .8, .22); add(dron(v_-u_), u_, .2); add(tick(), u_+.95, .6); add(KB, u_+.97, .5); golpe(v_, .75, .2); add(riser(w_-v_), v_, .42); redoble(w_-.9, w_-.05, .1, .5)
+    add(impacto(), w_, 1); add(KB, w_, .9); add(platillo(3), w_, .5); x = t_(E-w_); add(hinchada_bed(E-w_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (E-w_-x)/.3), w_, .7); murga(w_+.4, E, .5)
+elif V == 11:   # la liga ideal de 20 equipos (tiempos9.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos9.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = TT+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); murga(TT+.5, E, .76); redoble(E-.6, E, .1, .45)
+elif V == 12:   # la liga ideal de 20 equipos (tiempos12.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos12.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = TT+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); h_, u_, v_, w_ = [c_[k] for k in 'huvw']; murga(TT+.5, h_, .76); redoble(h_-.5, h_, .1, .4)
+    golpe(h_, .8, .24); murga(h_+.5, u_, .6, False); d_ = (u_-h_)/5; [add(whoosh(.35), h_+i*d_-.17, .3) or add(K, h_+i*d_, .6) for i in range(1, 5)]
+    golpe(u_, .8, .22); add(dron(v_-u_), u_, .2); add(tick(), u_+.95, .6); add(KB, u_+.97, .5); golpe(v_, .75, .2); add(riser(w_-v_), v_, .42); redoble(w_-.9, w_-.05, .1, .5)
+    add(impacto(), w_, 1); add(KB, w_, .9); add(platillo(3), w_, .5); x = t_(E-w_); add(hinchada_bed(E-w_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (E-w_-x)/.3), w_, .7); murga(w_+.4, E, .5)
+elif V == 11:   # la liga ideal de 20 equipos (tiempos9.json): un toque por club, gol y tabla
+    import json; Q = json.load(open('tiempos9.json')); c_ = Q['cortes']; B, G, TT, E = [c_[k] for k in 'bgtz']; tr = Q['tr']
+    tq = lambda n: next(a+(b-a)*(n-x)/(y-x) for a, b, x, y in tr if x <= n <= y)
+    golpe(0, .9, .3); add(dron(B), 0, .2); murga(.5, B, .6); add(riser(.9), B-.9, .35)
+    golpe(B, .85, .26); murga(B+.5, G, .62, False); [add(tick(), tq(x[1])+.02, .55, pan=.25*(-1)**i) or add(KB, tq(x[1])+.42, .3) for i, x in enumerate(Q['log'])]
+    u = tq(Q['log'][-1][1])+.42; add(impacto(), u, .8); add(platillo(2.2), u, .35); redoble(G-.6, G, .1, .4)
+    g_ = Q['gol']; z = TT+.3; golpe(G, .75, .18); add(silbato(.3), G+.05, .2, pan=.2); add(hinchada_bed(g_-G)*np.linspace(.35, 1, int((g_-G)*SR))**1.3, G, .32); add(riser(g_-G), G, .42); redoble(g_-.9, g_-.05, .1, .5)
+    add(impacto(), g_, 1); add(KB, g_, .9); add(platillo(3), g_, .5); x = t_(z-g_); add(hinchada_bed(z-g_, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.3)*np.minimum(1, (z-g_-x)/.3), g_, .7)
+    golpe(TT, .85, .28); murga(TT+.5, E, .76); redoble(E-.6, E, .1, .45)
 elif V == 1:   # suspenso: oscuridad, se enciende, crece, silencio, logo
     add(impacto(), 0, .7); add(dron(5), 0, .3)
     for x in (.9, 1.9, 2.9, 3.7): add(latido(), x, .75)
@@ -255,7 +339,7 @@ else:        # una temporada: arranca arriba y no afloja
     add(hinchada_bed(3.4, 300, 4000)*np.minimum(1, x/.08)*np.exp(-x*.35), G, .75); add(canto(2.3)*np.minimum(1, t_(2.3)/.4), 32.8, .22)
     E = 35
 add(impacto(), E, 1); add(KB, E, 1); add(platillo(3.5), E, .5); add(stab(3.2), E, .42); add(dron(max(4., DUR-.1-E) if V >= 5 else 39.9-E), E, .18)
-M = Q['c8'][0] if V == 3 else Q['z'][0]+.85 if V in (4, 5, 6, 7, 8, 9, 10) else E+1.55
+M = Q['c8'][0] if V == 3 else Q['z'][0]+.85 if V in (4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14) else E+1.55
 add(KB, M, .9); add(metal(), M, .3); add(impacto(), M, .6)
 if V == 1: add(latido(), 38.2, .5); add(latido(), 39, .35)
 x = np.stack([L, R], 1); fo = int(.5*SR); x[-fo:] *= np.linspace(1, 0, fo)[:, None]
