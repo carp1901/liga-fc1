@@ -23,7 +23,7 @@ async function recorrido(browser, nom, op, id, club, real) {
   await p.click(`[data-hc="${id}_${club}"]`); await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
   ok(await p.evaluate(([i, c]) => S.me.team === i + '_' + c && S.me.sq.length >= 16 && !S.cfg.mix && CRS[S.me.team] === 'ok' && CIM[S.me.team].src.endsWith('/crests/' + c + '.png'), [id, club]), nom + ': arranca con su plantel y el escudo del club');
   await p.evaluate(() => openCard(1)); ok(await p.evaluate(() => { const t = $('#pcard').textContent; $('#pcard').remove(); return !/sin confirmar|Sin asignar|Potencial/i.test(t) }), nom + ': la ficha no muestra datos que no constan'); 
-  const hasta = hastaDe(p); await hasta("r=>r.phase=='lobby'&&r.round==2"); await p.waitForTimeout(900);
+  const hasta = hastaDe(p); await hasta("r=>r.phase=='lobby'&&r.round==2"); await p.waitForFunction(() => { const c = careerGet()[0]; return c && /^2\//.test(c.txt) && SAVEDAT >= c.at }, null, { timeout: 15000 });   // guardado de verdad, sin depender de la velocidad de la máquina
   const tabla = await p.evaluate(() => JSON.stringify(ENG.rooms[room].table));
   await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.waitForTimeout(400);
   corte = true; await p.click('#bcont'); await p.waitForFunction(() => /No se pudieron cargar/.test($('#slm').textContent) && !$('#m8').hidden, null, { timeout: 10000 });
@@ -46,6 +46,7 @@ async function otros(browser) {
   for (const [id, club, fig] of [['h97', 'river', 'Enzo Francescoli'], ['h06', 'estudiantes', 'Juan Sebastián Verón'], ['h09', 'velez', 'Maximiliano Moralez']]) {
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => { goHome(); goM('m27') }); await p.click('#bhist'); await p.click(`[data-hs="${id}"]`); await p.waitForSelector('#m43:not([hidden])'); await p.click(`[data-hc="${id}_${club}"]`); await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
     ok(await p.evaluate(f => S.me.sq.some(x => x.n === f) && S.total === 19 && ENG.rooms[room].order.length === 20 && !ENG.rooms[room].fx.flat(2).includes(null), fig), id + ': arranca con ' + fig + ', 20 clubes y 19 fechas');
+    ok(await p.evaluate(() => $('#hd h2').textContent.includes(HST.de(S.cfg.div).nombre)), id + ': el encabezado nombra el torneo con su año');
   }
   ok(!errs.length, 'los otros tres torneos, sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
 }

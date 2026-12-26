@@ -3010,7 +3010,7 @@ const kLeg=v=>v.cfg.legs==2&&!(v.cfg.fu&&v.rn=='Final')?(v.leg?' · vuelta':' ·
 // Encabezado del partido: competición en un renglón, fecha o ronda y cuánto va del torneo. El minuto solo está en el marcador; ruedas y clubes, en Competición (fmtTxt).
 const HBC={ar1:'#f2c14e',uy1:'#f2c14e',ar2:'#5cc3ee',uy2:'#5cc3ee',ar3:'#6fd08c',ar5:'#ff9d5c',ar4:'#b79bff',ar6:'#ff8fa3'},
  fmtTxt=(v,n)=>(({mixto:'Liga + playoffs',grupos:'Grupos + playoffs'})[v.cfg.displayFmt||v.cfg.fmt]||(v.cfg.fmt=='copa'?'Mata-mata':v.cfg.fmt=='liga2'?'2 ruedas':v.cfg.prim?'Apertura y Clausura':'1 rueda'))+' · '+n+' '+(v.cfg.cup||v.off?'clubes':'jugadores');
-function hdBar(v,ph,n){const full=v.mm?'Mano a mano':v.pb?v.pb.name:v.cfg.lbl||v.cfg.cup||(v.off?ENG.compName(v.cfg)||'Modo offline vs IA':'Sala '+v.code),q=/^(.+?)(?: · Temporada)? (20\d\d)$/.exec(full),t=q?q[1]:full,ko=v.cfg.fmt=='copa',rd=ko&&!v.mm&&v.br&&v.br[v.rd],d=[];
+function hdBar(v,ph,n){const full=v.mm?'Mano a mano':v.pb?v.pb.name:v.cfg.lbl||v.cfg.cup||(v.off?ENG.compName(v.cfg)||'Modo offline vs IA':'Sala '+v.code),q=esHist(v)?null:/^(.+?)(?: · Temporada)? (20\d\d)$/.exec(full),t=q?q[1]:full,ko=v.cfg.fmt=='copa',rd=ko&&!v.mm&&v.br&&v.br[v.rd],d=[];
  let k=0,N=0;if(rd){N=v.rd+Math.ceil(Math.log2(rd.length))+1;k=v.rd+1;d.push('<b>'+RNM(rd.length)+(LGS(v,v.rd)==2?(v.leg?' · vuelta':' · ida'):v.cfg.fu&&v.rd==v.br.length-1?' · partido único':'')+'</b>')}
  else if(!ko&&v.total&&ph!='pick'){N=v.total;k=Math.min(v.round+(MPH.includes(ph)?1:0),N);d.push('<b>'+(k?'Fecha '+k+' de '+N:N+' fechas')+'</b>')}
  if(v.mm)d.push(v.mm.vn?ico('casa')+' '+esc(v.mm.vn.n):'Rival al azar');else if(!N)d.push(fmtTxt(v,n));if(q)d.push(q[2]);if(v.ug)d.push(esc(v.ug));
