@@ -35,6 +35,6 @@ console.log('ágiles', a.min.toFixed(1), 'min', JSON.stringify(a.fases));
 console.log('peor caso', b.min.toFixed(1), 'min', JSON.stringify(b.fases));
 ok(a.fin == 'end' && b.fin == 'end', 'las dos ligas terminan');
 ok(a.min <= 12, 'liga de 8 con jugadores ágiles: ' + a.min.toFixed(1) + ' min (≤ 12)');
-ok(b.min <= 15, 'liga de 8 en el peor caso (lentos, sin decidir, sin «Listo»): ' + b.min.toFixed(1) + ' min (≤ 15)');
+ok(b.min <= 17, 'liga de 8 en el peor caso (lentos, sin decidir, sin «Listo»): ' + b.min.toFixed(1) + ' min (≤ 17)');   // 26/12/2026: entretiempo de 10 s y final de 8 + 3 s para que los equipos lleguen al vestuario antes del cartel (antes 6 y 2 + 2): 11 s más por fecha
 Date.now = realNow;
 console.log(fails ? fails + ' FALLAS' : 'Todo OK'); process.exit(fails ? 1 : 0);

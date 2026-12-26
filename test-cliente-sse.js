@@ -20,7 +20,7 @@ const PORT=38000+Math.floor(Math.random()*1000),root=__dirname;let fails=0;const
  // 2) decodificador de deltas del Worker, con un estado real de la sala
  const res=await p.evaluate(async()=>{
   const real=JSON.parse(JSON.stringify(S));const sent=[];let inst=null;
-  window.EventSource=class{constructor(u){this.url=u;inst=this;sent.push(u)}close(){}};
+  window.EventSource=class{constructor(u){this.url=u;inst=this;sent.push(u)}addEventListener(){}close(){}};
   start();const emit=o=>inst.onmessage({data:JSON.stringify(o)});const out={};
   S=undefined;emit({__cf:'patch',u:[[['phase'],'pre']],d:[]});out.patchSinBase=S===undefined;
   emit({__cf:'full',v:real});out.full=S&&S.phase==real.phase&&JSON.stringify(S)==JSON.stringify(real);
