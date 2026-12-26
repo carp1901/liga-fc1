@@ -1153,3 +1153,16 @@ Reporte del dueño, a x5:
 - **Árbitro en el córner:** si un jugador le tapa el paso, busca otro lugar.
 - **Goles por partido:** offline 1,85 → 2,03 (224 partidos); online 1,95 → 2,15 (`gkO` 9, `shOV` 1,65, `shOC` 0,1; 240 partidos). El margen es de ±0,1.
 - **Test:** `test-centros-2d.js`.
+
+### 18.31 Espacios, distancias reglamentarias, offside y jueces
+
+Medido con `tools/auditoria-movimiento.js` (partidos completos; `AUD_2D='{"perilla":valor}'` prueba una perilla sin tocar el código).
+
+- **Ofrecerse (`offers`)**: hasta cinco compañeros eligen un lugar libre cerca de su zona (línea de pase limpia, lejos de rivales, sin pisarse, habilitados); dos quedan como apoyo corto. `ofK:0` lo apaga.
+- **Conducir (`runTo`)**: sin pase limpio, el que la tiene la lleva hacia el espacio más abierto.
+- **Segunda pelota (`sbM`)**: solo los más cercanos van a disputarla. Racimos de 5 o más cerca de la pelota: 15 % → 12 %.
+- **Distancias (`a915`, `fkC`, `gkClear`, `foulWalk`)**: 9,15 m en faltas, tiros libres y córners hasta que se patea; rivales afuera del área en el saque de arco; cada equipo en su campo en el saque del medio. En la falta común las fichas ya no quedan congeladas.
+- **Offside**: tolerancia 4 → 2 px, picadas a destiempo según el desmarque (`offE`), prolongaciones de cabeza incluidas. De ~0,25 a ~0,8-1 por partido. Los no cobrados con margen grande son toques previos de un rival o de un habilitado.
+- **Jueces (`stepRefs`, `refArm`)**: los líneas reaccionan, aceleran y frenan; el banderín va bajo y se levanta solo en el offside, el del lado que corresponde (`fl`). El árbitro marca con el brazo hacia dónde sale la falta.
+- **Ajustes de balance**: `ofF` .32, `ofB` .6, `shK` .16, `psP` .7, `slK` .24; bloque bajo `lbK` .64 y `lbE` 1.1 (el defensivo había quedado fuerte).
+- Prueba: `test-saques-2d.js`.
