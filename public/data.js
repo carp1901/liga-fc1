@@ -261,6 +261,26 @@ patagonia:'allboyssr atlsantarosa ferrogp allboystrenel sanmartinrg camionerosrg
 const RREG=RA.map(([t,l],i)=>[t,l.split(';').map(x=>{if(x[0]=='=')return x.slice(1);const[b,name,c1,c2,sin]=x.split('|'),id='ra_'+b;TM[id]={id,name,c1:'#'+c1,c2:'#'+c2,r:42,hid:1,ra:i+1};if(sin)TM[id].sinEsc=1;return id})]);
 // Pedidos por el dueño (26/12/2026): jugaron el Regional 2025-26 y no el 2026. Van a su copa regional, con la misma regla de plantel.
 [['ra_estudiantessl','Estudiantes (SL)','#089c27','#ffffff'],['ra_9dejuliom','9 de Julio (Mort.)','#00c4f1','#ffffff']].forEach(([id,name,c1,c2])=>{TM[id]={id,name,c1,c2,r:42,hid:1,ra:9}});
+// ---- Carrera: Argentino del Interior y Regional Amateur (27/12/2026). REG8: las ocho regiones del Consejo Federal, en el orden de RREG.
+// INT27: los 64 del primer Argentino del Interior, 8 por región. Los 16 con lugar asegurado (12 ascendidos del Regional 2026 y 4 descendidos
+// del Federal A), los que pidieron su plaza según la prensa del ascenso y, donde faltaban, los que más lejos llegaron en el Regional 2026.
+// La lista oficial de invitados todavía no salió: los 48 restantes son una adaptación del juego. Fuentes en planteles/regional-2026/README.md.
+const REG8=['Norte','Litoral Norte','Litoral Sur','Centro','Cuyo','Pampeana Norte','Pampeana Sur','Patagónica'],
+ INT27=['concepcionfc tucumancentral ra_atlsanpedro ra_villasanantonio ra_mitresalta ra_talleresperico ra_spalberdi ra_atalderetes',
+  'sarmientores laishi huracangoya ra_guaraniafranco ra_depmandiyu ra_lapicada ra_spcultural ra_liptonfc',
+  'colonsj ra_benhur ra_puertosanmartin ra_atlparana ra_defpronunciamien ra_sanjustino ra_achirense ra_depjuventudesp',
+  'villacubas pazjuniors ra_alumnivm ra_uniononcativo ra_centralargentino ra_defdelaboca ra_camioneroscba ra_americotesorieri',
+  'desamparados ra_estudiantessl ra_atlargentinomza ra_huracansr ra_unionvk ra_defbelgranojd ra_depmalargue ra_sanmartinmerlo',
+  'mascherano ra_paranasn ra_rivadavialincoln ra_somisa ra_spbaradero ra_atlbaradero ra_montegrandefc ra_defensoresdesalt',
+  'racingolavarria santamarina ra_ferrogp ra_allboyssr ra_ferrocarrilsud ra_depnorte ra_quilmesmdp ra_estudianteso',
+  'soldemayo alianzacc ra_escorpion ra_cai ra_newberycr ra_estudiantesunido ra_boxingclub ra_deproca'].map(l=>l.split(' ')),
+ // región (0 a 7) de cada club que puede jugarlos: la del Regional o, si nunca lo jugó, la de su ciudad
+ REGDE={};
+RREG.forEach((g,i)=>g[1].forEach(id=>REGDE[id]=i));INT27.forEach((l,i)=>l.forEach(id=>REGDE[id]=i));REGDE.ra_9dejuliom=3;
+['antoniana atletico centralnorte gimnasiajujuy gimnasiatiro sanmartintuc','bmitre bocaunidos vilelas soldeamerica sanmartinformosa chaco',
+ 'nuevejulio gimcdu lasparejas rafaela colon patronato union newells rosario','guemes sarmientolb centralcba mitre sportivobelgrano argmontemaiz atenas estudiantesrc belgrano talleres instituto racingcba',
+ 'atsanmartinmza fadep huracanlh juventudsl gimnasiamza rivadavia maipu godoycruz sanmartinsj','defbelgranovr douglashaig linqueno escobar gimchivilcoy indchivilcoy agropecuario ciudadbolivar estudiantes gimnasia sarmiento',
+ 'alvarado circulo kimberley olimpo villamitre aldosivi costabrava','rincon germinal gbrown cipolletti madryn'].forEach((l,i)=>l.split(' ').forEach(id=>REGDE[id]=i));
 // Copas internacionales (PR 9a, 15/12/2026): los 24 clubes extranjeros de la fase de grupos de la Copa Libertadores 2026.
 // No juegan ninguna liga del juego (no están en DIVS): van en TM ocultos (hid, fuera de carreras y del club favorito), marcados
 // intl y con su país. Colores: uniforme titular de la ficha del club en Wikipedia; r: mediana de los 5 clubes argentinos con la
@@ -552,6 +572,6 @@ const AR27={prim:'boca-river,independiente-racing,huracan-sanlorenzo,estudiantes
    'leones-espanol,ituzaingo-yupanqui,sportivobarracas-centralcordobarosario,uai-cambaceres,fenix-claypole,lamadrid-puertonuevo,alem-porvenir,mercedes-sacachispas,lugano-centroespanol,argentinorosario-centralballester,canuelas-jjurquiza,paraguayo-juventudunida,estrelladelsur-barrancas,victorianoarenas-atlas']}};
 // Puntos de Primera en 2025 y 2026 (32 partidos cada una) para la tabla de promedios 2027. Los ascendidos no tienen: promedian solo sus temporadas en Primera.
 const AR_PROM_PREV={rosario:[66,62],boca:[62,63],argentinos:[57,60],river:[53,55],rivadavia:[43,57],lanus:[50,50],barracas:[49,47],velez:[40,56],gimnasia:[38,57],independiente:[47,47],sanlorenzo:[51,41],huracan:[47,44],estudiantes:[42,47],instituto:[34,55],racing:[53,36],tigre:[49,39],belgrano:[37,49],defensa:[38,47],gimnasiamza:[null,41],union:[39,42],riestra:[52,23],sarmiento:[35,40],talleres:[34,39],newells:[33,38],platense:[35,36],centralcba:[42,27],banfield:[35,33],atletico:[34,32]};
-const API={genericos,rivalesAlAzar,RREG,AR27,AR_PROM_PREV,MAS10,CRUZA10,normalizeRole,roleGroup,DTS,INTL,UY_ANUAL_PREV,UY_ASC_PREV,UY_PROM_PREV,VENUES,venueFor,ESTADIOS,ESTADIOS_USO,canchaDe,paisDe,sedes,sedesPara,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,sorteoOficial,sorteoVale,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
+const API={REG8,INT27,REGDE,genericos,rivalesAlAzar,RREG,AR27,AR_PROM_PREV,MAS10,CRUZA10,normalizeRole,roleGroup,DTS,INTL,UY_ANUAL_PREV,UY_ASC_PREV,UY_PROM_PREV,VENUES,venueFor,ESTADIOS,ESTADIOS_USO,canchaDe,paisDe,sedes,sedesPara,stadiumOf,exactSlots,roleFit,LEAGUES,KO_SIZES,LIGA_SIZES,CUSTOM_KO_SIZES,CUSTOM_LIGA_SIZES,RANDOM_N,MIN_HUMANOS,MIN_EQUIPOS,catalog,CUP_META,SALAS_OFICIALES,sorteoOficial,sorteoVale,NORMAL,PLAYER_SCALE,TEAM_TIERS,teamTier,PHIL,PHIL_OPTS,squadsRev,validPhil,phOff,phDelta,phApply,squadMode,getMix,BAL_T,xiQuality,ATTRS,PROFILES,roleOvr,loadSquads,mkPlayer,COLOR_OVERRIDES,CUPS,DIVS,TM,FM,FN,slots,autoXI,squad,setMix};if(typeof module!=='undefined')module.exports=API;else window.DATA=API;
 
 })();

@@ -26,5 +26,5 @@ for (const id of ['litoral', 'noa', 'patagonia', 'bonaerense']) { const c = cup(
 const K = D.catalog(), r = K.find(e => e.key === 'cup:regional'), i = K.find(e => e.key === 'cup:interior');
 ok(r && r.sizes.copa.includes(32) && !r.sizes.liga1.includes(245) && i && i.sizes.liga1.includes(16), 'los dos torneos están en el catálogo de salas');
 ok(E.titleName({ div: 'cup:regional', cup: cup('regional').title }) === 'Campeón del Torneo Regional Amateur 2026', 'título del campeón: ' + E.titleName({ div: 'cup:regional', cup: cup('regional').title }));
-ok(E.realNew({ me: { club: 'zapla' } }).cats.every(c => !c.teams.some(t => N[t])) && E.realNew({ me: { club: 'desamparados' } }).error, 'la carrera no cambia: los clubes nuevos no aparecen ni se pueden elegir');
+{ const c = E.realNew({ me: { club: 'desamparados' } }); ok(!c.error && c.cats.length === 8 && ids.every(id => c.cats[6].teams.includes(id)) && nue.every(id => c.cats[6].teams.includes(id) || c.cats[7].teams.includes(id)) && c.cats.slice(0, 6).every(x => !x.teams.some(id => N[id] || /^ra_/.test(id))), 'en la carrera realista juegan todos, en el Interior o en el Regional (detalle: test-carrera-interior.js)'); }
 console.log(fails ? '\nFALLAS: ' + fails : '\nTodo OK'); process.exit(fails ? 1 : 0);
