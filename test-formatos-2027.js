@@ -77,7 +77,7 @@ console.log('Carrera guardada con el formato anterior');
  const s=temporada(car);ok(s.cf.seg.join()=='16,16'&&s.r.cfg.zones.length==2&&s.r.total==32&&!s.r.cfg.prim,'sigue con sus dos zonas y sus 32 fechas');const po=E.poSeeds(E.primZ(car),s.table,s.segT,0);ok(po.length==16&&po.filter(i=>car.zones.ar1[0].includes(i)).length==8,'playoffs de 8 por zona');
  const r=E.careerClose(car,s.table,s.segT);ok(!r.error&&r.summary.cats[0].down.join()==s.table.slice(-2).map(q=>q.id).join(),'bajan los dos últimos de la anual, como antes');
  ok(r.car.f27==1&&!r.car.zones.ar1&&r.car.izp.ar4.length==3,'la temporada siguiente ya usa el formato nuevo');ok(r.car.cats[0].teams.filter(i=>r.car.prom[i].length==1&&r.car.prom[i][0][1]==32).length==28,'los promedios arrancan con la temporada que terminó');
- const s2=temporada(r.car),r2=E.careerClose(r.car,s2.table,s2.segT);ok(!r2.error&&s2.r.total==30,'y esa temporada también se cierra bien');
+ const s2=temporada(r.car),r2=E.careerClose(r.car,s2.table,s2.segT);ok(!r2.error&&s2.r.total==[30,36][r.car.me.cat],'y esa temporada también se cierra bien'+(r.car.me.cat?' (en la Nacional: Tigre descendió)':''));
  const c2=nueva({me:{club:'quilmes'}});delete c2.f27;delete c2.izp;delete c2.zr;const cf=E.careerCfg(c2);ok(cf.iz==1&&!cf.izp,'el Nacional guardado conserva sus interzonales al final')}
 
 console.log('Torneo suelto');
