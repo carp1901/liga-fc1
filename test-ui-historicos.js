@@ -48,6 +48,7 @@ async function otros(browser) {
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady); await p.evaluate(() => { goHome(); goM('m27') }); await p.click('#bhist'); await p.click(`[data-hs="${id}"]`); await p.waitForSelector('#m43:not([hidden])'); await p.click(`[data-hc="${id}_${club}"]`); await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
     ok(await p.evaluate(f => S.me.sq.some(x => x.n === f) && S.total === 19 && ENG.rooms[room].order.length === 20 && !ENG.rooms[room].fx.flat(2).includes(null), fig), id + ': arranca con ' + fig + ', 20 clubes y 19 fechas');
     ok(await p.evaluate(() => $('#hd h2').textContent.includes(HST.de(S.cfg.div).nombre)), id + ': el encabezado nombra el torneo con su año');
+    ok(await p.evaluate(async i => { for (const c of HST.de(i).ids) { const im = await loadCrestImg(c); if (!im || !im.src.includes('/crests/' + HST.base(c) + '.')) return false; } return true; }, id), id + ': el diario y las tarjetas para compartir encuentran el escudo de todos los clubes');
   }
   ok(!errs.length, 'los otros tres torneos, sin errores de JavaScript' + (errs.length ? ': ' + errs[0] : ''));
 }

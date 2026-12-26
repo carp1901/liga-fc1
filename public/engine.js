@@ -105,7 +105,7 @@ function stopAddMatch(m,lim){const c=hcnt(m),b=lim==45?[0,0,0,0]:(m.h0||[0,0,0,0
 CFG.sps=CFG.sps||66;const tkN=r=>r.offline?1:r.tk||1,tkS=r=>CFG.fastWaits?1:tkN(r)/r.spd,rit2d=r=>!r.offline&&!r.rand&&!!CFG.auth2dServer&&!!CFG.Sim&&!CFG.fastWaits;
 // Reloj online: el minuto dura CFG.spmO pasos (75 = 1,1 s a x1; offline 120 = 1,8 s), no se frena en las pelotas paradas y éstas se arman CFG.deadV veces más rápido.
 // Con menos juego por partido hay la mitad de remates: para que los goles sigan como antes (~2,1 por partido) se define mejor (gkO*: alcance y reacción del arquero; shO*: puntería, potencia, remates al medio y remates altos).
-CFG.spmO=CFG.spmO||75;CFG.deadV=CFG.deadV||1.8;CFG.gkO=CFG.gkO||12;CFG.gkOD=CFG.gkOD??0;CFG.gkOT=CFG.gkOT??12;CFG.shOA=CFG.shOA??.35;CFG.shOV=CFG.shOV??1.5;CFG.shOC=CFG.shOC??.2;CFG.shOH=CFG.shOH??.4;const spmR=r=>rit2d(r)?CFG.spmO:CFG.spm;
+CFG.spmO=CFG.spmO||75;CFG.deadV=CFG.deadV||1.8;CFG.gkO=CFG.gkO||9;CFG.gkOD=CFG.gkOD??0;CFG.gkOT=CFG.gkOT??12;CFG.shOA=CFG.shOA??.35;CFG.shOV=CFG.shOV??1.65;CFG.shOC=CFG.shOC??.1;CFG.shOH=CFG.shOH??.4;const spmR=r=>rit2d(r)?CFG.spmO:CFG.spm;
 // repetición del gol: la página la muestra mientras el partido espera (en segundos reales); a velocidades altas primero se va el cartel de gol
 const rpEsp=r=>{const s=Number(r.spd)||1;return Math.max(1.2,2.6/s)+Math.max(0,2-5.6/s)};
 // el descuento es el mismo en todos los partidos de la fecha: nadie se queda esperando porque a otro le dieron más
@@ -144,8 +144,8 @@ function hostShotFree(r,m,d){if(!m.hosted||m.finished)return;const t=(d.s==0)==m
  ev={id:eid(r),k:'att',m:min,t,x:d.x,ch:d.k>=0&&!d.og?(d.as>=0?[d.as,d.k]:[d.k]):[],fr:1};
  if(d.og){const dj=D.xi[d.k];if(dj==null)return;ev.og=1;ev.n=nm(r,m,1-t,dj);ev.ai=-1;scoreOG(r,m,t,dj,min)}
  else{const si=tc.xi[d.k];if(si==null)return;const ai=d.as>=0&&tc.xi[d.as]!=null?tc.xi[d.as]:-1;ev.n=nm(r,m,t,si);ev.si=si;ev.ai=ai;m.st[t][1]++;m.xg[t]+=d.xg||0;
-  if(d.x=='g')scoreG(r,m,t,si,min,'att',ai);else if(d.x=='s'){m.st[t][2]++;rate(m,t,si,.12);rate(m,1-t,D.xi[0],.45)}else if(d.x=='b')rate(m,t,si,-.05);else rate(m,t,si,-.12)}
- if(d.e)Object.assign(d.e,{id:ev.id,n:ev.n,si:ev.si,ai:ev.ai,og:ev.og});   /* el gol del 2D y el del motor son el mismo evento (mismo id): la página no lo suma dos veces */
+  if(d.sp)ev.sp=d.sp;   /* gol de cabeza tras un córner o un tiro libre */if(d.x=='g')scoreG(r,m,t,si,min,'att',ai);else if(d.x=='s'){m.st[t][2]++;rate(m,t,si,.12);rate(m,1-t,D.xi[0],.45)}else if(d.x=='b')rate(m,t,si,-.05);else rate(m,t,si,-.12)}
+ if(d.e)Object.assign(d.e,{id:ev.id,n:ev.n,si:ev.si,ai:ev.ai,og:ev.og,sp:ev.sp});   /* el gol del 2D y el del motor son el mismo evento (mismo id): la página no lo suma dos veces */
  m.evs.push(ev);if(ev.x=='g')(m.gev||(m.gev=[])).push(ev);m.late=(m.late||[]).concat(m.evs.slice(n0))}
 // El 2D detecta que un equipo llega con la pelota a zona de ataque y pide la jugada: el motor decide quién la termina y cómo (jugadores y táctica) y se la devuelve al 2D en el momento.
 let PEND=null;
@@ -233,8 +233,9 @@ function resSp(r,m,p){const{kind,o,tk,gk,ev}=p,s=1-o,P=r.pl[o?m.b:m.a],sq=sqOf(r
   x=y<pW?'w':y<pW+pO?'o':y<pW+pO+pg?'g':'s';spShot(m,o,x,e.id);m.xg[o]+=pg;if(x=='g')hd=tk;else if(x=='s')rate(m,s,gk,.3)}
  else if(kind=='fkl'){const dfn=(tAv(r,m,s,'cab',4)+tAv(r,m,s,'mar',4))/2,y=rnd();
   const dk=cc=='C'?(dc=='Z'?.7:1.2):(dc=='P'?.7:1.2);   // el defensor elige: cerrar el área (mejor contra el centro) o salir a presionar (mejor contra la preparada)
-  if(cc=='C'){const rc=tAv(r,m,o,'cab',4);pg=clamp(.07*dk*(1+(A('cen')-60)/120)*clamp(1+(rc-dfn)/100,.6,1.6)*ph,.01,.16);x=y<pg?'g':y<pg+.12?'s':y<pg+.22?'o':'c'}
-  else{const pl=clamp((.30-((A('pas')+A('des'))/2-60)/200)*(dc=='P'?1.35:1),.12,.5);pg=clamp(.04*dk*(1+(A('pas')-60)/120)*clamp(1+(tAv(r,m,o,'rem',4)-dfn)/140,.7,1.4)*ph,.008,.12);x=y<pl?'l':y<pl+pg?'g':y<pl+pg+.06?'s':y<pl+pg+.12?'o':'c'}
+  if(cc=='C'){const rc=tAv(r,m,o,'cab',4);pg=clamp((spFree(m)?.06:.07)*dk*(1+(A('cen')-60)/120)*clamp(1+(rc-dfn)/100,.6,1.6)*ph,.01,.16);x=y<pg?'g':y<pg+.12?'s':y<pg+.22?'o':'c'}
+  else{const pl=clamp((.30-((A('pas')+A('des'))/2-60)/200)*(dc=='P'?1.35:1),.12,.5);pg=clamp((spFree(m)?.035:.04)*dk*(1+(A('pas')-60)/120)*clamp(1+(tAv(r,m,o,'rem',4)-dfn)/140,.7,1.4)*ph,.008,.12);x=y<pl?'l':y<pl+pg?'g':y<pl+pg+.06?'s':y<pl+pg+.12?'o':'c'}
+  if(spFree(m)&&(x=='s'||x=='o')){x='c';e.hv=1}   /* 18.30: el cabezazo que no es gol lo define el 2D (gana el atacante más seguido); antes se perdía y siempre despejaba un defensor */
   if(x=='g'||x=='s'||x=='o'){spShot(m,o,x,e.id);m.xg[o]+=pg;if(x=='s')rate(m,s,gk,.3)}if(x=='g')hd=cc=='C'?spHead(r,m,o,ev.m):tk}
  else{const dfn=(tAv(r,m,s,'cab',4)+tAv(r,m,s,'mar',4))/2,rc=tAv(r,m,o,'cab',4),y=rnd();let adv=1,pl=0;
   if(cc=='S'){adv=dc=='P'?.8:1.15;pl=dc=='P'?clamp(.26-(A('pas')-60)/250,.12,.4):.06}else adv=cc==dc?.75:dc=='P'?1.05:1.2;
