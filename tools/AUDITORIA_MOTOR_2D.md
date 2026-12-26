@@ -1166,3 +1166,12 @@ Medido con `tools/auditoria-movimiento.js` (partidos completos; `AUD_2D='{"peril
 - **Jueces (`stepRefs`, `refArm`)**: los líneas reaccionan, aceleran y frenan; el banderín va bajo y se levanta solo en el offside, el del lado que corresponde (`fl`). El árbitro marca con el brazo hacia dónde sale la falta.
 - **Ajustes de balance**: `ofF` .32, `ofB` .6, `shK` .16, `psP` .7, `slK` .24; bloque bajo `lbK` .64 y `lbE` 1.1 (el defensivo había quedado fuerte).
 - Prueba: `test-saques-2d.js`.
+
+### 18.32 Online y offline, el mismo 2D
+
+- **Pedido del dueño (26/12/2026):** que los dos modos se vean igual, sin velocidades ni físicas distintas.
+- **Qué había distinto:** con el reloj corto online (75 pasos por minuto) el remate salía más fuerte y preciso, el arquero llegaba menos, la pelota parada se armaba 1,8 veces más rápido y las llegadas se buscaban más seguido.
+- **Ahora:** `spmO` 120, `deadV` 1, `srvAtkCd` 20 y ningún retoque de remate ni de arquero por modo. Queda una sola diferencia: el reloj online no se frena en las pelotas paradas.
+- **Efecto:** goles online de ~1,95 a ~2,1. El partido a x1 pasa de ~102 a ~174 s de juego. El costo por segundo del servidor no cambia (66 pasos por segundo).
+- **Saltos:** en el saque de arco los rivales salen del área caminando, el offside se cobra donde está la pelota y en la barrera ya nadie queda trabado.
+- **Prueba:** `test-paridad-2d.js` compara los ajustes de los dos modos y 6000 pasos con el mismo sorteo.
