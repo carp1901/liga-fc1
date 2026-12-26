@@ -22,11 +22,13 @@ No jugaron la edición 2026: están en su copa regional y no en estos 245. Van e
 
 ## Escudos y colores
 - `escudo` = propio: sale de la ficha del club en Soloascenso, y los dos colores salen del escudo.
-- También propio, sumados el 26/12/2026 y verificados por club y ciudad (76 siguen sin escudo confirmado):
+- También propio, sumados el 26/12/2026 y verificados por club y ciudad (28 siguen sin escudo confirmado):
   - Base de Datos del Fútbol Argentino (bdfa.com.ar): 25 de Mayo (TRH), Alianza Futbolística, At. Alderetes, Def. Valeria del Mar, El Fortín, Independiente (SC) y San Martín (Bañado).
   - Transfermarkt: As. Cristiana (JI), Canalense, Ciclón Racing, La Fraternidad, Palmira, SOMRA, Sp. Baradero y Sp. Suardi.
   - Wikimedia Commons: Argentino (MJ), Belgrano (Paraná), Est. Experimental y Quilmes (MdP).
-  - Descartados por resolución (unos 40 píxeles): Presidente Roca y Coronel Fontana.
+  - Sortitoutsi (base de clubes de Football Manager, sortitoutsi.net): 48 más. Se tomó la ficha que coincide en club y ciudad, y se controló con el texto del escudo cuando lo tiene.
+    - Coincide el nombre, pero el escudo no dice la ciudad ni se halló otra fuente: Independencia (SP), Social Ascensión y Talleres (NE).
+    - Descartado: Darwin (la ficha es de un club de Ecuador).
 - `escudo` = genérico: no se encontró. El juego dibuja uno y los colores son inventados.
 
 ## Argentino del Interior y Regional en el modo carrera (26/12/2026)
