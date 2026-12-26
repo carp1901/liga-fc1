@@ -26,7 +26,7 @@ const join=(pid,b={})=>E.rJoin({pid,name:'J'+pid,...b});
  const cat=views.p0.rq.cat,exp=D.catalog().filter(e=>e.cat==cat&&e.random).map(e=>e.key);
  ok(JSON.stringify(views.p0.rq.opts.map(o=>o.id))==JSON.stringify(exp),'opciones = competiciones de la categoría con '+N+'+ clubes ('+exp.length+')');
  ok(D.catalog().every(e=>e.random==(e.clubs>=N)),'solo son elegibles las competiciones con '+N+' clubes o más');
- if(cat=='barrial'){ok(['patagonia','regional'].every(k=>views.p0.rq.opts.some(o=>o.id=='cup:'+k)),'Patagonia y el Regional aparecen con el mínimo de 8')}
+ if(cat=='barrial'){ok(views.p0.rq.opts.some(o=>o.id=='cup:patagonia')&&!views.p0.rq.opts.some(o=>o.id=='cup:regional'),'Patagonia aparece con el mínimo de 8 y el Regional no es un torneo barrial')}
  const pick=exp[exp.length-1];P.forEach(p=>E.act({a:'rv',room,pid:p,v:pick}));await until(()=>views.p0.phase=='pick');
  ok(views.p0.phase=='pick'&&views.p0.cfg.div==pick&&views.p0.cfg.fmt=='liga1'&&views.p0.cfg.n==N,'queda elegida la competición, liga de 1 rueda, '+N+' jugadores');
  // 3) elegir clubes: no se puede repetir
