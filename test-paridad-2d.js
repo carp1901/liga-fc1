@@ -11,11 +11,11 @@ function sala(code, off) {
 }
 const on = sala('parion', false), m = on.ms.find(x => x.sim); ok(!!m, 'el partido online se juega en el 2D del servidor'); const A = perillas(m.sim), sA = m.sim;
 const of = sala('parioff', true), k = of.ms[0], B0 = new Sim(); B0.setup(0, 1, 'x'); B0.frozen = false; const h = E.hostAttach && E.hostAttach(B0, of.pl[k.a].team, of.pl[k.b].team, true); ok(!!h && B0.hosted === 1, 'el partido offline se juega en el 2D de la página'); const B = perillas(B0);
-ok(sA.spm === B0.spm && sA.spm === 120, 'el minuto dura los mismos pasos (' + sA.spm + ' y ' + B0.spm + ')');
+ok(sA.spm === 105 && B0.spm === 120, 'el minuto online es un poco más corto (' + sA.spm + ' pasos; offline ' + B0.spm + ')');
 ok(!sA.deadV || sA.deadV === 1, 'la pelota parada va a la misma velocidad (x' + (sA.deadV || 1) + ')');
 // perillas de física: las que el 2D lee con un valor por defecto (S.x||n, S.x??n)
 const src = require('fs').readFileSync(require.resolve('./public/sim2d'), 'utf8'), K = [...new Set([...src.matchAll(/S\.([a-z][A-Za-z0-9]{2,4})(?:\|\||\?\?)(-?[\d.]+)/g)].map(x => x[1] + '=' + Number(x[2])))].map(x => x.split('='));
-const dist = K.filter(([q, d]) => { const v = x => x[q] == null ? +d : x[q]; return +d !== 0 && v(A) !== v(B); }).map(x => x[0]), tiro = ['gkR', 'gkD', 'gkT', 'shA', 'shV', 'shC', 'shH'].filter(q => A[q] != null || B[q] != null);
+const dist = K.filter(([q, d]) => { if (q === 'spm') return false; /* solo el reloj */ const v = x => x[q] == null ? +d : x[q]; return +d !== 0 && v(A) !== v(B); }).map(x => x[0]), tiro = ['gkR', 'gkD', 'gkT', 'shA', 'shV', 'shC', 'shH'].filter(q => A[q] != null || B[q] != null);
 ok(K.length > 80 && !dist.length, K.length + ' ajustes del motor iguales en los dos modos' + (dist.length ? ': distintos ' + dist : '')); ok(!tiro.length, 'remates y arquero sin retoques por modo' + (tiro.length ? ': ' + tiro : ''));
 // mismo sorteo, mismas entradas: cuadro a cuadro da lo mismo con el reloj online y con el offline
 const par = c => { const S = new Sim(); S.mseed = 77; S.setup(2, 5, 'par'); S.frozen = false; S.free = 1; S.auto = 1; S.hosted = 1; S.noRp = 1; S.spm = 1e9; S.isOver = () => false; S.onFact = S.onShot2 = S.onSpShot = () => {}; if (c) { S.clkC = 1; S.deadV = E.CFG.deadV; } S.kickoff(0); return S; };

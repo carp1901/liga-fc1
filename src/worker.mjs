@@ -2,6 +2,8 @@ import Engine from "../public/engine.js";
 import Data from "../public/data.js";
 import Desafio from "../public/desafio.js";
 import Logros from "../shared/logros.js";
+import DTP from "../public/dt.js";
+import Ranking from "../shared/ranking.js";
 import Sim2D from "../public/sim2d.js";
 import * as Auth from "./auth.mjs";
 import { dbQuery } from "./db.mjs";
@@ -222,8 +224,9 @@ async function manoAmigo(env, user, ruta, body) {
     }))).json();
     if (status.blocked) return { error: status.error };
   }
+  const elo = await Careers.nivelMano(env, uid);
   const entrar = async code => {
-    const r = await salaMano(env, code, { op: "join", pid, name, uid });
+    const r = await salaMano(env, code, { op: "join", pid, name, uid, elo });
     if (r.room) await avisoMano(env, { op: "sacar", code });
     return r;
   };
@@ -236,7 +239,7 @@ async function manoAmigo(env, user, ruta, body) {
   // Si ese amigo ya me invitó, se juega en su sala.
   for (const x of (await avisoMano(env, { op: "ver", para: uid })).inv) if (x.de === id && !x.sala) { const r = await entrar(x.code); if (r.room) return r; }
   const code = "mm" + Array.from(crypto.getRandomValues(new Uint8Array(8)), n => "abcdefghijkmnpqrstuvwxyz23456789"[n % 32]).join("");
-  const r = await salaMano(env, code, { op: "create", pid, name, uid, inv: { uid: id, n: amigo.usuario } });
+  const r = await salaMano(env, code, { op: "create", pid, name, uid, elo, inv: { uid: id, n: amigo.usuario } });
   if (r.error) return { error: "No se pudo abrir la sala; probá de nuevo" };
   await avisoMano(env, { op: "poner", de: uid, para: id, code, ms: Engine.CFG.mmInv });
   return r;
@@ -422,6 +425,19 @@ async function routeRequest(request, env) {
         return json({ error: "No se pudo guardar la frase" }, 503);
       }
     }
+    if (request.method === "POST" && authPath === "/api/auth/banner") {
+      const body = await readJson(request.clone());
+      if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
+      try {
+        const user = await Auth.userByToken(env, Auth.tokenFromRequest(request, body));
+        if (!user) return json({ error: "Iniciá sesión para cambiar tu banner" }, 401);
+        const result = await Social.setBanner(env, user.id, body.banner);
+        return json(result, result.error ? 400 : 200);
+      } catch (error) {
+        console.error("Banner update failed:", error?.message || error);
+        return json({ error: "No se pudo guardar el banner" }, 503);
+      }
+    }
     if (url.pathname === "/api/amigos" || url.pathname.startsWith("/api/amigos/")) {
       const route = url.pathname.slice(12);
       const body = request.method === "POST" ? await readJson(request.clone()) : null;
@@ -500,7 +516,7 @@ async function routeRequest(request, env) {
           ...record, uid: user.id, origen: Desafio.coincide({ ...record, mix: body.mix }, body.desafio, Data) ? "desafio:" + body.desafio : "offline", pos,   // desafío del día: misma competición, formato y tamaño que el de esa fecha (hoy o ayer)
           resultado: String(body.resultado || "").replace(/[<>&"]/g, "").slice(0, 40) || null,
           campeon: !!body.campeon, pj: num(body.pj), g: num(body.g), e: num(body.e),
-          p: num(body.p), gf: num(body.gf), gc: num(body.gc), pts: num(body.pts), clw: body.clw
+          p: num(body.p), gf: num(body.gf), gc: num(body.gc), pts: num(body.pts), clw: body.clw, dts: body.dts, dtn: body.dtn, dtm: body.dtm, dte: body.dte
         }]);
         return json({ ok: 1 });
       } catch (error) {
@@ -558,13 +574,14 @@ async function routeRequest(request, env) {
       catch (error) { console.error("Titles list failed:", error?.message || error); return json({ error: "Base de datos no disponible" }, 503); }
     }
     if (request.method === "GET" && url.pathname === "/api/ranking-tecnicos") {
-      const period = url.searchParams.get("periodo") === "temporada" ? "temporada" : "historico";
+      const period = Ranking.periodoRanking(url.searchParams.get("periodo"));
       const tipo = url.searchParams.get("tipo") === "offline" ? "offline" : "online";
       try { return json(await Careers.rankingCoaches(env, period, tipo)); }
       catch (error) { console.error("Coach ranking failed:", error?.message || error); return json({ error: "Ranking no disponible" }, 503); }
     }
     if (request.method === "GET" && url.pathname === "/api/ranking-mano") {
-      try { return json(await Careers.rankingMano(env)); }
+      const usuario = String(url.searchParams.get("usuario") || "").slice(0, 24);   // con ?usuario= viene también su fila, aunque no llegue al mínimo
+      try { return json(await Careers.rankingMano(env, usuario)); }
       catch (error) { console.error("Mano ranking failed:", error?.message || error); return json({ error: "Ranking de mano a mano no disponible" }, 503); }
     }
     // tabla del Desafío del día: ?fecha=AAAA-MM-DD (hoy por defecto, nunca una fecha futura) y ?yo=usuario para devolver su fila aunque quede fuera del top
@@ -771,7 +788,7 @@ async function routeRequest(request, env) {
       const body = await readJson(request.clone());
       if (!body || typeof body !== "object") return json({ error: "Pedido inválido" }, 400);
       const ip = request.headers.get("cf-connecting-ip") || "unknown";
-      if (!allowAuthAttempt("random:" + ip, 120)) {
+      if (!allowAuthAttempt("random:" + ip, 400)) {   // buscando rival, la página vuelve a preguntar unas 5 veces por búsqueda
         return json({ error: "Demasiados intentos; probá más tarde" }, 429);
       }
       const token = Auth.tokenFromRequest(request, body);
@@ -1346,7 +1363,7 @@ export class RandomCoordinator {
   }
 
   // Mano a mano contra un rival al azar: acá solo se empareja. Cada partido corre en su propia sala (RoomCoordinator, código mm…), con su reloj y su 2D.
-  // "mano-open" guarda las salas que esperan rival (casi siempre una): se prueba entrar en orden y la que ya no sirve se descarta.
+  // "mano-open" guarda las salas que esperan rival ({ c: código, lv: nivel, t: desde cuándo, pid }; casi siempre una): la que ya no sirve se descarta.
   async manoSala(code, body) {
     const res = await this.env.ROOMS.get(this.env.ROOMS.idFromName(code)).fetch(new Request("https://room.internal/room/" + code + "/mano", {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body)
@@ -1369,24 +1386,37 @@ export class RandomCoordinator {
       if (status.blocked) return json({ error: status.error }, 403);
       aviso = status.aviso || undefined;
     }
-    const before = (await this.state.storage.get("mano-open")) || [], keep = [];
-    let room = null;
-    for (const code of before) {
-      if (room) { keep.push(code); continue; }
-      const result = await this.manoSala(code, { op: "join", pid, name, uid });
-      if (result.room) room = code;                       // entró: esa sala deja de esperar
-      else if (result.propio) { keep.push(code); if (result.pid === pid) room = code; }   // es la suya (volvió a tocar el botón) o la de su misma cuenta en otro lado
+    // Se empareja por nivel (Elo del mano a mano): primero el más parecido, dentro de una diferencia que crece con la espera (DTP.brecha).
+    // Quien espera vuelve a preguntar cada tanto (la página, con el mismo pid) y puede pasar a la sala de otro; la suya se cierra.
+    const now = Date.now(), elo = uid ? await Careers.nivelMano(this.env, uid) : null, lv = elo ?? DTP.BASE;
+    const before = ((await this.state.storage.get("mano-open")) || []).map(x => typeof x === "string" ? { c: x, lv: DTP.BASE, t: 0, pid: "" } : x);   // las guardadas por la versión anterior eran solo el código
+    const mia = before.find(x => x.pid === pid), espera = x => x ? (now - x.t) / 1000 : 0, dif = x => Math.abs(x.lv - lv);
+    // La página pregunta de nuevo desde una sala que ya consiguió rival (el aviso todavía viajaba): se queda en esa.
+    const sala = String(body.sala || "");
+    if (MANO_CODE.test(sala) && !before.some(x => x.c === sala)) return json({ room: sala });
+    let keep = before.slice(), room = null;
+    for (const x of before.filter(x => x !== mia && dif(x) <= DTP.brecha(Math.max(espera(x), espera(mia)))).sort((a, b) => dif(a) - dif(b))) {
+      const result = await this.manoSala(x.c, { op: "join", pid, name, uid, elo });
+      if (result.propio && result.pid !== pid) continue;             // la de su misma cuenta en otro lado: sigue esperando
+      if (result.propio) { room = x.c; break; }                      // es la suya (volvió a tocar el botón)
+      keep = keep.filter(k => k !== x);                              // entró, o esa sala ya no espera
+      if (result.room) { room = x.c; break; }
+    }
+    if (mia && room && room !== mia.c) { keep = keep.filter(k => k !== mia); await this.manoSala(mia.c, { op: "cambio", pid }); }
+    else if (mia && !room) {
+      const result = await this.manoSala(mia.c, { op: "join", pid, name, uid, elo });
+      if (result.propio) room = mia.c; else keep = keep.filter(k => k !== mia);
     }
     if (!room) {
       for (let i = 0; i < 5 && !room; i++) {
         const code = "mm" + Array.from(crypto.getRandomValues(new Uint8Array(8)), n => "abcdefghijkmnpqrstuvwxyz23456789"[n % 32]).join("");
-        const result = await this.manoSala(code, { op: "create", pid, name, uid });
-        if (result.room) { room = code; keep.push(code); }
+        const result = await this.manoSala(code, { op: "create", pid, name, uid, elo });
+        if (result.room) { room = code; keep.push({ c: code, lv, t: now, pid }); }
       }
       if (!room) return json({ error: "No se pudo abrir la sala; probá de nuevo" }, 503);
     }
     const after = keep.slice(-20);
-    if (after.join() !== before.join()) await this.state.storage.put("mano-open", after);
+    if (after.map(x => x.c).join() !== before.map(x => x.c).join()) await this.state.storage.put("mano-open", after);
     return json({ room, aviso });
   }
 

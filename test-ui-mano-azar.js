@@ -19,9 +19,9 @@ async function recorrido(cual, browser, errs) {
     const bt = await A.evaluate(() => { const b = $('#brnd'); return { t: b.textContent.trim(), d: b.disabled, todo: $('#m15').textContent }; });
     ok(/Mano a mano/.test(bt.t) && !bt.d && !/Próximamente|Partida aleatoria/.test(bt.todo), 'en Unirse, el botón Mano a mano reemplaza a la partida aleatoria');
     await foto(A, '0-unirse');
-    await A.click('#brnd'); await fase(A, 'mmq'); await A.waitForFunction(() => /0:0[1-9]/.test($('#rnd .mmt')?.textContent));
+    await A.click('#brnd'); await A.click('#mmgo'); await fase(A, 'mmq'); await A.waitForFunction(() => /0:0[1-9]/.test($('#rnd .mmt')?.textContent));
     ok(await A.evaluate(() => /Buscando rival/.test($('#rnd').textContent)), 'busca rival con contador'); await foto(A, '1-buscando');
-    await B.evaluate(() => goM('m15')); await B.click('#brnd'); await Promise.all([fase(A, 'mmc'), fase(B, 'mmc')]);
+    await B.evaluate(() => goM('m15')); await B.click('#brnd'); await B.click('#mmgo'); await Promise.all([fase(A, 'mmc'), fase(B, 'mmc')]);
     ok(await A.evaluate(() => /Beto/.test($('#rnd .mmcab').textContent)), 'aparece el rival y se pasa a elegir club');
     // buscador intacto mientras corre el reloj y aunque el rival elija
     await A.click('#rnd [data-cgq]'); await A.keyboard.type('boc'); const t1 = await A.evaluate(() => +$('#rnd .mmt').textContent);
@@ -53,19 +53,19 @@ async function recorrido(cual, browser, errs) {
     // revancha → sorteo de nuevo; salir antes del partido no castiga y el otro vuelve a buscar solo
     await A.evaluate(() => post({ a: 'rematch', v: true })); await B.evaluate(() => post({ a: 'rematch', v: true })); await Promise.all([fase(A, 'mms'), fase(B, 'mms')]); ok(true, 'la revancha vuelve al sorteo del estadio');
     ok(await A.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'nada se sale de la pantalla'); return }
-    await A.click('#brnd'); await fase(A, 'mmq'); await B.evaluate(() => goM('m15')); await B.click('#brnd'); await Promise.all([fase(A, 'mmc'), fase(B, 'mmc')]); await A.click('#rnd .mmfav'); await B.evaluate(() => post({ a: 'mmclub', team: 'boca' })); await fase(A, 'mms'); const sala = await A.evaluate(() => room);
+    await A.click('#brnd'); await A.click('#mmgo'); await fase(A, 'mmq'); await B.evaluate(() => goM('m15')); await B.click('#brnd'); await B.click('#mmgo'); await Promise.all([fase(A, 'mmc'), fase(B, 'mmc')]); await A.click('#rnd .mmfav'); await B.evaluate(() => post({ a: 'mmclub', team: 'boca' })); await fase(A, 'mms'); const sala = await A.evaluate(() => room);
     await fase(B, 'mmf'); await B.click('#rnd [data-mmx]');
     const aviso = A.waitForFunction(() => /Tu rival se fue/.test($('#rnd').textContent), null, { timeout: 15000 }); aviso.catch(() => {}); await B.click('[data-uicf="1"]'); await aviso;   // se espera desde antes: el clic de quien sale tarda lo que tarde en recargar su página await foto(A, '10-rival-se-fue');
     await A.waitForFunction(r => S && S.phase == 'mmq' && room != r, sala, { timeout: 15000 }); ok(true, 'si el rival se va antes del partido, vuelve a buscar solo');
-    await B.waitForFunction(() => typeof goM == 'function' && !$('#m15').hidden, null, { timeout: 15000 }); ok(true, 'quien sale vuelve a la pantalla Unirse');
+    await B.waitForFunction(() => typeof goM == 'function' && !$('#m44').hidden, null, { timeout: 15000 }); ok(true, 'quien sale vuelve a la pantalla Mano a mano');
     // abandono con el partido empezado
-    await B.evaluate(() => { $('#nm').value = 'Beto'; }); await B.click('#brnd'); await Promise.all([fase(A, 'mmc'), fase(B, 'mmc')]); await A.click('#rnd .mmfav'); await B.evaluate(() => post({ a: 'mmclub', team: 'boca' })); await Promise.all([fase(A, 'mmf'), fase(B, 'mmf')]);
+    await B.evaluate(() => { $('#nm').value = 'Beto'; }); await B.click('#mmgo'); await Promise.all([fase(A, 'mmc'), fase(B, 'mmc')]); await A.click('#rnd .mmfav'); await B.evaluate(() => post({ a: 'mmclub', team: 'boca' })); await Promise.all([fase(A, 'mmf'), fase(B, 'mmf')]);
     for (const p of [A, B]) await p.evaluate(async () => { await post({ a: 'mmfil', v: 'rustica' }); await post({ a: 'mmalg', v: 0 }); }); await Promise.all([fase(A, 'pre'), fase(B, 'pre')]); for (const p of [A, B]) await p.evaluate(() => post({ a: 'ready', v: true })); await fase(A, 'm1', 60000);
     await B.evaluate(() => exitGm()); ok(await B.evaluate(() => /Lo perdés/.test(document.body.textContent)), 'salir con el partido empezado avisa que lo perdés'); await B.click('[data-uicf="1"]'); await fase(A, 'end');
     await A.waitForFunction(() => /Tu rival abandonó/.test($('#hd').textContent), null, { timeout: 8000 }); ok(await A.evaluate(() => S.champ == 'racing' && !document.querySelector('[data-rm]')), 'ganás por abandono, sin revancha'); await A.waitForTimeout(300); await foto(A, '11-abandono');
     // recarga: se vuelve a la misma sala
     await A.click('[data-mmo]'); await A.waitForFunction(() => typeof S != 'undefined' && S && S.phase == 'mmq', null, { timeout: 15000 }); const r1 = await A.evaluate(() => room); await A.reload(); await A.waitForFunction(() => typeof S != 'undefined' && S && S.phase == 'mmq', null, { timeout: 15000 }); ok(await A.evaluate(() => room) == r1, 'Buscar otro rival busca de nuevo, y recargar la página no pierde la búsqueda');
-    await A.click('#rnd [data-mmx]'); await A.waitForFunction(() => typeof goM == 'function' && !$('#m15').hidden && !$('#menu').hidden, null, { timeout: 15000 }); ok(true, 'cancelar la búsqueda vuelve a Unirse');
+    await A.click('#rnd [data-mmx]'); await A.waitForFunction(() => typeof goM == 'function' && !$('#m44').hidden && !$('#menu').hidden, null, { timeout: 15000 }); ok(true, 'cancelar la búsqueda vuelve a Unirse');
     // carteles de cierre
     await A.evaluate(() => { $('#menu').hidden = true; $('#gm').hidden = false; MMBAJA = ''; manoCierre({ code: 'x', closed: 'sinrival', mm: {} }); }); ok(await A.evaluate(() => /No encontramos rival/.test($('#rnd').textContent) && !!document.querySelector('#rnd [data-mmo]') && !!document.querySelector('#rnd [data-mmv]')), 'sin rival: cartel con Buscar de nuevo y Volver'); await foto(A, '12-sin-rival');
   } catch (e) { ok(false, 'error: ' + e.message + ' ' + String(e.stack).split('\n').slice(0, 5).join(' | ') + ' ' + errs.slice(0, 3).join(' | ')); }

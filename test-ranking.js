@@ -11,7 +11,7 @@ try {
   const src = execFileSync('git', ['show', '17f702d:store.js'], { cwd: __dirname, encoding: 'utf8', maxBuffer: 1 << 24 });
   const m = src.match(/function puntosTecnico\(c\)\{[\s\S]*?\n\}/); const ctx = {}; vm.runInNewContext(m[0] + ';this.f=puntosTecnico', ctx); viejo = ctx.f;
 } catch (e) { console.log('   (sin git: se omite la comparación con la versión anterior)'); }
-const casos = [];
+const DTP = require('./public/dt.js'), casos = [];
 for (const n of [4, 8, 16, 20, 32, 40]) {
   for (const fmt of ['liga1', 'liga2']) for (let pos = 0; pos <= n + 1; pos++) casos.push({ participantes: n, formato: fmt, posicion: pos });
   for (const res of ['Campeón', 'Finalista', 'Semifinal', 'Cuartos de final', 'Octavos de final', 'Dieciseisavos', '32avos', 'Fase de grupos', '']) casos.push({ participantes: n, formato: 'copa', resultado: res });
@@ -40,15 +40,16 @@ store.init({ pool: { on() {}, query: async (sql, p = []) => {
   if (/FROM carreras c WHERE usuario_id=\(SELECT id FROM usuarios WHERE usuario_lc=\$1\)/.test(sql)) { const id = +Object.keys(U).find(k => U[k].toLowerCase() === p[0]); const rows = C.filter(c => c.uid === id && pasa(sql, c)); return { rows, rowCount: rows.length }; }
   return { rows: [], rowCount: 0 };
 } } });
+const pts = i => DTP.puntos(C[i]).total;
 (async () => {
   const on = await store.rankingTecnicos('historico', 'online'), off = await store.rankingTecnicos('historico', 'offline'), def = await store.rankingTecnicos('historico');
   ok(on.tipo === 'online' && def.tipo === 'online', 'por defecto, el ranking online');
-  ok(JSON.stringify(on.rows.map(x => x.usuario + ':' + x.puntos)) === JSON.stringify(['Ana:8', 'Caro:8']), 'online: solo torneos online competitivos (' + on.rows.map(x => x.usuario + ':' + x.puntos).join(', ') + ')');
-  ok(JSON.stringify(off.rows.map(x => x.usuario + ':' + x.puntos)) === JSON.stringify(['Beto:39', 'Ana:20']), 'offline: solo carreras offline desde 8 equipos (' + off.rows.map(x => x.usuario + ':' + x.puntos).join(', ') + ')');
-  ok(on.rows.every(x => x.pos === 1) && off.rows[0].pos === 1 && off.rows[1].pos === 2, 'posiciones con empate compartido');
+  ok(JSON.stringify(on.rows.map(x => x.usuario + ':' + x.puntos)) === JSON.stringify(['Ana:' + pts(0), 'Caro:' + pts(4)]), 'online: solo torneos online competitivos (' + on.rows.map(x => x.usuario + ':' + x.puntos).join(', ') + ')');
+  ok(JSON.stringify(off.rows.map(x => x.usuario + ':' + x.puntos)) === JSON.stringify(['Beto:' + (pts(2) + pts(3)), 'Ana:' + pts(1)]), 'offline: solo carreras offline desde 8 equipos (' + off.rows.map(x => x.usuario + ':' + x.puntos).join(', ') + ')');
+  ok(on.rows.every(x => x.pos === 1 && x.nivel > 1000 && x.nombreNivel) && off.rows[0].pos === 1 && off.rows[1].pos === 2, 'posiciones con empate compartido');
   ok(!on.rows.some(x => x.usuario === 'Beto'), 'quien solo juega offline no aparece en el ranking online');
   const perf = await store.perfilPublico('Ana');
-  ok(perf.resumen.puntos === 8 && perf.resumen.pos === 1 && perf.resumenOffline.puntos === 20 && perf.resumenOffline.pos === 2, 'el perfil separa el resumen online (8 pts, 1.°) del offline (20 pts, 2.°)');
+  ok(perf.resumen.puntos === pts(0) && perf.resumen.pos === 1 && perf.resumenOffline.puntos === pts(1) && perf.resumenOffline.pos === 2, 'el perfil separa el resumen online del offline');
   ok(perf.historial.length === 2 && perf.historial.some(h => h.tipo === 'online') && perf.historial.some(h => h.tipo === 'offline'), 'el historial marca cada carrera como online u offline');
   const n = consultas.length; await store.rankingTecnicos('historico', 'online');
   ok(consultas.length === n, 'REN-06: una segunda consulta dentro de 30 s usa el caché');

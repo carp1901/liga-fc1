@@ -1171,9 +1171,9 @@ Medido con `tools/auditoria-movimiento.js` (partidos completos; `AUD_2D='{"peril
 
 - **Pedido del dueño (26/12/2026):** que los dos modos se vean igual, sin velocidades ni físicas distintas.
 - **Qué había distinto:** con el reloj corto online (75 pasos por minuto) el remate salía más fuerte y preciso, el arquero llegaba menos, la pelota parada se armaba 1,8 veces más rápido y las llegadas se buscaban más seguido.
-- **Ahora:** `spmO` 120, `deadV` 1, `srvAtkCd` 20 y ningún retoque de remate ni de arquero por modo.
+- **Ahora:** `spmO` 105, `deadV` 1, `srvAtkCd` 20 y ningún retoque de remate ni de arquero por modo.
 - **Reloj (`clkC`):** online va al 40% en córners, tiros libres y penales, y no se detiene mientras se decide; en laterales y saques de arco corre normal.
-- **Efecto:** goles online de ~1,95 a 2,37 ±0,08 (360 partidos). El partido a x1 pasa de ~102 a ~190 s de juego. El costo por segundo del servidor no cambia (66 pasos por segundo).
+- **Efecto:** goles online de ~1,95 a 2,08 ±0,05 (600 partidos). El partido a x1 pasa de ~102 a ~168 s de juego. Con `spmO` 120 eran 190 s y 2,37 goles (el dueño lo pidió más corto); con 100, 160 s y 1,85. El costo por segundo del servidor no cambia (66 pasos por segundo).
 - **Saltos:** en el saque de arco los rivales salen del área caminando, el offside se cobra donde está la pelota y en la barrera ya nadie queda trabado.
 - **Prueba:** `test-paridad-2d.js` compara los ajustes de los dos modos y 6000 pasos con el mismo sorteo.
 

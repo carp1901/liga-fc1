@@ -2,6 +2,7 @@ import { dbQuery } from "./db.mjs";
 import Data from "../public/data.js";
 import Ranking from "../shared/ranking.js";
 import Logros from "../shared/logros.js";
+import DTP from "../public/dt.js";
 
 // Mínimo de equipos para que una carrera offline sume al ranking: el mismo de P2 (public/data.js), sin copias propias.
 export const MIN_EQUIPOS = Math.floor(Number(Data.MIN_EQUIPOS));
@@ -18,10 +19,10 @@ export async function addCareers(env, records) {
   if (!Array.isArray(records)) return;
   for (const c of records) {
     if (!c || !Number.isSafeInteger(Number(c.uid)) || Number(c.uid)<1 || !c.tid) continue;
-    await dbQuery(env,`INSERT INTO carreras(usuario_id,torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,participantes_reales,finalizado,filosofia,clasicos_ganados,rival_id,rival_club)
-      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27)
+    await dbQuery(env,`INSERT INTO carreras(usuario_id,torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,competitivo,participantes_reales,finalizado,filosofia,clasicos_ganados,rival_id,rival_club,nota_suma,nota_pj,nota_max,esperado)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31)
       ON CONFLICT(usuario_id,torneo_id) DO NOTHING`,
-      [Number(c.uid),String(c.tid),String(c.club||""),c.clubNombre??null,String(c.mod||""),c.origen??null,c.comp??null,c.compNombre??null,c.fmt??null,c.n??null,c.pos??null,c.resultado??null,!!c.campeon,c.pj??null,c.g??null,c.e??null,c.p??null,c.gf??null,c.gc??null,c.pts??null,!!c.competitivo,Math.max(0,Math.floor(Number(c.humanos)||0)),new Date(c.at||Date.now()).toISOString(),Logros.filosofiaValida(c),Logros.clasicosValidos(c),Logros.rivalValido(c),Logros.rivalClubValido(c)]);
+      [Number(c.uid),String(c.tid),String(c.club||""),c.clubNombre??null,String(c.mod||""),c.origen??null,c.comp??null,c.compNombre??null,c.fmt??null,c.n??null,c.pos??null,c.resultado??null,!!c.campeon,c.pj??null,c.g??null,c.e??null,c.p??null,c.gf??null,c.gc??null,c.pts??null,!!c.competitivo,Math.max(0,Math.floor(Number(c.humanos)||0)),new Date(c.at||Date.now()).toISOString(),Logros.filosofiaValida(c),Logros.clasicosValidos(c),Logros.rivalValido(c),Logros.rivalClubValido(c),...DTP.columnas(c)]);
   }
 }
 export async function addTitle(env,r) {
@@ -67,17 +68,17 @@ export async function titleInfo(env,tid){
  return {enabled:true,tid,club:r.club,nombre:r.club_nombre,mod:r.modalidad,comp:r.competicion,compNombre:r.competicion_nombre||r.competicion,fmt:r.formato,fecha:new Date(r.finalizado).toISOString(),participantes:r.participantes,numero:same.findIndex(x=>x.torneo_id===tid)+1,de:same.length};
 }
 export async function listTitles(env,limit=100){const n=Math.max(1,Math.min(500,Math.floor(Number(limit)||100))),[a,b]=await Promise.all([dbQuery(env,"SELECT id,torneo_id,club,club_nombre,dt,modalidad,competicion,competicion_nombre,formato,participantes,verificacion,estado,finalizado FROM titulos WHERE estado='valido' ORDER BY finalizado DESC,id DESC LIMIT $1",[n]),dbQuery(env,"SELECT count(*)::int AS n FROM titulos WHERE estado='valido'",[])]);return {enabled:true,total:Number(b.rows[0]?.n||0),titulos:a.rows};}
-export const pointsForCareer = Ranking.puntosTecnico;
-const eligible=eligibleCareerSql;
 export async function rankingCoaches(env,period="historico",tipo="online"){
- const year=new Date().getFullYear(),season=period==="temporada",t=Ranking.tipoRanking(tipo);
- return rkCache(env).get("rk|"+t+"|"+(season?year:"h"),async()=>{
-  const r=await dbQuery(env,"SELECT u.usuario,p.club_favorito,c.torneo_id,c.formato,c.participantes,c.posicion,c.resultado,c.campeon,c.finalizado FROM carreras c JOIN usuarios u ON u.id=c.usuario_id LEFT JOIN perfiles p ON p.usuario_id=u.id WHERE "+eligibleCareerSql("c",t)+" AND ($1::boolean=false OR EXTRACT(YEAR FROM c.finalizado)=$2) ORDER BY c.finalizado DESC",[season,year]);
-  return {enabled:true,tipo:t,periodo:season?"temporada":"historico",temporada:year,rows:Ranking.agruparTecnicos(r.rows)};
+ const per=Ranking.periodoRanking(period),t=Ranking.tipoRanking(tipo);
+ return rkCache(env).get("rk|"+t+"|"+per,async()=>{
+  const r=await dbQuery(env,Ranking.tecnicosSQL(eligibleCareerSql("c",t)),[]);
+  return {enabled:true,tipo:t,periodo:per,temporada:new Date().getFullYear(),rows:Ranking.agruparTecnicos(r.rows,per)};
  });
 }
-// Ranking de mano a mano (online de 2): cuentas con al menos Ranking.MANO_MIN jugados.
-export async function rankingMano(env){return rkCache(env).get("rk|mano",async()=>{const r=await dbQuery(env,Ranking.MANO_SQL_RANK,[]);return {enabled:true,minimo:Ranking.MANO_MIN,rows:Ranking.ordenarMano(r.rows)};});}
+// Mano a mano: nivel, tabla y lugar propio (shared/ranking.js). nivelMano lo usa el emparejador; si la base no responde, sin dato.
+const tablaMano=env=>rkCache(env).get("rk|mano",async()=>Ranking.tablaMano((await dbQuery(env,Ranking.MANO_SQL_RANK,[])).rows));
+export async function rankingMano(env,usuario){return Ranking.respuestaMano(await tablaMano(env),usuario);}
+export async function nivelMano(env,uid){try{return (await tablaMano(env)).elo(uid);}catch(e){return null;}}
 // Tabla del Desafío del día (shared/ranking.js: primer intento por cuenta); las filas se guardan 30 s en caché, «yo» se calcula por pedido.
 export async function desafioTabla(env,fecha,yo){const rows=await rkCache(env).get("dsf|"+fecha,async()=>(await dbQuery(env,Ranking.DESAFIO_SQL,["desafio:"+fecha])).rows);return {enabled:true,fecha,...Ranking.tablaDesafio(rows,yo)};}
 export async function rankingFans(env){const r=await dbQuery(env,"SELECT p.club_favorito AS club,COUNT(*)::int AS puntos FROM perfiles p JOIN usuarios u ON u.id=p.usuario_id WHERE p.club_favorito IS NOT NULL AND p.club_favorito<>'' GROUP BY p.club_favorito ORDER BY puntos DESC,p.club_favorito ASC",[]),rows=r.rows.map((x,i)=>({...x,pos:i+1,hinchas:Number(x.puntos)}));return {enabled:true,totalCuentas:rows.reduce((n,x)=>n+x.hinchas,0),rows};}

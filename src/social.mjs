@@ -1,11 +1,12 @@
 import { dbQuery } from "./db.mjs";
-import { eligibleCareerSql, rankingCoaches } from "./careers.mjs";
+import { eligibleCareerSql, rankingCoaches, nivelMano } from "./careers.mjs";
 import Ranking from "../shared/ranking.js";
 import Logros from "../shared/logros.js";
+import Banner from "../shared/banner.js";
 import Data from "../public/data.js";
 
 const USER_RE = /^[A-Za-z0-9_.-]{3,16}$/;
-const TIER = Logros.tierDesde(Data);
+const LG = Logros.opciones(Data);
 const NO_MM = Logros.MANO_SQL();   // los mano a mano (online de 2) van aparte: no cuentan como torneo
 // Récord de mano a mano de una cuenta: jugados, ganados, perdidos y los últimos 5.
 async function manoAManoDe(env, uid) {
@@ -15,12 +16,12 @@ async function manoAManoDe(env, uid) {
     dbQuery(env, `SELECT c.club,c.club_nombre,c.competicion_nombre,c.campeon,c.gf,c.gc,c.finalizado,c.rival_id,c.rival_club,r.usuario AS rival FROM carreras c LEFT JOIN usuarios r ON r.id=c.rival_id WHERE ${W} ORDER BY c.finalizado DESC, c.id DESC LIMIT 200`, [uid])
   ]);
   const jugados = Number(t.rows[0]?.jugados || 0), ganados = Number(t.rows[0]?.ganados || 0);
-  return { jugados, ganados, perdidos: jugados - ganados, ultimos: u.rows.slice(0, 5).map(({ rival_id, ...x }) => ({ ...x, borrada: rival_id != null && !x.rival })), ...Logros.resumenMano(u.rows) };
+  return { jugados, ganados, perdidos: jugados - ganados, ultimos: u.rows.slice(0, 5).map(({ rival_id, ...x }) => ({ ...x, borrada: rival_id != null && !x.rival })), nivel: jugados ? await nivelMano(env, uid) : null, ...Logros.resumenMano(u.rows) };
 }
 // Logros: se calculan con TODAS las carreras de la cuenta (ver shared/logros.js).
 async function logrosDe(env, uid, favorito) {
   const result = await dbQuery(env, `SELECT ${Logros.COLUMNAS} FROM carreras WHERE usuario_id=$1`, [uid]);
-  return Logros.calcular(result.rows, { favorito, tier: TIER });
+  return Logros.calcular(result.rows, { favorito, ...LG });
 }
 const AMG_MAX = 100;
 const AMG_PEND = 30;
@@ -42,7 +43,7 @@ export async function profile(env, uid) {
   );
   if (!userResult.rows.length) return { error: "Usuario inexistente" };
   const [profileResult, historyResult, statsResult, clubsResult, bestResult, logrosRows, manoAMano] = await Promise.all([
-    dbQuery(env, "SELECT club_favorito,descripcion FROM perfiles WHERE usuario_id=$1", [uid]),
+    dbQuery(env, "SELECT club_favorito,descripcion,banner FROM perfiles WHERE usuario_id=$1", [uid]),
     dbQuery(env, `SELECT torneo_id,club,club_nombre,modalidad,origen,competicion,competicion_nombre,formato,participantes,posicion,resultado,campeon,pj,g,e,p,gf,gc,pts,finalizado FROM carreras WHERE usuario_id=$1 AND ${NO_MM} ORDER BY finalizado DESC, id DESC LIMIT 100`, [uid]),
     dbQuery(env, `SELECT count(*)::int AS carreras, count(*) FILTER (WHERE campeon)::int AS campeonatos, count(*) FILTER (WHERE modalidad<>'offline')::int AS online, count(DISTINCT club)::int AS clubes, ${TOTALS_SQL} FROM carreras WHERE usuario_id=$1 AND ${NO_MM}`, [uid]),
     dbQuery(env, CLUBS_SQL, [uid]),
@@ -54,6 +55,7 @@ export async function profile(env, uid) {
   const profile = profileResult.rows[0] || null;
   const total = Number(stats.carreras || 0);
   const online = Number(stats.online || 0);
+  const logros = Logros.calcular(logrosRows.rows, { favorito: profile?.club_favorito || null, ...LG });
   return {
     enabled: true,
     usuario: userResult.rows[0].usuario,
@@ -61,6 +63,7 @@ export async function profile(env, uid) {
     perfilCompleto: !!profile,
     clubFavorito: profile?.club_favorito || null,
     descripcion: profile?.descripcion || "",
+    banner: Banner.leer(profile?.banner, logros),
     resumen: {
       carreras: total,
       campeonatos: Number(stats.campeonatos || 0),
@@ -73,7 +76,8 @@ export async function profile(env, uid) {
     mejor: bestResult.rows[0] || null,
     historial: historyResult.rows,
     manoAMano,
-    logros: Logros.calcular(logrosRows.rows, { favorito: profile?.club_favorito || null, tier: TIER })
+    dt: Ranking.dtDe(logrosRows.rows, Data.MIN_EQUIPOS),   // puntos y nivel de DT, online y offline
+    logros
   };
 }
 
@@ -103,6 +107,18 @@ export async function setDescription(env, uid, text) {
   return { ok: 1, descripcion: result.rows[0].descripcion };
 }
 
+// Banner del perfil (shared/banner.js): diseño, colores, insignia y logros; null vuelve al del club.
+export async function setBanner(env, uid, banner) {
+  const x = Banner.validar(banner);
+  if (x.error) return { error: x.error };
+  const result = await dbQuery(env,
+    "UPDATE perfiles SET banner=$2, actualizado=now() WHERE usuario_id=$1 RETURNING usuario_id",
+    [uid, x.v]
+  );
+  if (!result.rows[0]) return { error: "Primero elegí tu club favorito para completar el perfil" };
+  return { ok: 1 };
+}
+
 export async function setFavorite(env, uid, club) {
   const value = String(club || "").trim();
   if (!/^[a-z0-9_-]{1,40}$/.test(value)) return { error: "Club inválido" };
@@ -124,7 +140,7 @@ export async function publicProfile(env, username) {
   const usuario = String(username || "").trim();
   if (!USER_RE.test(usuario)) return { error: "Usuario inválido" };
   const userResult = await dbQuery(env,
-    "SELECT u.id,u.usuario,u.creado,p.club_favorito,p.descripcion FROM usuarios u LEFT JOIN perfiles p ON p.usuario_id=u.id WHERE u.usuario_lc=$1",
+    "SELECT u.id,u.usuario,u.creado,p.club_favorito,p.descripcion,p.banner FROM usuarios u LEFT JOIN perfiles p ON p.usuario_id=u.id WHERE u.usuario_lc=$1",
     [usuario.toLowerCase()]
   );
   const user = userResult.rows[0];
@@ -149,6 +165,7 @@ export async function publicProfile(env, username) {
     creado: user.creado,
     clubFavorito: user.club_favorito,
     descripcion: user.descripcion || "",
+    banner: Banner.leer(user.banner, logros),
     resumen: Ranking.resumenDe(online.rows, user.usuario),
     resumenOffline: Ranking.resumenDe(offline.rows, user.usuario),
     historial: historyResult.rows.map(row => ({ ...row, tipo: Ranking.tipoDeCarrera(row) })),
