@@ -34,7 +34,7 @@ const lcg = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648
 Math.random = lcg;
 const PRIMERA = D.DIVS.find(d => d.id === 'ar1').teams.map(t => t.id);
 
-E.CFG.offline = false; E.CFG.externalClock = true; E.CFG.auth2dServer = true; E.CFG.srvMax = 99;
+E.CFG.offline = false; E.CFG.externalClock = true; E.CFG.auth2dServer = true; E.CFG.srvMax = 99; E.CFG.sj = false;
 const sims = [], KN = process.env.AUD_2D ? JSON.parse(process.env.AUD_2D) : null;   // perillas del 2D para probar (AUD_2D='{"perilla":valor}')
 class SimA extends Sim {
   setup(a, b, k) { if (KN) Object.assign(this, KN); const r = super.setup(a, b, k); if (!this.__ev) this.__ev = []; if (!sims.includes(this)) sims.push(this); return r; }
