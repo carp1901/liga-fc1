@@ -8,11 +8,11 @@ export class ChatHub {
     this.state = state;
     this.clients = new Set();
     this.vistos = new Map();
-    this.invitaciones = new Map();   // mano a mano entre amigos: quién invita -> { para, code, hasta }. Una por persona; la sala es la que decide quién entra.
+    this.invitaciones = new Map();   // entre amigos -> { de, para, code, hasta, sala }. Mano a mano: una por persona. A una sala privada (sala = su nombre): una por amigo invitado.
   }
   recibidas(id) {
     const now = Date.now(), out = [];
-    for (const [de, x] of this.invitaciones) { if (x.hasta <= now) this.invitaciones.delete(de); else if (x.para === Number(id)) out.push({ de, code: x.code, l: x.hasta - now }); }
+    for (const [k, x] of this.invitaciones) { if (x.hasta <= now) this.invitaciones.delete(k); else if (x.para === Number(id)) out.push({ de: x.de, code: x.code, l: x.hasta - now, sala: x.sala }); }
     return out;
   }
   async fetch(request) {
@@ -55,9 +55,9 @@ export class ChatHub {
       });
     }
     if (request.method === "POST" && url.pathname === "/invitacion") {
-      const { op, de, para, code, ms } = await request.json();
-      if (op === "poner") this.invitaciones.set(Number(de), { para: Number(para), code: String(code), hasta: Date.now() + Number(ms) });
-      else if (op === "sacar") { for (const [k, x] of this.invitaciones) if (code ? x.code === code : k === Number(de)) this.invitaciones.delete(k); }
+      const { op, de, para, code, ms, sala } = await request.json();
+      if (op === "poner") this.invitaciones.set(sala ? Number(de) + ":" + Number(para) : Number(de), { de: Number(de), para: Number(para), code: String(code), hasta: Date.now() + Number(ms), sala: sala ? String(sala).slice(0, 24) : undefined });
+      else if (op === "sacar") { for (const [k, x] of this.invitaciones) if (code ? x.code === code && (!para || x.para === Number(para)) : k === Number(de)) this.invitaciones.delete(k); }
       return new Response(JSON.stringify({ inv: op === "ver" ? this.recibidas(para) : [] }), { headers: { "content-type": "application/json" } });
     }
     return new Response("Not found", { status: 404 });

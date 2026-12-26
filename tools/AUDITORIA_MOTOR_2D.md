@@ -1185,3 +1185,4 @@ Medido con `tools/auditoria-movimiento.js` (partidos completos; `AUD_2D='{"peril
 - **Gol, relato y silbato online:** el aviso del servidor llega ~1 s antes que la imagen; ahora se muestran cuando la jugada se ve.
 - **Sala congelada:** si la conexión quedaba abierta pero muda (celular que durmió la pestaña), la pantalla no se actualizaba hasta refrescar. El servidor manda un latido visible (`event: ping`) y la página se reconecta sola a los 8 s, o al volver a la pestaña.
 - **Pruebas:** `test-final-partido-2d.js` y `test-ui-final-online.js`.
+- **Duración:** una liga de 8 en el peor caso pasa de 14,7 a 16 min (11 s más por fecha). El tope de `test-duracion-liga.js` queda en 17.
