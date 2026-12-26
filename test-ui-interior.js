@@ -22,7 +22,7 @@ async function recorrido(browser, nom, op, id, club, n, fmt, titulo) {
     await p.click('#cg [data-cgg="cup|7"]'); await p.waitForTimeout(900); await foto('3b-patagonia');
     ok(await p.evaluate(() => { const v = [...document.querySelectorAll('#cg [data-tm]')].filter(b => b.offsetParent); return v.length === 41 && CRS.ra_escorpion === 'ok' && !!v.find(b => b.dataset.tm === 'ra_escorpion').querySelector('img') && performance.getEntriesByType('resource').every(e => !/crests\/ra_radatilly/.test(e.name)); }), nom + ': el filtro por región muestra los 41 de la Patagonia; sin escudo no se pide nada');
   }
-  await p.click(`#cg [data-tm="${club}"]`); if (reg) { await p.waitForSelector('#m5:not([hidden])'); await p.click('#rvf2'); await foto('3c-rivales'); await p.click('#rvc2'); }
+  await p.evaluate(s => { const c = document.querySelector(s).closest('.cgr'); if (c && c.hidden) c.parentElement.querySelector('.cgh').click(); }, `#cg [data-tm="${club}"]`); await p.click(`#cg [data-tm="${club}"]`); if (reg) { await p.waitForSelector('#m5:not([hidden])'); await p.click('#rvf2'); await foto('3c-rivales'); await p.click('#rvc2'); }
   await p.waitForFunction(() => S && S.phase === 'pre', null, { timeout: 15000 });
   ok(await p.evaluate(([c, n, f]) => S.me.team === c && S.me.sq.length >= 16 && S.cfg.fmt === f && ENG.rooms[room].order.length === n && CRS[c] === 'ok', [club, eq, fmt]), nom + ': arranca con su plantel y su escudo');
   await foto('4-previa'); const hasta = hastaDe(p); await hasta("r=>r.phase=='lobby'&&r.round>=1"); await p.waitForFunction(() => { const c = careerGet()[0]; return c && SAVEDAT >= c.at && ENG.rooms[room].round >= 1 }, null, { timeout: 15000 }); await foto('5-tabla');

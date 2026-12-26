@@ -19,9 +19,11 @@
   // anunciados. Cada ciclo nuevo arranca en su fecha y no repite la competición del último día del ciclo anterior.
   //  0: desde el inicio (Cuyo afuera: tenía un club sin ficha)  ·  1: desde el 13/12/2026, con la Copa de Cuyo (9 clubes)
   //  2: desde el 28/12/2026, con los campeonatos del modo historia  ·  3: desde el 1/1/2027, con los clubes y torneos del interior
+  //  4: desde el 8/1/2027, con los clubes del Regional también en la copa de su zona
   // antes: cantidad de clubes que tenían las copas en ese ciclo (0 = no existía)
   const T26 = { cuyo: 9, litoral: 19, noa: 11, patagonia: 7, cordoba: 8, bonaerense: 25, regional: 0, interior: 0 };
-  const CICLOS = [{ desde: '2026-01-01', excluir: ['cuyo'], antes: T26 }, { desde: '2026-12-13', excluir: [], antes: T26 }, { desde: '2026-12-28', excluir: [], hist: true, antes: T26 }, { desde: '2027-01-01', excluir: [], hist: true }];
+  const T27 = { sur: 26, oeste: 27, norte: 16, cuyo: 12, litoral: 23, noa: 14, patagonia: 9, cordoba: 10, bonaerense: 29 };
+  const CICLOS = [{ desde: '2026-01-01', excluir: ['cuyo'], antes: T26 }, { desde: '2026-12-13', excluir: [], antes: T26 }, { desde: '2026-12-28', excluir: [], hist: true, antes: T26 }, { desde: '2027-01-01', excluir: [], hist: true, antes: T27 }, { desde: '2027-01-08', excluir: [], hist: true }];
   function grupo(D, excluir, hist, antes) {
     const min = Number(D.MIN_EQUIPOS) || 8, L = [], fuera = excluir || [];
     // copas: solo si todos sus clubes tienen ficha (TM) y con los formatos que la copa ofrece en su pantalla (CUP_META.fmts)
@@ -31,7 +33,9 @@
       if (fm.includes('copa')) [8, 16].forEach(n => { if (n >= min && n <= t) L.push({ comp: c.id, nombre: c.name, fmt: 'copa', n, copa: true }); });
       else if (fm.includes('liga1') && t >= min) L.push({ comp: c.id, nombre: c.name, fmt: 'liga1', n: Math.min(t, 10), copa: true });
     });
-    (D.DIVS || []).filter(d => d.ok).forEach(d => {
+    // el orden de la mezcla es fijo (Federal A antes que la B Metro), sin importar cómo se muestren: si no, cambiarían los desafíos ya definidos
+    const ord = d => d.id === 'ar5' ? 1.5 : (D.DIVS || []).filter(x => x.id !== 'ar5').indexOf(d);
+    (D.DIVS || []).filter(d => d.ok).sort((a, b) => ord(a) - ord(b)).forEach(d => {
       const t = d.teams.length;
       [16, 32].forEach(n => { if (n >= min && n <= t) L.push({ comp: d.id, nombre: d.name, fmt: 'copa', n, copa: false }); });
       [10, 12].forEach(n => { if (n >= min && n <= t) L.push({ comp: d.id, nombre: d.name, fmt: 'liga1', n, copa: false }); });

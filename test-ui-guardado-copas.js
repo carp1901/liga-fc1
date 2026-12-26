@@ -16,7 +16,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'OK  ' : 'FALLA ') + m); 
     await p.goto(URL0); await p.evaluate(() => CSTORE.whenReady);
     const ab = await p.evaluate(() => { buildCups(); return DATA.CUPS.map(c => { try { openCup(c.id); return document.querySelectorAll('#cg [data-tm]').length == c.clubs.length ? '' : c.id } catch (e) { return c.id + ': ' + e.message } }).filter(Boolean) });
     ok(!ab.length, 'las copas regionales se abren con todos sus clubes' + (ab.length ? ' (fallan ' + ab.join(', ') + ')' : ''));
-    await p.evaluate(() => goHome()); await p.click('#bof'); await p.click('[data-sn="0"]'); await p.click('#btb'); await p.click('[data-cup="oeste"]'); await p.click('#cg [data-tm]');
+    await p.evaluate(() => goHome()); await p.click('#bof'); await p.click('[data-sn="0"]'); await p.click('#btb'); await p.click('[data-cup="oeste"]'); await p.click('#cg [data-cgg="cup|0"]'); await p.click('#cg [data-tm]');
     await p.waitForFunction(() => S && S.phase == 'pre', null, { timeout: 15000 });
     const hasta = c => p.evaluate(async c => { const f = eval(c), r = ENG.rooms[room]; ENG.CFG.fastWaits = true; for (let t = 0; t < 60000 && !f(r); t++) { for (const m of r.ms || []) { const q = m.pend; if (q && q.id != null) { if (q.sh == null) q.sh = q.kind ? '-' : 'C'; if (q.dv == null) q.dv = q.kind ? '-' : 'L' } } if (['pre', 'lobby'].includes(r.phase)) r.order.forEach(pid => { if (!r.pl[pid].bot) ENG.act({ a: 'ready', room, pid, v: true }) }); ENG.tickRoom(room); if (t % 100 === 0) await new Promise(res => setTimeout(res, 0)) } clearInterval(r.timer); }, c);
     await hasta("r=>r.phase=='lobby'&&r.round==2"); await p.waitForTimeout(800);

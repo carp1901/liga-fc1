@@ -29,7 +29,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'sudamerica
     await p.evaluate(() => openCup('libertadores')); await p.waitForTimeout(200);
     ok(await p.evaluate(() => /Pasan los dos primeros/.test($('#cfi').textContent)), 'la Libertadores conserva su aviso');
     await p.evaluate(() => openCup('sudamericana')); await p.waitForTimeout(200);
-    await p.click('#cg [data-tm="tigre"]');
+    await p.evaluate(s => { const c = document.querySelector(s).closest('.cgr'); if (c && c.hidden) c.parentElement.querySelector('.cgh').click(); }, '#cg [data-tm="tigre"]'); await p.click('#cg [data-tm="tigre"]');
     await p.waitForFunction(() => typeof S !== 'undefined' && S && S.cfg && S.cfg.div === 'cup:sudamericana' && ['pre', 'lobby', 'play', 'live'].includes(S.phase), null, { timeout: 15000 });
     const v = await p.evaluate(() => ({ fmt: S.cfg.fmt, legs: S.cfg.legs, fu: S.cfg.fu, n: S.cfg.n, l3: S.cfg.l3, me: S.me && S.me.team }));
     ok(v.fmt === 'grupos' && v.legs === 2 && v.fu === 1 && v.n === 32 && Array.isArray(v.l3) && v.l3.length === 8 && v.me === 'tigre', 'arranca con Tigre: grupos de 32, ida y vuelta, final única y 8 terceros de la Libertadores');
