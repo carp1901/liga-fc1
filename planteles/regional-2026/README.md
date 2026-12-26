@@ -22,19 +22,20 @@ No jugaron la edición 2026: están en su copa regional y no en estos 245. Van e
 
 ## Escudos y colores
 - `escudo` = propio: sale de la ficha del club en Soloascenso, y los dos colores salen del escudo.
-- También propio, sumados el 26/12/2026 y verificados por club y ciudad (solo falta Los Verdes, de El Mojón):
+- También propio, sumados el 26/12/2026 y verificados por club y ciudad (ya no falta ninguno):
   - Base de Datos del Fútbol Argentino (bdfa.com.ar): 25 de Mayo (TRH), Alianza Futbolística, At. Alderetes, Def. Valeria del Mar, El Fortín, Independiente (SC) y San Martín (Bañado).
   - Transfermarkt: As. Cristiana (JI), Canalense, Ciclón Racing, La Fraternidad, Palmira, SOMRA, Sp. Baradero y Sp. Suardi.
   - Wikimedia Commons: Argentino (MJ), Belgrano (Paraná), Est. Experimental y Quilmes (MdP).
   - Sortitoutsi (base de clubes de Football Manager, sortitoutsi.net): 47 más. Se tomó la ficha que coincide en club y ciudad, y se controló con el texto del escudo cuando lo tiene.
     - Independencia (SP) y Social Ascensión no dicen la ciudad: se confirmaron con la ficha de Interior Futbolero. El de Talleres (NE) era de otro club y se cambió.
     - Descartado: Darwin (la ficha es de un club de Ecuador).
-  - FootyStats (footystats.org): 11 de Febrero, Barrio Obrero, Estrellas de Laishí, Libertad (Metán), San Jorge (SdE), San Martín (RG) y SETIA.
+  - FootyStats (footystats.org): 11 de Febrero, Barrio Obrero, Estrellas de Laishí, Libertad (Metán), Los Verdes, San Jorge (SdE), San Martín (RG) y SETIA.
   - Once Patagónico (oncepatagonico.com.ar): Chimpay, Darwin, Dep. Roca (Rawson), Estrella Austral, Rada Tilly, Río Mayo y Santa Cruz FC.
   - Interior Futbolero (interiorfutbolero.com.ar): Atl. Trancas, Atl. Vialidad, Dep. Tricolor, FC Trenque Lauquen, Juventus (Humahuaca), Martínez Moreno, Ministerio, Recreativo (CdA), San Luis (LP), San Martín (Chac.), Sarmiento (VD), Sauce, Talleres (NE) y Unión y Fuerza (Mag).
     - Con otro nombre en la ficha: Trancas («Deportivo Trancas», el único de Trancas en el torneo), Sarmiento («Villa Sarmiento», el único de la Liga Dolorense) y FC Trenque Lauquen («Team Sport TL», su apodo en la prensa).
   - Dep. Roca (General Roca): versión más nítida del mismo escudo, enviada por el dueño del juego.
-- `escudo` = genérico: no se encontró. El juego dibuja uno y los colores son inventados.
+    - El de Los Verdes dice «Futbol Verde»: la ficha es la del club que jugó con Unión Santiago el 25 y el 31/10/2026, el de El Mojón.
+- `escudo` = genérico: no se encontró. El juego dibuja uno y los colores son inventados. Hoy no hay ninguno.
 
 ## Argentino del Interior y Regional en el modo carrera (26/12/2026)
 
