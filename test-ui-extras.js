@@ -47,7 +47,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(900);
     await p.click('#extras [data-ex="ht"]'); await p.waitForTimeout(300);
     const ht = await p.evaluate(() => { const t = document.querySelector('#extras .exht'); return { f: t ? t.querySelectorAll('tr').length - 1 : 0, me: !!document.querySelector('#extras .exht tr.me'), rec: document.querySelectorAll('#extras .exrec>div').length, sel: [...document.querySelectorAll('#extras [data-exf=div] option')].map(o => o.textContent), t1: t && t.querySelector('tr:nth-child(2) td:nth-child(3)').textContent } });
-    ok(ht.f >= 30 && ht.me && ht.rec === 3 && ht.sel.length === 6 && ht.t1 === '2', 'tabla histórica de Primera: 30 o más clubes (suma ascendidos), el líder con 2 temporadas, tu club marcado, 3 récords y 6 divisiones para elegir');
+    ok(ht.f >= 30 && ht.me && ht.rec === 3 && ht.sel.length === 8 && ht.t1 === '2', 'tabla histórica de Primera: 30 o más clubes (suma ascendidos), el líder con 2 temporadas, tu club marcado, 3 récords y 8 divisiones para elegir');
     await foto(p, '2-historica');
     await p.selectOption('#extras [data-exf=div]', { index: 1 }); await p.waitForTimeout(300);
     ok(await p.evaluate(() => document.querySelectorAll('#extras .exht tr').length - 1) > 30, 'al elegir Primera Nacional cambia la tabla');
