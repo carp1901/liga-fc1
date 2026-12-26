@@ -5104,6 +5104,198 @@
     "antes": null,
     "fuente": "https://www.elobservador.com.uy/futbol/bella-italia-su-propietario-fernando-muslera-la-tribuna-ascendio-primera-vez-su-historia-la-segunda-division-profesional-vencer-deutscher-n6067089"
    }
+  },
+  "alianzacc": {
+   "club": "Alianza (CC)",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/huracan-ingeniero-white-alianza-de-cutral-co/46257",
+    "nombre": "Jorge Lencina"
+   },
+   "estado": "una",
+   "dt": "Jorge Lencina",
+   "con": [
+    "Soloascenso"
+   ]
+  },
+  "laishi": {
+   "club": "Mun. Laishí",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/juventud-unida-gualeguaychu-municipal-mision-laishi-formosa/46258",
+    "nombre": "Augusto Rojas"
+   },
+   "estado": "una",
+   "dt": "Augusto Rojas",
+   "con": [
+    "Soloascenso"
+   ]
+  },
+  "mascherano": {
+   "club": "Acad. Mascherano",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/pacifico-gral-alvear-mendoza-academia-javier-mascherano/46259",
+    "nombre": "Marcos Stella"
+   },
+   "estado": "una",
+   "dt": "Marcos Stella",
+   "con": [
+    "Soloascenso"
+   ]
+  },
+  "villacubas": {
+   "club": "Villa Cubas",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "sa": {
+    "url": "https://www.soloascenso.com.ar/sintesis/altos-hornos-zapla-villa-cubas-catamarca/46260",
+    "nombre": "Juan José Pauletto"
+   },
+   "estado": "una",
+   "dt": "Juan José Pauletto",
+   "con": [
+    "Soloascenso"
+   ]
+  },
+  "pazjuniors": {
+   "club": "Gral. Paz Juniors",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://canalshowsport.com.ar/general-paz-juniors-gano-en-catamarca-y-quedo-a-un-paso-de-la-final-por-el-ascenso/",
+    "nombre": "Emmanuel Giménez"
+   },
+   "estado": "una",
+   "dt": "Emmanuel Giménez",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "racingolavarria": {
+   "club": "Racing (O)",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://cdnoticias.com/index.php/2026/11/22/racing-perdio-en-ingeniero-white-y-se-jugara-todo-en-la-vuelta-en-olavarria/",
+    "nombre": "Carlos Tavare"
+   },
+   "estado": "una",
+   "dt": "Carlos Tavare",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "colonsj": {
+   "club": "Colón (SJ)",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://www.unosantafe.com.ar/ovacion/el-clasico-san-justo-el-regional-amateur-finalizo-empatado-n10281782.html",
+    "nombre": "Mauricio Chiementin"
+   },
+   "estado": "una",
+   "dt": "Mauricio Chiementin",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "concepcionfc": {
+   "club": "Concepción FC",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://www.lagaceta.com.ar/nota/1161058/deportes/concepcion-fc-visita-villa-san-antonio-salta-estadio-donde-ascendio-2015-vuelve-alimentar-ilusion.html",
+    "nombre": "Mario Suárez"
+   },
+   "estado": "una",
+   "dt": "Mario Suárez",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "huracangoya": {
+   "club": "Huracán (Goya)",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://www.goya.com.ar/2026/08/huracan-football-club-de-goya-presento.html",
+    "nombre": "Maximiliano Ruiz Díaz"
+   },
+   "estado": "una",
+   "dt": "Maximiliano Ruiz Díaz",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "desamparados": {
+   "club": "Desamparados",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://es.wikipedia.org/wiki/Club_Sportivo_Desamparados",
+    "nombre": "Mauricio Del Cero"
+   },
+   "estado": "una",
+   "dt": "Mauricio Del Cero",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "ra_escorpion": {
+   "club": "Escorpión",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://www.diariocronica.com.ar/deportes/2026/11/29/180780-cai-eliminado-por-escorpion-en-rio-gallegos/",
+    "nombre": "Carlos Padín"
+   },
+   "estado": "una",
+   "dt": "Carlos Padín",
+   "con": [
+    "Prensa local"
+   ]
+  },
+  "ra_paranasn": {
+   "club": "Paraná (SN)",
+   "division": "Argentino del Interior",
+   "pr": null,
+   "wp": null,
+   "tm": null,
+   "prensa": {
+    "url": "https://www.diariodemocracia.com/mas-deportivo/futbol/349339-academia-mascherano-va-por-el-titulo-de-la-region/",
+    "nombre": "Fernando Stagnari"
+   },
+   "estado": "una",
+   "dt": "Fernando Stagnari",
+   "con": [
+    "Prensa local"
+   ]
   }
  }
 }

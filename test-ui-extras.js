@@ -24,6 +24,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
       CAR = car; await cxSeason(); post({ a: 'pause', v: 1 }); render();
     });
     await p.waitForTimeout(400);
+    await p.evaluate(() => { if (DRW) drawClose(); });   // según el puesto que salió al azar, Racing puede jugar una copa y se abre el sorteo: se cierra, como haría el DT
     const nav = await p.evaluate(() => ({ t: [...document.querySelectorAll('#gtop .pgb [data-pg]')].map(b => b.textContent.trim()), cur: PGN.cur, x: [...document.querySelectorAll('#pgs>.pg')].map(s => s.dataset.p) }));
     ok(nav.t.join('|') === 'Club|Plantel|Partido|Competición|Extras' && nav.x.join('') === '30124' && nav.cur === 1, 'menú: ' + nav.t.join(' · ') + ', y arranca en Partido');
     await foto(p, '0-menu');
@@ -36,7 +37,7 @@ const foto = (p, n) => SHOTS ? p.screenshot({ path: path.join(SHOTS, 'extras-' +
     await p.click('#gtop [data-pg="4"]'); await p.waitForTimeout(900);
     ok(await vis() === 4 && await p.evaluate(() => PGN.cur) === 4, 'el botón «Extras» lleva a Extras, a la derecha de todo');
     const home = await p.evaluate(() => [...document.querySelectorAll('#extras .exc')].map(b => ({ k: b.dataset.ex, d: b.disabled, t: b.textContent })));
-    ok(home.length === 5 && home.map(x => x.k).join() === 'mer,tro,dt,h2h,ht' && home.filter(x => !x.d).map(x => x.k).join() === 'mer,tro,dt,h2h,ht', 'Extras con 5 tarjetas, todas habilitadas');
+    ok(home.length === 6 && home.map(x => x.k).join() === 'mer,can,tro,dt,h2h,ht' && home.filter(x => !x.d).map(x => x.k).join() === 'mer,can,tro,dt,h2h,ht', 'Extras con 6 tarjetas, todas habilitadas');
     await foto(p, '1-extras');
     await p.evaluate(() => { const b = document.querySelector('#gtop .pga[data-pgo="-1"]'); if (b) b.click() }); await p.waitForTimeout(900);
     ok(await p.evaluate(() => PGN.cur) === 2, 'la flecha ‹ desde Extras va a Competición');

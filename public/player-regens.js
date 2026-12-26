@@ -137,6 +137,27 @@ function asegurarPies(sq,club){
  });
  return{plantel:out,asignados:n};
 }
-const API={init,next,ajustarTamano,asegurarLaterales,asegurarPies,TAM,LAT};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
+// ---- Cantera (reserva) del club del usuario en las carreras. Los nombres reales salen de public/reservas.js; lo que falta se completa con
+// juveniles generados. La media es siempre una estimación propia: según el nivel del primer equipo y la edad (o el valor de mercado, si hay).
+// fila real: [nombre, puesto, edad, pie (D/I/A o ''), nacionalidad, media por valor de mercado (0 = sin valor)]
+const RSV={obj:22,max:30,edad:22,altas:3},REP_RSV={POR:3,DEF:7,MED:7,DEL:5},ROLES={POR:['POR'],DEF:['DFC','DFC','LD','LI'],MED:['MCD','MC','MC','MO','MD','MI'],DEL:['DC','DC','ED','EI','SD']},PIES={D:'Derecho',I:'Izquierdo',A:'Ambidiestro'},
+ NOM=['Juan Cruz','Mateo','Thiago','Benjamín','Tomás','Lautaro','Joaquín','Franco','Santino','Nicolás','Facundo','Bautista','Valentino','Tobías','Bruno','Agustín','Máximo','Dylan','Enzo','Valentín','Ignacio','Ramiro','Lucas','Gonzalo','Santiago','Felipe','Ian','Lisandro','Alan','Ezequiel','Brian','Kevin','Luciano','Matías','Julián','Simón','Gael','Uriel','Axel','Jeremías'],
+ APE=[...APELLIDOS,'Ledesma','Vera','Rojas','Ojeda','Cáceres','Villalba','Quiroga','Ponce','Coronel','Domínguez','Vega','Ríos','Godoy','Maldonado','Peralta','Farías','Cabrera','Figueroa','Navarro','Moreno','Arias','Bustos','Leiva','Páez','Toledo','Barrios','Mansilla','Ibáñez','Chávez','Correa','Paz','Lucero','Escobar','Soria','Roldán','Avalos','Miranda','Franco','Duarte','Cardozo'],
+ h1=s=>{let h=hash(s);h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^h>>>16)>>>0)/4294967296},nomN=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),
+ lineaRol=r=>r=='POR'?'POR':['DFC','LD','LI','DEF'].includes(r)?'DEF':['DC','SD','ED','EI','DEL'].includes(r)?'DEL':'MED',
+ rsvPt=(L,r,seed)=>clamp(Math.round(L-9+20*Math.pow(h1(seed+'|pt'),2)),r+2,92),   // la mayoría no llega a titular del primer equipo; unos pocos lo superan
+ rsvR=(L,age,seed)=>clamp(Math.round(L-19+(age-16)*1.5+8*h1(seed+'|ovr')),30,Math.max(31,Math.round(L-1)));
+function rsvJuvenil(id,L,season,k,pos,age,usados){const s0=id+'|cantera|'+season+'|'+k;let n='',j=0;do{const s=s0+'|'+j++;n=NOM[Math.floor(h1(s+'|n')*NOM.length)]+' '+APE[Math.floor(h1(s+'|a')*APE.length)]}while(usados.has(nomN(n))&&j<30);usados.add(nomN(n));
+ const r=rsvR(L,age,s0),R=ROLES[pos],p={p:pos,n,r,pt:rsvPt(L,r,s0),age,uid:id+'-reserva-'+hash(s0),regen:true,youth:true,nat:/^uy_/.test(id)?'Uruguay':'Argentina',specificRole:R[Math.floor(h1(s0+'|rol')*R.length)]};p.foot=pieAlAzar(p,p.uid);p.footRule=true;return p}
+function rsvCompletar(l,id,L,season,min,edades,usados){let k=0;const out=l.slice(),n0=out.length;while(out.length<RSV.max){const c=g=>out.filter(p=>p.p==g).length,corto=c('POR')<2;if(!corto&&out.length>=RSV.obj&&out.length-n0>=min)break;const pos=corto?'POR':Object.keys(REP_RSV).sort((a,b)=>c(a)/REP_RSV[a]-c(b)/REP_RSV[b])[0];
+  out.push(rsvJuvenil(id,L,season,k,pos,edades[0]+Math.floor(h1(id+'|'+season+'|e|'+k)*(edades[1]-edades[0]+1)),usados));k++}return out}
+// Reserva inicial. En una carrera empezada antes de que existiera la cantera, los reales entran con la edad que ya tendrían.
+function canteraIni(id,plantel,filas,season,enPrimera){const L=nivelDe(plantel),us=new Set(enPrimera),d=Math.max(0,season-2027),l=[];
+ (filas||[]).forEach(([n,rol,edad,pie,nat,mv])=>{const age=(edad||19)+d,k=nomN(n);if(age>RSV.edad||us.has(k)||l.length>=RSV.max)return;us.add(k);const s=id+'|real|'+n,r=mv&&!d?clamp(mv,30,Math.round(L+2)):rsvR(L,age,s),p={p:lineaRol(rol),n,r,pt:rsvPt(L,r,s),age,uid:id+'-reserva-'+hash(s),real:true,specificRole:rol};if(nat)p.nat=nat;if(PIES[pie])p.foot=PIES[pie];else{p.foot=pieAlAzar(p,p.uid);p.footRule=true}l.push(p)});
+ return rsvCompletar(l,id,L,season,0,[16,20],us)}
+// Cierre de temporada: evolucionan (paso; sin jugar en Primera nadie pasa el nivel del primer equipo), cumplen años, los que pasan los 22 quedan libres y entran juveniles de 16 y 17.
+function canteraCierre(id,l,plantel,season,paso,enPrimera){const L=nivelDe(plantel),libres=[],q=[],us=new Set(enPrimera);
+ (l||[]).forEach(p=>{const q1=paso(p),x={...(q1.r>p.r&&q1.r>L-2?p:q1),age:(Number(p.age)||18)+1};us.add(nomN(x.n));if(x.age>RSV.edad)libres.push([x.n,x.r]);else q.push(x)});const out=rsvCompletar(q,id,L,season,RSV.altas,[16,17],us);return{l:out,libres,altas:out.length-q.length}}
+const API={canteraIni,canteraCierre,nomN,RSV,init,next,ajustarTamano,asegurarLaterales,asegurarPies,TAM,LAT};if(typeof module!=='undefined'&&module.exports)module.exports=API;else if(typeof window!=='undefined')window.PLAYERREG=API;
 
 })();
